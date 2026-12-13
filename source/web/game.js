@@ -569,7 +569,7 @@ function buildGrove() {
       { x: 14, y: 8, text: ['GROVEPOINT GYM', 'Leader: CLEM, the grove keeper. Type: BUG'] },
       { x: 20, y: 10, text: ['INN', 'Free healing for every monster.'] },
       { x: 27, y: 10, text: ['GROVE MARKET', 'Fresh citrus, fine medicine and Skill Seeds.'] },
-      { x: 2, y: 15, text: ['WEST: CITRUS RIDGE', 'Closed while the groves are sprayed. (Coming soon!)'] },
+      { x: 2, y: 15, text: ['WEST: CITRUS RIDGE', 'Route 6. Orange groves on the old sand ridge.'] },
       { x: 23, y: 15, text: ['BOAT DOCK', 'Trips to SHIPWRECK REEF start soon. (Coming soon!)'] },
       { x: 18, y: 2, text: ['NORTH: GLOWWATER LAGOON', 'Come back after dark. Stir the water and see!'] },
     ],
@@ -588,7 +588,7 @@ function buildGrove() {
     exit(nx, ny) {
       if (ny >= H && nx >= 16 && nx <= 17) return ['beach', nx - 7, 0];
       if (ny < 0 && nx >= 16 && nx <= 17) return ['lagoon', nx - 6, AREAS.lagoon.MH - 1];
-      if (nx < 0) return 'The CITRUS RIDGE road is closed while the groves are sprayed. (Coming soon!)';
+      if (nx < 0 && ny >= 13 && ny <= 14) return ['ridge', AREAS.ridge.MW - 1, ny];
       if (nx >= W) return 'No boats to SHIPWRECK REEF yet. (Coming soon!)';
     },
   };
@@ -661,7 +661,7 @@ function buildLagoon() {
     name: 'GLOWWATER LAGOON', MW: W, MH: H, map: m, route: 'lagoon', start: [10, 46], glow: true,
     signs: [
       { x: 12, y: 43, text: ['GLOWWATER LAGOON', 'NORTH: Cape Halcyon   SOUTH: Grovepoint'] },
-      { x: 12, y: 2, text: ['NORTH: CAPE HALCYON', 'Bridge closed for launch day. (Coming soon!)'] },
+      { x: 12, y: 2, text: ['NORTH: CAPE HALCYON', 'Cross the bridge to the Space Coast.'] },
       { x: 13, y: 9, text: ['LAGOON BOARDWALK', 'Mangroves, seagrass and over 2,000 kinds of animals.'] },
     ],
     buildings: [],
@@ -671,7 +671,110 @@ function buildLagoon() {
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 10 && nx <= 11) return ['grove', nx + 6, 0];
-      if (ny < 0) return 'The bridge to CAPE HALCYON is closed for launch day. (Coming soon!)';
+      if (ny < 0 && nx >= 10 && nx <= 11) return ['cape', nx + 5, AREAS.cape.MH - 1];
+    },
+  };
+}
+// v0.27 Route 6, CITRUS RIDGE (Lake Wales Ridge orange groves). Built to the Thornwild standard: no through road.
+// East-west you either weave the orchard rows, or drop off the ledges into the south scrub and loop round.
+// The north strip is cut by a thicket; the west dunes ledge down onto the Bigwater road (closed for now).
+function buildRidge() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TT.,,,,,,,,,......TT....,,,,,,,,,,............TT',
+    'TT..........RR....TT..............RRR.........TT',
+    'TT.,,,,,,,,,,,....TT.................,,,,,,,..TT',
+    'TT,,,,,,,,,,,,OOOOOOOOOOOOOOOO..OO...,,,~~,,..TT',
+    'TT,,RR,,,,,,,,O.........,,,,,....O...,,~~~~,..TT',
+    'TT,,RR,,,,,,,,O.........,,,,,....O...,,~~~~,..TT',
+    'TT,,,,,,,,,,,,OO..OOOOOOOOOOOOOOOO...,,~~~~,..TT',
+    'TT,,,,,,,RR,,,.,,,,,,............O...,,,,,,,..TT',
+    'TT,,,,,,,,,,,,.,,,,,,............O............TT',
+    'TT,,,,,,,,,,,,OOOOOOOOOOOOO..OOOOO............TT',
+    'TTLLLL..LLLLLLO.*........O...,,,.O............TT',
+    ':::::::::::::.O....,,,O..O...,,,.O..::::::::::::',
+    ':::::::::::::.O....,,,O......,,,.O..::::::::::::',
+    'TT;;;;;;;;;;;;O.............*....O............TT',
+    'TT;;;;;;;RR;;;OOOO..OOOOOOOOOOOOOO.,,,,,,,,,TTTT',
+    'TT;;;,,,;;;;;;O.....,,,,,,,........,,,,,,,,,TTTT',
+    'TT;;;,,,;;;;;;O.....,,,,,,,........,,,,,,,,,TTTT',
+    'TT;;;;;;;;;;;;OOOOOOOOOOOOOOOO..OO.,,,,,,,,,TTTT',
+    'TT;;;;;;;;;;;;..........T..........,,,,,,,,,TTTT',
+    'TTLLLLLLLLL..LLLLLLLLLLLLLLLLLLLLL..........TTTT',
+    'TT,,,,,,,,,,,,T;;;;;;;;;;;;;;;;;;;LLLLLLLLLLTTTT',
+    'TT.,,,,,,,,,,,T;;;;;;;;;;;;;;;;;;;;;;;;;;;;;..TT',
+    'TT,,,,,,,,,,,,T,,,,,,,,,,,RR,,,,;;;;;;;;;;;;..TT',
+    'TT,,,,,,,,,,,,T,,,TT,,,,,,RR,,,,;;;;;;;;;;;;..TT',
+    'TT,,,,,,,,,,,,,,,,TT,,,,,,,,,,,,;;;;;;;;;;;;..TT',
+    'TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,;;;;;;;;;;;;..TT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'CITRUS RIDGE', MW: W, MH: H, map: m, route: 'ridge', start: [44, 13],
+    signs: [
+      { x: 44, y: 12, text: ['ROUTE 6: CITRUS RIDGE', 'WEST: Bigwater   EAST: Grovepoint'] },
+      { x: 3, y: 15, text: ['WEST: BIGWATER', 'The road washed out in the last storm. (Coming soon!)'] },
+      { x: 29, y: 4, text: ['RIDGE GROVE', 'Pickers only between the rows. Mind the bees!'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['elder', 36, 10, ['This ridge was an island once, when the sea was higher.', 'The sand underfoot is old beach. That is why the oranges love it.']],
+      ['bugkid', 8, 26, ['RINDLET roll off the trees when they are ripe.', 'If one bumps you, it means it likes you!']],
+    ],
+    exit(nx, ny) {
+      if (nx >= W && ny >= 13 && ny <= 14) return ['grove', 0, ny];
+      if (nx < 0) return 'The BIGWATER road washed out in the last storm. (Coming soon!)';
+    },
+  };
+}
+// v0.27 CAPE HALCYON (Space Coast town, real anchor: Titusville/Cape Canaveral). South: Glowwater Lagoon bridge.
+// North Beachline, west River Road and east Launch Range are closed for now; the gym is still being built.
+function buildCape() {
+  const W = 32, H = 26, m = newArea(W, H);
+  fill(0, 0, W, 2, 'T'); fill(0, H - 2, W, 2, 'T'); fill(0, 0, 2, H, 'T'); fill(W - 2, 0, 2, H, 'T');
+  fill(15, 10, 2, 16, ':');                                 // bridge road from the lagoon
+  fill(2, 12, 28, 2, ':'); fill(0, 12, 2, 2, ':'); fill(30, 12, 2, 2, ':'); // Launch Avenue (west/east closed)
+  fill(15, 0, 2, 12, ':');                                  // north road (Beachline, closed)
+  fill(7, 9, 1, 3, ':'); fill(12, 9, 1, 3, ':'); fill(22, 8, 1, 4, ':');
+  fill(20, 15, 9, 8, ';'); fill(26, 2, 4, 10, '~'); fill(24, 15, 6, 9, '~'); // river shore + Banana River
+  fill(19, 2, 6, 6, 'F'); fill(20, 3, 4, 4, '.'); fill(21, 7, 2, 1, ':'); // gym lot (fenced, under construction)
+  for (const [a, b] of [[21, 4], [22, 5]]) m[b][a] = 'R';
+  fill(20, 16, 3, 1, 'F'); fill(20, 20, 3, 1, 'F');         // launch viewing park rails
+  for (const [a, b] of [[4, 21], [14, 22], [3, 10], [18, 18], [21, 18], [9, 15]]) m[b][a] = '*';
+  for (const [a, b] of [[3, 20], [13, 15], [18, 22]]) m[b][a] = 'Y';
+  fill(2, 22, 3, 2, 'T');
+  return {
+    name: 'CAPE HALCYON', MW: W, MH: H, map: m, route: null, start: [15, 23],
+    signs: [
+      { x: 14, y: 14, text: ['CAPE HALCYON', 'Gateway to the stars.'] },
+      { x: 18, y: 7, text: ['CAPE HALCYON GYM', 'Under construction. The leader is away for launch season. (Coming soon!)'] },
+      { x: 6, y: 9, text: ['INN', 'Free healing for every monster.'] },
+      { x: 11, y: 9, text: ['ORBIT MARKET', 'Launch-day supplies, medicine and Skill Seeds.'] },
+      { x: 19, y: 17, text: ['LAUNCH VIEW PARK', 'On launch days the whole town stops to watch.'] },
+      { x: 3, y: 11, text: ['WEST: RIVER ROAD', 'Closed: the river is in flood. (Coming soon!)'] },
+      { x: 29, y: 11, text: ['EAST: LAUNCH RANGE', 'Restricted area. Authorized crews only. (Coming soon!)'] },
+      { x: 17, y: 2, text: ['NORTH: BEACHLINE', 'Road work ahead. (Coming soon!)'] },
+    ],
+    buildings: [
+      { x: 5, y: 4, w: 5, h: 5, art: 'healHall', door: [7, 8], enter: ['center_c', 5, 7] },
+      { x: 10, y: 3, w: 5, h: 6, art: 'stall', door: [12, 8], shop: 'cape_market' },
+      { x: 4, y: 15, w: 5, h: 5, art: 'lab', door: [6, 19], text: ['LAUNCH CONTROL ANNEX. The door is badge-locked.', 'Through the glass: screens full of countdown clocks.'] },
+      { x: 9, y: 17, w: 5, h: 5, art: 'houseGreen', door: [11, 21], text: ['It\'s locked. A note: "At the causeway for the launch!"'] },
+    ],
+    npcs: [
+      ['elder', 9, 13, ['I watched the first rockets go up from this very street.', 'Monsters still gather on the shore every launch night.']],
+      ['girl', 18, 12, ['The gym leader here trains ELECTRIC and FLYING types.', 'Gone until launch season ends, they say.']],
+      ['boy', 22, 19, ['Sometimes a glowing rock falls near the launch range.', 'Grown-ups say it\'s just space junk. I don\'t think so.']],
+      ['ranger', 28, 13, ['Sorry, LAUNCH RANGE is restricted.', 'Come back when the range opens.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 15 && nx <= 16) return ['lagoon', nx - 5, 0];
+      if (ny < 0) return 'Road work on the BEACHLINE. (Coming soon!)';
+      if (nx < 0) return 'The RIVER ROAD is flooded. (Coming soon!)';
+      if (nx >= W) return 'LAUNCH RANGE is restricted for now. (Coming soon!)';
     },
   };
 }
@@ -703,7 +806,8 @@ function buildCenter2(down = 'center') {
 }
 const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
-  beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g') };
+  beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
+  ridge: buildRidge(), cape: buildCape(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -741,6 +845,7 @@ function resetWorld(save) {
   player = ent(px, py, SPR.player, save ? save.dir : 'down');
   buddy = ent(bx, by, SPR.moss, player.dir); // art set by loadMonsters -> buddyArt()
   loadMonsters(save);
+  if (save) { const ev = evoReady(); if (ev.length) runEvos(ev); } // v0.27: catch up evolutions missed by older builds
 }
 function warp(name, x, y, dirOverride) {
   const d = dirOverride || player.dir;
@@ -1116,7 +1221,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.26.13', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.27', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

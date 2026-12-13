@@ -1452,6 +1452,104 @@
     "When you're worn down, Clem's team finishes you with moves that always go first.",
     "Don't leave a weakened monster in to take a cheap shot."
    ]
+  },
+  "ida": {
+   "class": "FRUIT PICKER",
+   "name": "Ida",
+   "area": "ridge",
+   "x": 24,
+   "y": 10,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "girl",
+   "pay": 24,
+   "team": [
+    [
+     33,
+     20
+    ],
+    [
+     35,
+     21
+    ]
+   ],
+   "before": [
+    "Hey! These rows are for pickers only!"
+   ],
+   "lose": [
+    "Fine, fine. Just don't squash any oranges."
+   ],
+   "after": [
+    "RINDLET hide among the ripe fruit. You can only tell them apart when they blink."
+   ]
+  },
+  "bo": {
+   "class": "BEEKEEPER",
+   "name": "Bo",
+   "area": "ridge",
+   "x": 40,
+   "y": 20,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "bugkid",
+   "pay": 24,
+   "team": [
+    [
+     32,
+     20
+    ],
+    [
+     32,
+     21
+    ],
+    [
+     7,
+     21
+    ]
+   ],
+   "before": [
+    "Easy now. My bees don't like sudden moves!"
+   ],
+   "lose": [
+    "Buzz off... I mean, well done."
+   ],
+   "after": [
+    "BLOSSBEE pass their speed to friends. Watch out when they swap out!"
+   ]
+  },
+  "hal": {
+   "class": "HIKER",
+   "name": "Hal",
+   "area": "ridge",
+   "x": 22,
+   "y": 26,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "ranger",
+   "pay": 26,
+   "team": [
+    [
+     3,
+     20
+    ],
+    [
+     35,
+     22
+    ],
+    [
+     9,
+     21
+    ]
+   ],
+   "before": [
+    "The scrub is the best part of the ridge. Let me show you!"
+   ],
+   "lose": [
+    "Whew. I need a water break."
+   ],
+   "after": [
+    "The ledges here only go one way. Plan your path before you jump!"
+   ]
   }
  }
 }

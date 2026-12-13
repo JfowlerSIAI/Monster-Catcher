@@ -873,9 +873,14 @@ function restoreOrder() { if (!B || !B.order) return; const now = team; team = B
 function endBattle() {
   if (!B.practice) restoreOrder();
   if (B.practice) { const pr = B.practice; B.over = true; goScene('world', () => { team = pr.saved; B = null; }); return; }
-  B.over = true; const evo = B.evo.filter(m => team.includes(m) || storage.includes(m));
-  goScene('world', () => {
-    B = null;
+  B.over = true; const evo = B.evo.filter(m => team.includes(m) || storage.includes(m)); for (const m of evoReady()) if (!evo.includes(m)) evo.push(m);
+  goScene('world', () => { B = null; runEvos(evo); });
+}
+// v0.27 fix (Rob: Lv13 COQUILL never evolved): any party monster at/over its evolution level evolves after a battle
+// or on load, not only on the level-up that crossed it (e.g. caught above the level).
+const evoReady = () => team.filter(m => { const ev = SPECIES[m.id].evolve; return ev && m.lv >= ev.level; });
+function runEvos(evo) {
+  {
     const steps = [];
     for (const m of evo) steps.push(n => {
       const to = SPECIES[m.id].evolve.to, from = nameOf(m); sfx.happy();
@@ -883,7 +888,7 @@ function endBattle() {
         say([`${from} evolved into ${nameOf(m)}!`].concat(discover(to), learned), n); });
     });
     seq(steps);
-  });
+  }
 }
 function updateBattle(dt) {
   B.t += dt;
@@ -1721,9 +1726,9 @@ const RMAP = {
   towns: { su: [210, 262], pr: [840, 382], sr: [915, 517], sc: [1050, 705], ch: [1290, 667], gp: [1328, 847], bi: [1357, 975], ph: [1372, 1103], bw: [960, 997], sl: [1072, 1275], nb: [1342, 1305], fk: [705, 1478] },
   roads: [['ph', 'bi'], ['ph', 'bw'], ['bi', 'bw'], ['bi', 'gp'], ['bw', 'sc'], ['gp', 'ch'], ['bw', 'gp'], ['sc', 'ch'], ['sc', 'sr'], ['sr', 'pr'], ['pr', 'ch'], ['su', 'pr'], ['bw', 'sl'], ['ph', 'nb'], ['sl', 'nb'], ['nb', 'fk']],
   gyms: ['bi', 'bw', 'gp', 'ch', 'sc', 'pr', 'sl', 'fk'],
-  built: { ph: 'MOSSBROOK', bi: 'BEACON INLET', gp: 'GROVEPOINT' },
+  built: { ph: 'MOSSBROOK', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON' },
   // where each area sits: a town, or a fraction along a road
-  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'] },
+  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
 };
 const rmXY = ([x, y]) => [16 + x * .085, 13 + (y - 90) * .085];
 function drawRegionMap() {
