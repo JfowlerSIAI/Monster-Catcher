@@ -1517,9 +1517,9 @@
     "BLOSSBEE pass their speed to friends. Watch out when they swap out!"
    ]
   },
-  "hal": {
+  "gus": {
    "class": "HIKER",
-   "name": "Hal",
+   "name": "Gus",
    "area": "ridge",
    "x": 22,
    "y": 26,
