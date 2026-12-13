@@ -1,0 +1,1201 @@
+'use strict';
+// ===== Monster Catcher — prototype v0.3 (town, Thornwild Trail, monsters, battles) =====
+const TS = 16, VW = 160, VH = 144;
+const buf = document.createElement('canvas'); buf.width = VW; buf.height = VH;
+const g = buf.getContext('2d'); g.imageSmoothingEnabled = false;
+const scr = document.getElementById('screen');
+const sc = scr.getContext('2d');
+let S = 3; // display scale (device px per game px)
+
+// ---------- sprite helpers ----------
+function mk(rows, pal) {
+  const h = rows.length, w = rows[0].length;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  for (let j = 0; j < h; j++) {
+    if (rows[j].length !== w) console.warn('bad row', j, rows[j]);
+    for (let i = 0; i < w; i++) {
+      const ch = rows[j][i];
+      if (ch !== '.' && pal[ch]) { x.fillStyle = pal[ch]; x.fillRect(i, j, 1, 1); }
+    }
+  }
+  return c;
+}
+const rev = s => [...s].reverse().join('');
+const mir = rows => rows.map(r => r + rev(r));
+const flip = rows => rows.map(rev);
+const swapRows = (rows, from, rep) => rows.map((r, i) => (i >= from && i - from < rep.length) ? rep[i - from] : r);
+
+// Original companion creature: MOSSLING (leaf sprout critter)
+const SPROUT = ['........kkk.....', '.......kgggk....', '......kgggGk....', '......kGGGk.....', '.....kkkGkkk....'];
+const MOSS_FRONT = SPROUT.concat(mir([
+  '...kkfff',
+  '..kfffff', '.kffffff', '.kfkkfff', '.kfkwfff', '.kcffffk', '.kffffff',
+  '..kFffff', '...kFFFF', '..kFFkkk', '..kkk...']));
+const MOSS_BACK = SPROUT.concat(mir([
+  '...kkfff',
+  '..kfffff', '.kffffff', '.kffffff', '.kffffff', '.kffffff', '.kFfffff',
+  '..kFFfff', '...kFFFF', '..kFFkkk', '..kkk...']));
+const MOSS_SIDE = [
+  '................', '......kkk.......', '.....kgggk......', '......kgGGk.....',
+  '........kkk.....', '.....kkffffkk...', '....kfffffffk...', '...kfffffffffk..',
+  '...kfffffkkffk..', '...kfffffkwffk..', '...kfffffffcfk..', '...kFfffffffffk.',
+  '....kFFfffffk...', '.....kFFFFFFk...', '.....kFkkkFkk...', '.....kk...kk....'];
+const MOSS_PAL = { k: '#1b1b2a', w: '#ffffff', g: '#9be35a', G: '#4f9e2f', f: '#7fd0a0', F: '#4c9a78', c: '#ff94ad' };
+function makeMoss() {
+  const P = MOSS_PAL;
+  const f = mk(MOSS_FRONT, P), b = mk(MOSS_BACK, P), s = mk(MOSS_SIDE, P), l = mk(flip(MOSS_SIDE), P);
+  return { down: [f, f, f], up: [b, b, b], right: [s, s, s], left: [l, l, l] };
+}
+
+// ---------- palettes / colors ----------
+const C = {
+  grass: '#8cd062', grassD: '#5fae46', path: '#ead9a4', pathD: '#cfbb84',
+  water: '#4b9be0', waterL: '#8fd0f6', waterD: '#2e6aaa',
+  k: '#1b1b2a', ui: '#f8f8f0', uiB: '#283048'
+};
+
+// ---------- CC0 art atlas (web/assets.js, built by tools/build_atlas.py; see CREDITS.txt) ----------
+const IMG = {}, T = {};
+const atlasImg = new Image();
+function tint(c, deg) { // trainer outfits: rotate the hue of clothing pixels, keep skin and hair (hues 12-50 deg)
+  if (!deg) return c;
+  const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'); x.drawImage(c, 0, 0);
+  const d = x.getImageData(0, 0, o.width, o.height), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    if (!p[i + 3]) continue;
+    const r = p[i] / 255, g2 = p[i + 1] / 255, b = p[i + 2] / 255, mx = Math.max(r, g2, b), mn = Math.min(r, g2, b), l = (mx + mn) / 2, dd = mx - mn;
+    if (dd < .08) continue;
+    const sat = dd / (1 - Math.abs(2 * l - 1));
+    let h = mx === r ? ((g2 - b) / dd) % 6 : mx === g2 ? (b - r) / dd + 2 : (r - g2) / dd + 4; h = (h * 60 + 360) % 360;
+    if (sat < .25 || (h >= 12 && h <= 50)) continue;
+    h = (h + deg) % 360;
+    const C2 = (1 - Math.abs(2 * l - 1)) * sat, X2 = C2 * (1 - Math.abs((h / 60) % 2 - 1)), m0 = l - C2 / 2;
+    const [r1, g1, b1] = h < 60 ? [C2, X2, 0] : h < 120 ? [X2, C2, 0] : h < 180 ? [0, C2, X2] : h < 240 ? [0, X2, C2] : h < 300 ? [X2, 0, C2] : [C2, 0, X2];
+    p[i] = (r1 + m0) * 255; p[i + 1] = (g1 + m0) * 255; p[i + 2] = (b1 + m0) * 255;
+  }
+  x.putImageData(d, 0, 0); return o;
+}
+function canvasTile(fn) { const c = document.createElement('canvas'); c.width = c.height = 16; fn(c.getContext('2d')); return c; }
+function makeScrubTiles() {
+  // sand: pale speckled ground
+  T.sand = canvasTile(x => { x.fillStyle = '#ecdca4'; x.fillRect(0, 0, 16, 16); const sp = [[2, 3], [9, 1], [13, 6], [5, 9], [11, 12], [1, 13], [7, 14], [14, 15]]; x.fillStyle = '#d4bf80'; for (const [a, b] of sp) x.fillRect(a, b, 1, 1); x.fillStyle = '#fff6d8'; for (const [a, b] of sp) x.fillRect((a + 4) % 16, (b + 3) % 16, 1, 1); });
+  // saw palmetto: dark fan of fronds on grass (solid)
+  T.palm = canvasTile(x => {
+    x.drawImage(T.grass, 0, 0); x.fillStyle = 'rgba(0,0,0,.22)'; x.beginPath(); x.ellipse(8, 14, 7, 2, 0, 0, 7); x.fill();
+    const fan = (len, w, col) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; for (let i = 0; i <= 8; i++) { const an = Math.PI * (.06 + i * .11); x.beginPath(); x.moveTo(8, 13); x.lineTo(8 + Math.cos(an) * len, 13 - Math.sin(an) * len * .95); x.stroke(); } };
+    fan(8.5, 3.2, '#16391c'); fan(7.8, 2, '#2f7a34'); fan(5.5, 1, '#6cc25a');
+    x.fillStyle = '#6b4a22'; x.fillRect(7, 12, 2, 3);
+  });
+  // ledge: raised grassy ridge with a shaded face; you can only hop down it
+  T.ledge = canvasTile(x => { x.drawImage(T.grass, 0, 0); x.fillStyle = '#c4ec8c'; x.fillRect(0, 7, 16, 2); x.fillStyle = '#4f9a36'; x.fillRect(0, 9, 16, 4); x.fillStyle = '#2b5c20'; x.fillRect(0, 13, 16, 2); x.fillStyle = 'rgba(0,0,0,.15)'; x.fillRect(0, 15, 16, 1); x.fillStyle = '#3a7a2a'; for (let i = 2; i < 16; i += 5) { x.fillRect(i, 10, 1, 3); x.fillRect(i + 1, 11, 1, 2); } });
+}
+// v0.16 coast art: boulders (R), lighthouse and rock-gym buildings, all drawn in code
+function drawBoulder(x, base) { base(x); x.fillStyle = 'rgba(0,0,0,.2)'; x.beginPath(); x.ellipse(8, 13.5, 7, 2.2, 0, 0, 7); x.fill(); x.fillStyle = '#5c5850'; x.beginPath(); x.ellipse(8, 9, 7, 5.5, 0, 0, 7); x.fill(); x.fillStyle = '#9a958a'; x.beginPath(); x.ellipse(7.5, 8.3, 6, 4.5, 0, 0, 7); x.fill(); x.fillStyle = '#c8c3b6'; x.fillRect(4, 6, 4, 2); x.fillRect(5, 5, 2, 1); x.fillStyle = '#6e6a60'; x.fillRect(9, 10, 3, 1); x.fillRect(11, 8, 1, 2); }
+function makeCoastArt() {
+  T.rock = canvasTile(x => drawBoulder(x, y => y.drawImage(T.sand, 0, 0)));
+  const lh = document.createElement('canvas'); lh.width = 48; lh.height = 80; const x = lh.getContext('2d');
+  x.fillStyle = 'rgba(0,0,0,.2)'; x.beginPath(); x.ellipse(24, 76, 18, 4, 0, 0, 7); x.fill();
+  x.fillStyle = '#283048'; x.fillRect(9, 44, 30, 32); x.fillRect(12, 18, 24, 28); // outline
+  for (let i = 0; i < 7; i++) { x.fillStyle = i % 2 ? '#f4f0e6' : '#c8302c'; const y = 20 + i * 8, w = 20 + Math.floor(i * 1.3) * 2; x.fillRect(24 - w / 2, y, w, 8); }
+  x.fillStyle = '#7a1a18'; x.fillRect(30, 20, 3, 54); // shade side
+  x.fillStyle = '#283048'; x.fillRect(10, 14, 28, 5); x.fillStyle = '#3a3e4c'; x.fillRect(11, 15, 26, 3); // gallery
+  x.fillStyle = '#283048'; x.fillRect(15, 3, 18, 12); x.fillStyle = '#ffe860'; x.fillRect(17, 5, 14, 8); x.fillStyle = '#fff8c0'; x.fillRect(20, 6, 6, 5); // lantern
+  x.fillStyle = '#c8302c'; x.fillRect(16, 0, 16, 4); x.fillRect(22, -1, 4, 2);
+  x.fillStyle = '#4a2c18'; x.fillRect(20, 64, 8, 12); x.fillStyle = '#7a5030'; x.fillRect(21, 65, 6, 11); // door
+  IMG.lighthouse = lh;
+  const gym = document.createElement('canvas'); gym.width = 80; gym.height = 80; const y = gym.getContext('2d');
+  y.drawImage(IMG.houseGreen || IMG.lab, 0, 0);
+  const d = y.getImageData(0, 0, 80, 80), q = d.data;
+  for (let i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; const py = Math.floor(i / 4 / 80); if (py < 41) { const l = (q[i] + q[i + 1] + q[i + 2]) / 3; q[i] = l * .95 + 20; q[i + 1] = l * .9 + 14; q[i + 2] = l * .8 + 8; } }
+  y.putImageData(d, 0, 0);
+  y.fillStyle = '#283048'; y.fillRect(27, 31, 26, 12); y.fillStyle = '#f2b48a'; y.fillRect(28, 32, 24, 10); y.fillStyle = '#c8705a';
+  for (let i = 0; i < 5; i++) y.fillRect(31 + i * 4, 34, 2, 7 - Math.abs(i - 2)); y.fillStyle = '#fff'; y.fillRect(29, 33, 4, 1); // coquina-shell gym crest"
+  IMG.gymRock = gym;
+  // INN exterior (v0.18): same shape in every town, but a teal roof, cream plaster walls, a gold INN sign with a moon, and door lanterns
+  const inn = document.createElement('canvas'); inn.width = 80; inn.height = 80; const z = inn.getContext('2d');
+  z.drawImage(IMG.healHall, 0, 0);
+  const di = z.getImageData(0, 0, 80, 80), w = di.data;
+  for (let i = 0; i < w.length; i += 4) { if (!w[i + 3]) continue; const py = Math.floor(i / 4 / 80), l = (w[i] + w[i + 1] + w[i + 2]) / 3;
+    if (py < 41) { w[i] = l * .35 + 10; w[i + 1] = l * 1.05 + 40; w[i + 2] = l * .95 + 40; } // teal roof
+    else if (l > 60) { w[i] = Math.min(255, l * .55 + 140); w[i + 1] = Math.min(255, l * .5 + 125); w[i + 2] = Math.min(255, l * .4 + 95); } } // cream plaster
+  z.putImageData(di, 0, 0);
+  z.fillStyle = '#283048'; z.fillRect(19, 25, 42, 15); z.fillStyle = '#f0c030'; z.fillRect(20, 26, 40, 13); z.fillStyle = '#ffe890'; z.fillRect(20, 26, 40, 2);
+  z.fillStyle = '#283048'; z.fillRect(27, 22, 1, 4); z.fillRect(52, 22, 1, 4); // hanging chains
+  z.fillStyle = '#4a3aa0'; z.beginPath(); z.arc(28, 32.5, 4.5, 0, 7); z.fill(); z.fillStyle = '#f0c030'; z.beginPath(); z.arc(30, 31.5, 4, 0, 7); z.fill(); // crescent moon
+  const L = { I: ['111', '010', '010', '010', '111'], N: ['1001', '1101', '1011', '1001', '1001'] }; let lx = 36;
+  z.fillStyle = '#283048'; for (const ch of 'INN') { L[ch].forEach((r, ry) => [...r].forEach((c, rx) => { if (c === '1') z.fillRect(lx + rx * 1.5, 29 + ry * 1.5, 1.5, 1.5); })); lx += L[ch][0].length * 1.5 + 2; }
+  for (const lx2 of [22, 54]) { z.fillStyle = '#283048'; z.fillRect(lx2, 58, 5, 8); z.fillStyle = '#ffd860'; z.fillRect(lx2 + 1, 59, 3, 6); z.fillStyle = '#fff4c0'; z.fillRect(lx2 + 1, 59, 1, 2); } // lanterns
+  IMG.healHall = inn;
+}
+// v0.25 tiles: orange tree (O), mangrove on water (M), boardwalk planks (B); Grovepoint gym art; lagoon night glow
+function drawOrangeTree(x, base) {
+  base(x); x.fillStyle = 'rgba(0,0,0,.22)'; x.beginPath(); x.ellipse(8, 14, 6, 2, 0, 0, 7); x.fill();
+  x.fillStyle = '#6b4a22'; x.fillRect(7, 10, 2, 5);
+  x.fillStyle = '#1f5a26'; x.beginPath(); x.arc(8, 7, 6.5, 0, 7); x.fill(); x.fillStyle = '#3a8a34'; x.beginPath(); x.arc(7.5, 6.5, 5.5, 0, 7); x.fill();
+  x.fillStyle = '#5fb048'; x.fillRect(4, 3, 3, 2); x.fillRect(9, 4, 2, 2);
+  for (const [a, b] of [[4, 7], [10, 6], [7, 9], [11, 9], [6, 4]]) { x.fillStyle = '#f08a20'; x.fillRect(a, b, 2, 2); x.fillStyle = '#ffc060'; x.fillRect(a, b, 1, 1); }
+}
+function makeGroveArt() {
+  T.orange = canvasTile(x => drawOrangeTree(x, y => y.drawImage(T.grass, 0, 0)));
+  T.in.O = canvasTile(x => drawOrangeTree(x, y => y.drawImage(T.in['.'], 0, 0)));
+  T.mangrove = canvasTile(x => {
+    x.strokeStyle = '#5a3a20'; x.lineWidth = 1.2; for (const [a, b] of [[3, 15], [6, 13], [10, 13], [13, 15], [8, 15]]) { x.beginPath(); x.moveTo(8, 8); x.quadraticCurveTo((a + 8) / 2, 9, a, b); x.stroke(); }
+    x.fillStyle = '#1f4a2a'; x.beginPath(); x.ellipse(8, 6, 7.5, 5.5, 0, 0, 7); x.fill(); x.fillStyle = '#3a7a3a'; x.beginPath(); x.ellipse(7, 5, 6, 4, 0, 0, 7); x.fill();
+    x.fillStyle = '#6aa84a'; x.fillRect(4, 3, 2, 1); x.fillRect(9, 2, 3, 1); x.fillRect(6, 6, 2, 1);
+  });
+  T.board = canvasTile(x => { x.fillStyle = '#3a6a9a'; x.fillRect(0, 0, 16, 16); for (let i = 0; i < 4; i++) { x.fillStyle = i % 2 ? '#a87a4a' : '#b8885a'; x.fillRect(0, i * 4, 16, 4); x.fillStyle = '#6a4828'; x.fillRect(0, i * 4 + 3, 16, 1); } x.fillStyle = '#5a3a20'; x.fillRect(2, 0, 1, 16); x.fillRect(13, 0, 1, 16); });
+  const gym = document.createElement('canvas'); gym.width = 80; gym.height = 80; const y = gym.getContext('2d');
+  y.drawImage(IMG.houseGreen || IMG.lab, 0, 0);
+  const d = y.getImageData(0, 0, 80, 80), q = d.data;
+  for (let i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; const py = Math.floor(i / 4 / 80); if (py < 41) { const l = (q[i] + q[i + 1] + q[i + 2]) / 3; q[i] = Math.min(255, l * 1.1 + 70); q[i + 1] = l * .6 + 30; q[i + 2] = l * .2; } }
+  y.putImageData(d, 0, 0);
+  y.fillStyle = '#283048'; y.fillRect(27, 31, 26, 12); y.fillStyle = '#f8f4e8'; y.fillRect(28, 32, 24, 10); // blossom crest
+  for (const [a, b] of [[40, 34], [36, 37], [44, 37], [38, 40], [42, 40]]) { y.fillStyle = '#ffffff'; y.fillRect(a - 1, b - 1, 3, 3); y.fillStyle = '#f8c8d8'; y.fillRect(a, b, 1, 1); }
+  y.fillStyle = '#f0c030'; y.fillRect(39, 37, 3, 3); y.fillStyle = '#3a8a34'; y.fillRect(30, 34, 3, 2); y.fillRect(48, 38, 3, 2);
+  IMG.gymGrove = gym;
+}
+// night at the lagoon: the water sparkles blue-green (strongest near you, as if your steps stir it)
+let lastCam = [0, 0, 0, 0];
+function drawLagoonGlow(ox, oy, x0, y0) {
+  const tt = time; g.save(); g.globalCompositeOperation = 'lighter';
+  for (let y = y0; y <= y0 + 10; y++) for (let x = x0; x <= x0 + 11; x++) {
+    const t = tileAt(x, y); if (t !== '~' && t !== 'M') continue;
+    const d = Math.hypot(x - player.x, y - player.y), near = Math.max(0, 1 - d / 3.5);
+    if (near > 0) for (let sy = 0; sy < 4; sy++) for (let sx = 0; sx < 4; sx++) { // soft glow ring where your steps stir the water
+      const px = (player.px + 8) / TS, py = (player.py + 8) / TS, dd = Math.hypot(x + (sx + .5) / 4 - px, y + (sy + .5) / 4 - py), n2 = Math.max(0, 1 - dd / 3);
+      if (n2 > 0) { g.fillStyle = `rgba(20,130,150,${(n2 * n2 * .6 * (.85 + .15 * Math.sin(tt * 3 + sx + sy))).toFixed(2)})`; g.fillRect(x * TS - ox + sx * 4, y * TS - oy + sy * 4, 4, 4); } }
+    for (let k = 0; k < 5; k++) {
+      const h = Math.sin(x * 12.9898 + y * 78.233 + k * 37.7) * 43758.5453, f = h - Math.floor(h), f2 = (f * 97.13) % 1;
+      const tw = Math.sin(tt * (1.2 + f * 2.5) + f * 40) * .5 + .5, a = tw * (.35 + near);
+      if (a < .3) continue;
+      const sz = near > .45 ? 2 : 1;
+      g.fillStyle = `rgba(${near > .3 ? '120,255,240' : '60,200,255'},${Math.min(1, a).toFixed(2)})`;
+      g.fillRect(x * TS - ox + Math.floor(f * 15), y * TS - oy + Math.floor(f2 * 15), sz, sz);
+    }
+  }
+  g.restore();
+}
+function makeIndoorTiles() {
+  const floor = x => { x.fillStyle = '#e8dcc0'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#d6c8a6'; x.fillRect(0, 0, 8, 8); x.fillRect(8, 8, 8, 8); x.fillStyle = '#c4b28c'; x.fillRect(0, 15, 16, 1); x.fillRect(15, 0, 1, 16); };
+  T.in = {
+    '.': canvasTile(floor),
+    W: canvasTile(x => { x.fillStyle = '#b8a6d8'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#9a86c0'; x.fillRect(0, 12, 16, 4); x.fillStyle = '#d6cbec'; x.fillRect(0, 0, 16, 2); x.fillStyle = '#7c68a4'; x.fillRect(0, 15, 16, 1); }),
+    C: canvasTile(x => { floor(x); x.fillStyle = '#8a5a2e'; x.fillRect(0, 4, 16, 12); x.fillStyle = '#c08a50'; x.fillRect(0, 2, 16, 4); x.fillStyle = '#5c3a1c'; x.fillRect(0, 15, 16, 1); }),
+    Q: canvasTile(x => { floor(x); x.fillStyle = '#5a6070'; x.fillRect(2, 2, 12, 13); x.fillStyle = '#9ad4f0'; x.fillRect(4, 4, 8, 6); x.fillStyle = '#d0f0ff'; x.fillRect(5, 5, 3, 2); x.fillStyle = '#3a3e4c'; x.fillRect(4, 12, 8, 2); x.fillStyle = '#48c058'; x.fillRect(11, 12, 1, 1); }),
+    V: canvasTile(x => { floor(x); x.fillStyle = '#283048'; x.fillRect(1, 1, 14, 14); x.fillStyle = '#e04838'; x.fillRect(3, 3, 10, 5); x.fillStyle = '#4890e8'; x.fillRect(3, 8, 10, 3); x.fillStyle = '#fff'; x.fillRect(7, 4, 2, 6); x.fillStyle = '#f0b830'; x.fillRect(4, 12, 2, 2); x.fillRect(10, 12, 2, 2); }),
+    U: canvasTile(x => { for (let i = 0; i < 4; i++) { x.fillStyle = i % 2 ? '#a08060' : '#c4a47c'; x.fillRect(0, i * 4, 16, 4); } x.fillStyle = '#6c5038'; x.fillRect(0, 0, 1, 16); x.fillRect(15, 0, 1, 16); }),
+    p: canvasTile(x => { floor(x); x.fillStyle = '#a0603a'; x.fillRect(4, 10, 8, 5); x.fillStyle = '#2f7a34'; x.beginPath(); x.arc(8, 7, 5, 0, 7); x.fill(); x.fillStyle = '#5fbf4a'; x.fillRect(6, 4, 2, 2); x.fillRect(9, 6, 2, 2); }),
+    t: canvasTile(x => { floor(x); x.fillStyle = '#a06a38'; x.fillRect(0, 3, 16, 9); x.fillStyle = '#c88c50'; x.fillRect(0, 3, 16, 2); x.fillStyle = '#6c4420'; x.fillRect(1, 12, 2, 3); x.fillRect(13, 12, 2, 3); }),
+    m: canvasTile(x => { floor(x); x.fillStyle = '#c04848'; x.fillRect(1, 3, 14, 10); x.fillStyle = '#e07070'; x.fillRect(2, 4, 12, 1); x.fillRect(2, 11, 12, 1); }),
+    R: canvasTile(x => drawBoulder(x, floor)),
+    G: canvasTile(x => { x.fillStyle = '#b8a6d8'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#9a86c0'; x.fillRect(0, 12, 16, 4); x.fillStyle = '#7c68a4'; x.fillRect(0, 15, 16, 1); // framed wall map
+      x.fillStyle = '#6c4420'; x.fillRect(1, 1, 14, 12); x.fillStyle = '#6fb0d8'; x.fillRect(2, 2, 12, 10); x.fillStyle = '#9ccc7a'; x.fillRect(3, 2, 8, 3); x.fillRect(8, 4, 4, 7); x.fillStyle = '#c03028'; x.fillRect(10, 8, 1, 1); x.fillStyle = '#f0c030'; x.fillRect(10, 10, 1, 1); }),
+  };
+}
+function cut(r, x = 0, y = 0, w = r[2], h = r[3]) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(atlasImg, r[0] + x, r[1] + y, w, h, 0, 0, w, h); return c; }
+// character sheets: 4 frames x 4 rows (down, right, up, left), 16x32 each; game frames 0=stand, 1/2=steps
+function makeHuman(name, filter) {
+  const r = ATLAS[name], o = {};
+  ['down', 'right', 'up', 'left'].forEach((d, row) => { o[d] = [0, 1, 3].map(f => tint(cut(r, f * 16, row * 32, 16, 32), filter)); });
+  o.tall = true; return o;
+}
+function initArt() {
+  for (const k in ATLAS) IMG[k] = cut(ATLAS[k]);
+  T.grass = IMG.grass; T.tall = IMG.tall; T.tallTop = IMG.tallTop; T.sign = IMG.sign; T.bush = IMG.bush;
+  T.flower = [IMG.flower0, IMG.flower1]; T.water = [IMG.water0, IMG.water1];
+  Object.assign(SPR, { player: makeHuman('player'), elder: makeHuman('elder'), girl: makeHuman('girl'), boy: makeHuman('boy'),
+    birder: makeHuman('boy', 100), beach: makeHuman('girl', 170), bugkid: makeHuman('boy', 220), ranger: makeHuman('player', 115) });
+  makeScrubTiles(); makeIndoorTiles(); makeCoastArt(); makeGroveArt(); SPR.nurse = makeHuman('nurse');
+  Object.assign(SPR, { sailor: makeHuman('boy', 190), hiker: makeHuman('elder', 75), keeper: makeHuman('girl', 300), keeper2: makeHuman('girl', 240), grower: makeHuman('girl', 60), picker: makeHuman('boy', 40) });
+  monSprites();
+}
+// Edge "lips": in this tileset the 3x3 ring pieces belong on the grass tiles around water/paths,
+// with a 2x2 inner block for concave corners. Draw per 8x8 quarter. A = 3x3 ring, I = 2x2 inner block.
+function lipTile(A, I, isK, x, y, dx, dy) {
+  for (let qy = 0; qy < 2; qy++) for (let qx = 0; qx < 2; qx++) {
+    const ex = qx ? 1 : -1, ey = qy ? 1 : -1;
+    const h = isK(x + ex, y), v = isK(x, y + ey), d = isK(x + ex, y + ey);
+    if (!h && !v && !d) continue;
+    let img = A, tx, ty;
+    if (h && v) { img = I; tx = qx; ty = qy; }
+    else if (h) { tx = qx ? 0 : 2; ty = 1; }
+    else if (v) { tx = 1; ty = qy ? 0 : 2; }
+    else { tx = qx ? 0 : 2; ty = qy ? 0 : 2; }
+    g.drawImage(img, tx * 16 + qx * 8, ty * 16 + qy * 8, 8, 8, dx + qx * 8, dy + qy * 8, 8, 8);
+  }
+}
+
+// ---------- areas (maps) ----------
+let MW, MH, map, signs, buildings, treeQ, AREA, areaName;
+let fillMap = null;
+function fill(x, y, w, h, ch) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (fillMap[j] && i >= 0 && i < fillMap[0].length) fillMap[j][i] = ch; }
+function newArea(w, h) { const m = []; for (let y = 0; y < h; y++) m.push(new Array(w).fill('.')); fillMap = m; return m; }
+function buildTown() {
+  const W = 32, H = 28, m = newArea(W, H);
+  fill(0, 0, W, 2, 'T'); fill(0, H - 2, W, 2, 'T'); fill(0, 0, 2, H, 'T'); fill(W - 2, 0, 2, H, 'T');
+  fill(15, 0, 2, 2, ','); // route north gap
+  fill(13, 2, 6, 1, ',');
+  fill(15, 2, 2, 23, ':');            // main N-S path
+  fill(12, 10, 8, 6, ':');            // plaza
+  fill(14, 12, 4, 2, '*');            // plaza flower bed
+  fill(7, 8, 1, 2, ':'); fill(7, 9, 8, 1, ':');     // lab walkway
+  fill(7, 21, 1, 2, ':'); fill(7, 22, 8, 1, ':');   // home walkway
+  fill(24, 18, 1, 1, ':'); fill(17, 18, 8, 1, ':'); // green house walkway
+  fill(17, 24, 8, 1, ':');            // INN walkway
+  fill(21, 3, 7, 4, '~'); fill(22, 7, 5, 1, '~');   // pond
+  fill(3, 23, 4, 1, 'F'); fill(8, 23, 3, 1, 'F'); fill(20, 13, 1, 4, 'F'); fill(27, 13, 2, 1, 'F');
+  fill(11, 3, 2, 2, 'T'); fill(19, 22, 2, 2, 'T'); fill(2, 2, 1, 3, 'T'); fill(28, 9, 2, 2, 'T');
+  for (const [a, b] of [[3, 8], [4, 9], [11, 13], [11, 14], [20, 10], [21, 11], [9, 15], [10, 16], [26, 19], [27, 18], [4, 16], [3, 24], [12, 20], [13, 19], [18, 6], [19, 7], [27, 11]]) m[b][a] = '*';
+  return {
+    name: 'MOSSBROOK', MW: W, MH: H, map: m, route: null,
+    signs: [
+      { x: 11, y: 10, text: ['MOSSBROOK', 'A quiet town where little things grow.'] },
+      { x: 17, y: 3, text: ['NORTH: Thornwild Trail', 'Wild monsters roam the tall grass. Bring a partner!'] },
+      { x: 9, y: 8, text: ['SPROUT LAB', 'Research on creature growth and habitats.'] },
+      { x: 20, y: 7, text: ['MOSSBROOK POND', 'Please do not feed the Driplets.'] },
+      { x: 27, y: 23, text: ['INN', 'Free healing for every monster. Ask about forgotten moves!'] },
+      { x: 7, y: 13, text: ['ACORN MARKET', 'Seed Pods, medicine and Skill Seeds.'] },
+    ],
+    buildings: [
+      { x: 5, y: 16, w: 5, h: 5, art: 'houseRed', door: [7, 20], home: true },
+      { x: 22, y: 13, w: 5, h: 5, art: 'houseGreen', door: [24, 17], text: ['It\'s locked. A note: "Gone fishing at the pond."'] },
+      { x: 22, y: 19, w: 5, h: 5, art: 'healHall', door: [24, 23], enter: ['center', 5, 7] },
+      { x: 2, y: 9, w: 5, h: 6, art: 'stall', door: [4, 14], shop: 'acorn_market' },
+      { x: 5, y: 3, w: 5, h: 5, art: 'lab', door: [7, 7], text: ['The doors won\'t open.', 'A sign reads: "Closed today. Out collecting samples!"'] },
+    ],
+    npcs: [
+      ['elder', 21, 9, ['Driplets splash around this pond every spring.', 'Your MOSSLING looks healthy. Good care!']],
+      ['girl', 13, 15, ['Oh! A MOSSLING!', 'It follows you everywhere. So cute!']],
+      ['boy', 18, 4, ['The tall grass up north is full of wild monsters.', 'Some only come out at night!']],
+    ],
+    exit(nx, ny) { if (ny < 0 && nx >= 15 && nx <= 16) return ['trail', nx + 4, AREAS.trail.MH - 1]; },
+  };
+}
+// Thornwild Trail (v0.10): saw-palmetto scrub maze, 40x60. Legend: T tree/bush, Y saw palmetto, . grass,
+// , tall grass, : dirt path, ; sand, ~ water, F fence, L ledge (hop down only), * flowers.
+// Two ways north from the entrance: a tall-grass maze (west) or Ranger's Walk with trainers (east);
+// ledges on the far east are a one-way shortcut back south. Trainers come from data/trainers.json.
+function buildTrail() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTT:::::::::TTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTT:::::::::TTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTT::.......TTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTT::.,,,,..TTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTT::.,,,,..TTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTT::.......TTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTT::....;;;;;~~~~~~~~~~~~TTTTT',
+    'TTT,,,TTTTTT::....;;;;;~~~~~~~~~~~~TTTTT',
+    'TTT,,,TTTTTT::....;;;;;~~~~~~~~~~~~TTTTT',
+    'TTT,,,TTTTTT::::::;;;;;~~~~~~~~~~~~TTTTT',
+    'TTT,,,TTTTTT::....;;;;;~~~~~~~~~~~~TTTTT',
+    'TTT.........::,,,.;;;;;~~~~~~~~~~~~TTTTT',
+    'TTT.**......::,,,.;;;;;~~~~~~~~~~~;;;TTT',
+    'TTTTTTTTTTTT::,,,.;;;;;~~~~~~~~~~~;;;TTT',
+    'TTTTTTTTTTTT::,,,.;;;;;;;;;;;;;;;;;;;TTT',
+    'TTTTTTTTTTT.::TTTTTTTTT;;;;;;;;;;;;;;TTT',
+    'TTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TT..........::,,,,,,....,,,,,.........TT',
+    'TT...*......::,,,,,,.*..,,,,,..*......TT',
+    'TT....*.....::,,,,,,.............*....TT',
+    'TT.::::::::::::::::::::::::::::::::::.TT',
+    'TT.::::::::::::::::::::::::::::::::::.TT',
+    'TTT.....,,............................TT',
+    'TTT,,,,,,,,,,TTTTTTTTTTTTTT.::.F.....TTT',
+    'TTT,,,,,,,,,,TTTTTTTTTTTTTT.::.F....YTTT',
+    'TTT,,,,,,,,YYTTTTTTTTTTTTTTY::.F.....TTT',
+    'TT.T,,TT,,,YYTTTTTTTTTTTTTTY::.F.....TTT',
+    'TT.T,,TT,,,,,TTTTTTTTTTTTTT.::.FLLLLLTTT',
+    'TT.T,,TT,,,,,TT;;;;;;;;;;;;.::.F.....TTT',
+    'TT.T,,,,,,,,,TT;;;;;;;;;;;;.::.F.....TTT',
+    'TT.T,,,,,,TT,TT;~~~~~~~~~;T.::.F,,...TTT',
+    'TT.T,,,,,,TT,TT;~~~~~~~~~;T.::.F,,...TTT',
+    'TT.T,,,Y,,TT,TT;~~~~~~~~~;T.::YF,,...TTT',
+    'TT.,,,,Y,,TT,TT;~~~~~~~~~TT.::YF.....TTT',
+    'TTT,,,,,,,,,,TT;~~~~~~~~~TT.::.F.....TTT',
+    'TTT,TTT,,,,,,TT;~~~~~~~~~TT.::.FLLLLLTTT',
+    'TTT,TTT,,,,,,TT;~~~~~~~~~TT.::.F.....TTT',
+    'TTT,,,,,,,,,,TT;~~~~~~~~~TT.::.F...,,TTT',
+    'TTT,,,,,,YYY,TTTT~~~~~~~TTT.::.F...,,TTT',
+    'TTT,,,,,,YYY,TTTTTTTTTTTTTTY::.FY..,,TTT',
+    'TTT,,,,,,,,,,TTTTTTTTTTTTTT.::.F.....TTT',
+    'TTTTT,,,,,,,,TTTTTTTTTTTTTT.::.F.....TTT',
+    'TTTTT,,,,,,,,TTTTTTTTTTTTTT.::.FLLLLLTTT',
+    'TTT,,,,,,,,,,TTTTTTTTTTTTTT.::.F.....TTT',
+    'TT......,,..................::.......TTT',
+    'TT......::::::::::::::::::::::::......TT',
+    'TT......::::::::::::::::::::::::......TT',
+    'TT.................::.......YY........TT',
+    'TT.................::.......YY........TT',
+    'TT.,,,,,...........::..*..,,,,,,,,....TT',
+    'TT.,,,,,....*......::.....,,,,,,,,....TT',
+    'TT.,,,,,.....*.....::.....,,,,,,,,....TT',
+    'TT.,,,,,..TT.......::.....,,,,,,,,....TT',
+    'TTTTTT....TT....*..::...*.........TTTTTT',
+    'TTTTTT.............::.............TTTTTT',
+    'TTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = m.length;
+  return {
+    name: 'THORNWILD TRAIL', MW: W, MH: H, map: m, route: 'thornwild', start: [19, 56],
+    signs: [
+      { x: 21, y: 56, text: ['THORNWILD TRAIL', 'NORTH: Beacon Inlet Road.  SOUTH: Mossbrook.'] },
+      { x: 17, y: 47, text: ['WEST: Tall grass. Wild monsters everywhere!', "EAST: Ranger's Walk. Local trainers love a battle."] },
+      { x: 33, y: 26, text: ['LEDGES AHEAD', 'Hop down for a quick way back south. No climbing up!'] },
+      { x: 17, y: 11, text: ['SANDBAR COVE', 'Beachcombers welcome. Please leave the shells for others.'] },
+      { x: 20, y: 5, text: ['NORTH: Beacon Inlet Road', 'Ranger station ahead.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['girl', 15, 52, ['Weaken a wild monster before you throw a SEED POD.', "It's much easier to catch!"]],
+      ['boy', 24, 50, ['Trainers battle anyone who walks into their line of sight.', 'Sneak past them through the tall grass if you want!']],
+      ['elder', 5, 22, ['Wild monsters change with the hour.', 'Fluffy birds by day, glowing moths by night.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 19 && nx <= 20) return ['town', nx - 4, 0];
+      if (ny < 0 && nx >= 19 && nx <= 20) return ['gate', nx - 10, AREAS.gate.MH - 1];
+    },
+  };
+}
+// Stub of the next area: the road toward Beacon Inlet, closed for now.
+// Beacon Inlet Road (v0.16): short coastal route, Thornwild Trail <-> Beacon Inlet. Legend as Thornwild, plus R boulder.
+function buildGate() {
+  // v0.26.7 (Rob: every route to Route 1's standard): west hammock grass maze vs east inlet shore with one-way
+  // ledges; center blocked mid-route and by a pond, fenced west pocket (Dive Peck seed), hidden sandbar item.
+  const ROWS = [
+    'TTTTTTTTT::TTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTT...::....TTTTT;;;;~~~~~~~T',
+    'TTYY.....::..*.TTTT;;;;;;~~~~~~T',
+    'TT,,,,...::.......;;;;R;;;~~~~~T',
+    'TT,,,,...::::::::::::;;;;;;~~~~T',
+    'TT,,,,...TTTTTTTTT..:;;R;;;;~~~T',
+    'TT.......TT,,,,,,T..:;;;;;;;;~~T',
+    'TTFFFF...TT,,,,,,T..:;;;;R;;;~~T',
+    'TT.......TT,,TT,,T..:LLLLLLL;;~T',
+    'TT..*....TT,,TT,,T..:;;;;;;;;~~T',
+    'TTTTT,,,,,,,,TT,,TTT:;;~~~;;;~~T',
+    'TTTTT,,,,,,,,,,,,TTT:;;~~~;;R~~T',
+    'TT...,,,,TTTTTTTTTTT:;;;;;;;;~~T',
+    'TT..TTTT.TTTTTTTTT..:LLLLLL;;;~T',
+    'TT..TTTT.,,,,,,,,T..:;;;;;;;;;~T',
+    'TT.......,,,,,,,,T..:;;R;;;~~~~T',
+    'TT.Y.....,,TT,,,,T..:;;;;;;~~~~T',
+    'TT..,,,..,,TT,,,,...:;;;;;;;;;~T',
+    'TT..,,,..,,,,,,,,TTT:LLLLLLL;;~T',
+    'TTTTTTT..TTTTTT,,TTT:;;;;;;;;~~T',
+    'TT,,,,,..::::::::::::;;;;R;;;~~T',
+    'TT,,,,,..::TTTTTTTTT;;;;;;;;;~~T',
+    'TT,,YY,..::T,,,,,,,T;;~~~~;;;~~T',
+    'TT.......::T,,,,,,,T;;~~~~;;R~~T',
+    'TT..*....::T,,TT,,,TT;;;;;;;;~~T',
+    'TTTTT....::,,,TT,,,TT;;;;;;;;~~T',
+    'TT.......::,,,,,,,,TTTTTT;;;;~~T',
+    'TT.,,,,..::TTTTT,,,TTTTTT;;;;~~T',
+    'TT.,,,,..::....T,,,......;;;;~~T',
+    'TT.,,,,..::....T,,,.Y..;;;;;;~~T',
+    'TT......~~~~~~~T....*..;;;R;;~~T',
+    'TTTTT,,,~~~~~~~TTTTTTTT;;;;;;~~T',
+    'TT,,,,,,,::...........;;;;;;;~~T',
+    'TT,,,,,,,::::::::::::::;;;;;;~~T',
+    'TT,,,,,..::...........;;;;;;;~~T',
+    'TT.......::..*....YY..;;;;;;;~~T',
+    'TT.Y.....::...........;;;;;;;~~T',
+    'TT.......::...........;;;;;;;~~T',
+    'TT.......::...........;;;;;;;~~T',
+    'TTTTTTTTT::TTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length; fillMap = m;
+  return {
+    name: 'BEACON INLET ROAD', MW: W, MH: H, map: m, route: 'inlet_road', start: [9, 38],
+    signs: [{ x: 11, y: 38, text: ['BEACON INLET ROAD', 'NORTH: Beacon Inlet   SOUTH: Thornwild Trail'] }, { x: 8, y: 2, text: ['BEACON INLET', 'Home of the red lighthouse and the COQUINA BADGE.'] }],
+    buildings: [],
+    npcs: [['boy', 12, 3, ['Crews just cleared the storm trees.', 'Coquill love the rocks by the water.']]],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 9 && nx <= 10) return ['trail', nx + 10, 0];
+      if (ny < 0 && nx >= 9 && nx <= 10) return ['beacon', nx + 6, AREAS.beacon.MH - 1];
+    },
+  };
+}
+// Beacon Inlet (v0.16): lighthouse town on the inlet; Gym 1 (Rock, Leader Bea).
+function buildBeacon() {
+  const W = 32, H = 26, m = newArea(W, H);
+  fill(0, 0, W, 2, 'T'); fill(0, H - 2, W, 2, 'T'); fill(0, 0, 2, H, 'T'); fill(W - 2, 0, 2, H, 'T');
+  fill(15, 7, 2, 19, ':');                 // main N-S path to the south gate
+  fill(3, 10, 20, 2, ':');                 // Harbor Street
+  fill(0, 12, 3, 2, ':'); fill(3, 12, 1, 1, ':'); // west road (closed for now)
+  fill(7, 9, 1, 1, ':'); fill(22, 9, 1, 1, ':'); fill(16, 7, 1, 3, ':');
+  fill(6, 19, 1, 1, ':'); fill(11, 19, 1, 1, ':'); fill(6, 20, 9, 1, ':');
+  fill(23, 2, 7, 7, ';');                  // lighthouse mound
+  fill(22, 9, 5, 15, ';'); fill(27, 9, 3, 15, '~'); fill(25, 22, 2, 2, '~'); // beach + inlet
+  for (const [a, b] of [[28, 8], [29, 3], [23, 7], [29, 7], [24, 14], [26, 17], [23, 21], [26, 11], [29, 5]]) m[b][a] = 'R';
+  fill(2, 2, 2, 6, 'T'); fill(12, 0, 2, 10, ':'); // v0.25: north road to Turtle Beach fill(19, 15, 2, 2, 'T'); fill(2, 22, 4, 2, 'T');
+  fill(3, 17, 1, 1, 'Y'); fill(13, 14, 1, 1, 'Y'); fill(20, 2, 1, 1, 'Y'); fill(18, 22, 1, 1, 'Y');
+  for (const [a, b] of [[9, 9], [13, 12], [18, 12], [4, 21], [12, 22], [20, 19], [8, 13]]) m[b][a] = '*';
+  return {
+    name: 'BEACON INLET', MW: W, MH: H, map: m, route: null, start: [15, 22],
+    signs: [
+      { x: 14, y: 12, text: ['BEACON INLET', 'Where the light never goes out.'] },
+      { x: 18, y: 7, text: ['BEACON INLET GYM', 'Leader: BEA, the lighthouse keeper. Type: ROCK'] },
+      { x: 9, y: 8, text: ['INN', 'Free healing for every monster.'] },
+      { x: 24, y: 10, text: ['TIDE MARKET', 'Coastal goods, medicine and Skill Seeds.'] },
+      { x: 4, y: 12, text: ['WEST: LOXAHATCHEE RIVER', 'Closed: high water. (Coming soon!)'] },
+      { x: 11, y: 3, text: ['NORTH: TURTLE BEACH', 'Dunes, nesting turtles, and the road to GROVEPOINT.'] },
+      { x: 21, y: 3, text: ['BEACON LIGHT', 'Built to guide boats through the inlet rocks.'] },
+    ],
+    buildings: [
+      { x: 5, y: 4, w: 5, h: 5, art: 'healHall', door: [7, 8], enter: ['center_b', 5, 7] },
+      { x: 14, y: 2, w: 5, h: 5, art: 'gymRock', door: [16, 6], enter: ['gym1', 5, 12] },
+      { x: 19, y: 4, w: 5, h: 6, art: 'stall', door: [21, 9], shop: 'beacon_market' },
+      { x: 25, y: 2, w: 3, h: 5, art: 'lighthouse', door: [26, 6], text: ['The lighthouse door is locked.', 'A note: "Lamp maintenance. Ask Bea at the gym."'] },
+      { x: 4, y: 14, w: 5, h: 5, art: 'houseRed', door: [6, 18], text: ['Nobody answers. You hear gulls on the roof.'] },
+      { x: 9, y: 14, w: 5, h: 5, art: 'houseGreen', door: [11, 18], text: ['It\'s locked. A note: "Out on the boat. Back at sunset."'] },
+    ],
+    npcs: [
+      ['elder', 20, 13, ['When waves hit the rocks just right, PUFFSTONE spray goes up like geysers.']],
+      ['girl', 9, 11, ['Gym Leader BEA has kept the light for thirty years.', 'Her monsters are as tough as the inlet rocks!']],
+      ['boy', 24, 18, ['At night the water glows. LAMPKRILL!', 'Don\'t mistake them for the lighthouse.']],
+      ['beach', 13, 21, ['Rock types shrug off normal hits.', 'Grass and Water moves crack them, though.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 15 && nx <= 16) return ['gate', nx - 6, 0];
+      if (ny < 0 && nx >= 12 && nx <= 13) return ['beach', nx - 3, AREAS.beach.MH - 1];
+      if (nx < 0) return 'High water has closed the river road. (Coming soon!)';
+    },
+  };
+}
+// Gym 1 (Beacon Inlet, Rock): rock-lane climb. Lanes zigzag up; each gym trainer watches the lane you must cross.
+function buildGym1() {
+  const m = ['WWWWWWWWWWWW', 'WRR......RRW', 'W..........W', 'WRRRR..RRRRW', 'W..........W', 'W...RRRRRRRW', 'W..........W', 'WRRRRRRR...W', 'W..........W', 'W...RRRRRRRW', 'W..........W', 'WRRRRRRR...W', 'W..........W', 'W....mm....W'].map(r => r.split(''));
+  return {
+    name: 'BEACON INLET GYM', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
+    signs: [], buildings: [],
+    npcs: [['boy', 2, 12, ['Gym guide here! Bea uses ROCK types, and she plays a long game.', 'Talk to her gym team for tips. Then climb the lanes to reach her!']]],
+    exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['beacon', 16, 7]; },
+  };
+}
+// ---------- v0.25: Turtle Beach (Route 5), Grovepoint (Gym 2: Bug/Grass, Leader Clem), Glowwater Lagoon (Route 7) ----------
+function buildBeach() {
+  // v0.26.7: winding dune path; west sea-oat dunes with a tide-pool pocket, east open beach with dune-drop ledges.
+  const ROWS = [
+    'TTTTTTTTT::TTTTTTTTTTTTTTTTT~~~~',
+    'TTT;;;;;;::;;;;;;YTTTT;;;;;~~~~~',
+    'TT;;,,,,;::;;*;;;;TTT;;;R;;;~~~~',
+    'TT;;,,,,;::::::::::::;;;;;;;~~~~',
+    'TT;;,,,,;;;;;;;YY;;;:;;;;;;;;~~~',
+    'TT;;;;;;;TTTTT;;;;;;:;;;~~;;;~~~',
+    'TTTT,,,,;TTTTT,,,,;;:;;;~~~;;~~~',
+    'TT;;,,,,;,,,,,,,,,;;:;;;;~;;;;~~',
+    'TT;;;;,,;,,,,,,TT;;;:LLLLLLLL;~~',
+    'TT;~~;;,;,,,YY,TT;;;:;;;;;;;;;~~',
+    'TT;~~~;;;,,,,,,,,;;;:;;;R;;;;;~~',
+    'TT;;~;;;;;;TTTTT;;;;:;;;;;;;;~~~',
+    'TTTT;;;;;;;TTTTT,,,,:;;;;;;;;~~~',
+    'TT,,,,,,;;;;;;;;;;;,:;;;~~~;;~~~',
+    'TT,,,,,,;;,,,,,,,;;,:;;;~~~;;~~~',
+    'TT,,YY,,;;,,TT,,,;;,:LLLLLLL;;~~',
+    'TT,,,,,,;;,,TT,,,;;;:;;;;;;;;;~~',
+    'TT;;;;;;,,,,,,,,,;;;:;;R;;;;;;~~',
+    'TTTTTT;;TTTTTTTTTTTT:;;;;;;;;~~~',
+    'TT;;;;;;:::::::::::::;;;;;;;;~~~',
+    'TT;,,,,;:;;;Y;;;;;;;;;;;;;;;;~~~',
+    'TT;,,,,;:;;,,,,,,;;;;;;;;;R;;~~~',
+    'TT;,,,,;:;;,,TT,,;;;;;;;;;;;;~~~',
+    'TT;;;;;;:;;,,TT,,;;;;LLLLLL;;;~~',
+    'TTTTT;;;:;;,,,,,,;;;;;;;;;;;;;~~',
+    'TT,,,,,;:;;;;;;;;;;;;~~~~;;;;;~~',
+    'TT,,,,,;:::::::;;;;;;~~~~;;;;;~~',
+    'TT,,YY,;;;;;;:TTT;;;;;;~;;;R;;~~',
+    'TT,,,,,;;;;;;:TTT;;;;;;;;;;;;;~~',
+    'TTTT;;;;;;;;;:,,,,,;;;;;;;;;;;~~',
+    'TT;;;;;;;;;;;:,,,,,;;;;;;;;;;;~~',
+    'TT;,,,,,,;;;;:,,YY,;;;;LLLLL;;~~',
+    'TT;,,,,,,;;;;:,,,,,;;;;;;;;;;~~~',
+    'TT;,,TT,,;;;;:;;;;;;;;;;;;R;;~~~',
+    'TT;,,TT,,;;;;:;;;;;;;;;;;;;;;~~~',
+    'TT;,,,,,,TTTT:TTTTT;;;;;;;;;;~~~',
+    'TT;;;;;;;TTTT:TTTTT;;;~~;;;;;~~~',
+    'TTTTTT;;;;;;;:;;;;;;;;~~~;;;;~~~',
+    'TT,,,,,;;;;;;:;;;;;;;;;;;;;;;~~~',
+    'TT,,,,,;;:::::;;;;;;;;;;;;;;;~~~',
+    'TT,,YY,;;:;;;;;;;;;;;;;;R;;;;~~~',
+    'TT;;;;;;;:;;TTT;;;;;;;;;;;;;;~~~',
+    'TT;;*;;;;:;;TTT;;;;;;;;;;;;;;~~~',
+    'TT;;;;;;;:;;;;;;;;;;;;;;;;;;;~~~',
+    'TT;Y;;;;;::;;;;;;;;;;;;;;;;;;~~~',
+    'TT;;;;;;;::;;;;;;;;;;;;;;;;;;~~~',
+    'TT;;;;;;;::;;;;;;;;;;;;;;;;;;~~~',
+    'TTTTTTTTT::TTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length; fillMap = m;
+  return {
+    name: 'TURTLE BEACH', MW: W, MH: H, map: m, route: 'turtle_beach', start: [9, 46],
+    signs: [
+      { x: 11, y: 41, text: ['TURTLE BEACH', 'NORTH: Grovepoint   SOUTH: Beacon Inlet'] },
+      { x: 19, y: 20, text: ['NESTING BEACH', 'Lights out after dark! SHELLHATCH dig out of the dunes at night.'] },
+      { x: 11, y: 2, text: ['GROVEPOINT', 'Citrus capital of the coast. Home of the BLOSSOM BADGE.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['elder', 8, 16, ['I mark every turtle nest with a little stake.', 'The hatchlings come out at night and head for the brightest horizon: the sea.']],
+      ['girl', 20, 40, ['Careful in the surf! SAILSTING wash up after a storm.', 'Even stranded ones can still sting.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 9 && nx <= 10) return ['beacon', nx + 3, 0];
+      if (ny < 0 && nx >= 9 && nx <= 10) return ['grove', nx + 7, AREAS.grove.MH - 1];
+    },
+  };
+}
+function buildGrove() {
+  const W = 34, H = 28, m = newArea(W, H);
+  fill(0, 0, W, 2, 'T'); fill(0, H - 2, W, 2, 'T'); fill(0, 0, 2, H, 'T'); fill(W - 2, 0, 2, H, 'T');
+  fill(29, 2, 3, 24, '~'); fill(28, 2, 1, 24, ';'); fill(28, 9, 1, 3, '~');          // lagoon shore on the east
+  fill(16, 0, 2, H, ':');                                                            // main N-S street
+  fill(0, 13, 28, 2, ':');                                                           // Grove Street (west road closed)
+  fill(24, 13, 8, 2, 'B');                                                           // boat dock (closed for now)
+  fill(21, 9, 1, 4, ':'); fill(26, 9, 1, 4, ':'); fill(11, 8, 1, 5, ':'); fill(21, 21, 1, 2, ':'); fill(26, 21, 1, 2, ':'); fill(18, 22, 9, 1, ':');
+  for (let y = 17; y <= 23; y += 2) for (let x = 3; x <= 13; x += 2) m[y][x] = 'O';  // orange grove
+  for (let y = 3; y <= 9; y += 2) for (let x = 3; x <= 7; x += 2) m[y][x] = 'O';
+  fill(19, 2, 2, 1, 'T'); fill(2, 24, 2, 2, 'T');
+  for (const [a, b] of [[14, 4], [19, 11], [13, 16], [24, 24], [10, 25], [3, 12]]) m[b][a] = '*';
+  for (const [a, b] of [[15, 9], [23, 10], [28, 20]]) m[b][a] = 'Y';
+  return {
+    name: 'GROVEPOINT', MW: W, MH: H, map: m, route: null, start: [16, 25],
+    signs: [
+      { x: 15, y: 12, text: ['GROVEPOINT', 'Sweet as the orange blossoms in spring.'] },
+      { x: 14, y: 8, text: ['GROVEPOINT GYM', 'Leader: CLEM, the grove keeper. Type: BUG'] },
+      { x: 20, y: 10, text: ['INN', 'Free healing for every monster.'] },
+      { x: 27, y: 10, text: ['GROVE MARKET', 'Fresh citrus, fine medicine and Skill Seeds.'] },
+      { x: 2, y: 15, text: ['WEST: CITRUS RIDGE', 'Closed while the groves are sprayed. (Coming soon!)'] },
+      { x: 23, y: 15, text: ['BOAT DOCK', 'Trips to SHIPWRECK REEF start soon. (Coming soon!)'] },
+      { x: 18, y: 2, text: ['NORTH: GLOWWATER LAGOON', 'Come back after dark. Stir the water and see!'] },
+    ],
+    buildings: [
+      { x: 9, y: 3, w: 5, h: 5, art: 'gymGrove', door: [11, 7], enter: ['gym2', 5, 12] },
+      { x: 19, y: 4, w: 5, h: 5, art: 'healHall', door: [21, 8], enter: ['center_g', 5, 7] },
+      { x: 24, y: 3, w: 5, h: 6, art: 'stall', door: [26, 8], shop: 'grove_market' },
+      { x: 19, y: 17, w: 5, h: 5, art: 'houseRed', door: [21, 21], text: ['Nobody\'s home. A basket of oranges sits by the door.'] },
+      { x: 24, y: 17, w: 5, h: 5, art: 'houseGreen', door: [26, 21], text: ['It\'s locked. A note: "Picking in the grove. Back by noon."'] },
+    ],
+    npcs: [
+      ['elder', 9, 15, ['These groves have fed the coast for a hundred years.', 'BLOSSBEE pollinate them, RINDLET roll out of them.']],
+      ['girl', 22, 12, ['Gym Leader CLEM never lets a fight slow down.', 'Her team keeps getting faster and faster!']],
+      ['boy', 12, 22, ['The oranges here are sour until winter. Then they\'re perfect.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 16 && nx <= 17) return ['beach', nx - 7, 0];
+      if (ny < 0 && nx >= 16 && nx <= 17) return ['lagoon', nx - 6, AREAS.lagoon.MH - 1];
+      if (nx < 0) return 'The CITRUS RIDGE road is closed while the groves are sprayed. (Coming soon!)';
+      if (nx >= W) return 'No boats to SHIPWRECK REEF yet. (Coming soon!)';
+    },
+  };
+}
+// Gym 2 (Grovepoint, Bug/Grass): an indoor orange orchard. Rows of trees with gaps; gym team stands at the row ends.
+function buildGym2() {
+  const m = ['WWWWWWWWWWWW', 'W....OO....W', 'W..........W', 'WOOOO..OOOOW', 'W..........W', 'WOOOOOOO...W', 'W..........W', 'W...OOOOOOOW', 'W..........W', 'WOOOOOOO...W', 'W..........W', 'Wp........pW', 'W..........W', 'W....mm....W'].map(r => r.split(''));
+  return {
+    name: 'GROVEPOINT GYM', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
+    signs: [], buildings: [],
+    npcs: [['boy', 2, 12, ['Gym guide here! CLEM uses BUG and GRASS types, and her team is FAST.', 'Talk to her pickers for tips. Then weave through the rows to reach her!']]],
+    exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['grove', 11, 8]; },
+  };
+}
+function buildLagoon() {
+  // v0.26.7: two tidal creeks cut the shore road; cross by the mangrove boardwalk loops or the west hammock
+  // (one-way ledge south). Boardwalk piers end in dead ends.
+  const ROWS = [
+    'TTTTTTTTTT::TTTTTTTTTTTTTTTTTTTT',
+    'TT........::..;~~~~~~~~~~~~~~~~T',
+    'TT.,,,,,..::..;~MM~~~~~~MM~~~~~T',
+    'TT.,,,,,..::..;~M~~~~~~~~M~~~~~T',
+    'TT.,,YY,..::..;BBBBBBBBB~~~~~~~T',
+    'TT.,,,,,..::..;B~~~~~~~B~~MM~~~T',
+    'TT........::..;B~MM~~~~B~~~M~~~T',
+    'TTTTTT....::..;B~M~~~~~BBBBB~~~T',
+    'TT,,,,,...::..;B~~~~~~~~~~~B~~~T',
+    'TT,,~~,...::..;B~~~MM~~~~~~B~~~T',
+    'TT,~~~,...:::::B~~~M~~~BBBBBBB~T',
+    'TT,,~,,...::..;B~~~~~~~B~~~~~B~T',
+    'TT,,,,,...::..;BBBBBBBBB~MM~~B~T',
+    'TT........::..;~~~~~~~~B~M~~~B~T',
+    'TTTTT..~~~~~~~~~~MM~~~~B~~~~BB~T',
+    'TT,,,,.~~~~~~~~~~M~~~~~B~~~~B~~T',
+    'TT,,,,....::..;~~~~~~~~BBBBBB~~T',
+    'TT,,YY....::..;~~~~~~~~B~~~~~~~T',
+    'TT,,,,,,..::..;;;~~~~MMB~~~~~~~T',
+    'TT,,,,,,..::....;~~~~M~B~~~~~~~T',
+    'TTTTTT,,..::....;~~~~~~B~MM~~~~T',
+    'TT........::....;BBBBBBB~~M~~~~T',
+    'TT.,,,,...::::::BB~~~~~B~~~~~~~T',
+    'TT.,,,,...::....;B~MM~~BBBBBB~~T',
+    'TT.,,,,...::....;B~M~~~B~~~~B~~T',
+    'TT........::....;B~~~~~B~MM~B~~T',
+    'TT..TTTTT.::....;BBBBBBB~M~~B~~T',
+    'TT..TTTTT.::....;~~~~~~~~~~~B~~T',
+    'TT,,,,,,..::....;~~~MM~~BBBBB~~T',
+    'TT,,,,,,..::....;~~~M~~~B~~~~~~T',
+    'TT,,YY,,..::....;~~~~~~~B~~MM~~T',
+    'TT,,,,,,..::....;BBBBBBBB~~M~~~T',
+    'TT,,,,,,..::....;;~~~~~~B~~~~~~T',
+    'TTLLLLL~~~~~~~~~~;~~MM~~B~~MM~~T',
+    'TT.....~~~~~~~~~~;~~M~~~B~~~M~~T',
+    'TT.,,,,...::.....;~~~~~~B~~~~~~T',
+    'TT.,,,,...::::::::BBBBBBBBB~~~~T',
+    'TT.,,YY...::.....;~~~~~~~~B~~~~T',
+    'TT.,,,,...::.....;~MM~~~~~B~MM~T',
+    'TT........::.....;~M~~~~~~B~M~~T',
+    'TTTT..TTTT::.....;~~~~BBBBB~~~~T',
+    'TT,,,,....::.....;~~~~B~~~~~~~~T',
+    'TT,,,,....::.....;~~~~B~~MM~~~~T',
+    'TT,,YY....::.....;~~~~B~~M~~~~~T',
+    'TT........::.....;;~~~BBBBB~~~~T',
+    'TT.*......::.....;;~~~~~~~~~~~~T',
+    'TT........::.....;;;~~~~~~~~~~~T',
+    'TTTTTTTTTT::TTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length; fillMap = m;
+  return {
+    name: 'GLOWWATER LAGOON', MW: W, MH: H, map: m, route: 'lagoon', start: [10, 46], glow: true,
+    signs: [
+      { x: 12, y: 43, text: ['GLOWWATER LAGOON', 'NORTH: Cape Halcyon   SOUTH: Grovepoint'] },
+      { x: 12, y: 2, text: ['NORTH: CAPE HALCYON', 'Bridge closed for launch day. (Coming soon!)'] },
+      { x: 13, y: 9, text: ['LAGOON BOARDWALK', 'Mangroves, seagrass and over 2,000 kinds of animals.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['elder', 13, 8, ['On summer nights tiny GLOWMOTE make every ripple flash blue.', 'In the cool months COMBGLIM drift in and shimmer like rainbows.']],
+      ['boy', 16, 25, ['MANAWEE graze the seagrass right under this boardwalk.', 'Slow down when you see one!']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 10 && nx <= 11) return ['grove', nx + 6, 0];
+      if (ny < 0) return 'The bridge to CAPE HALCYON is closed for launch day. (Coming soon!)';
+    },
+  };
+}
+// ---------- healing center interiors (one per town; Mossbrook's Inn) ----------
+// Legend (indoor maps): . floor, W wall, C counter, Q storage PC, V battle-sim terminal, U stairs,
+// p potted plant, t table, m door mat. Stairs are warp tiles; the mat row exits to the town door.
+function buildCenter(up = 'center2', out = ['town', 24, 24]) {
+  const m = ['WWWWWWWGWWWW', 'W...n....QUW', 'W.CCCCC....W', 'W..........W', 'W..........W', 'Wp...tt...pW', 'W..........W', 'W....mm....W'].map(r => r.replace('n', '.').split(''));
+  return {
+    name: 'INN', indoor: true, quiet: true, MW: 12, MH: 8, map: m, route: null, start: [5, 6],
+    signs: [], buildings: [],
+    npcs: [['nurse', 4, 1, ['Welcome to the INN!'], 'heal']],
+    warps: [{ x: 10, y: 1, to: up, tx: 10, ty: 2, dir: 'down' }],
+    exit(nx, ny) { if (ny >= 8 && nx >= 5 && nx <= 6) return out.slice(); },
+  };
+}
+function buildCenter2(down = 'center') {
+  const m = ['WWWWWWWWWWWW', 'W.Q..V....UW', 'W..........W', 'W..........W', 'W..........W', 'Wp...tt...pW', 'W..........W', 'WWWWWWWWWWWW'].map(r => r.split(''));
+  return {
+    name: 'INN 2F', indoor: true, quiet: true, MW: 12, MH: 8, map: m, route: null, start: [10, 2],
+    signs: [], buildings: [],
+    npcs: [
+      ['elder', 3, 3, ['I help monsters remember moves.'], 'relearn'],
+      ['girl', 8, 3, ['I tutor special moves.'], 'tutor'],
+    ],
+    warps: [{ x: 10, y: 1, to: down, tx: 10, ty: 2, dir: 'down' }],
+    exit() { },
+  };
+}
+const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
+  beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
+  beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g') };
+function setArea(name) {
+  areaName = name; AREA = AREAS[name];
+  ({ MW, MH, map, signs, buildings } = AREA);
+  for (const s of signs) map[s.y][s.x] = 'S';
+  AREA.under = AREA.under || {};
+  for (const k in DATA.pickups) { const [a, xy] = k.split(':'), [x, y] = xy.split(',').map(Number); if (a === name) { if (!(k in AREA.under)) AREA.under[k] = map[y][x]; map[y][x] = picked.includes(k) ? AREA.under[k] : 'P'; } }
+  for (const b of buildings) b.img = IMG[b.art];
+  treeQ = map.map(r => r.map(() => 0));
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    if (map[y][x] !== 'T' || treeQ[y][x]) continue;
+    const ok = (a, b) => b < MH && a < MW && map[b][a] === 'T' && !treeQ[b][a];
+    if (ok(x + 1, y) && ok(x, y + 1) && ok(x + 1, y + 1)) { treeQ[y][x] = 1; treeQ[y][x + 1] = 2; treeQ[y + 1][x] = 3; treeQ[y + 1][x + 1] = 4; }
+    else treeQ[y][x] = 5;
+  }
+  npcs = AREA.npcs.map(([spr, x, y, t, act]) => Object.assign(ent(x, y, SPR[spr]), { home: [x, y], r: act ? 0 : 2, text: [t], act, wait: act ? 1e9 : 1 + Math.random() * 2 }));
+  for (const [id, q] of Object.entries(DATA.quests || {})) for (const [who, act] of [[q.npc, 'quest:'], [q.to, 'qto:']]) if (who && who.area === name)
+    npcs.push(Object.assign(ent(who.x, who.y, SPR[who.sprite], who.dir || 'down'), { home: [who.x, who.y], r: 0, text: [''], act: act + id, wait: 1e9 }));
+  for (const [id, t] of Object.entries(DATA.trainers)) if (t.area === name) npcs.push(Object.assign(ent(t.x, t.y, SPR[t.sprite], t.dir), { home: [t.x, t.y], r: 0, trainer: id, text: [t.after], wait: 1e9 }));
+  trainerEv = null;
+}
+const SOLID = { O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
+
+// ---------- entities ----------
+const SPR = { moss: makeMoss() }; // humans are added by initArt()
+function ent(x, y, spr, dir = 'down') { return { x, y, px: x * TS, py: y * TS, sx: x, sy: y, dir, spr, moving: false, t: 0, dur: .25, step: 0 }; }
+let player, buddy, npcs = [];
+function resetWorld(save) {
+  picked = ((save && save.picked) || []).map(k => DATA.legacyPickups[k] || k);
+  setArea(save && save.area && AREAS[save.area] ? save.area : 'town');
+  let px = save ? save.x : 7, py = save ? save.y : 22, bx = save ? save.bx : 7, by = save ? save.by : 21;
+  // map changed under an old save (v0.10 trail rebuild): move off any tile that is now solid
+  const bad = (x, y) => x < 0 || y < 0 || x >= MW || y >= MH || SOLID[map[y][x]] || inBuilding(x, y) || npcs.some(n => n.x === x && n.y === y);
+  if (save && (bad(px, py) || (save.v < 4 && save.area === 'trail'))) { if (bad(px, py)) [px, py] = AREA.start; bx = px; by = py + 1; }
+  if (save && (bad(bx, by) || Math.abs(bx - px) + Math.abs(by - py) !== 1)) { bx = px; by = py; }
+  player = ent(px, py, SPR.player, save ? save.dir : 'down');
+  buddy = ent(bx, by, SPR.moss, player.dir);
+  loadMonsters(save);
+}
+function warp(name, x, y, dirOverride) {
+  const d = dirOverride || player.dir;
+  goScene('world', () => {
+    setArea(name);
+    const [dx, dy] = DIRS[d];
+    player = ent(x, y, SPR.player, d);
+    const bx = x - dx, by = y - dy, okB = bx >= 0 && by >= 0 && bx < MW && by < MH && !SOLID[map[by][bx]];
+    buddy = okB ? ent(bx, by, buddyArt(), d) : ent(x, y, buddyArt(), d); // buddy starts on your tile if behind you is off-map
+    if (!AREA.quiet) areaBanner = { text: AREA.name, t0: time };
+  });
+}
+// v0.26.8 (Rob): area name = non-blocking banner (slides in, ~2 s, fades) while you keep walking
+let areaBanner = null;
+function drawAreaBanner() {
+  if (!areaBanner || scene !== 'world') return;
+  const k = time - areaBanner.t0; if (k > 2.6) { areaBanner = null; return; }
+  const slide = Math.min(1, k / .25), fade = k > 2.2 ? 1 - (k - 2.2) / .4 : 1, w = Math.min(150, areaBanner.text.length * 5 + 20), y = -16 + 20 * slide;
+  g.save(); g.globalAlpha = Math.max(0, fade); box(4, Math.round(y), w, 14); g.restore();
+  if (fade > .3) text(areaBanner.text, 4 + w / 2, Math.round(y) + 9.5, C.uiB, 5.5, { center: true });
+}
+const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
+function inBuilding(x, y) { return buildings.find(b => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h); }
+function tileAt(x, y) { return (x < 0 || y < 0 || x >= MW || y >= MH) ? 'T' : map[y][x]; }
+function npcAt(x, y) { return npcs.find(n => n.x === x && n.y === y); }
+function blocked(x, y, self) {
+  if (SOLID[tileAt(x, y)] || inBuilding(x, y)) return true;
+  const n = npcAt(x, y); if (n && n !== self) return true;
+  if (self !== player && player.x === x && player.y === y) return true;
+  if (self !== player && self !== buddy && buddy.x === x && buddy.y === y) return true;
+  return false;
+}
+function startMove(e, d, dur) {
+  const [dx, dy] = DIRS[d];
+  e.sx = e.x; e.sy = e.y; e.x += dx; e.y += dy; e.dir = d; e.moving = true; e.t = 0; e.dur = dur; e.step++;
+}
+function dirTo(ax, ay, bx, by) { return bx > ax ? 'right' : bx < ax ? 'left' : by > ay ? 'down' : 'up'; }
+
+// ---------- input ----------
+const keys = { up: 0, down: 0, left: 0, right: 0, a: 0, b: 0, start: 0 };
+let prev = Object.assign({}, keys);
+const jp = k => keys[k] && !prev[k];
+const KEYMAP = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', KeyZ: 'a', Space: 'a', KeyJ: 'a', KeyX: 'b', KeyK: 'b', Escape: 'b', Enter: 'start', KeyQ: 'l', KeyE: 'r', KeyU: 'l', KeyO: 'r' };
+addEventListener('keydown', e => { const k = KEYMAP[e.code]; if (k) { keys[k] = 1; e.preventDefault(); audioInit(); } });
+addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) keys[k] = 0; });
+function buzz() { try { navigator.vibrate && navigator.vibrate(8); } catch (e) { } }
+// d-pad
+const dpad = document.getElementById('dpad');
+const dpadPtrs = new Map();
+function dpadUpdate() {
+  keys.up = keys.down = keys.left = keys.right = 0;
+  const r = dpad.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  let dir = null;
+  for (const [, p] of dpadPtrs) {
+    const dx = p.x - cx, dy = p.y - cy;
+    if (Math.hypot(dx, dy) < r.width * 0.12) continue;
+    dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+  }
+  if (dir) keys[dir] = 1;
+  for (const d of ['up', 'down', 'left', 'right']) dpad.classList.toggle('p-' + d, !!keys[d]);
+}
+dpad.addEventListener('pointerdown', e => { e.preventDefault(); audioInit(); dpad.setPointerCapture(e.pointerId); dpadPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); const was = keys.up + keys.down + keys.left + keys.right; dpadUpdate(); if (!was) buzz(); });
+dpad.addEventListener('pointermove', e => { if (dpadPtrs.has(e.pointerId)) { dpadPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); dpadUpdate(); } });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) dpad.addEventListener(ev, e => { dpadPtrs.delete(e.pointerId); dpadUpdate(); });
+for (const el of document.querySelectorAll('[data-k]')) {
+  const k = el.dataset.k;
+  el.addEventListener('pointerdown', e => { e.preventDefault(); audioInit(); el.setPointerCapture(e.pointerId); keys[k] = 1; el._down = performance.now(); el.classList.add('on'); buzz(); });
+  // hold quick taps for at least 2 frames so the game always sees the press
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => { el.classList.remove('on'); const t0 = el._down || 0, wait = Math.max(0, 40 - (performance.now() - t0)); setTimeout(() => { if (!el.classList.contains('on')) keys[k] = 0; }, wait); });
+}
+addEventListener('contextmenu', e => e.preventDefault());
+
+// ---------- audio (tiny synth) ----------
+let AC = null, soundOn = localStorage.getItem('mc_sound') !== '0';
+function audioInit() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (AC && AC.state === 'suspended') AC.resume(); }
+function tone(f, d, type = 'square', v = .06, when = 0, f2) {
+  if (!AC || !soundOn) return;
+  const t = AC.currentTime + when, o = AC.createOscillator(), gn = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gn.gain.setValueAtTime(v, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(gn); gn.connect(AC.destination); o.start(t); o.stop(t + d + .02);
+}
+const sfx = {
+  move: () => tone(660, .04),
+  ok: () => { tone(784, .06); tone(1175, .08, 'square', .06, .06); },
+  back: () => tone(392, .07),
+  bump: () => tone(110, .09, 'square', .07),
+  hop: () => tone(330, .14, 'square', .05, 0, 660),
+  alert: () => { tone(988, .06, 'square', .06); tone(1319, .1, 'square', .06, .07); },
+  talk: () => tone(1046, .015, 'square', .025),
+  levelUp: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, .09, 'square', .06, i * .09)); tone(1319, .25, 'triangle', .08, .36); },
+  xp: () => tone(700, .25, 'triangle', .04, 0, 1100),
+  happy: () => { tone(880, .07, 'triangle', .1); tone(1319, .1, 'triangle', .1, .08); tone(1760, .12, 'triangle', .08, .16); },
+  save: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, .1, 'square', .05, i * .09)); },
+  grass: () => tone(2200, .03, 'triangle', .02, 0, 900),
+};
+
+// ---------- text queue (drawn at display resolution for crispness) ----------
+let texts = [];
+function text(str, x, y, col = '#283048', size = 8, opts = {}) { texts.push({ str, x, y, col, size, ...opts }); }
+const FONT = '"Courier New", Courier, monospace';
+function measure(str, size = 8) { sc.font = `bold ${size * S}px ${FONT}`; return sc.measureText(str).width / S; }
+function wrap(str, maxW, size = 8) {
+  const words = str.split(' '), lines = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (measure(t, size) > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+  if (cur) lines.push(cur); return lines;
+}
+function box(x, y, w, h) {
+  g.fillStyle = C.uiB; g.fillRect(x, y, w, h);
+  g.fillStyle = C.ui; g.fillRect(x + 2, y + 2, w - 4, h - 4);
+  g.fillStyle = '#9aa4c0'; g.fillRect(x + 3, y + 3, w - 6, 1);
+}
+
+// ---------- dialog ----------
+let dialog = null; // {pages:[[lines]], i, shown, done}
+function say(msgs, done) {
+  const pages = [];
+  for (const m of msgs) { const lines = wrap(m, 144); for (let i = 0; i < lines.length; i += 2) pages.push(lines.slice(i, i + 2)); }
+  dialog = { pages, i: 0, shown: 0, done };
+}
+function updateDialog(dt) {
+  const pg = dialog.pages[dialog.i], total = pg.join('').length;
+  if (dialog.shown < total) {
+    const before = Math.floor(dialog.shown);
+    dialog.shown = Math.min(total, dialog.shown + dt * 45);
+    if (Math.floor(dialog.shown) !== before && before % 3 === 0) sfx.talk();
+    if (jp('a') || jp('b')) dialog.shown = total;
+  } else if (jp('a') || jp('b')) {
+    sfx.move();
+    if (++dialog.i >= dialog.pages.length) { const d = dialog.done; dialog = null; d && d(); }
+    else dialog.shown = 0;
+  }
+}
+let blink = 0;
+function drawDialog() {
+  box(0, 100, 160, 44);
+  const pg = dialog.pages[dialog.i]; let left = Math.floor(dialog.shown);
+  pg.forEach((ln, i) => { const s = ln.slice(0, Math.max(0, left)); left -= ln.length; text(s, 9, 116 + i * 14); });
+  if (dialog.shown >= pg.join('').length && (blink % 1) < .6) { g.fillStyle = C.uiB; g.fillRect(146, 133, 6, 2); g.fillRect(147, 135, 4, 1); g.fillRect(148, 136, 2, 1); }
+}
+
+// ---------- menu ----------
+let menu = null; // {items:[{label,fn,disabled}], i, x,y,w, onBack}
+function openMenu(m) { menu = Object.assign({ i: 0 }, m); const n = menu.items.length; let k = 0; while (k < n && menu.items[menu.i].disabled) { menu.i = (menu.i + 1) % n; k++; } } // v0.26.5: never loops past the list (all-disabled menus froze the game)
+let repeatT = 0;
+function navPressed(k, dt) {
+  if (jp(k)) { repeatT = .35; return true; }
+  if (keys[k]) { repeatT -= dt; if (repeatT <= 0) { repeatT = .12; return true; } }
+  return false;
+}
+function updateMenu(dt) {
+  const n = menu.items.length; let d = 0;
+  if (navPressed('down', dt)) d = 1; else if (navPressed('up', dt)) d = -1;
+  if (d) { let j = menu.i, k = 0; do { j = (j + d + n) % n; k++; } while (menu.items[j].disabled && k < n); if (j !== menu.i && !menu.items[j].disabled) { menu.i = j; sfx.move(); } }
+  if (jp('a')) { const it = menu.items[menu.i]; if (it.disabled) { sfx.bump(); if (it.why) it.why(); } else { sfx.ok(); it.fn(); } }
+  else if ((jp('b') || (menu.startCloses && jp('start'))) && menu.onBack) { sfx.back(); menu.onBack(); }
+}
+function drawMenu(m) {
+  const vis = Math.min(m.items.length, m.info ? 4 : 8), top = Math.max(0, Math.min(m.i - (m.info ? 1 : 3), m.items.length - vis));
+  const h = vis * 13 + 9;
+  box(m.x, m.y, m.w, h);
+  if (m.info) { const py = m.y + h + 1; box(m.x, py, m.w, VH - py - 1); m.info(m.items[m.i], m.x + 6, py, m.w - 12); if (m.money) text(`$${money}`, m.x + m.w - 7, VH - 6, C.uiB, 5.5, { right: true }); }
+  if (m.clock) { box(m.x, m.y + h + 2, m.w, 40); text(clockText(), m.x + m.w / 2, m.y + h + 15, C.uiB, 8, { center: true }); text(isNight() ? 'NIGHT' : 'DAY', m.x + m.w / 2, m.y + h + 26, isNight() ? '#5a4aa0' : '#c07a10', 7, { center: true }); text(`$${money}`, m.x + m.w / 2, m.y + h + 37, C.uiB, 7, { center: true }); }
+  if (m.money && !m.info) { box(m.x, m.y + h + 2, m.w, 18); text(`$${money}`, m.x + m.w / 2, m.y + h + 14, C.uiB, 7, { center: true }); }
+  m.items.slice(top, top + vis).forEach((it, k) => {
+    const i = k + top;
+    text(it.label, m.x + 16, m.y + 15 + k * 13, it.disabled ? '#a0a6b8' : C.uiB);
+    if (i === m.i) { const cy = m.y + 9 + k * 13; g.fillStyle = C.uiB; for (let r = 0; r < 4; r++) g.fillRect(m.x + 8 + r, cy + r, 1, 8 - r * 2); }
+  });
+  g.fillStyle = C.uiB;
+  if (top > 0) { g.fillRect(m.x + m.w - 9, m.y + 4, 5, 1); g.fillRect(m.x + m.w - 8, m.y + 3, 3, 1); }
+  if (top + vis < m.items.length) { g.fillRect(m.x + m.w - 9, m.y + h - 5, 5, 1); g.fillRect(m.x + m.w - 8, m.y + h - 4, 3, 1); }
+}
+
+// ---------- scenes ----------
+let scene = 'title', fade = 1, fadeTo = null, time = 0;
+function goScene(s, fn) { fadeTo = { s, fn, t: 0 }; }
+function hasSave() { try { return !!localStorage.getItem('mc_save'); } catch (e) { return false; } }
+function saveGame() { localStorage.setItem('mc_save', JSON.stringify(Object.assign({ v: 5, area: areaName, x: player.x, y: player.y, dir: player.dir, bx: buddy.x, by: buddy.y }, monsterSave()))); }
+function titleMenu() {
+  openMenu({
+    x: 44, y: 88, w: 72, items: [
+      { label: 'START', fn: () => { menu = null; goScene('world', () => { resetWorld(null); say(['Welcome to MOSSBROOK!', 'Your partner MOSSLING is right behind you.', 'Mom packed 10 SEED PODS and $300 for the ACORN MARKET. Thornwild Trail is north of town!']); }); } },
+      { label: 'CONTINUE', disabled: !hasSave(), fn: () => { menu = null; goScene('world', () => { resetWorld(JSON.parse(localStorage.getItem('mc_save'))); }); } },
+      { label: 'ABOUT', fn: () => { say(['MONSTER CATCHER v0.11 prototype.', 'D-pad: walk. A: talk / check. B: hold to run. START: menu. Day and night follow your real clock.', 'MOSSLING, monsters and places are original. Tile and character art: CC0 by ArMM1998 (see CREDITS).'], () => { }); } },
+    ]
+  });
+}
+function pauseMenu() {
+  openMenu({
+    x: 92, y: 2, w: 64, startCloses: true, clock: true, onBack: () => menu = null, items: [
+      { label: 'INDEX', fn: () => { menu = null; openIndex(); } },
+      { label: 'TEAM', fn: () => teamMenu() },
+      { label: 'BAG', fn: () => bagMenu(false) },
+      { label: 'CARD', fn: () => { menu = null; tcView = {}; } },
+      { label: 'QUESTS', fn: () => { menu = null; tcView = { quests: true }; } },
+      { label: 'SCOPE', fn: () => { menu = null; openScope(); } },
+      { label: 'SAVE', fn: () => { menu = null; saveGame(); sfx.save(); say(['Game saved!']); } },
+      { label: 'SOUND:' + (soundOn ? 'ON' : 'OFF'), fn: () => { soundOn = !soundOn; localStorage.setItem('mc_sound', soundOn ? '1' : '0'); menu.items[menu.i].label = 'SOUND:' + (soundOn ? 'ON' : 'OFF'); } },
+      { label: 'TITLE', fn: () => { menu = null; goScene('title', titleMenu); } },
+    ]
+  });
+}
+let card = null; // summary screen state {i, page}
+
+// ---------- world update ----------
+let turnT = 0, chain = false, bumpT = 0, emote = null;
+const BUDDY_LINES = ['MOSSLING wiggles its leaf happily!', 'MOSSLING nuzzles your hand.', 'MOSSLING hums a little tune.', 'MOSSLING spins around in a circle!', 'MOSSLING looks at you and smiles.'];
+function interact() {
+  const [dx, dy] = DIRS[player.dir], fx = player.x + dx, fy = player.y + dy;
+  if (buddy.x === fx && buddy.y === fy) {
+    buddy.dir = OPP[player.dir]; emote = { t: 1.4 }; sfx.happy();
+    say([BUDDY_LINES[Math.floor(Math.random() * BUDDY_LINES.length)].replace('MOSSLING', companionName())]); return;
+  }
+  const n = npcAt(fx, fy);
+  if (n && !n.moving) { n.dir = OPP[player.dir]; if (n.trainer) { trainerTalk(n); return; } if (n.act) { centerAct(n.act); return; } n.wait = 3; say(n.text[0]); return; }
+  const s = signs.find(s => s.x === fx && s.y === fy); if (s) { say(s.text); return; }
+  const b = buildings.find(b => b.door[0] === fx && b.door[1] === fy); if (b) { if (b.enter) { sfx.ok(); warp(...b.enter, 'up'); } else if (b.home) homeRest(); else if (b.healer) healerTalk(); else if (b.shop) shopTalk(b.shop); else say(b.text); return; }
+  const t = tileAt(fx, fy);
+  if (t === 'C') { const n2 = npcAt(fx + dx, fy + dy); if (n2 && n2.act) { centerAct(n2.act); return; } } // talk across the counter
+  if (t === 'Q') { sfx.ok(); pcOpen(); return; }
+  if (t === 'G') { sfx.ok(); tcView = { map: true }; return; } // region map on the Inn wall
+  if (t === 'V') { sfx.ok(); simOpen(); return; }
+  if (t === 'P') pickUp(fx, fy);
+  else if (hiddenAt(fx, fy)) findHidden(fx, fy);
+  else if (t === '~') say(['The water is clear and cool. Tiny fish dart away.']);
+}
+function updateWorld(dt) {
+  if (encFlash) return;
+  if (trainerEv) { updateTrainerEv(dt); for (const e of [player, buddy]) if (e.moving) { e.t += dt; if (e.t >= e.dur) e.moving = false; } return; }
+  if (emote) { emote.t -= dt; if (emote.t <= 0) emote = null; }
+  bumpT -= dt;
+  scopeCool = Math.max(0, scopeCool - dt);
+  updateWanderers(dt); if (encFlash) return;
+  if (jp('r') && !player.moving) { scopeScan(); return; } // TRAILSCOPE scan (R shoulder button)
+  const run = keys.b, dur = run ? .13 : .25;
+  // player
+  if (player.moving) {
+    player.t += dt;
+    if (player.t >= player.dur) { player.moving = false; player.px = player.x * TS; player.py = player.y * TS; chain = true; const hop = player.hop; player.hop = false; const wt = AREA.warps && AREA.warps.find(w => w.x === player.x && w.y === player.y); if (wt) { chain = false; sfx.move(); warp(wt.to, wt.tx, wt.ty, wt.dir); return; } if (checkTrainers()) return; if (wanderStep()) return; if (!hop && tileAt(player.x, player.y) === ',') { sfx.grass(); if (scopeStep() || tryEncounter()) return; } }
+  }
+  if (!player.moving) {
+    if (jp('start')) { sfx.ok(); pauseMenu(); return; }
+    if (jp('a')) { interact(); return; }
+    const d = ['up', 'down', 'left', 'right'].find(k => keys[k]);
+    if (!d) { chain = false; turnT = 0; }
+    else if (d !== player.dir && !chain) { player.dir = d; turnT = .08; }
+    else if (turnT > 0) turnT -= dt;
+    else {
+      const [dx, dy] = DIRS[d], nx = player.x + dx, ny = player.y + dy;
+      player.dir = d;
+      const ex = (nx < 0 || ny < 0 || nx >= MW || ny >= MH) && AREA.exit(nx, ny);
+      if (typeof ex === 'string') { chain = false; say([ex]); }
+      else if (ex) { chain = false; warp(...ex); }
+      else if (d === 'up' && buildings.find(b => b.enter && b.door[0] === nx && b.door[1] === ny)) { chain = false; sfx.ok(); warp(...buildings.find(b => b.door[0] === nx && b.door[1] === ny).enter, 'up'); } // walk into a doorway
+      else if (tileAt(nx, ny) === 'L' && d === 'down' && !blocked(nx, ny + 1, player)) { // hop down a ledge
+        const ox = player.x, oy = player.y;
+        startMove(player, d, dur * 2); player.y += 1; player.hop = true; sfx.hop();
+        buddy.sx = buddy.x; buddy.sy = buddy.y; buddy.x = ox; buddy.y = oy + 1; buddy.dir = 'down'; buddy.moving = true; buddy.t = 0; buddy.dur = dur * 2; buddy.hop = true;
+      }
+      else if (!blocked(nx, ny, player)) {
+        const ox = player.x, oy = player.y;
+        startMove(player, d, dur);
+        if (!buddy.moving || true) { buddy.hop = false; buddy.sx = buddy.x; buddy.sy = buddy.y; buddy.x = ox; buddy.y = oy; buddy.dir = dirTo(buddy.sx, buddy.sy, ox, oy); if (buddy.sx === ox && buddy.sy === oy) buddy.dir = d; buddy.moving = true; buddy.t = 0; buddy.dur = dur; }
+      } else { chain = false; if (bumpT <= 0) { sfx.bump(); bumpT = .3; } }
+    }
+  }
+  // buddy
+  if (buddy.moving) { buddy.t += dt; if (buddy.t >= buddy.dur) buddy.moving = false; }
+  // npcs
+  for (const n of npcs) {
+    if (n.moving) { n.t += dt; if (n.t >= n.dur) n.moving = false; continue; }
+    if (dialog) continue;
+    n.wait -= dt;
+    if (n.wait <= 0) {
+      n.wait = 1.5 + Math.random() * 2.5;
+      const d = ['up', 'down', 'left', 'right'][Math.floor(Math.random() * 4)];
+      const [dx, dy] = DIRS[d], nx = n.x + dx, ny = n.y + dy;
+      n.dir = d;
+      if (!n.trainer && Math.random() < .6 && Math.abs(nx - n.home[0]) + Math.abs(ny - n.home[1]) <= n.r && !blocked(nx, ny, n) && tileAt(nx, ny) !== ',') startMove(n, d, .3);
+    }
+  }
+}
+function hopY(e) { return e.hop && e.moving ? Math.round(Math.sin(Math.min(1, e.t / e.dur) * Math.PI) * 6) : 0; }
+function lerpPos(e) {
+  if (!e.moving) { e.px = e.x * TS; e.py = e.y * TS; return; }
+  const k = Math.min(1, e.t / e.dur);
+  e.px = Math.round((e.sx + (e.x - e.sx) * k) * TS); e.py = Math.round((e.sy + (e.y - e.sy) * k) * TS);
+}
+function frameOf(e) {
+  if (!e.moving) return 0;
+  const k = e.t / e.dur; return k < .5 ? (e.step % 2 ? 1 : 2) : 0;
+}
+
+// ---------- world draw ----------
+function drawWorld() {
+  for (const e of [player, buddy, ...npcs]) lerpPos(e);
+  const cx = Math.max(0, Math.min(MW * TS - VW, player.px + 8 - VW / 2));
+  const cy = Math.max(0, Math.min(MH * TS - VH, player.py + 8 - VH / 2 - 4));
+  const ox = Math.round(cx), oy = Math.round(cy);
+  const af = Math.floor(time * 2) % 2;
+  const x0 = Math.floor(ox / TS), y0 = Math.floor(oy / TS);
+  for (let y = y0; y <= y0 + 10; y++) for (let x = x0; x <= x0 + 11; x++) {
+    const t = tileAt(x, y), dx = x * TS - ox, dy = y * TS - oy;
+    if (AREA.indoor) { if (x < 0 || y < 0 || x >= MW || y >= MH) { g.fillStyle = '#000'; g.fillRect(dx, dy, TS, TS); } else g.drawImage(T.in[t] || T.in['.'], dx, dy); continue; } // v0.26.3: nothing drawn past an indoor map's edge
+    if (t === '~') g.drawImage(T.water[(af + x + y) & 1], dx, dy);
+    else if (t === ':') g.drawImage(IMG.pathA, 16, 16, 16, 16, dx, dy, 16, 16);
+    else if (t === 'T') {
+      const q = treeQ[y] && treeQ[y][x];
+      if (q >= 1 && q <= 4) g.drawImage(IMG.tree, (q - 1) % 2 * 16, (q > 2) * 16, 16, 16, dx, dy, 16, 16); else g.drawImage(T.bush, dx, dy);
+    } else if (t === ',') g.drawImage(T.tall, dx, dy);
+    else if (t === ';') g.drawImage(T.sand, dx, dy);
+    else if (t === 'Y') g.drawImage(T.palm, dx, dy);
+    else if (t === 'L') g.drawImage(T.ledge, dx, dy);
+    else if (t === 'R') g.drawImage(T.rock, dx, dy);
+    else if (t === 'B') g.drawImage(T.board, dx, dy);
+    else if (t === 'M') { g.drawImage(T.water[(af + x + y) & 1], dx, dy); g.drawImage(T.mangrove, dx, dy); }
+    else if (t === 'O') g.drawImage(T.orange, dx, dy);
+    else { // grass-based tiles: grass, edge lips, then any overlay (flowers, sign, fence)
+      g.drawImage(T.grass, dx, dy);
+      lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
+      lipTile(IMG.pathA, IMG.pathI, (a, b) => tileAt(a, b) === ':', x, y, dx, dy);
+      if (t === '*') g.drawImage(T.flower[af], dx, dy);
+      else if (t === 'S') g.drawImage(T.sign, dx, dy);
+      else if (t === 'P') g.drawImage(IMG.sack, dx, dy);
+      else if (t === 'F') {
+        const l = tileAt(x - 1, y) === 'F', r = tileAt(x + 1, y) === 'F';
+        g.drawImage(!l && !r ? (tileAt(x, y - 1) === 'F' ? IMG.fenceV2 : IMG.fenceV) : !l ? IMG.fenceL : !r ? IMG.fenceR : IMG.fenceM, dx, dy);
+      }
+    }
+  }
+  lastCam = [ox, oy, x0, y0];
+  drawScopeRustle(ox, oy);
+  drawWanderers(ox, oy);
+  for (const b of buildings) g.drawImage(b.img, b.x * TS - ox, b.y * TS - oy);
+  const ents = [buddy, ...npcs, player].sort((a, b) => a.py - b.py);
+  for (const e of ents) {
+    const f = frameOf(e);
+    let bob = 0;
+    if (e === buddy) bob = (e.moving ? (e.t / e.dur < .5 ? -1 : 0) : (Math.floor(time * 2.5) % 2 ? 0 : 1)) + (emote ? -Math.abs(Math.round(Math.sin(time * 14) * 2)) : 0);
+    if (e.spr.tall) g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 12 - hopY(e)); // CC0 sheet includes its own shadow
+    else { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(e.px - ox + 3, e.py - oy + 14, 10, 2); g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 2 + bob - hopY(e)); }
+    if (tileAt(e.x, e.y) === ',' && (!e.moving || e.t / e.dur > .5)) g.drawImage(T.tallTop, e.x * TS - ox, e.y * TS - oy);
+  }
+  if (trainerEv && trainerEv.phase === 'alert') { // "!" over a trainer who spotted you
+    const n = trainerEv.n, hx = n.px - ox + 4, hy = n.py - oy - 24 + (trainerEv.t < .12 ? 3 : 0);
+    g.fillStyle = C.k; g.fillRect(hx - 1, hy - 1, 10, 12); g.fillStyle = '#fff'; g.fillRect(hx, hy, 8, 10); g.fillRect(hx + 3, hy + 10, 2, 2);
+    g.fillStyle = '#e8445a'; g.fillRect(hx + 3, hy + 1, 2, 5); g.fillRect(hx + 3, hy + 7, 2, 2);
+  }
+  if (emote) { // heart bubble
+    const hx = buddy.px - ox + 4, hy = buddy.py - oy - 14;
+    g.fillStyle = C.k; g.fillRect(hx - 1, hy - 1, 11, 10); g.fillStyle = '#fff'; g.fillRect(hx, hy, 9, 8); g.fillRect(hx + 3, hy + 8, 2, 2);
+    g.fillStyle = '#e8445a'; g.fillRect(hx + 1, hy + 2, 3, 2); g.fillRect(hx + 5, hy + 2, 3, 2); g.fillRect(hx + 2, hy + 4, 5, 1); g.fillRect(hx + 3, hy + 5, 3, 1); g.fillRect(hx + 4, hy + 6, 1, 1); g.fillRect(hx + 1, hy + 1, 2, 1); g.fillRect(hx + 6, hy + 1, 2, 1);
+  }
+}
+function drawTitle() {
+  // sky
+  const bands = ['#7ec8f0', '#8fd2f4', '#a2dbf6', '#b6e4f8', '#cbeefa'];
+  bands.forEach((c, i) => { g.fillStyle = c; g.fillRect(0, i * 14, VW, 14); });
+  // clouds
+  g.fillStyle = '#ffffff';
+  const cl = (x, y) => { x = ((x % 200) + 200) % 200 - 30; g.fillRect(x, y, 24, 5); g.fillRect(x + 4, y - 3, 12, 3); g.fillRect(x + 12, y - 5, 8, 2); };
+  cl(time * 6 + 10, 18); cl(time * 4 + 110, 34); cl(time * 5 + 60, 8);
+  // hills
+  for (let i = 0; i < 7; i++) g.drawImage(IMG.treeT, i * 26 - 10, 46 + (i % 2) * 4);
+  for (let y = 72; y < VH; y += 16) for (let x = 0; x < VW; x += 16) g.drawImage(y === 72 ? T.tall : T.grass, x, y);
+  for (let i = 0; i < 7; i++) g.drawImage(IMG.treeT, i * 26 + 3, 58 + (i % 2) * 3);
+  // logo
+  text('MONSTER', 80, 24, '#ffd23f', 17, { center: true, outline: '#283048' });
+  text('CATCHER', 80, 44, '#ffffff', 17, { center: true, outline: '#283048' });
+  // characters
+  const bob = Math.floor(time * 3) % 2;
+  g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
+  g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
+  text('v0.26.10', 156, 140, '#2f6e3a', 6, { right: true });
+}
+
+// ---------- main loop ----------
+let last = performance.now();
+function loop() {
+  const now = performance.now();
+  let dt = Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = now; time += dt; blink += dt;
+  texts = [];
+  // fades
+  if (fadeTo) { fadeTo.t += dt; fade = Math.min(1, fadeTo.t / .3); if (fadeTo.t >= .3) { scene = fadeTo.s; dialog = null; menu = null; card = null; indexView = null; scopeView = null; pcView = null; teamView = null; tcView = null; fadeTo.fn && fadeTo.fn(); fadeTo = null; } }
+  else if (fade > 0) fade = Math.max(0, fade - dt / .3);
+  // update
+  if (scene === 'battle' && B) animateBars(dt); // HP bars keep moving during battle messages
+  if (!fadeTo) {
+    if (dialog) updateDialog(dt);
+    else if (card) updateCard(dt);
+    else if (indexView) updateIndex(dt);
+    else if (scopeView) updateScope(dt);
+    else if (pcView) updatePC(dt);
+    else if (tcView) updateTC(dt);
+    else if (menu) updateMenu(dt);
+    else if (teamView) updateTeam(dt);
+    else if (scene === 'battle') updateBattle(dt);
+    else if (scene === 'world') { updateWorld(dt); updateFlash(dt); }
+    else if (scene === 'title' && !menu) titleMenu();
+  }
+  if (scene === 'world' && !fadeTo && team.length) healTick(); else lastHealAt = Date.now();
+  // draw in layers: each layer's pixels, then its crisp text, so upper boxes cover lower text
+  sc.clearRect(0, 0, scr.width, scr.height);
+  g.clearRect(0, 0, VW, VH);
+  if (scene === 'title') { drawTitle(); flushLayer(); if (menu) drawMenu(menu); }
+  else {
+    if (scene === 'battle') drawBattle(); else { drawWorld(); if (!AREA.indoor) drawTint(); if (AREA.glow && isNight()) drawLagoonGlow(...lastCam); drawFlash(); drawAreaBanner(); }
+    flushLayer();
+    if (teamView && !card) { drawTeam(); flushLayer(); }
+    if (menu) { drawMenu(menu); flushLayer(); }
+    if (card) { drawCard(card); flushLayer(); }
+    if (indexView) { drawIndex(); flushLayer(); }
+    if (scopeView) { drawScope(); flushLayer(); }
+    if (pcView) { drawPC(); flushLayer(); }
+    if (tcView) { drawTC(); flushLayer(); }
+  }
+  if (dialog) drawDialog();
+  flushLayer();
+  if (fade > 0) { sc.fillStyle = `rgba(0,0,0,${fade})`; sc.fillRect(0, 0, scr.width, scr.height); }
+  prev = Object.assign({}, keys);
+  requestAnimationFrame(loop);
+}
+
+function flushLayer() {
+  sc.imageSmoothingEnabled = false;
+  sc.drawImage(buf, 0, 0, VW * S, VH * S);
+  for (const t of texts) {
+    sc.font = `bold ${t.size * S}px ${FONT}`; sc.textBaseline = 'alphabetic';
+    sc.textAlign = t.center ? 'center' : t.right ? 'right' : 'left';
+    if (t.outline) { sc.lineWidth = S * 1.6; sc.strokeStyle = t.outline; sc.lineJoin = 'round'; sc.strokeText(t.str, t.x * S, t.y * S); }
+    sc.fillStyle = t.col; sc.fillText(t.str, t.x * S, t.y * S);
+  }
+  texts = []; g.clearRect(0, 0, VW, VH);
+}
+
+// ---------- layout ----------
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const wrapEl = document.getElementById('screenwrap');
+  const r = wrapEl.getBoundingClientRect();
+  S = Math.max(1, Math.floor(Math.min(r.width * dpr / VW, r.height * dpr / VH)));
+  // allow non-integer scale when integer leaves lots of empty space
+  const fit = Math.min(r.width * dpr / VW, r.height * dpr / VH);
+  if (fit - S > .5 && fit > 2) S = fit;
+  scr.width = Math.round(VW * S); scr.height = Math.round(VH * S);
+  scr.style.width = (scr.width / dpr) + 'px'; scr.style.height = (scr.height / dpr) + 'px';
+}
+addEventListener('resize', resize);
+resize();
+// Android back button hook (called from native wrapper)
+window.gameBack = function () {
+  if (scene === 'title' && !dialog) return 'exit';
+  keys.b = 1; setTimeout(() => keys.b = 0, 80); return 'ok';
+};
+// start once every script (monsters.js too) has run
+addEventListener('DOMContentLoaded', () => { atlasImg.onload = () => { initArt(); requestAnimationFrame(loop); }; atlasImg.src = ATLAS_SRC; });

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Monster Catcher</title>
+<meta name="claude:search" content="A retro top-down monster-catching game prototype in a handheld-console style housing. Walk a pixel-art town and a grassy trail with a leafy companion, battle and catch wild creatures in tall grass, and fill a discovery-ordered monster index. Day and night follow the real clock. On-screen d-pad with A, B and Start, or the keyboard.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:#2b2f45;overflow:hidden;touch-action:none;font-family:system-ui,sans-serif}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#screenwrap{flex:0 0 auto;height:56%;display:flex;align-items:center;justify-content:center;padding:12px 10px 4px}
+#screen{image-rendering:pixelated;image-rendering:crisp-edges;border-radius:6px;box-shadow:0 0 0 4px #15182a,0 6px 18px rgba(0,0,0,.5);background:#000}
+#pad{flex:1;position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 6% 4%}
+#dpad{position:relative;width:min(42vw,40vh);height:min(42vw,40vh);touch-action:none}
+#dpad .arm{position:absolute;background:#15182a;border-radius:6px}
+#dpad .h{left:0;right:0;top:33%;height:34%}
+#dpad .v{top:0;bottom:0;left:33%;width:34%}
+#dpad .hl{position:absolute;background:#3c4466;border-radius:4px;opacity:0;transition:opacity .05s}
+#dpad.p-up .u,#dpad.p-down .d,#dpad.p-left .l,#dpad.p-right .r{opacity:1}
+#dpad .u{left:35%;width:30%;top:2%;height:31%}#dpad .d{left:35%;width:30%;bottom:2%;height:31%}
+#dpad .l{top:35%;height:30%;left:2%;width:31%}#dpad .r{top:35%;height:30%;right:2%;width:31%}
+#dpad .c{position:absolute;left:42%;top:42%;width:16%;height:16%;border-radius:50%;background:#2b3050}
+#btns{position:relative;width:min(40vw,38vh);height:min(32vw,30vh)}
+.btn{position:absolute;width:44%;aspect-ratio:1;border-radius:50%;background:#b8325a;box-shadow:0 4px 0 #6e1c36;color:#f3c7d4;font-weight:800;font-size:min(6vw,5vh);display:flex;align-items:center;justify-content:center;touch-action:none}
+.btn.on{transform:translateY(3px);box-shadow:0 1px 0 #6e1c36;background:#d04070}
+#ba{right:0;top:0}#bb{left:0;bottom:0}
+#start{position:absolute;left:60%;bottom:17%;transform:translateX(-50%);width:min(22vw,20vh);height:min(6vw,5.5vh);border-radius:99px;background:#15182a;color:#8a92b8;font-size:min(3vw,2.6vh);font-weight:700;letter-spacing:.1em;display:flex;align-items:center;justify-content:center;touch-action:none}
+#start.on{background:#3c4466}
+.sh{position:absolute;top:3%;width:min(24vw,22vh);height:min(9vw,6.5vh);border-radius:14px 14px 5px 5px;background:#15182a;color:#8a92b8;font-weight:800;font-size:min(4vw,3vh);display:flex;align-items:center;justify-content:center;touch-action:none;box-shadow:0 3px 0 #0c0e1a}
+.sh.on{background:#3c4466;transform:translateY(2px);box-shadow:0 1px 0 #0c0e1a}
+#bl{left:5%}#br{right:5%}
+@media (orientation:landscape){
+  #app{flex-direction:row}
+  #screenwrap{order:2;flex:1;height:auto;padding:8px}
+  #pad{display:contents}
+  #dpad{order:1;align-self:center;margin:0 3vw;width:min(36vh,26vw);height:min(36vh,26vw)}
+  #btns{order:3;align-self:center;margin:0 3vw;width:min(34vh,24vw);height:min(28vh,20vw)}
+  .sh{top:3vh;width:14vh;height:6vh;font-size:2.6vh}#bl{left:3vw}#br{right:3vw}
+  #start{bottom:9vh;left:auto;right:1.5vw;transform:none;width:14vh;height:5vh;font-size:2.2vh}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="screenwrap"><canvas id="screen" width="160" height="144"></canvas></div>
+  <div id="pad">
+    <div id="dpad"><div class="arm h"></div><div class="arm v"></div>
+      <div class="hl u"></div><div class="hl d"></div><div class="hl l"></div><div class="hl r"></div><div class="c"></div></div>
+    <div id="btns"><div class="btn" id="ba" data-k="a">A</div><div class="btn" id="bb" data-k="b">B</div></div>
+    <div id="start" data-k="start">START</div>
+    <div class="sh" id="bl" data-k="l">L</div><div class="sh" id="br" data-k="r">R</div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="assets.js"></script>
+<script src="game.js"></script>
+<script src="monsters.js"></script>
+</body>
+</html>

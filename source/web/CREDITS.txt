@@ -1,0 +1,27 @@
+MONSTER CATCHER - CREDITS
+=========================
+
+Game design, code, all monsters (MOSSLING and the full roster in data/monsters.json,
+including their pixel sprites), moves, abilities, towns and routes (MOSSBROOK,
+THORNWILD TRAIL), story text, UI and sound effects: original to this project.
+The 18 elemental types and their effectiveness chart follow the common genre
+convention; type names are generic words.
+
+Third-party art
+---------------
+1) "Zelda-like tilesets and sprites" by ArMM1998
+   Source:  https://opengameart.org/content/zelda-like-tilesets-and-sprites
+   File:    gfx_3.zip (Overworld.png, character.png used)
+   License: CC0 1.0 Universal (public domain dedication)
+            https://creativecommons.org/publicdomain/zero/1.0/
+   Used for: grass, tall grass, paths, pond/shoreline, trees, bushes, flowers,
+            fences, signs, houses and lab (roofs recolored, lab front composited),
+            player and townsfolk sprites (townsfolk are palette-swapped copies
+            of the player sprite).
+
+   CC0 needs no attribution; it is credited here anyway as thanks.
+
+Original files are kept unmodified in art/armm1998-zelda-like/.
+tools/build_atlas.py builds web/assets.js (the game's sprite atlas) from them.
+
+No assets from any Nintendo / Game Freak / Pokemon product are used.

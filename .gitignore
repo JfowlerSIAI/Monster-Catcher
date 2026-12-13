@@ -1,0 +1,25 @@
+# Build outputs
+*.apk
+*.idsig
+build/
+source/assets/
+apk/
+# Signing keys / secrets (never commit)
+*.keystore
+*.jks
+*.p12
+*.pem
+.env
+.env.*
+# Dev-only tournament/sim raw outputs
+tournament/
+# AI batch job state
+source/art/ai/*.state.json
+# OS/editor
+.DS_Store
+*.swp
+__pycache__/
+node_modules/
+# Dev-only spoiler data (niches, per-species surprise access, gym leader plans). Local only.
+private/
+**/private/

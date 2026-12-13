@@ -1,0 +1,130 @@
+{
+ "_doc": "Standard 25 natures. up stat x1.1, down stat x0.9 (applied after the base formula, floored). Neutral natures have null up/down. Rolled when a monster is created.",
+ "natures": {
+  "hardy": {
+   "name": "HARDY",
+   "up": null,
+   "down": null
+  },
+  "lonely": {
+   "name": "LONELY",
+   "up": "atk",
+   "down": "def"
+  },
+  "brave": {
+   "name": "BRAVE",
+   "up": "atk",
+   "down": "spe"
+  },
+  "adamant": {
+   "name": "ADAMANT",
+   "up": "atk",
+   "down": "spa"
+  },
+  "naughty": {
+   "name": "NAUGHTY",
+   "up": "atk",
+   "down": "spd"
+  },
+  "bold": {
+   "name": "BOLD",
+   "up": "def",
+   "down": "atk"
+  },
+  "docile": {
+   "name": "DOCILE",
+   "up": null,
+   "down": null
+  },
+  "relaxed": {
+   "name": "RELAXED",
+   "up": "def",
+   "down": "spe"
+  },
+  "impish": {
+   "name": "IMPISH",
+   "up": "def",
+   "down": "spa"
+  },
+  "lax": {
+   "name": "LAX",
+   "up": "def",
+   "down": "spd"
+  },
+  "timid": {
+   "name": "TIMID",
+   "up": "spe",
+   "down": "atk"
+  },
+  "hasty": {
+   "name": "HASTY",
+   "up": "spe",
+   "down": "def"
+  },
+  "serious": {
+   "name": "SERIOUS",
+   "up": null,
+   "down": null
+  },
+  "jolly": {
+   "name": "JOLLY",
+   "up": "spe",
+   "down": "spa"
+  },
+  "naive": {
+   "name": "NAIVE",
+   "up": "spe",
+   "down": "spd"
+  },
+  "modest": {
+   "name": "MODEST",
+   "up": "spa",
+   "down": "atk"
+  },
+  "mild": {
+   "name": "MILD",
+   "up": "spa",
+   "down": "def"
+  },
+  "quiet": {
+   "name": "QUIET",
+   "up": "spa",
+   "down": "spe"
+  },
+  "bashful": {
+   "name": "BASHFUL",
+   "up": null,
+   "down": null
+  },
+  "rash": {
+   "name": "RASH",
+   "up": "spa",
+   "down": "spd"
+  },
+  "calm": {
+   "name": "CALM",
+   "up": "spd",
+   "down": "atk"
+  },
+  "gentle": {
+   "name": "GENTLE",
+   "up": "spd",
+   "down": "def"
+  },
+  "sassy": {
+   "name": "SASSY",
+   "up": "spd",
+   "down": "spe"
+  },
+  "careful": {
+   "name": "CAREFUL",
+   "up": "spd",
+   "down": "spa"
+  },
+  "quirky": {
+   "name": "QUIRKY",
+   "up": null,
+   "down": null
+  }
+ }
+}

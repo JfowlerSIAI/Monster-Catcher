@@ -1,0 +1,243 @@
+{
+ "_doc": "QUESTS (v0.20). id = permanent save key. type: show (have `species` in your team), give (hand over `item` from the bag), deliver (take a parcel from npc to `to`). npc/to: {area, x, y, sprite, name, dir}. Lines: ask (first talk, quest starts), remind (talk while active), thanks (completing), after (talk once done). reward: {money, item, n}.",
+ "quests": {
+  "show_glimmoth": {
+   "type": "show",
+   "species": 9,
+   "title": "Glow in the dark",
+   "npc": {
+    "area": "town",
+    "x": 4,
+    "y": 25,
+    "sprite": "boy",
+    "name": "Milo",
+    "dir": "up"
+   },
+   "ask": [
+    "Grandpa says a moth that glows lives on THORNWILD TRAIL.",
+    "It only comes out at night. Can you show me one?"
+   ],
+   "remind": [
+    "Did you find the glowing moth yet? It only comes out at night!"
+   ],
+   "thanks": [
+    "Whoa! It really glows! Thanks so much!",
+    "Here, take these. Mom says they're for emergencies."
+   ],
+   "after": [
+    "I'm going to stay up late and look for one myself!"
+   ],
+   "reward": {
+    "item": "herb_tonic",
+    "n": 2
+   }
+  },
+  "parcel_beacon": {
+   "type": "deliver",
+   "title": "Parcel for the coast",
+   "npc": {
+    "area": "town",
+    "x": 17,
+    "y": 19,
+    "sprite": "elder",
+    "name": "Opal",
+    "dir": "down"
+   },
+   "to": {
+    "area": "beacon",
+    "x": 8,
+    "y": 22,
+    "sprite": "sailor",
+    "name": "Rook",
+    "dir": "up"
+   },
+   "ask": [
+    "Oh, you're heading north? Could you take this parcel to my son ROOK?",
+    "He fishes by the south wall in BEACON INLET."
+   ],
+   "remind": [
+    "ROOK is in BEACON INLET, by the south wall. Thank you, dear."
+   ],
+   "deliverLines": [
+    "A parcel from Mom? She still packs me snacks...",
+    "Thanks for hauling it all this way. Take this for your trouble."
+   ],
+   "thanks": [
+    "You found ROOK? Bless you."
+   ],
+   "after": [
+    "ROOK sent word the parcel arrived. You're a good one."
+   ],
+   "reward": {
+    "money": 800,
+    "item": "tide_pearl",
+    "n": 1
+   }
+  },
+  "seed_frost": {
+   "type": "give",
+   "item": "skill_frost_puff",
+   "title": "Cold trick",
+   "npc": {
+    "area": "beacon",
+    "x": 21,
+    "y": 16,
+    "sprite": "sailor",
+    "name": "Marin",
+    "dir": "left"
+   },
+   "ask": [
+    "My LAMPKRILL wants to learn a cold trick for the winter upwelling.",
+    "If you find a SKILL SEED for FROST PUFF, I'll trade you something good."
+   ],
+   "remind": [
+    "Got a FROST PUFF SKILL SEED? I'll make it worth your while."
+   ],
+   "thanks": [
+    "That's the one! Here, this has been sitting in my tackle box."
+   ],
+   "after": [
+    "My LAMPKRILL puffs frost now. The fish hate it."
+   ],
+   "reward": {
+    "item": "full_bloom",
+    "n": 1
+   }
+  },
+  "show_coquarch": {
+   "type": "show",
+   "species": 11,
+   "title": "Stone shell",
+   "npc": {
+    "area": "beacon",
+    "x": 17,
+    "y": 13,
+    "sprite": "girl",
+    "name": "Tess",
+    "dir": "down"
+   },
+   "ask": [
+    "COQUILL grow into COQUARCH, with shells as hard as the old fort.",
+    "I've never seen one up close. Will you show me?"
+   ],
+   "remind": [
+    "Train a COQUILL and it'll become a COQUARCH. Show me when you have one!"
+   ],
+   "thanks": [
+    "Look at that shell! It's like a wall of tiny seashells.",
+    "Thank you! Take this SKILL SEED. It fits a sea monster."
+   ],
+   "after": [
+    "Someday I'll have a COQUARCH of my own."
+   ],
+   "reward": {
+    "item": "skill_spray_burst",
+    "n": 1
+   }
+  },
+  "show_shellhatch": {
+   "type": "show",
+   "species": 20,
+   "title": "Little turtle",
+   "npc": {
+    "area": "grove",
+    "x": 13,
+    "y": 11,
+    "sprite": "girl",
+    "name": "Coby",
+    "dir": "down"
+   },
+   "ask": [
+    "Papa says baby turtles hatch on TURTLE BEACH at night.",
+    "I've never seen one! Could you show me a SHELLHATCH?"
+   ],
+   "remind": [
+    "Did you find a SHELLHATCH? They dig out of the dunes at night!"
+   ],
+   "thanks": [
+    "It's so tiny! Hi, little guy!",
+    "Thank you! Here, Papa says these are good for bugs and plants."
+   ],
+   "after": [
+    "When I grow up I'm going to guard the turtle nests."
+   ],
+   "reward": {
+    "item": "zest_pod",
+    "n": 3
+   }
+  },
+  "crate_lagoon": {
+   "type": "deliver",
+   "title": "Crate of oranges",
+   "npc": {
+    "area": "grove",
+    "x": 7,
+    "y": 16,
+    "sprite": "grower",
+    "name": "Mae",
+    "dir": "down"
+   },
+   "to": {
+    "area": "lagoon",
+    "x": 17,
+    "y": 22,
+    "sprite": "sailor",
+    "name": "Captain Lou",
+    "dir": "left"
+   },
+   "ask": [
+    "Are you heading up to the lagoon? CAPTAIN LOU ordered a crate of oranges.",
+    "He runs the night boat tours off the boardwalk."
+   ],
+   "remind": [
+    "CAPTAIN LOU is at the end of the lagoon boardwalk."
+   ],
+   "deliverLines": [
+    "Mae's oranges! The night tour folks love them.",
+    "Here, for the trip. And come back after dark sometime. The water glows!"
+   ],
+   "thanks": [
+    "Lou got the oranges? Thank you, dear."
+   ],
+   "after": [
+    "Lou says the tours are sold out. Must be the oranges!"
+   ],
+   "reward": {
+    "money": 1200,
+    "item": "orange_peel",
+    "n": 2
+   }
+  },
+  "seed_spray": {
+   "type": "give",
+   "item": "skill_spray_burst",
+   "title": "Thirsty trees",
+   "npc": {
+    "area": "grove",
+    "x": 4,
+    "y": 15,
+    "sprite": "elder",
+    "name": "Hal",
+    "dir": "right"
+   },
+   "ask": [
+    "A dry spell has my trees thirsty. My COQUILL could water them...",
+    "...if it knew SPRAY BURST. Bring me that SKILL SEED and I'll pay you back."
+   ],
+   "remind": [
+    "Find a SPRAY BURST SKILL SEED? They sell them down in BEACON INLET."
+   ],
+   "thanks": [
+    "That's the one! Now my trees will drink. Take these, with thanks."
+   ],
+   "after": [
+    "The trees perked right up. Taste one!"
+   ],
+   "reward": {
+    "money": 600,
+    "item": "herb_elixir",
+    "n": 2
+   }
+  }
+ }
+}
