@@ -1521,6 +1521,10 @@
      "swoop"
     ],
     [
+     11,
+     "chomp"
+    ],
+    [
      13,
      "quick_hop"
     ],
@@ -1633,6 +1637,10 @@
     [
      1,
      "swoop"
+    ],
+    [
+     11,
+     "chomp"
     ],
     [
      13,
@@ -1944,7 +1952,9 @@
     "stare_down"
    ],
    "seed": [
-    "rock_slam"
+    "rock_slam",
+    "dune_stomp",
+    "sand_blast"
    ],
    "niche": "Slow regen wall that slows foes; future hazard setter (sinkholes).",
    "moveTheme": {
@@ -2072,7 +2082,10 @@
     "stare_down"
    ],
    "seed": [
-    "rock_slam"
+    "rock_slam",
+    "dune_stomp",
+    "sand_blast",
+    "silt_surge"
    ],
    "niche": "Bulky physical wall-breaker; slows foes with tremors.",
    "moveTheme": {
@@ -2361,11 +2374,11 @@
    ],
    "base": {
     "hp": 50,
-    "atk": 50,
-    "def": 65,
-    "spa": 35,
+    "atk": 45,
+    "def": 60,
+    "spa": 45,
     "spd": 45,
-    "spe": 30
+    "spe": 35
    },
    "catchRate": 120,
    "xp": 64,
@@ -2395,8 +2408,16 @@
      "undertow"
     ],
     [
+     19,
+     "dune_stomp"
+    ],
+    [
      21,
      "bubble_shell"
+    ],
+    [
+     23,
+     "sand_blast"
     ],
     [
      25,
@@ -2482,11 +2503,11 @@
    ],
    "base": {
     "hp": 85,
-    "atk": 80,
-    "def": 105,
-    "spa": 55,
-    "spd": 75,
-    "spe": 40
+    "atk": 70,
+    "def": 95,
+    "spa": 70,
+    "spd": 70,
+    "spe": 50
    },
    "catchRate": 45,
    "xp": 170,
@@ -2516,8 +2537,16 @@
      "undertow"
     ],
     [
+     19,
+     "dune_stomp"
+    ],
+    [
      21,
      "bubble_shell"
+    ],
+    [
+     23,
+     "sand_blast"
     ],
     [
      25,
@@ -2534,6 +2563,10 @@
     [
      40,
      "brine_soak"
+    ],
+    [
+     44,
+     "silt_surge"
     ],
     [
      46,
@@ -2616,8 +2649,8 @@
    "base": {
     "hp": 60,
     "atk": 75,
-    "def": 70,
-    "spa": 30,
+    "def": 60,
+    "spa": 45,
     "spd": 40,
     "spe": 80
    },
@@ -2647,6 +2680,10 @@
     [
      18,
      "quake_stomp"
+    ],
+    [
+     20,
+     "sand_blast"
     ],
     [
      23,
@@ -2705,7 +2742,10 @@
    "tutor": [
     "stare_down"
    ],
-   "seed": [],
+   "seed": [
+    "chomp",
+    "dune_stomp"
+   ],
    "niche": "Fast night revenge-killer with priority.",
    "moveTheme": {
     "can": [
@@ -3531,7 +3571,9 @@
     "atk": 2
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "chomp"
+   ],
    "niche": "Physical attacker with crit-fishing dives.",
    "moveTheme": {
     "can": [
@@ -4174,6 +4216,10 @@
     [
      10,
      "bristle"
+    ],
+    [
+     12,
+     "chomp"
     ],
     [
      15,
