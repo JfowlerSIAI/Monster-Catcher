@@ -86,9 +86,16 @@ function fixAbility(m) {
   if (f == null) m.gender = null; else if (m.gender !== 'M' && m.gender !== 'F') m.gender = rollGender(m.id);
 }
 function monsterSave() { return { team, storage, seen, caught, bag, money, picked, scope, scopeChain, beaten, beatenAt, quests, movesSeen, badges, ts: Date.now() }; }
-const companion = () => team.concat(storage).find(m => m.comp);
+const companion = () => team.find(m => m.comp); // v0.26.11 (Rob): follower picked from party (FOLLOW / UNFOLLOW), or none
 const companionName = () => { const c = companion(); return c ? nameOf(c) : 'MOSSLING'; };
-function buddyArt() { const c = companion(); return c && c.id === 2 ? SPR.vine : SPR.moss; }
+const FOLLOW_SPR = {}, NO_FOLLOW = { none: true };
+function buddyArt() {
+  const c = companion(); if (!c) return NO_FOLLOW;
+  if (c.id === 1) return SPR.moss; if (c.id === 2) return SPR.vine;
+  if (!FOLLOW_SPR[c.id]) { const src = MSPR[c.id].icon || MSPR[c.id].front, cv = document.createElement('canvas'); cv.width = cv.height = 16; const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(src, 0, 0, src.width, src.height, 0, 0, 16, 16); FOLLOW_SPR[c.id] = { down: [cv, cv, cv], up: [cv, cv, cv], left: [cv, cv, cv], right: [cv, cv, cv] }; }
+  return FOLLOW_SPR[c.id];
+}
+function setFollower(m) { for (const x of team.concat(storage)) delete x.comp; if (m) m.comp = true; buddy.spr = buddyArt(); }
 function healMon(m) { m.hp = maxHp(m); m.status = null; for (const mv of m.moves) mv.pp = MOVES[mv.id].pp; }
 function healAll() { for (const m of team) healMon(m); }
 function homeRest() {
@@ -252,7 +259,9 @@ function updateTeam(dt) {
   const i = v.sel, m = team[i], sum = { label: 'SUMMARY', fn: () => { menu = null; card = { i, page: 0 }; } };
   const items = v.inBattle
     ? [{ label: 'SWITCH IN', disabled: i === 0 || m.hp <= 0, fn: () => { teamView = null; menu = null; if (v.onPick) v.onPick(i); else battleSwitch(i); } }, sum]
-    : [sum, { label: 'ITEM', fn: () => heldMenu(m) }, { label: 'SWITCH', disabled: n < 2, fn: () => { menu = null; v.moving = i; } }];
+    : [sum, { label: 'ITEM', fn: () => heldMenu(m) }, { label: 'SWITCH', disabled: n < 2, fn: () => { menu = null; v.moving = i; } },
+      m.comp ? { label: 'UNFOLLOW', fn: () => { menu = null; setFollower(null); sfx.ok(); say([`${nameOf(m)} will wait in its POD.`]); } }
+        : { label: 'FOLLOW', fn: () => { menu = null; setFollower(m); sfx.happy(); say([`${nameOf(m)} will follow you!`]); } }];
   openMenu({ x: 84, y: 60, w: 72, onBack: () => { menu = null; }, items });
 }
 // give / take / swap held items (team menu and Bag)
@@ -1820,7 +1829,7 @@ function pcDeposit() {
     if (team.length <= 1) { say(["You can't deposit your last monster!"], pcDeposit); return; }
     const b = [...Array(BOXES).keys()].find(i => boxMons(i).length < BOX_CAP);
     if (b === undefined) { say(['Every box is full!'], pcMenu); return; }
-    team.splice(team.indexOf(m), 1); m.box = b; healMon(m); storage.push(m); sfx.save();
+    team.splice(team.indexOf(m), 1); m.box = b; healMon(m); storage.push(m); if (m.comp) setFollower(null); sfx.save();
     say([`${nameOf(m)} was stored in BOX ${b + 1} and fully healed.`], pcDeposit);
   }, pcMenu);
 }
