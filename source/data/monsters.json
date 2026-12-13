@@ -2256,7 +2256,7 @@
    },
    "catchRate": 45,
    "xp": 165,
-   "home": "Launch Range (Space Coast) - not yet wild",
+   "home": "Launch Range (Space Coast) - wild since v0.31 (after LIFTOFF BADGE)",
    "moves": [
     [
      1,
@@ -18360,7 +18360,7 @@
     "to": 151,
     "level": 34
    },
-   "home": "Launch Range pads (dead end off Cape Halcyon) - not yet wild",
+   "home": "Launch Range pads (dead end off Cape Halcyon) - wild since v0.31 (after LIFTOFF BADGE)",
    "moves": [
     [
      1,
@@ -18477,7 +18477,7 @@
    },
    "catchRate": 45,
    "xp": 181,
-   "home": "Launch Range pads (dead end off Cape Halcyon) - not yet wild",
+   "home": "Launch Range pads (dead end off Cape Halcyon) (evolve; not in the wild)",
    "moves": [
     [
      1,
@@ -18602,7 +18602,7 @@
    },
    "catchRate": 90,
    "xp": 152,
-   "home": "Launch Range night sky (dead end off Cape Halcyon) - not yet wild",
+   "home": "Launch Range night sky (dead end off Cape Halcyon) - wild since v0.31 (after LIFTOFF BADGE)",
    "moves": [
     [
      1,
@@ -18723,7 +18723,7 @@
    },
    "catchRate": 45,
    "xp": 155,
-   "home": "Launch Range fuel farm (rare) - not yet wild",
+   "home": "Launch Range fuel farm (rare) - wild since v0.31 (after LIFTOFF BADGE)",
    "moves": [
     [
      1,
@@ -21965,6 +21965,73 @@
       ]
      ]
     }
+   ]
+  },
+  "launch_range": {
+   "name": "LAUNCH RANGE",
+   "levels": [
+    20,
+    26
+   ],
+   "band": [
+    17,
+    49
+   ],
+   "day": [
+    [
+     150,
+     25
+    ],
+    [
+     152,
+     20
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     60,
+     15
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     153,
+     5
+    ],
+    [
+     13,
+     5
+    ]
+   ],
+   "night": [
+    [
+     15,
+     30
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     152,
+     20
+    ],
+    [
+     150,
+     15
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     153,
+     5
+    ]
    ]
   }
  }

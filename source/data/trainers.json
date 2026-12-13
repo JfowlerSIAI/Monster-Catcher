@@ -2092,6 +2092,66 @@
    "after": [
     "The armadillos dig up my pasture every night. PLATEPUP, they call 'em."
    ]
+  },
+  "tess": {
+   "class": "ENGINEER",
+   "name": "Tess",
+   "area": "launch",
+   "x": 12,
+   "y": 14,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "ranger",
+   "pay": 28,
+   "team": [
+    [
+     150,
+     20
+    ],
+    [
+     152,
+     21
+    ]
+   ],
+   "before": [
+    "Hey! Hard hats past this point!"
+   ],
+   "lose": [
+    "Guess my calculations were off."
+   ],
+   "after": [
+    "RIGLET roll along the tracks toward anything that looks like a rocket."
+   ]
+  },
+  "ike": {
+   "class": "SPACE CADET",
+   "name": "Ike",
+   "area": "launch",
+   "x": 22,
+   "y": 24,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "boy",
+   "pay": 24,
+   "team": [
+    [
+     60,
+     20
+    ],
+    [
+     19,
+     21
+    ]
+   ],
+   "before": [
+    "I'm going to be an astronaut! Battle me first!"
+   ],
+   "lose": [
+    "Mission failed... for now!"
+   ],
+   "after": [
+    "I found an EMBERITE right where a meteor hit. It was still warm!"
+   ]
   }
  }
 }

@@ -821,6 +821,56 @@ function buildBeachline() {
     },
   };
 }
+// v0.31 LAUNCH RANGE (dead end east of Cape Halcyon; real anchor: Cape Canaveral pads + Mosquito Lagoon). Opens with the
+// LIFTOFF BADGE (so gym 3's far-away species stay uncatchable until you beat Vega). Two fenced pads, crawlerway,
+// scrub fields with ledges, lagoon beach with a sandbar pocket; the lagoon glows at night.
+function buildLaunch() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TT..FFFFFFFFFFFF,,,.~~~~~~~~~~~~~~TT',
+    'TT..F::::::::::F,,,.~~~~~~~~~~~~~~TT',
+    'TT..F::::RR::R:F,,,.~~~~~~~~~~~~~~TT',
+    'TT..F::::RR::::F,,,;;;;;;;;;~~~~~~TT',
+    'TT..F::::::::::F,,,,,,,,,;;;~~~~~~TT',
+    'TT..F::::::::::F,,,,,,,,,;;;~~~~~~TT',
+    'TT..F::::::::::FLL,,YY,,,;~~~~~~~~TT',
+    'TT..FFFFF::FFFFF..,,,,,,,;~~~~~~~~TT',
+    'TT,,,,,,.::.......,,,,,,,;~~~~~~~~TT',
+    'TT,,,,,,.::.......LLLL,,,;;;~~~~~~TT',
+    '::::::::::::::::::....,,,;;;;;;~~~TT',
+    '::::::::::::::::::....,,,;;;~;;~~~TT',
+    'TT..............::....,,,;;;~~~~~~TT',
+    'TT,,,,,,,,,,....::.......;;;~~~~~~TT',
+    'TT,,,,,,,,,,...FFFFFFFFFF;;;~~~~~~TT',
+    'TT,,RR,,,,,,...F::::::::F;;;~~~~~~TT',
+    'TT,,RR,,,,,,...F:::RR:::F;;;~~~~~~TT',
+    'TT,,,,,,,,,,:::::::RR:::F;;;~~~~~~TT',
+    'TT,,,,,,,,,,::::::::::::F;;;~~~~~~TT',
+    'TT,,,,,,YY,,...F::::::::F;;;~~~~~~TT',
+    'TT,,,,,,,,,,...F::::::::F;;;~~~~~~TT',
+    'TT,,,,,,,,,,...FFFFFFFFFF;;;~~~~~~TT',
+    'TT,,,,,,,,,,.,,,,,,,,,,,,;;;~~~~~~TT',
+    'TT,,,,,,,,,,.,,,,,,,,,,,,;;;~~~~~~TT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'LAUNCH RANGE', MW: W, MH: H, map: m, route: 'launch_range', start: [1, 12], glow: true,
+    signs: [
+      { x: 3, y: 11, text: ['LAUNCH RANGE', 'Authorized crews only. Watch for falling debris!'] },
+      { x: 11, y: 10, text: ['PAD A', 'Gantry live. Keep clear of the tower.'] },
+      { x: 14, y: 21, text: ['PAD B', 'Scrubbed launch. The tower hums at night.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['elder', 24, 14, ['The lagoon here glows at night, just like Glowwater.', 'Rockets go up, and the water lights up green below them.']],
+      ['ranger', 6, 13, ['Badge checked. Welcome to the range, crew!', 'Some of the gear out here wanders off on its own...']],
+    ],
+    exit(nx, ny) { if (nx < 0 && ny >= 12 && ny <= 13) return ['cape', AREAS.cape.MW - 1, ny]; },
+  };
+}
 // v0.27 CAPE HALCYON (Space Coast town, real anchor: Titusville/Cape Canaveral). South: Glowwater Lagoon bridge.
 // North Beachline, west River Road and east Launch Range are closed for now; the gym is still being built.
 function buildCape() {
@@ -845,7 +895,7 @@ function buildCape() {
       { x: 11, y: 9, text: ['ORBIT MARKET', 'Launch-day supplies, medicine and Skill Seeds.'] },
       { x: 19, y: 17, text: ['LAUNCH VIEW PARK', 'On launch days the whole town stops to watch.'] },
       { x: 3, y: 11, text: ['WEST: RIVER ROAD', 'Closed: the river is in flood. (Coming soon!)'] },
-      { x: 29, y: 11, text: ['EAST: LAUNCH RANGE', 'Restricted area. Authorized crews only. (Coming soon!)'] },
+      { x: 29, y: 11, text: ['EAST: LAUNCH RANGE', 'Restricted area. Crews with the LIFTOFF BADGE only.'] },
       { x: 17, y: 2, text: ['NORTH: BEACHLINE', 'Route 8 to Starlight City.'] },
     ],
     buildings: [
@@ -859,13 +909,13 @@ function buildCape() {
       ['elder', 9, 13, ['I watched the first rockets go up from this very street.', 'Monsters still gather on the shore every launch night.']],
       ['girl', 18, 12, ['The gym leader here trains ELECTRIC and FLYING types.', 'VEGA is back from launch season. Good luck!']],
       ['boy', 22, 19, ['Sometimes a glowing rock falls near the launch range.', 'Grown-ups say it\'s just space junk. I don\'t think so.']],
-      ['ranger', 28, 13, ['Sorry, LAUNCH RANGE is restricted.', 'Come back when the range opens.']],
+      ['ranger', 28, 13, ['LAUNCH RANGE is restricted.', 'Win the LIFTOFF BADGE from VEGA and you count as crew.']],
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 15 && nx <= 16) return ['lagoon', nx - 5, 0];
       if (ny < 0 && nx >= 15 && nx <= 16) return ['beachline', nx + 1, AREAS.beachline.MH - 1];
       if (nx < 0) return 'The RIVER ROAD is flooded. (Coming soon!)';
-      if (nx >= W) return 'LAUNCH RANGE is restricted for now. (Coming soon!)';
+      if (nx >= W && ny >= 12 && ny <= 13) return badges.includes('liftoff') ? ['launch', 0, ny] : 'LAUNCH RANGE is restricted. Crews only: show a LIFTOFF BADGE.';
     },
   };
 }
@@ -898,7 +948,7 @@ function buildCenter2(down = 'center') {
 const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
-  ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
+  ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -1312,7 +1362,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.30', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.31', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------
