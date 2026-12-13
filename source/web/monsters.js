@@ -645,7 +645,7 @@ function strategyMove(st) {
   if (st.priority && effSpe(me, 'me') > effSpe(f, 'foe')) for (const id of ms) { const dc = ef(id).kind === 'priority' && calcDamage(f, me, 'foe', id); if (dc && koChance(dc, me.hp, me) >= 1) return id; }
   for (const id of ms) { const dc = calcDamage(f, me, 'foe', id); if (dc && koChance(dc, me.hp, me) >= 1) return null; }
   if (st.heal && hpf < st.heal && (S.heals || 0) < 3) { const h = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === 'heal'); if (h) { S.heals = (S.heals || 0) + 1; return h; } }
-  if (st.setup && hpf >= .5) for (const [stat, goal] of Object.entries(st.setup)) if (S[stat] < goal) { const u = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === 'raise_self' && ef(id).stat === stat) || ms.find(id => ef(id).kind === 'raise_self' && ef(id).stat === stat && (ef(id).chance || 100) >= 100 && calcDamage(f, me, 'foe', id)); if (u) return u; }
+  if (st.setup && hpf >= .5 && !heldHook(f, 'choice')) for (const [stat, goal] of Object.entries(st.setup)) if (S[stat] < goal) { const u = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === 'raise_self' && ef(id).stat === stat) || ms.find(id => ef(id).kind === 'raise_self' && ef(id).stat === stat && (ef(id).chance || 100) >= 100 && calcDamage(f, me, 'foe', id)); if (u) return u; }
   if (st.relay && st.setup && !f.relayed && Object.entries(st.setup).every(([k, v]) => S[k] >= v) && bench('foe').length) { const h = ms.find(id => ef(id).kind === 'baton'); if (h) { f.relayed = true; return h; } }
   if (st.status && !me.status) { const p = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === st.status); if (p) return p; }
   return null;
@@ -1674,8 +1674,8 @@ function drawDetailBody(d, x, y, w) { // fits in ~58px of height
 }
 
 // ---------- trainer card + badges (v0.16) ----------
-const BADGES = { coquina: { name: 'COQUINA', town: 'Beacon Inlet', leader: 'Bea', col: '#f2b48a', col2: '#c8705a' }, blossom: { name: 'BLOSSOM', town: 'Grovepoint', leader: 'Clem', col: '#f8f4e8', col2: '#f09030' } };
-const BADGE_ORDER = ['coquina', 'blossom', null, null, null, null, null, null];
+const BADGES = { coquina: { name: 'COQUINA', town: 'Beacon Inlet', leader: 'Bea', col: '#f2b48a', col2: '#c8705a' }, blossom: { name: 'BLOSSOM', town: 'Grovepoint', leader: 'Clem', col: '#f8f4e8', col2: '#f09030' }, liftoff: { name: 'LIFTOFF', town: 'Cape Halcyon', leader: 'Vega', col: '#f4f4f8', col2: '#e04028' } };
+const BADGE_ORDER = ['coquina', 'blossom', 'liftoff', null, null, null, null, null];
 let tcView = null;
 // ---------- quests (v0.20): data/quests.json; state per save in `quests` {id: 'active' | 'delivered' | 'done'} ----------
 function questReward(q) {
@@ -1726,7 +1726,7 @@ const RMAP = {
   gyms: ['bi', 'bw', 'gp', 'ch', 'sc', 'pr', 'sl', 'fk'],
   built: { ph: 'MOSSBROOK', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON' },
   // where each area sits: a town, or a fraction along a road
-  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
+  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
 };
 const rmXY = ([x, y]) => [16 + x * .085, 13 + (y - 90) * .085];
 function drawRegionMap() {

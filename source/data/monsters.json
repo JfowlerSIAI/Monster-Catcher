@@ -9650,12 +9650,12 @@
      "harden"
     ],
     [
-     15,
-     "deep_sap"
+     12,
+     "glow_charge"
     ],
     [
-     21,
-     "glow_charge"
+     15,
+     "deep_sap"
     ],
     [
      26,
@@ -18379,6 +18379,10 @@
      "rivet_jab"
     ],
     [
+     12,
+     "glow_charge"
+    ],
+    [
      16,
      "beam_flash"
     ],
@@ -18389,10 +18393,6 @@
     [
      29,
      "plate_brace"
-    ],
-    [
-     35,
-     "glow_charge"
     ],
     [
      42,
@@ -18496,6 +18496,10 @@
      "rivet_jab"
     ],
     [
+     12,
+     "glow_charge"
+    ],
+    [
      16,
      "beam_flash"
     ],
@@ -18510,10 +18514,6 @@
     [
      34,
      "girder_swing"
-    ],
-    [
-     35,
-     "glow_charge"
     ],
     [
      42,

@@ -550,6 +550,30 @@
     "move": "chomp"
    },
    "desc": "Teaches CHOMP (Normal) to a compatible monster. Used up after one use."
+  },
+  "star_lens": {
+   "name": "STAR LENS",
+   "price": 0,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "choice",
+     "category": "special",
+     "mult": 1.5
+    }
+   },
+   "desc": "Held: special moves deal 50% more damage, but the holder is locked into its first move until it switches out."
+  },
+  "skill_glow_charge": {
+   "name": "SKILL SEED",
+   "price": 1000,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "glow_charge"
+   },
+   "desc": "Teaches GLOW CHARGE (Electric) to a compatible monster. Used up after one use."
   }
  },
  "shops": {

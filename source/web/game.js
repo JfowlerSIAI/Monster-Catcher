@@ -154,6 +154,16 @@ function makeGroveArt() {
   for (const [a, b] of [[40, 34], [36, 37], [44, 37], [38, 40], [42, 40]]) { y.fillStyle = '#ffffff'; y.fillRect(a - 1, b - 1, 3, 3); y.fillStyle = '#f8c8d8'; y.fillRect(a, b, 1, 1); }
   y.fillStyle = '#f0c030'; y.fillRect(39, 37, 3, 3); y.fillStyle = '#3a8a34'; y.fillRect(30, 34, 3, 2); y.fillRect(48, 38, 3, 2);
   IMG.gymGrove = gym;
+  // v0.29: Cape Halcyon gym: white walls, navy roof, rocket crest
+  const gl = document.createElement('canvas'); gl.width = 80; gl.height = 80; const z = gl.getContext('2d');
+  z.drawImage(IMG.houseGreen || IMG.lab, 0, 0);
+  const dl = z.getImageData(0, 0, 80, 80), ql = dl.data;
+  for (let i = 0; i < ql.length; i += 4) { if (!ql[i + 3]) continue; const py = Math.floor(i / 4 / 80), l = (ql[i] + ql[i + 1] + ql[i + 2]) / 3; if (py < 41) { ql[i] = l * .35 + 10; ql[i + 1] = l * .45 + 20; ql[i + 2] = l * .8 + 60; } else { ql[i] = Math.min(255, l * .5 + 130); ql[i + 1] = Math.min(255, l * .5 + 130); ql[i + 2] = Math.min(255, l * .5 + 140); } }
+  z.putImageData(dl, 0, 0);
+  z.fillStyle = '#283048'; z.fillRect(27, 31, 26, 12); z.fillStyle = '#1a2040'; z.fillRect(28, 32, 24, 10); // night-sky crest
+  z.fillStyle = '#f4f4f8'; z.fillRect(39, 33, 3, 6); z.fillRect(40, 32, 1, 1); z.fillStyle = '#e04028'; z.fillRect(38, 37, 1, 2); z.fillRect(42, 37, 1, 2);
+  z.fillStyle = '#f8c040'; z.fillRect(39, 39, 3, 2); z.fillStyle = '#fff'; for (const [a, b] of [[31, 34], [47, 33], [33, 39], [49, 39]]) z.fillRect(a, b, 1, 1); // rocket + stars
+  IMG.gymLaunch = gl;
 }
 // night at the lagoon: the water sparkles blue-green (strongest near you, as if your steps stir it)
 let lastCam = [0, 0, 0, 0];
@@ -603,6 +613,16 @@ function buildGym2() {
     exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['grove', 11, 8]; },
   };
 }
+// v0.29: Gym 3 (Cape Halcyon, Electric/Flying): a launch control room. Rows of consoles; crew stand at the row ends.
+function buildGym3() {
+  const m = ['WWWWWWWWWWWW', 'W....RR....W', 'W..........W', 'WCCCC..CCCCW', 'W..........W', 'WR..CCCCCCCW', 'W..........W', 'WCCCCCCC..RW', 'W..........W', 'W..CCCCCCCCW', 'W..........W', 'Wp........pW', 'W..........W', 'W....mm....W'].map(r => r.split(''));
+  return {
+    name: 'CAPE HALCYON GYM', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
+    signs: [], buildings: [],
+    npcs: [['boy', 2, 12, ['Gym guide here! VEGA uses ELECTRIC and FLYING types.', 'Her team hits hard and fast. Talk to the launch crew for tips, then weave through the consoles to reach her!']]],
+    exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['cape', 21, 7]; },
+  };
+}
 function buildLagoon() {
   // v0.26.7: two tidal creeks cut the shore road; cross by the mangrove boardwalk loops or the west hammock
   // (one-way ledge south). Boardwalk piers end in dead ends.
@@ -740,8 +760,7 @@ function buildCape() {
   fill(15, 0, 2, 12, ':');                                  // north road (Beachline, closed)
   fill(7, 9, 1, 3, ':'); fill(12, 9, 1, 3, ':'); fill(22, 8, 1, 4, ':');
   fill(20, 15, 9, 8, ';'); fill(26, 2, 4, 10, '~'); fill(24, 15, 6, 9, '~'); // river shore + Banana River
-  fill(19, 2, 6, 6, 'F'); fill(20, 3, 4, 4, '.'); fill(21, 7, 2, 1, ':'); // gym lot (fenced, under construction)
-  for (const [a, b] of [[21, 4], [22, 5]]) m[b][a] = 'R';
+  fill(21, 7, 2, 1, ':');                                   // v0.29: gym path
   fill(20, 16, 3, 1, 'F'); fill(20, 20, 3, 1, 'F');         // launch viewing park rails
   for (const [a, b] of [[4, 21], [14, 22], [3, 10], [18, 18], [21, 18], [9, 15]]) m[b][a] = '*';
   for (const [a, b] of [[3, 20], [13, 15], [18, 22]]) m[b][a] = 'Y';
@@ -750,7 +769,7 @@ function buildCape() {
     name: 'CAPE HALCYON', MW: W, MH: H, map: m, route: null, start: [15, 23],
     signs: [
       { x: 14, y: 14, text: ['CAPE HALCYON', 'Gateway to the stars.'] },
-      { x: 18, y: 7, text: ['CAPE HALCYON GYM', 'Under construction. The leader is away for launch season. (Coming soon!)'] },
+      { x: 18, y: 7, text: ['CAPE HALCYON GYM', 'Leader: VEGA, the flight director. Type: ELECTRIC and FLYING'] },
       { x: 6, y: 9, text: ['INN', 'Free healing for every monster.'] },
       { x: 11, y: 9, text: ['ORBIT MARKET', 'Launch-day supplies, medicine and Skill Seeds.'] },
       { x: 19, y: 17, text: ['LAUNCH VIEW PARK', 'On launch days the whole town stops to watch.'] },
@@ -761,12 +780,13 @@ function buildCape() {
     buildings: [
       { x: 5, y: 4, w: 5, h: 5, art: 'healHall', door: [7, 8], enter: ['center_c', 5, 7] },
       { x: 10, y: 3, w: 5, h: 6, art: 'stall', door: [12, 8], shop: 'cape_market' },
+      { x: 19, y: 2, w: 5, h: 5, art: 'gymLaunch', door: [21, 6], enter: ['gym3', 5, 12] },
       { x: 4, y: 15, w: 5, h: 5, art: 'lab', door: [6, 19], text: ['LAUNCH CONTROL ANNEX. The door is badge-locked.', 'Through the glass: screens full of countdown clocks.'] },
       { x: 9, y: 17, w: 5, h: 5, art: 'houseGreen', door: [11, 21], text: ['It\'s locked. A note: "At the causeway for the launch!"'] },
     ],
     npcs: [
       ['elder', 9, 13, ['I watched the first rockets go up from this very street.', 'Monsters still gather on the shore every launch night.']],
-      ['girl', 18, 12, ['The gym leader here trains ELECTRIC and FLYING types.', 'Gone until launch season ends, they say.']],
+      ['girl', 18, 12, ['The gym leader here trains ELECTRIC and FLYING types.', 'VEGA is back from launch season. Good luck!']],
       ['boy', 22, 19, ['Sometimes a glowing rock falls near the launch range.', 'Grown-ups say it\'s just space junk. I don\'t think so.']],
       ['ranger', 28, 13, ['Sorry, LAUNCH RANGE is restricted.', 'Come back when the range opens.']],
     ],
@@ -807,7 +827,7 @@ function buildCenter2(down = 'center') {
 const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
-  ridge: buildRidge(), cape: buildCape(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
+  ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -1221,7 +1241,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.28', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.29', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

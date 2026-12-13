@@ -52,7 +52,7 @@ R += [D('horncalf', ['HORNCALF', 'RANCHHORN'], [['Normal'], ['Normal', 'Ground']
   home='Cowpen Prairie lone pines (Route 9)', why='A pine scarred by lightning: needles, sap and resin, and the stored charge of the strike (Electric).',
   niche='Slow special cannon that sets up SpA and fires big bolts.', desc=['A lone prairie pine with a lightning scar down its trunk. It hums before every storm.'],
   eggs=['Botanical'], fem=None, sig=('lightning_rod', 'LIGHTNING ROD', 'absorb_type', {'type': 'Electric'}, 'Draws lightning in: immune to Electric moves and heals 1/4 HP.'),
-  moves=['bump', 'spark_jolt', 'leaf_flick', 'harden', 'deep_sap', 'glow_charge', 'arc_flare', 'bramble_burst', 'sun_soak', 'storm_lance'], final=[]),
+  moves=['bump', 'spark_jolt', 'leaf_flick', 'glow_charge', 'harden', 'deep_sap', 'arc_flare', 'bramble_burst', 'sun_soak', 'storm_lance'], final=[]),
 ]
 # ---------- Route 10 Ocala Scrub ----------
 R += [D('pitlurk', ['PITLURK', 'PITWING'], [['Ground', 'Bug'], ['Bug', 'Flying']], [30], [260, 430], 'PS', 'bug', ('#9a7a50', '#d8c090', '#5a3a28'),

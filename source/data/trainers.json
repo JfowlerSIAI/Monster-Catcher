@@ -1550,6 +1550,454 @@
    "after": [
     "The ledges here only go one way. Plan your path before you jump!"
    ]
+  },
+  "vega": {
+   "class": "LEADER",
+   "name": "Vega",
+   "area": "gym3",
+   "x": 5,
+   "y": 2,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "keeper2",
+   "pay": 60,
+   "leader": true,
+   "badge": "liftoff",
+   "gift": "skill_glow_charge",
+   "team": [
+    [
+     131,
+     13
+    ],
+    [
+     79,
+     13
+    ],
+    [
+     150,
+     14
+    ]
+   ],
+   "before": [
+    "I'm Vega, flight director of CAPE HALCYON.",
+    "Every launch is one perfect moment of power. Miss it, and you scrub.",
+    "Countdown starting. Ready?"
+   ],
+   "lose": [
+    "Mission scrubbed... by you!",
+    "The LIFTOFF BADGE is yours."
+   ],
+   "after": [
+    "That SKILL SEED teaches GLOW CHARGE. Build power, then let it all go at once.",
+    "Come back with more badges and my team will fly higher.",
+    "South is GLOWWATER LAGOON. The other roads are still closed."
+   ],
+   "gym": true,
+   "pool": [
+    131,
+    79,
+    150
+   ],
+   "poolTiers": {
+    "0": [
+     131,
+     79,
+     150
+    ],
+    "2": [
+     152,
+     131,
+     79,
+     150
+    ],
+    "4": [
+     131,
+     152,
+     175,
+     79,
+     150
+    ],
+    "6": [
+     152,
+     131,
+     175,
+     79,
+     150,
+     150
+    ]
+   },
+   "strategy": {
+    "name": "launch",
+    "setup": {
+     "spa": 2
+    }
+   },
+   "sets": {
+    "150": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "plate_brace"
+    ],
+    "151": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "girder_swing"
+    ],
+    "79": [
+     "glow_charge",
+     "spark_jolt",
+     "leaf_flick",
+     "arc_flare",
+     "bramble_burst",
+     "storm_lance"
+    ],
+    "131": [
+     "gust",
+     "swoop",
+     "air_dart",
+     "gale_burst",
+     "jet_stream",
+     "perch_rest"
+    ],
+    "152": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "175": [
+     "gust",
+     "air_dart",
+     "spray_burst",
+     "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ]
+   },
+   "aceItem": "static_coil",
+   "teamItem": [
+    2,
+    "star_lens"
+   ],
+   "_doc_strategy": "LAUNCH: setup members Glow Charge to SpA+2, then fire high-power low-accuracy nukes (Storm Lance, Jet Stream, Arc Flare). From 2 badges the non-ace team holds STAR LENS (special Choice, never sets up, locks into one nuke). Ace holds STATIC COIL."
+  },
+  "juno": {
+   "class": "LAUNCH TECH",
+   "name": "Juno",
+   "area": "gym3",
+   "x": 10,
+   "y": 4,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "ranger",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    150,
+    79
+   ],
+   "poolTiers": {
+    "0": [
+     150,
+     79
+    ],
+    "4": [
+     79,
+     150,
+     152
+    ]
+   },
+   "strategy": {
+    "name": "launch",
+    "setup": {
+     "spa": 2
+    }
+   },
+   "sets": {
+    "150": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "plate_brace"
+    ],
+    "151": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "girder_swing"
+    ],
+    "79": [
+     "glow_charge",
+     "spark_jolt",
+     "leaf_flick",
+     "arc_flare",
+     "bramble_burst",
+     "storm_lance"
+    ],
+    "131": [
+     "gust",
+     "swoop",
+     "air_dart",
+     "gale_burst",
+     "jet_stream",
+     "perch_rest"
+    ],
+    "152": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "175": [
+     "gust",
+     "air_dart",
+     "spray_burst",
+     "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ]
+   },
+   "team": [
+    [
+     150,
+     10
+    ],
+    [
+     79,
+     11
+    ]
+   ],
+   "before": [
+    "T-minus ten! Want to see a test fire?"
+   ],
+   "lose": [
+    "Engine cutoff..."
+   ],
+   "after": [
+    "VEGA's team charges up before it fires. GLOW CHARGE sharply raises SP. ATK.",
+    "Hit them hard while they're still charging."
+   ]
+  },
+  "rigel": {
+   "class": "PILOT",
+   "name": "Rigel",
+   "area": "gym3",
+   "x": 1,
+   "y": 6,
+   "dir": "right",
+   "sight": 0,
+   "sprite": "birder",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    131,
+    152
+   ],
+   "poolTiers": {
+    "0": [
+     131,
+     152
+    ],
+    "4": [
+     152,
+     131,
+     79
+    ]
+   },
+   "strategy": {
+    "name": "launch"
+   },
+   "sets": {
+    "150": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "plate_brace"
+    ],
+    "151": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "girder_swing"
+    ],
+    "79": [
+     "glow_charge",
+     "spark_jolt",
+     "leaf_flick",
+     "arc_flare",
+     "bramble_burst",
+     "storm_lance"
+    ],
+    "131": [
+     "gust",
+     "swoop",
+     "air_dart",
+     "gale_burst",
+     "jet_stream",
+     "perch_rest"
+    ],
+    "152": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "175": [
+     "gust",
+     "air_dart",
+     "spray_burst",
+     "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ]
+   },
+   "teamItem": [
+    2,
+    "star_lens"
+   ],
+   "team": [
+    [
+     131,
+     10
+    ],
+    [
+     152,
+     11
+    ]
+   ],
+   "before": [
+    "Cleared for takeoff! Battle?"
+   ],
+   "lose": [
+    "Hard landing..."
+   ],
+   "after": [
+    "Some of VEGA's team hold a STAR LENS. They hit harder but get stuck on one move.",
+    "Switch to something that takes that move well, and they're grounded."
+   ]
+  },
+  "lyra": {
+   "class": "MISSION CREW",
+   "name": "Lyra",
+   "area": "gym3",
+   "x": 10,
+   "y": 8,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "girl",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    79,
+    131
+   ],
+   "poolTiers": {
+    "0": [
+     79,
+     131
+    ],
+    "4": [
+     79,
+     131,
+     150
+    ]
+   },
+   "strategy": {
+    "name": "launch",
+    "setup": {
+     "spa": 1
+    }
+   },
+   "sets": {
+    "150": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "plate_brace"
+    ],
+    "151": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "girder_swing"
+    ],
+    "79": [
+     "glow_charge",
+     "spark_jolt",
+     "leaf_flick",
+     "arc_flare",
+     "bramble_burst",
+     "storm_lance"
+    ],
+    "131": [
+     "gust",
+     "swoop",
+     "air_dart",
+     "gale_burst",
+     "jet_stream",
+     "perch_rest"
+    ],
+    "152": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "175": [
+     "gust",
+     "air_dart",
+     "spray_burst",
+     "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ]
+   },
+   "team": [
+    [
+     79,
+     10
+    ],
+    [
+     131,
+     11
+    ]
+   ],
+   "before": [
+    "Mission control to challenger: battle stations!"
+   ],
+   "lose": [
+    "Abort, abort!"
+   ],
+   "after": [
+    "Their biggest moves are strong but miss a lot.",
+    "A bulky monster can ride out the barrage."
+   ]
   }
  }
 }
