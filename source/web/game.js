@@ -845,7 +845,6 @@ function resetWorld(save) {
   player = ent(px, py, SPR.player, save ? save.dir : 'down');
   buddy = ent(bx, by, SPR.moss, player.dir); // art set by loadMonsters -> buddyArt()
   loadMonsters(save);
-  if (save) { const ev = evoReady(); if (ev.length) runEvos(ev); } // v0.27: catch up evolutions missed by older builds
 }
 function warp(name, x, y, dirOverride) {
   const d = dirOverride || player.dir;
@@ -962,12 +961,13 @@ function box(x, y, w, h) {
 
 // ---------- dialog ----------
 let dialog = null; // {pages:[[lines]], i, shown, done}
-function say(msgs, done) {
+function say(msgs, done, cancel) { // cancel (v0.27.2): B at any point closes the dialog and calls cancel instead of done
   const pages = [];
   for (const m of msgs) { const lines = wrap(m, 144); for (let i = 0; i < lines.length; i += 2) pages.push(lines.slice(i, i + 2)); }
-  dialog = { pages, i: 0, shown: 0, done };
+  dialog = { pages, i: 0, shown: 0, done, cancel };
 }
 function updateDialog(dt) {
+  if (dialog.cancel && jp('b')) { const c = dialog.cancel; dialog = null; sfx.back(); c(); return; }
   const pg = dialog.pages[dialog.i], total = pg.join('').length;
   if (dialog.shown < total) {
     const before = Math.floor(dialog.shown);
@@ -1221,7 +1221,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.27.1', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.27.2', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

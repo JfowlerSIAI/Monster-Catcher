@@ -873,19 +873,17 @@ function restoreOrder() { if (!B || !B.order) return; const now = team; team = B
 function endBattle() {
   if (!B.practice) restoreOrder();
   if (B.practice) { const pr = B.practice; B.over = true; goScene('world', () => { team = pr.saved; B = null; }); return; }
-  B.over = true; const evo = B.evo.filter(m => team.includes(m) || storage.includes(m)); for (const m of evoReady()) if (!evo.includes(m)) evo.push(m);
+  B.over = true; const evo = B.evo.filter(m => team.includes(m) || storage.includes(m));
   goScene('world', () => { B = null; runEvos(evo); });
 }
-// v0.27 fix (Rob: Lv13 COQUILL never evolved): any party monster at/over its evolution level evolves after a battle
-// or on load, not only on the level-up that crossed it (e.g. caught above the level).
-const evoReady = () => team.filter(m => { const ev = SPECIES[m.id].evolve; return ev && m.lv >= ev.level; });
+// v0.27.2 (Rob): classic rule. A monster at/over its evolution level (e.g. caught above it) evolves on its NEXT level-up (gainLevel queues B.evo).
 function runEvos(evo) {
   {
     const steps = [];
     for (const m of evo) steps.push(n => {
       const to = SPECIES[m.id].evolve.to, from = nameOf(m); sfx.happy();
-      say([`What? ${from} is evolving!`], () => { const oldMax = maxHp(m); const was = m.id, oldAb = abilsOf(m).slice(); m.id = to; fixAbility(m); m.hp += maxHp(m) - oldMax; buddy.spr = buddyArt(); const learned = [], newAb = abilsOf(m).filter(x => !oldAb.includes(x)); if (newAb.length) learned.push(`${nameOf(m)} gained the abilit${newAb.length > 1 ? 'ies' : 'y'} ${newAb.map(x => ABIL[x].name).join(' and ')}!`); for (const [l, mv] of SPECIES[to].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) { learnedMove(m, mv); if (m.moves.length < MAX_MOVES) { m.moves.push({ id: mv, pp: MOVES[mv].pp }); learned.push(`${nameOf(m)} learned ${MOVES[mv].name}!`); } else { const old = m.moves.shift(); m.moves.push({ id: mv, pp: MOVES[mv].pp }); learned.push(`${nameOf(m)} forgot ${MOVES[old.id].name} and learned ${MOVES[mv].name}!`); } }
-        say([`${from} evolved into ${nameOf(m)}!`].concat(discover(to), learned), n); });
+      say([`What? ${from} is evolving!`, '. . . . . .', '(Press B to stop it.)'], () => { const oldMax = maxHp(m); const was = m.id, oldAb = abilsOf(m).slice(); m.id = to; fixAbility(m); m.hp += maxHp(m) - oldMax; buddy.spr = buddyArt(); const learned = [], newAb = abilsOf(m).filter(x => !oldAb.includes(x)); if (newAb.length) learned.push(`${nameOf(m)} gained the abilit${newAb.length > 1 ? 'ies' : 'y'} ${newAb.map(x => ABIL[x].name).join(' and ')}!`); for (const [l, mv] of SPECIES[to].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) { learnedMove(m, mv); if (m.moves.length < MAX_MOVES) { m.moves.push({ id: mv, pp: MOVES[mv].pp }); learned.push(`${nameOf(m)} learned ${MOVES[mv].name}!`); } else { const old = m.moves.shift(); m.moves.push({ id: mv, pp: MOVES[mv].pp }); learned.push(`${nameOf(m)} forgot ${MOVES[old.id].name} and learned ${MOVES[mv].name}!`); } }
+        say([`${from} evolved into ${nameOf(m)}!`].concat(discover(to), learned), n); }, () => say([`Huh? ${from} stopped evolving!`], n));
     });
     seq(steps);
   }
