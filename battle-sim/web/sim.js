@@ -44,7 +44,8 @@ function randomItem(moves) { // a sensible held item: type boosters only for a t
 function fixSpec(m) {
   m.lv = clamp(m.lv | 0 || 50, 1, 100);
   if (!NATURES[m.nature]) m.nature = NATURE_IDS[0];
-  delete m.ability; // v0.26: all of a species' abilities are always active
+  delete m.ability; // v0.26.12: abils = the picked abilities (from the species pool, at most abilN), all active
+  m.abils = (Array.isArray(m.abils) ? m.abils : []).filter((a, i, l) => SPECIES[m.id].abilities.includes(a) && l.indexOf(a) === i).slice(0, abilN(m.id)); if (!m.abils.length) m.abils = rollAbils(m.id);
   if (m.gender === undefined) m.gender = rollGender(m.id);
   m.iv = Object.fromEntries(STATS.map(k => [k, clamp((m.iv || {})[k] ?? 31, 0, 31)]));
   m.ev = Object.fromEntries(STATS.map(k => [k, clamp((m.ev || {})[k] | 0, 0, 252)]));
@@ -74,12 +75,12 @@ function randomSpec(lv, perfect, id) {
   // nature: boost the best stat, cut the weaker attack stat when possible
   const down = b.atk >= b.spa ? 'spa' : 'atk', nat = NATURE_IDS.find(n => NATURES[n].up === top[0] && NATURES[n].down === (down === top[0] ? top[4] : down));
   const moves = autoMoves(id, lv, true);
-  return { id, lv, nature: perfect && nat ? nat : rollNature(), gender: rollGender(id), moves, iv, ev, item: SIM_ITEMS ? randomItem(moves) : null };
+  return { id, lv, nature: perfect && nat ? nat : rollNature(), gender: rollGender(id), abils: rollAbils(id), moves, iv, ev, item: SIM_ITEMS ? randomItem(moves) : null };
 }
 function randomTeam(n, lv, perfect) { const ids = ALL_IDS.slice().sort(() => Math.random() - .5); return Array.from({ length: n }, (_, i) => randomSpec(lv, perfect, ids[i % ids.length])); }
 function makeMon(sp, lvOverride) {
   const lv = lvOverride || sp.lv;
-  const m = { id: sp.id, lv, xp: xpFor(lv), moves: sp.moves.map(id => ({ id, pp: MOVES[id].pp })), gender: sp.gender !== undefined ? sp.gender : rollGender(sp.id), status: null, hp: 0, iv: { ...sp.iv }, ev: { ...sp.ev }, nature: sp.nature, item: sp.item || null };
+  const m = { id: sp.id, lv, xp: xpFor(lv), moves: sp.moves.map(id => ({ id, pp: MOVES[id].pp })), gender: sp.gender !== undefined ? sp.gender : rollGender(sp.id), abils: sp.abils && sp.abils.length ? sp.abils.slice() : rollAbils(sp.id), status: null, hp: 0, iv: { ...sp.iv }, ev: { ...sp.ev }, nature: sp.nature, item: sp.item || null };
   m.hp = maxHp(m); return m;
 }
 const specStats = sp => { const m = makeMon(sp); return Object.fromEntries(STATS.map(k => [k, k === 'hp' ? maxHp(m) : statOf(m, k)])); };
@@ -279,7 +280,7 @@ const sel = (name, opts, cur) => `<select data-o="${name}">${opts.map(([v, l]) =
 function monRow(sp, i) {
   const st = specStats(sp);
   return `<div class="mon" data-i="${i}">${spr(sp.id)}<div class="mi"><b>${SPECIES[sp.id].name}</b> <small>Lv ${sp.lv}</small><div>${SPECIES[sp.id].types.map(typeChip).join('')}</div>
-    <small>${sp.moves.map(m => MOVES[m].name).join(' · ')}</small><small class="dim">${SPECIES[sp.id].abilities.map(a => ABIL[a].name).join(', ')} · ${natLabel(sp.nature)}${sp.item ? ' · ' + ITEMS[sp.item].name : ''} · HP ${st.hp} SPE ${st.spe}</small></div></div>`;
+    <small>${sp.moves.map(m => MOVES[m].name).join(' · ')}</small><small class="dim">${(sp.abils || []).map(a => ABIL[a].name).join(', ')} · ${natLabel(sp.nature)}${sp.item ? ' · ' + ITEMS[sp.item].name : ''} · HP ${st.hp} SPE ${st.spe}</small></div></div>`;
 }
 const VIEWS = {
   home() {
@@ -321,7 +322,7 @@ const VIEWS = {
     <label>Held item ${sel('item', [['', 'None']].concat(HOLD.map(k => [k, ITEMS[k].name])), sp.item || '')}</label>
     ${sp.item ? `<p class="dim tiny">${esc(holdDesc(sp.item))}</p>` : ''}
     <label>Gender ${S.female == null ? '<b>Genderless</b>' : sel('gender', [['M', 'Male'], ['F', 'Female']], sp.gender || 'M')}</label>
-    <p class="dim tiny"><b>Abilities (all active):</b> ${S.abilities.map(a => `${esc(ABIL[a].name)}: ${esc(ABIL[a].desc)}`).join('<br>')}</p>
+    <p class="dim tiny"><b>Abilities</b> (pick up to ${abilN(sp.id)} from the pool, all active):</p>${S.abilities.map(a => `<div class="tiny" style="display:flex;gap:6px;align-items:flex-start;margin:3px 0"><input type="checkbox" style="width:auto;flex:none" data-ab="${a}"${(sp.abils || []).includes(a) ? ' checked' : ''}><span><b>${esc(ABIL[a].name)}</b>: ${esc(ABIL[a].desc)}</span></div>`).join('')}
     <p class="dim tiny"><b>Egg groups:</b> ${S.eggGroups.join(' / ')}</p>
     <h2>MOVES</h2>${[...Array(MAX_MOVES).keys()].map(i => sel('mv' + i, moveOpt(sp.moves[i]), sp.moves[i] || '')).join('')}
     <h2>STATS <small class="dim">EV ${evT}/510</small></h2>
@@ -431,12 +432,13 @@ const BIND = {
     const sp = SIM.teams[ti].mons[mi], upd = () => { save(); const y = ui.scrollTop; render(); ui.scrollTop = y; };
     on('select', 'change', el => {
       const k = el.dataset.o, v = el.value;
-      if (k === 'id') { const n = +v; Object.assign(sp, { id: n, gender: rollGender(n), moves: autoMoves(n, sp.lv, false) }); }
+      if (k === 'id') { const n = +v; Object.assign(sp, { id: n, gender: rollGender(n), abils: rollAbils(n), moves: autoMoves(n, sp.lv, false) }); }
       else if (k.startsWith('mv')) { const i = +k[2], ms = sp.moves.slice(); ms[i] = v; sp.moves = ms.filter((m, j) => m && ms.indexOf(m) === j); if (!sp.moves.length) sp.moves = [v || legalMoves(sp.id, sp.lv)[0]]; }
       else sp[k] = v;
       upd();
     });
     on('[data-f="lv"]', 'change', el => { sp.lv = clamp(+el.value || 1, 1, 100); upd(); });
+    on('[data-ab]', 'change', el => { const a = el.dataset.ab, l = (sp.abils || []).filter(x => x !== a); if (el.checked) { l.push(a); while (l.length > abilN(sp.id)) l.shift(); } sp.abils = l.length ? l : [a]; upd(); });
     on('[data-iv]', 'change', el => { sp.iv[el.dataset.iv] = clamp(+el.value | 0, 0, 31); upd(); });
     on('[data-ev]', 'change', el => { const k = el.dataset.ev, other = STATS.reduce((a, s) => a + (s === k ? 0 : sp.ev[s]), 0); sp.ev[k] = clamp(+el.value | 0, 0, Math.min(252, 510 - other)); upd(); });
     on('[data-a]', 'click', el => {

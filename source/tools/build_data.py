@@ -10,7 +10,7 @@ IT = json.load(open(os.path.join(SRC, 'data', 'items.json')))
 TR = json.load(open(os.path.join(SRC, 'data', 'trainers.json')))['trainers']
 QS = json.load(open(os.path.join(SRC, 'data', 'quests.json')))['quests']
 TY = json.load(open(os.path.join(SRC, 'data', 'types.json')))
-ABILITY_HOOKS = {'low_hp_boost', 'type_boost', 'night_boost', 'day_boost', 'regen', 'escape', 'contact_recoil', 'contact_poison', 'damage_taken_mult', 'no_stat_drop', 'endure_full', 'stat_mult', 'crit_up', 'status_immune', 'resist_type', 'extra_type', 'ko_heal', 'status_hit_boost', 'se_reduce'}
+ABILITY_HOOKS = {'entry_lower', 'switch_heal', 'hit_raise', 'ko_raise', 'absorb_type', 'stab_boost', 'sure_hit', 'pinch_stat', 'status_cure', 'full_hp_boost', 'nve_boost', 'contact_lower', 'guts', 'low_hp_boost', 'type_boost', 'night_boost', 'day_boost', 'regen', 'escape', 'contact_recoil', 'contact_poison', 'damage_taken_mult', 'no_stat_drop', 'endure_full', 'stat_mult', 'crit_up', 'status_immune', 'resist_type', 'extra_type', 'ko_heal', 'status_hit_boost', 'se_reduce'}
 EGGS = {'Avian', 'Mammalian', 'Reptilian', 'Mineral', 'Insectoid', 'Botanical', 'Anomalous'}
 ids = set(); types = set(TY['types'])
 for s in M['species']:
@@ -18,8 +18,8 @@ for s in M['species']:
     for t in s['types']: assert t in types, (s['name'], t)
     for lv, mv in s['moves']: assert mv in MV, (s['name'], mv)
     for a in s['abilities']: assert a in AB, (s['name'], a)
-    assert 1 <= len(set(s['abilities'])) == len(s['abilities']) <= 4, (s['name'], 'needs 1-4 distinct abilities')
-    assert 'evolve' in s or len(s['abilities']) == 4, (s['name'], 'final forms have 4 abilities (Rob v0.26)')
+    assert 1 <= len(set(s['abilities'])) == len(s['abilities']) <= 10, (s['name'], 'ability pool: 1-10 distinct')
+    # v0.26.12: abilities = pool; individuals roll 2 (evolves) or 4 (final), checked below
     assert s.get('eggGroups') and 1 <= len(s['eggGroups']) <= 2 and all(e in EGGS for e in s['eggGroups']), (s['name'], 'eggGroups')
     assert 'female' in s and (s['female'] is None or 0 <= s['female'] <= 1), (s['name'], 'female ratio')
     assert 'hiddenAbility' not in s, (s['name'], 'no hidden abilities (Rob v0.16)')
@@ -41,6 +41,7 @@ _SPB = {x['id']: x for x in M['species']}
 for x in M['species']:  # v0.26: evolutions keep every earlier ability and add more on top
     if 'evolve' in x:
         c = _SPB[x['evolve']['to']]; assert c['abilities'][:len(x['abilities'])] == x['abilities'] and len(c['abilities']) > len(x['abilities']), (x['name'], '->', c['name'], 'must keep and add abilities')
+    assert len(set(x['abilities'])) == len(x['abilities']) and len(x['abilities']) >= (2 if x.get('evolve') else 4) + 2, (x['name'], 'ability pool must be bigger than the roll (Rob v0.26.12: individuals differ)')
     for a in x['abilities']: assert AB[a]['hook'] in ABILITY_HOOKS, (x['name'], a, AB[a]['hook'])
     for a in x['abilities']: assert AB[a]['hook'] != 'extra_type' or len(x['types']) == 2, (x['name'], a, 'extra-type abilities only on dual-type species (Rob v0.26.7: must give a real third type)')
 for k, it in IT['items'].items():  # Rob v0.26.9: specialty pods (catch + cond) cost $300

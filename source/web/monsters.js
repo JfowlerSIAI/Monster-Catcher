@@ -35,6 +35,7 @@ function addEVs(m, y) { // cap 252 per stat, 510 total; HP rises with max HP
   if (m.hp > 0) m.hp += maxHp(m) - old;
 }
 const xpFor = lv => lv ** 3;
+const XP_MULT = 3; // v0.26.12 (Rob: triple EXP)
 const nameOf = m => SPECIES[m.id].name;
 function learnset(id, lv) { const ms = []; for (const [l, mv] of SPECIES[id].moves) if (l <= lv && !ms.includes(mv)) ms.push(mv); return ms.slice(-MAX_MOVES); }
 const MAX_MOVES = 6;
@@ -42,6 +43,7 @@ const MAX_MOVES = 6;
 const rollGender = id => { const f = SPECIES[id].female; return f == null ? null : Math.random() < f ? 'F' : 'M'; };
 function newMon(id, lv, gender) {
   const m = { id, lv, xp: xpFor(lv), moves: learnset(id, lv).map(mv => ({ id: mv, pp: MOVES[mv].pp })), status: null, hp: 0, iv: rollIVs(), ev: zeroEVs(), nature: rollNature(), gender: gender !== undefined ? gender : rollGender(id) };
+  m.abils = rollAbils(id);
   m.known = m.moves.map(x => x.id); // every move this monster has ever known (for the relearner)
   m.hp = maxHp(m); return m;
 }
@@ -54,7 +56,7 @@ function loadMonsters(save) {
   if (save && save.team) {
     ({ team, storage, seen, caught } = save);
     picked = (save.picked || []).map(k => DATA.legacyPickups[k] || k); scope = save.scope || null; scopeChain = save.scopeChain || { id: null, n: 0 }; beaten = save.beaten || []; beatenAt = save.beatenAt || {}; quests = save.quests || {}; for (const id of beaten) if (beatenAt[id] == null) beatenAt[id] = save.ts || Date.now(); movesSeen = save.movesSeen || []; badges = save.badges || [];
-    if (scope) { scope = scope.f ? { f: Object.assign({ nature: null, gd: null }, scope.f) } : null; if (scope) delete scope.f.ab; } // v0.23: steps/rustle model -> registered target
+    if (scope) { scope = scope.f ? { f: Object.assign({ nature: null, gd: null }, scope.f) } : null; if (scope && scope.f.ab && !SPECIES[scope.f.id].abilities.includes(scope.f.ab)) scope.f.ab = null; } // v0.23: steps/rustle model -> registered target
     bag = save.bag || { seed_pod: save.pods != null ? save.pods : 10 }; money = save.money != null ? save.money : 300; // pre-v0.5 saves
     for (const old in DATA.legacyItems) if (bag[old]) { giveItem(DATA.legacyItems[old], bag[old]); delete bag[old]; } // retired items (v0.7)
     for (const m of storage) healMon(m);
@@ -81,7 +83,7 @@ function abilityList(id) { return SPECIES[id].abilities; }
 // v0.26: abilities come from the species (all active), so the old rolled m.ability is dropped. Also fixes gender:
 // old saves roll one; an evolution keeps it (genderless <-> gendered lines re-roll).
 function fixAbility(m) {
-  delete m.ability;
+  delete m.ability; m.abils = rollAbils(m.id, Array.isArray(m.abils) ? m.abils : []); // old saves roll; evolution keeps rolled ones and fills from the new pool
   const f = SPECIES[m.id].female;
   if (f == null) m.gender = null; else if (m.gender !== 'M' && m.gender !== 'F') m.gender = rollGender(m.id);
 }
@@ -436,12 +438,12 @@ function startBattle(foe, trainerId, practice) {
   if (practice) {
     const t = practice.def; B.practice = practice;
     B.trainer = { id: null, def: t, team: practice.foes, i: 0 };
-    say([`BATTLE SIM: ${trName(t)} wants to practice!`, `${trName(t)} sent out ${nameOf(foe)}!`, `Go, ${nameOf(lead())}!`], () => B.mode = 'menu');
+    say([`BATTLE SIM: ${trName(t)} wants to practice!`, `${trName(t)} sent out ${nameOf(foe)}!`, `Go, ${nameOf(lead())}!`], () => entryBoth(() => B.mode = 'menu'));
   } else if (trainerId) {
     const t = DATA.trainers[trainerId];
     B.trainer = { id: trainerId, def: t, team: [foe].concat((tt => tt.slice(1).map((e, j) => trainerMon(trainerId, e, j + 1, tt.length)))(trainerTeam(trainerId))), i: 0 };
-    say([`${trName(t)} wants to battle!`, `${trName(t)} sent out ${nameOf(foe)}!`].concat(discover(foe.id), [`Go, ${nameOf(lead())}!`]), () => B.mode = 'menu');
-  } else say([`A wild ${nameOf(foe)} appeared!`].concat(discover(foe.id), [`Go, ${nameOf(lead())}!`]), () => B.mode = 'menu');
+    say([`${trName(t)} wants to battle!`, `${trName(t)} sent out ${nameOf(foe)}!`].concat(discover(foe.id), [`Go, ${nameOf(lead())}!`]), () => entryBoth(() => B.mode = 'menu'));
+  } else say([`A wild ${nameOf(foe)} appeared!`].concat(discover(foe.id), [`Go, ${nameOf(lead())}!`]), () => entryBoth(() => B.mode = 'menu'));
 }
 // ---- HP bar animation: bars drain/fill Game Boy style before the battle moves on ----
 // Duration = 0.5s + 1.0s x (change / max HP); the HP number ticks with the bar.
@@ -470,10 +472,25 @@ function drawMonFaint(img, x, y, side) { // sprite sinks out of view while faint
 function seq(steps, done) { const run = i => i >= steps.length ? done && done() : steps[i](() => run(i + 1)); run(0); }
 const msg = (...m) => next => say(m, next);
 // v0.26 (Rob): every ability a species has is active at once (base forms 2, evolutions add more, finals 4).
-const abilsOf = m => SPECIES[m.id].abilities;
+// v0.26.12 (Rob): species ability list = POOL; each monster rolls abilN(id) of it (2 if it can still evolve, else 4), all active
+const abilN = id => SPECIES[id].evolve ? 2 : 4;
+function rollAbils(id, keep, wish) {
+  const pool = SPECIES[id].abilities, n = abilN(id), out = [];
+  for (const a of [wish].concat(keep || [])) if (a && pool.includes(a) && !out.includes(a) && out.length < n) out.push(a);
+  const rest = pool.filter(a => !out.includes(a));
+  while (out.length < n && rest.length) out.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
+  return out;
+}
+const abilsOf = m => m.abils && m.abils.length ? m.abils : SPECIES[m.id].abilities.slice(0, abilN(m.id));
 function abHook(m, hook, pred) { for (const id of abilsOf(m)) { const a = ABIL[id]; if (a.hook === hook && (!pred || pred(a.params))) return Object.assign({ _n: a.name }, a.params); } return null; }
 const abName = (m, hook) => { const p = abHook(m, hook); return p ? p._n : ''; };
-const abStat = (m, k) => { let x = 1; for (const id of abilsOf(m)) { const a = ABIL[id]; if (a.hook === 'stat_mult' && a.params.stat === k) x *= a.params.mult; } return x; };
+const abStat = (m, k) => { let x = 1; for (const id of abilsOf(m)) { const a = ABIL[id], q = a.params; if (q.stat !== k) continue; if (a.hook === 'stat_mult' || (a.hook === 'pinch_stat' && m.hp <= maxHp(m) / 3) || (a.hook === 'guts' && m.status)) x *= q.mult; } return x; };
+// v0.26.12 abilities: absorb_type (immune + heal), entry_lower (on entry), stage changes
+const absorbs = (m, type) => abHook(m, 'absorb_type', q => q.type === type);
+function stageStep(m, side, stat, d, why) { return n => { const st = B.st[side], nm = (side === 'foe' ? foeTag() : '') + nameOf(m), N = nm[0].toUpperCase() + nm.slice(1); if (!B || B.over || m.hp <= 0) return n(); if (d < 0 && abHook(m, 'no_stat_drop')) return say([`${N}'s ${abName(m, 'no_stat_drop')} keeps its stats steady!`], n); if (d > 0 ? st[stat] >= 6 : st[stat] <= -6) return n(); st[stat] = Math.max(-6, Math.min(6, st[stat] + d)); say([`${why} ${d > 0 ? 'raised' : 'lowered'} ${why.startsWith(nm) ? 'its' : nm + "'s"} ${STAGE_NAME[stat]}!`], n); }; }
+function entryStep(side, next) { if (!B || B.over) return next(); const m = sideMon(side), q = abHook(m, 'entry_lower'); if (!q || m.hp <= 0) return next(); const o = side === 'me' ? 'foe' : 'me'; stageStep(sideMon(o), o, q.stat, -1, `${side === 'foe' ? foeTag() : ''}${nameOf(m)}'s ${q._n}`)(next); }
+function entryBoth(next) { entryStep('me', () => entryStep('foe', next)); }
+function switchHeal(m) { const q = abHook(m, 'switch_heal'); if (q && m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.floor(maxHp(m) * q.fraction)); }
 // types incl. ability-granted extra types (e.g. PALE PHANTOM adds Ghost): count for STAB and for matchups
 const monTypes = m => { const t = SPECIES[m.id].types.slice(); for (const id of abilsOf(m)) { const a = ABIL[id]; if (a.hook === 'extra_type' && !t.includes(a.params.type)) t.push(a.params.type); } return t; };
 const statusImmune = (m, st) => (st === 'psn' && monTypes(m).some(t => t === 'Poison' || t === 'Steel')) || (st === 'frb' && monTypes(m).includes('Ice')) || !!abHook(m, 'status_immune', q => q.status.includes(st));
@@ -508,9 +525,9 @@ function useMove(att, def0, aSide, mvId) {
     if (heldHook(att, 'choice') && !B.st[aSide].lock) B.st[aSide].lock = mvId;
     const steps = [msg(`${aName} used ${mv.name}!`)];
     const selfMv = mv.effect && ['raise_self', 'heal', 'baton'].includes(mv.effect.kind);
-    if (!selfMv && Math.random() * 100 >= mv.accuracy * ACC_STAGE(Math.max(-6, Math.min(6, B.st[aSide].acc - B.st[dSide].eva)))) { steps.push(msg('But it missed!')); return seq(steps, next); }
+    if (!selfMv && !abHook(att, 'sure_hit') && Math.random() * 100 >= mv.accuracy * ACC_STAGE(Math.max(-6, Math.min(6, B.st[aSide].acc - B.st[dSide].eva)))) { steps.push(msg('But it missed!')); return seq(steps, next); }
     const ef = mv.effect;
-    if (!selfMv && Math.random() < evadeChance(def, dSide, att, aSide)) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} dodged the attack!`)); return seq(steps, next); }
+    if (!selfMv && !abHook(att, 'sure_hit') && Math.random() < evadeChance(def, dSide, att, aSide)) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} dodged the attack!`)); return seq(steps, next); }
     if (mv.category === 'status') {
       if (ef.kind === 'lower_foe') {
         if (abHook(def, 'no_stat_drop')) steps.push(msg(`${dName}'s ${abName(def, 'no_stat_drop')} keeps its stats steady!`));
@@ -531,6 +548,7 @@ function useMove(att, def0, aSide, mvId) {
       return seq(steps, next);
     }
     // damage
+    { const q = absorbs(def, mv.type); if (q) { const mx = maxHp(def), D = dName[0].toUpperCase() + dName.slice(1); steps.push(def.hp < mx ? hpStep(() => { def.hp = Math.min(mx, def.hp + Math.floor(mx / 4)); sfx.heal(); }, [`${D}'s ${q._n} soaked it up and restored HP!`]) : msg(`${D}'s ${q._n} made it immune!`)); return seq(steps, next); } }
     const dc = calcDamage(att, def, aSide, mvId), eff = dc.eff;
     const crit = eff !== 0 && Math.random() < CRIT_RATE[Math.min(3, B.st[aSide].crit + (ef && ef.kind === 'high_crit' ? 1 : 0) + ((abHook(att, 'crit_up') || {}).stages || 0))];
     let dmg = eff === 0 ? 0 : Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (crit ? 1.5 : 1)); // one of 16 rolls, 85%..100%; crit x1.5
@@ -549,11 +567,14 @@ function useMove(att, def0, aSide, mvId) {
     if (ef && dmg > 0 && ef.kind === 'recoil') steps.push(n => { if (att.hp > 0) hpStep(() => { att.hp = Math.max(0, att.hp - Math.max(1, Math.floor(dmg * ef.fraction))); B.shake = { side: aSide, t: .3 }; }, [`${aName} is hit with recoil!`])(n); else n(); });
     if (ef && eff !== 0 && ef.kind === 'lower_foe') steps.push(n => { if (def.hp > 0 && !abHook(def, 'no_stat_drop') && B.st[dSide][ef.stat] > -6 && Math.random() * 100 < (ef.chance == null ? 100 : ef.chance)) { B.st[dSide][ef.stat] = Math.max(-6, B.st[dSide][ef.stat] - ef.stages); say([`${dName[0].toUpperCase() + dName.slice(1)}'s ${STAGE_NAME[ef.stat]} fell!`], n); } else n(); });
     if (ef && eff !== 0 && (ef.kind === 'raise_self' || ef.kind === 'lower_self')) steps.push(n => { const up = ef.kind === 'raise_self', cur = B.st[aSide][ef.stat]; if (att.hp > 0 && (up ? cur < 6 : cur > -6) && Math.random() * 100 < (ef.chance == null ? 100 : ef.chance)) { B.st[aSide][ef.stat] = Math.max(-6, Math.min(6, cur + (up ? ef.stages : -ef.stages))); say([`${aName}'s ${STAGE_NAME[ef.stat]} ${up ? 'rose' : 'fell'}!`], n); } else n(); });
+    { const q = abHook(def, 'hit_raise', q => !q.category || q.category === mv.category); if (q && dmg > 0) steps.push(n => def.hp > 0 ? stageStep(def, dSide, q.stat, 1, `${dName[0].toUpperCase() + dName.slice(1)}'s ${q._n}`)(n) : n()); }
     if (mv.category === 'physical') {
+      steps.push(n => { const q = abHook(def, 'contact_lower'); if (q && att.hp > 0 && def.hp >= 0 && Math.random() * 100 < q.chance) stageStep(att, aSide, q.stat, -1, `${dName[0].toUpperCase() + dName.slice(1)}'s ${q._n}`)(n); else n(); });
       steps.push(n => { const q = abHook(def, 'contact_recoil'); if (q && att.hp > 0) hpStep(() => { att.hp = Math.max(0, att.hp - Math.max(1, Math.floor(maxHp(att) * q.fraction))); B.shake = { side: aSide, t: .3 }; }, [`${aName} was hurt by ${dName}'s ${q._n}!`])(n); else n(); });
       steps.push(n => { const q = abHook(def, 'contact_poison'); if (q && att.hp > 0 && !att.status && !statusImmune(att, 'psn') && Math.random() * 100 < q.chance) { att.status = 'psn'; B.st[aSide].tox = 0; say([`${dName}'s ${q._n} badly poisoned ${aName}!`], n); } else n(); });
     }
     steps.push(n => { const q = abHook(att, 'ko_heal'); if (q && dmg > 0 && def.hp <= 0 && att.hp > 0 && att.hp < maxHp(att)) hpStep(() => { att.hp = Math.min(maxHp(att), att.hp + Math.max(1, Math.floor(maxHp(att) * q.fraction))); sfx.heal(); }, [`${aName}'s ${q._n} restored its HP!`])(n); else n(); });
+    steps.push(n => { const q = abHook(att, 'ko_raise'); if (q && dmg > 0 && def.hp <= 0 && att.hp > 0) stageStep(att, aSide, q.stat, 1, `${aName}'s ${q._n}`)(n); else n(); });
     steps.push(berryStep(def, dSide), berryStep(att, aSide));
     if (ef && ef.kind === 'pivot') steps.push(pivotStep(att, aSide));
     seq(steps, next);
@@ -567,7 +588,7 @@ function calcDamage(att, def, aSide, mvId) {
   if (mv.category === 'status') return null;
   const [ak, dk] = mv.category === 'physical' ? ['atk', 'def'] : ['spa', 'spd'];
   const A = statOf(att, ak) * abStat(att, ak) * STAGE(B.st[aSide][ak]), D = statOf(def, dk) * abStat(def, dk) * STAGE(B.st[dSide][dk]);
-  const mods = powerMods(att, def, mvId), eff = effMult(mv.type, def);
+  const mods = powerMods(att, def, mvId), eff = absorbs(def, mv.type) ? 0 : effMult(mv.type, def);
   let base = Math.floor(Math.floor(Math.floor(2 * att.lv / 5 + 2) * mv.power * A / D) / 50) + 2;
   base *= mods.mult * eff; const se = eff > 1 && abHook(def, 'se_reduce'); if (se) { base *= se.mult; mods.list.push('foe ' + se._n); }
   const roll = r => eff === 0 ? 0 : Math.max(1, Math.floor(base * r / 100));
@@ -577,13 +598,15 @@ function calcDamage(att, def, aSide, mvId) {
 function powerMods(att, def, mvId) {
   const mv = MOVES[mvId], list = []; let mult = 1, p;
   const add = (m, why) => { mult *= m; list.push(why); };
-  if (monTypes(att).includes(mv.type)) add(1.5, 'STAB');
+  if (monTypes(att).includes(mv.type)) { const q = abHook(att, 'stab_boost'); add(q ? q.mult : 1.5, q ? `STAB (${q._n})` : 'STAB'); }
   for (const id of abilsOf(att)) { const a = ABIL[id], q = a.params || {};
     if (a.hook === 'low_hp_boost' && q.type === mv.type && att.hp <= maxHp(att) / 3) add(q.mult, a.name);
     else if (a.hook === 'type_boost' && q.type === mv.type) add(q.mult, a.name);
     else if (a.hook === 'night_boost' && isNight()) add(q.mult, a.name);
     else if (a.hook === 'day_boost' && !isNight()) add(q.mult, a.name);
-    else if (a.hook === 'status_hit_boost' && def.status) add(q.mult, a.name); }
+    else if (a.hook === 'status_hit_boost' && def.status) add(q.mult, a.name);
+    else if (a.hook === 'full_hp_boost' && def.hp >= maxHp(def)) add(q.mult, a.name);
+    else if (a.hook === 'nve_boost' && effMult(mv.type, def) < 1 && effMult(mv.type, def) > 0) add(q.mult, a.name); }
   if (att.status === 'frb' && mv.category === 'special') add(.5, 'FROSTBITE');
   if ((p = heldHook(att, 'type_boost')) && p.type === mv.type) add(p.mult, ITEMS[att.item].name);
   if ((p = heldHook(att, 'choice')) && p.category === mv.category) add(p.mult, ITEMS[att.item].name);
@@ -649,13 +672,13 @@ function battleTurn(action) {
 // ---------- switching ----------
 const bench = side => side === 'me' ? team.map((m, i) => i).filter(i => i > 0 && team[i].hp > 0) : B.trainer ? B.trainer.team.map((m, i) => i).filter(i => i !== B.trainer.i && B.trainer.team[i].hp > 0) : [];
 function switchMe(i, then, outMsg) {
-  const m = team.splice(i, 1)[0]; team.unshift(m); B.part.add(m); B.st.me = freshStages(); B.dispMe = m.hp; B.gone.me = false; B.bar.me = {};
-  say((outMsg ? [outMsg] : []).concat([`Go, ${nameOf(m)}!`]), then);
+  switchHeal(team[0]); const m = team.splice(i, 1)[0]; team.unshift(m); B.part.add(m); B.st.me = freshStages(); B.dispMe = m.hp; B.gone.me = false; B.bar.me = {};
+  say((outMsg ? [outMsg] : []).concat([`Go, ${nameOf(m)}!`]), () => entryStep('me', then));
 }
 function switchFoe(i, then, withdraw) {
   const tr = B.trainer, old = B.foe, nx = tr.team[i]; tr.i = i;
-  B.foe = nx; B.st.foe = freshStages(); B.st.foe.since = B.turn || 0; B.gone.foe = false; B.dispFoe = nx.hp; B.bar.foe = {}; B.part = new Set([lead()]);
-  say((withdraw && old.hp > 0 ? [`${trName(tr.def)} withdrew ${nameOf(old)}!`] : []).concat([`${trName(tr.def)} sent out ${nameOf(nx)}!`], B.practice ? [] : discover(nx.id)), then);
+  switchHeal(old); B.foe = nx; B.st.foe = freshStages(); B.st.foe.since = B.turn || 0; B.gone.foe = false; B.dispFoe = nx.hp; B.bar.foe = {}; B.part = new Set([lead()]);
+  say((withdraw && old.hp > 0 ? [`${trName(tr.def)} withdrew ${nameOf(old)}!`] : []).concat([`${trName(tr.def)} sent out ${nameOf(nx)}!`], B.practice ? [] : discover(nx.id)), () => entryStep('foe', then));
 }
 // forced pick from the team screen (after a faint or a pivot move); can't be cancelled
 function pickSwitch(title, onPick) { menu = null; teamView = { sel: Math.max(1, team.findIndex((m, i) => i > 0 && m.hp > 0)), inBattle: true, forced: true, title, onPick }; }
@@ -705,6 +728,7 @@ function endOfTurn(next) {
     steps.push(n => { if (m.hp > 0 && m.status === 'frb') hpStep(() => { m.hp = Math.max(0, m.hp - residual(m, side)); B.shake = { side, t: .3 }; }, [`${nm} is hurt by frostbite!`])(n); else n(); });
     steps.push(n => { const q = abHook(m, 'regen'); if (q && m.hp > 0 && m.hp < maxHp(m)) hpStep(() => { m.hp = Math.min(maxHp(m), m.hp + Math.max(1, Math.floor(maxHp(m) * q.fraction))); }, [`${nm}'s ${q._n} restored a little HP.`])(n); else n(); });
     steps.push(n => { const q = heldHook(m, 'regen'); if (q && m.hp > 0 && m.hp < maxHp(m)) hpStep(() => { m.hp = Math.min(maxHp(m), m.hp + Math.max(1, Math.floor(maxHp(m) * q.fraction))); }, [`${nm} restored a little HP using its ${ITEMS[m.item].name}.`])(n); else n(); });
+    steps.push(n => { const q = abHook(m, 'status_cure'); if (q && m.hp > 0 && m.status && Math.random() * 100 < q.chance) { m.status = null; B.st[side].tox = 0; say([`${nm}'s ${q._n} cured its status!`], n); } else n(); });
     steps.push(berryStep(m, side));
   }
   seq(steps, next);
@@ -714,7 +738,8 @@ function checkFaint() {
   const foe = B.foe, me = lead();
   if (foe.hp <= 0) {
     const steps = [waitBars, faintAnim('foe'), msg(`${foeTag()}${nameOf(foe)} fainted!`)];
-    const gain = Math.floor(SPECIES[foe.id].xp * foe.lv / 7 * (B.trainer ? 1.5 : 1)); // trainer monsters give 1.5x XP
+    const gain = Math.floor(SPECIES[foe.id].xp * foe.lv / 7 * (B.trainer ? 1.5 : 1) * XP_MULT); // trainer monsters give 1.5x XP
+    // v0.26.12 (Rob): EXP x3, split across non-fainted participants; the bench never gains EXP (no EXP share item yet)
     const earners = [...B.part].filter(m => team.includes(m) && m.hp > 0);
     if (!B.practice) for (const m of earners) { addEVs(m, SPECIES[foe.id].evYield); steps.push(...gainXp(m, Math.ceil(gain / earners.length))); }
     const tr = B.trainer;
@@ -850,7 +875,7 @@ function endBattle() {
     const steps = [];
     for (const m of evo) steps.push(n => {
       const to = SPECIES[m.id].evolve.to, from = nameOf(m); sfx.happy();
-      say([`What? ${from} is evolving!`], () => { const oldMax = maxHp(m); const was = m.id; m.id = to; fixAbility(m); m.hp += maxHp(m) - oldMax; buddy.spr = buddyArt(); const learned = [], newAb = SPECIES[to].abilities.filter(x => !SPECIES[was].abilities.includes(x)); if (newAb.length) learned.push(`${nameOf(m)} gained the abilit${newAb.length > 1 ? 'ies' : 'y'} ${newAb.map(x => ABIL[x].name).join(' and ')}!`); for (const [l, mv] of SPECIES[to].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) { learnedMove(m, mv); if (m.moves.length < MAX_MOVES) { m.moves.push({ id: mv, pp: MOVES[mv].pp }); learned.push(`${nameOf(m)} learned ${MOVES[mv].name}!`); } else { const old = m.moves.shift(); m.moves.push({ id: mv, pp: MOVES[mv].pp }); learned.push(`${nameOf(m)} forgot ${MOVES[old.id].name} and learned ${MOVES[mv].name}!`); } }
+      say([`What? ${from} is evolving!`], () => { const oldMax = maxHp(m); const was = m.id, oldAb = abilsOf(m).slice(); m.id = to; fixAbility(m); m.hp += maxHp(m) - oldMax; buddy.spr = buddyArt(); const learned = [], newAb = abilsOf(m).filter(x => !oldAb.includes(x)); if (newAb.length) learned.push(`${nameOf(m)} gained the abilit${newAb.length > 1 ? 'ies' : 'y'} ${newAb.map(x => ABIL[x].name).join(' and ')}!`); for (const [l, mv] of SPECIES[to].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) { learnedMove(m, mv); if (m.moves.length < MAX_MOVES) { m.moves.push({ id: mv, pp: MOVES[mv].pp }); learned.push(`${nameOf(m)} learned ${MOVES[mv].name}!`); } else { const old = m.moves.shift(); m.moves.push({ id: mv, pp: MOVES[mv].pp }); learned.push(`${nameOf(m)} forgot ${MOVES[old.id].name} and learned ${MOVES[mv].name}!`); } }
         say([`${from} evolved into ${nameOf(m)}!`].concat(discover(to), learned), n); });
     });
     seq(steps);
@@ -1403,7 +1428,7 @@ function updateScope(dt) {
   }
 }
 function updateScopeSetup(dt) {
-  const st = scopeView.setup, f = st.f, rows = 9;
+  const st = scopeView.setup, f = st.f, rows = 10;
   if (navPressed('down', dt)) { st.row = (st.row + 1) % rows; sfx.move(); }
   else if (navPressed('up', dt)) { st.row = (st.row + rows - 1) % rows; sfx.move(); }
   else if (jp('b')) { sfx.back(); scopeView.setup = null; }
@@ -1411,10 +1436,11 @@ function updateScopeSetup(dt) {
     const L = navPressed('left', dt), Rt = !L && navPressed('right', dt);
     if (st.row === 0 && (L || Rt)) { const gs = scopeGenders(f.id), i = Math.max(0, gs.indexOf(f.gd || null)); f.gd = gs[(i + (Rt ? 1 : gs.length - 1)) % gs.length]; sfx.move(); }
     else if (st.row === 1 && (L || Rt)) { const ns = [null, ...NATURE_IDS], i = ns.indexOf(f.nature); f.nature = ns[(i + (Rt ? 1 : ns.length - 1)) % ns.length]; sfx.move(); }
-    else if (st.row >= 2 && st.row <= 7 && (L || Rt)) { const e = f.iv[IV_KEYS[st.row - 2]]; e[1] = Math.max(0, Math.min(31, e[1] + (Rt ? 1 : -1))); sfx.move(); }
+    else if (st.row === 2 && (L || Rt)) { const as = [null, ...SPECIES[f.id].abilities], i = Math.max(0, as.indexOf(f.ab || null)); f.ab = as[(i + (Rt ? 1 : as.length - 1)) % as.length]; sfx.move(); }
+    else if (st.row >= 3 && st.row <= 8 && (L || Rt)) { const e = f.iv[IV_KEYS[st.row - 3]]; e[1] = Math.max(0, Math.min(31, e[1] + (Rt ? 1 : -1))); sfx.move(); }
     else if (jp('a')) {
-      if (st.row >= 2 && st.row <= 7) { const e = f.iv[IV_KEYS[st.row - 2]]; e[0] = e[0] === '=' ? '>=' : '='; sfx.ok(); }
-      else if (st.row === 8) {
+      if (st.row >= 3 && st.row <= 8) { const e = f.iv[IV_KEYS[st.row - 3]]; e[0] = e[0] === '=' ? '>=' : '='; sfx.ok(); }
+      else if (st.row === 9) {
         if (scopeChain.id !== f.id) scopeChain = { id: f.id, n: 0 };
         scope = { f: JSON.parse(JSON.stringify(f)) }; scopePatch = null;
         scopeView = null; sfx.save();
@@ -1428,6 +1454,7 @@ function scopeMon(f) {
   const R = DATA.routes[AREA.route], lv = rollRouteLv(R), p = wishOdds(chainOf(f.id));
   const m = newMon(f.id, Math.min(100, Math.max(lv, minLv(f.id))), f.gd && SPECIES[f.id].female != null && Math.random() < p ? f.gd : undefined); wildHeld(m);
   if (f.nature && Math.random() < p) m.nature = f.nature;
+  if (f.ab && Math.random() < p) m.abils = rollAbils(m.id, [], f.ab);
   for (const k of IV_KEYS) { const [mode, v] = f.iv[k]; if ((mode === '=' || v > 0) && Math.random() < p) m.iv[k] = mode === '=' ? v : v + Math.floor(Math.random() * (32 - v)); }
   m.hp = maxHp(m); return m;
 }
@@ -1569,21 +1596,23 @@ function drawScopeSetup() {
   const st = scopeView.setup, f = st.f, s = SPECIES[f.id];
   g.fillStyle = '#d8f0e0'; g.fillRect(6, 6, 28, 28); g.drawImage(MSPR[f.id].front, 6, 6, 28, 28);
   text(`TARGET: ${s.name}`, 40, 16, C.uiB, 6.5); text('Longer chains make wishes come true.', 40, 27, '#7a84a0', 4.6);
-  const rowY = r => 44 + r * 10.4, sel = r => { if (r === st.row) { g.fillStyle = '#d8f0e0'; g.fillRect(4, rowY(r) - 7.5, 152, 10); } };
+  const rowY = r => 42 + r * 9.6, sel = r => { if (r === st.row) { g.fillStyle = '#d8f0e0'; g.fillRect(4, rowY(r) - 7.5, 152, 10); } };
   sel(0); text('GENDER', 10, rowY(0), C.uiB, 5.5);
   text(SPECIES[f.id].female == null ? 'GENDERLESS' : `< ${f.gd ? GENDER_WORD[f.gd] : 'ANY'} >`, 150, rowY(0), f.gd ? '#287038' : C.uiB, 5.5, { right: true });
+  sel(2); text('ABILITY', 10, rowY(2), C.uiB, 5.5);
+  text(`< ${f.ab ? ABIL[f.ab].name : 'ANY'} >`, 150, rowY(2), f.ab ? '#287038' : C.uiB, 5.5, { right: true });
   sel(1); text('NATURE', 10, rowY(1), C.uiB, 5.5);
   text(`< ${f.nature ? natFull(f.nature) : 'ANY'} >`, 150, rowY(1), f.nature ? '#287038' : C.uiB, 5.5, { right: true });
   IV_KEYS.forEach((k, i) => {
-    const r = i + 2, [mode, val] = f.iv[k]; sel(r);
+    const r = i + 3, [mode, val] = f.iv[k]; sel(r);
     text(`${IV_LABEL[k]} IV`, 10, rowY(r), C.uiB, 5.5);
     const desc = mode === '=' ? `exactly ${val}` : val ? `${val} or more` : 'any';
     text(desc, 96, rowY(r), mode === '=' || val ? '#287038' : '#7a84a0', 5.5, { right: true });
     g.fillStyle = '#d8dce8'; g.fillRect(102, rowY(r) - 4, 48, 3); g.fillStyle = mode === '=' ? '#c07018' : '#48c058'; g.fillRect(102 + (mode === '=' ? Math.round(val / 31 * 46) : 0), rowY(r) - 4, mode === '=' ? 2 : Math.round(val / 31 * 48), 3);
   });
-  sel(8); text('REGISTER', 10, rowY(8), C.uiB, 6);
+  sel(9); text('REGISTER', 10, rowY(9), C.uiB, 6);
   const c = chainOf(f.id);
-  text(`chain ${c}: ${Math.round(wishOdds(c) * 100)}% per wish`, 150, rowY(8), '#c07018', 5, { right: true });
+  text(`chain ${c}: ${Math.round(wishOdds(c) * 100)}% per wish`, 150, rowY(9), '#c07018', 5, { right: true });
   text('<>: change   A: min/exact', 80, 140, '#7a84a0', 4.4, { center: true });
 }
 
