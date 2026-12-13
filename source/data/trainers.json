@@ -1998,6 +1998,100 @@
     "Their biggest moves are strong but miss a lot.",
     "A bulky monster can ride out the barrage."
    ]
+  },
+  "wade": {
+   "class": "LINE WORKER",
+   "name": "Wade",
+   "area": "beachline",
+   "x": 19,
+   "y": 6,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "ranger",
+   "pay": 26,
+   "team": [
+    [
+     60,
+     18
+    ],
+    [
+     69,
+     19
+    ]
+   ],
+   "before": [
+    "Careful! These lines are live!"
+   ],
+   "lose": [
+    "Zapped... by a kid."
+   ],
+   "after": [
+    "Ospreys love these poles. Best perch on the whole coast."
+   ]
+  },
+  "dot": {
+   "class": "BIRDER",
+   "name": "Dot",
+   "area": "beachline",
+   "x": 22,
+   "y": 12,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "birder",
+   "pay": 24,
+   "team": [
+    [
+     60,
+     18
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     62,
+     19
+    ]
+   ],
+   "before": [
+    "Shh! You'll scare the ospreys!"
+   ],
+   "lose": [
+    "Oh, never mind. They flew off anyway."
+   ],
+   "after": [
+    "PERCHSPARK chicks hatch right on top of the power poles."
+   ]
+  },
+  "clint": {
+   "class": "RANCHER",
+   "name": "Clint",
+   "area": "beachline",
+   "x": 13,
+   "y": 35,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 28,
+   "team": [
+    [
+     62,
+     19
+    ],
+    [
+     64,
+     20
+    ]
+   ],
+   "before": [
+    "Hold it! You left the gate open, didn't you?"
+   ],
+   "lose": [
+    "Well, shut my gate."
+   ],
+   "after": [
+    "The armadillos dig up my pasture every night. PLATEPUP, they call 'em."
+   ]
   }
  }
 }

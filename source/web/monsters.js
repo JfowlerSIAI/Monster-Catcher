@@ -1403,7 +1403,7 @@ function drawBattleInfo() {
 const IV_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'], IV_LABEL = { hp: 'HP', atk: 'ATK', def: 'DEF', spa: 'SPA', spd: 'SPD', spe: 'SPE' };
 let scopeView = null, scopePatch = null, scopeCool = 0; // patch: {x, y, area, m}
 // v0.25: a route may swap its night table by real-world month (Glowwater Lagoon: summer plankton, winter comb jellies)
-function routeTbl(R) { if (!isNight()) return R.day; const mo = clockNow().getMonth() + 1, s = (R.nightSeason || []).find(x => x.months.includes(mo)); return s ? s.table : R.night; }
+function routeTbl(R) { const mo = clockNow().getMonth() + 1, n = isNight(), s = ((n ? R.nightSeason : R.daySeason) || []).find(x => x.months.includes(mo)); return s ? s.table : n ? R.night : R.day; } // v0.30: daySeason too (Beachline lovebug swarms)
 function routeTable() { const R = AREA.route && DATA.routes[AREA.route]; return R ? routeTbl(R) : null; }
 const chainOf = id => scopeChain.id === id ? scopeChain.n : 0;
 const wishOdds = n => Math.min(1, n * .04);
@@ -1726,7 +1726,7 @@ const RMAP = {
   gyms: ['bi', 'bw', 'gp', 'ch', 'sc', 'pr', 'sl', 'fk'],
   built: { ph: 'MOSSBROOK', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON' },
   // where each area sits: a town, or a fraction along a road
-  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
+  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
 };
 const rmXY = ([x, y]) => [16 + x * .085, 13 + (y - 90) * .085];
 function drawRegionMap() {

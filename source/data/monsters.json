@@ -7274,7 +7274,7 @@
     "to": 61,
     "level": 30
    },
-   "home": "Beachline power lines (Route 8) - not yet wild",
+   "home": "Beachline power lines (Route 8) - wild since v0.30",
    "moves": [
     [
      1,
@@ -7395,7 +7395,7 @@
    },
    "catchRate": 45,
    "xp": 171,
-   "home": "Beachline power lines (Route 8) - not yet wild",
+   "home": "Beachline power lines (Route 8) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -7527,7 +7527,7 @@
     "to": 63,
     "level": 28
    },
-   "home": "Beachline pastures and road shoulders (Route 8) - not yet wild",
+   "home": "Beachline pastures and road shoulders (Route 8) - wild since v0.30",
    "moves": [
     [
      1,
@@ -7644,7 +7644,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "Beachline pastures and road shoulders (Route 8) - not yet wild",
+   "home": "Beachline pastures and road shoulders (Route 8) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -7772,7 +7772,7 @@
     "to": 65,
     "level": 18
    },
-   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) - not yet wild",
+   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) - wild since v0.30",
    "moves": [
     [
      1,
@@ -7896,7 +7896,7 @@
     "to": 66,
     "level": 38
    },
-   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) - not yet wild",
+   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -8019,7 +8019,7 @@
    },
    "catchRate": 45,
    "xp": 185,
-   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) - not yet wild",
+   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -8154,7 +8154,7 @@
     "to": 68,
     "level": 20
    },
-   "home": "Beachline highway, May and September swarms (Route 8) - not yet wild",
+   "home": "Beachline highway, May and September swarms (Route 8) - wild since v0.30",
    "moves": [
     [
      1,
@@ -8271,7 +8271,7 @@
    },
    "catchRate": 45,
    "xp": 158,
-   "home": "Beachline highway, May and September swarms (Route 8) - not yet wild",
+   "home": "Beachline highway, May and September swarms (Route 8) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -8399,7 +8399,7 @@
     "to": 70,
     "level": 32
    },
-   "home": "Beachline road works (Route 8) - not yet wild",
+   "home": "Beachline road works (Route 8) - wild since v0.30",
    "moves": [
     [
      1,
@@ -8517,7 +8517,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "Beachline road works (Route 8) - not yet wild",
+   "home": "Beachline road works (Route 8) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -21872,6 +21872,99 @@
    "band": [
     11,
     31
+   ]
+  },
+  "beachline": {
+   "name": "BEACHLINE",
+   "levels": [
+    18,
+    24
+   ],
+   "band": [
+    16,
+    47
+   ],
+   "day": [
+    [
+     62,
+     25
+    ],
+    [
+     64,
+     20
+    ],
+    [
+     60,
+     20
+    ],
+    [
+     69,
+     15
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     5,
+     10
+    ]
+   ],
+   "night": [
+    [
+     62,
+     30
+    ],
+    [
+     64,
+     20
+    ],
+    [
+     69,
+     15
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     60,
+     10
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "daySeason": [
+    {
+     "months": [
+      5,
+      9
+     ],
+     "table": [
+      [
+       67,
+       35
+      ],
+      [
+       62,
+       20
+      ],
+      [
+       64,
+       15
+      ],
+      [
+       60,
+       15
+      ],
+      [
+       69,
+       15
+      ]
+     ]
+    }
    ]
   }
  }

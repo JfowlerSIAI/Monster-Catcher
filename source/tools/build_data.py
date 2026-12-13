@@ -54,7 +54,7 @@ for r in M['routes'].values():
     for k in ('day', 'night'):
         assert sum(w for _, w in r[k]) == 100, (r['name'], k)
         for i, _ in r[k]: assert i in ids
-    for ns in r.get('nightSeason', []):  # v0.25: month-based night tables
+    for ns in r.get('nightSeason', []) + r.get('daySeason', []):  # v0.25: month-based night tables (v0.30: day too)
         assert all(1 <= mo <= 12 for mo in ns['months']), r['name']
         assert sum(w for _, w in ns['table']) == 100, (r['name'], ns['months'])
         for i, _ in ns['table']: assert i in ids
@@ -74,7 +74,7 @@ for _ in range(5):
         ev = s_.get('evolve')
         if ev and s_['id'] in MINLV: MINLV[ev['to']] = max(MINLV[ev['to']], MINLV[s_['id']])
 for r in M['routes'].values():
-    for tb in [r['day'], r['night']] + [ns['table'] for ns in r.get('nightSeason', [])]:
+    for tb in [r['day'], r['night']] + [ns['table'] for ns in r.get('nightSeason', []) + r.get('daySeason', [])]:
         for i, _ in tb: assert MINLV.get(i, 1) <= r['levels'][1], (r['name'], 'species', i, 'evolves at', MINLV.get(i), 'above route max', r['levels'][1])
 for tid, t in TR.items():
     if t.get('underLevelOk'): continue

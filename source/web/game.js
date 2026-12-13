@@ -750,6 +750,77 @@ function buildRidge() {
     },
   };
 }
+// v0.30 BEACHLINE (Route 8, real anchor: SR 528 scrub and pastures west of the Space Coast). South: Cape Halcyon.
+// North (Starlight City) closed for now. Two fenced pastures, a power-line scrub with a one-way ledge onto the
+// tortoise sandhill, a palmetto maze with a hidden pocket, and a pond loop with a ledge back to the road.
+function buildBeachline() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTT',
+    'TT..............::.,,,,,,,,,,,,,TT',
+    'TTFFFFFFFFFFFF..::.,,,,,,,,,,Y,,TT',
+    'TTF,,,,,,,,,,F..::.,,,,,,,,,,,,,TT',
+    'TTF,R,,,,,,,,F..::.,R,,,R,,,R,,RTT',
+    'TTF,,,,,,~~~,F..::....,,,,,,,,,,TT',
+    'TTF,,,,,,~~~,...::.,,,,,,,,,,,..TT',
+    'TTF,,,,,,,,,,...::.,,,YY,,,,,,..TT',
+    'TTF,,,,,,,,,,F..::.,,,,,,,Y,,,,,TT',
+    'TTF,,,,,,,,,,F..::.,,,,,,,,,,,,,TT',
+    'TTFFFFFFFFFFFF..::..............TT',
+    'TT...:::::::::::::......,,......TT',
+    'TT...:::::::::::::......,,...YY.TT',
+    'TT,,,::,,,,,,,,YYYLLLLLLLLLLLLLLTT',
+    'TT,,,::,,,,,,,,YYY;;;;;;;;;;;;;;TT',
+    'TT,,,::YYYYYYYYYYY;;;;;;;;;;;R;;TT',
+    'TTYYY::,,,,,,,,YYY;;R;;;;;;;;;;;TT',
+    'TT,,,::,,,,,,,,YYY;;;;;;;R;;;;;;TT',
+    'TT,,,::YYY,,YYYYYY;;;,,,;;;;;;;;TT',
+    'TT,,,::,,,,,,,,...;;;,,,;;,,,;;;TT',
+    'TT,,,::,,,,,,,,...;;;;;;;;,,,;R;TT',
+    'TT,,,::YYYYYYYYYYY;;;;R;;;,,,;;;TT',
+    'TTY,Y::,,,,,,,,YYY;;;;;;;;;;;;;;TT',
+    'TT,,,::,,,,,,,,YYY;;;;;;;;;R;;;;TT',
+    'TT,,,::YYYYY,YYYYY;,,;;;;;;;;;;;TT',
+    'TT.,,::,,,,,,,,YYY;,,;;;;;;;;;;;TT',
+    'TT,,,::,,,,,,,,YYY;;;;;;;;;;;;;;TT',
+    'TT...:::::::::::::..............TT',
+    'TT...:::::::::::::TTTT..TTTTTTTTTT',
+    'TT..............::..............TT',
+    'TTFFFFFFFFFFF.YY::.,,,,,,,,,,,,,TT',
+    'TTF,,,,,,,,,F.YY::.,,,~~~~~~~,,,TT',
+    'TTF,,,,,,,,,F.YY::.,,,~~~~~~~,,,TT',
+    'TTF,,,RR,,,,F.YY::.,,,~~~~~~~,,,TT',
+    'TTF,,,RR,,,,....::.,,,~~~~~~~,,,TT',
+    'TTF,,,,,,,,,....::.,,,~~~~~~~,,,TT',
+    'TTF,,,,,,,,,F...::.,,,,,,,,,,,,,TT',
+    'TTF,,,,,,,,,F...::.,,,,,,,,,,,,,TT',
+    'TTFFFFFFFFFFF...::.,,,,,,,,,,,,,TT',
+    'TT,,,,,,,,,,,,,,::LLLLLLLLLLLLLLTT',
+    'TT,,,,,,,,,,,,,,::..............TT',
+    'TTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'BEACHLINE', MW: W, MH: H, map: m, route: 'beachline', start: [16, 42],
+    signs: [
+      { x: 15, y: 41, text: ['ROUTE 8: BEACHLINE', 'NORTH: Starlight City   SOUTH: Cape Halcyon'] },
+      { x: 18, y: 2, text: ['NORTH: STARLIGHT CITY', 'Highway work ahead. Road closed. (Coming soon!)'] },
+      { x: 14, y: 6, text: ['PALMETTO RANCH', 'Please close the gate behind you. The cattle wander.'] },
+      { x: 18, y: 28, text: ['GOPHER TORTOISE SANDHILL', 'Protected burrows. Look, but do not dig!'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['ranger', 18, 3, ['Sorry, the road to STARLIGHT CITY is closed.', 'Highway crews are still at work. Check back later!']],
+      ['elder', 8, 29, ['One tortoise burrow can house hundreds of other creatures.', 'Snakes, frogs, owls... the tortoise lets them all in.']],
+      ['boy', 31, 12, ['The ospreys here nest on top of the power poles!', 'When a storm rolls in, their feathers stand straight up.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 16 && nx <= 17) return ['cape', nx - 1, 0];
+      if (ny < 0) return 'The road to STARLIGHT CITY is closed. (Coming soon!)';
+    },
+  };
+}
 // v0.27 CAPE HALCYON (Space Coast town, real anchor: Titusville/Cape Canaveral). South: Glowwater Lagoon bridge.
 // North Beachline, west River Road and east Launch Range are closed for now; the gym is still being built.
 function buildCape() {
@@ -775,7 +846,7 @@ function buildCape() {
       { x: 19, y: 17, text: ['LAUNCH VIEW PARK', 'On launch days the whole town stops to watch.'] },
       { x: 3, y: 11, text: ['WEST: RIVER ROAD', 'Closed: the river is in flood. (Coming soon!)'] },
       { x: 29, y: 11, text: ['EAST: LAUNCH RANGE', 'Restricted area. Authorized crews only. (Coming soon!)'] },
-      { x: 17, y: 2, text: ['NORTH: BEACHLINE', 'Road work ahead. (Coming soon!)'] },
+      { x: 17, y: 2, text: ['NORTH: BEACHLINE', 'Route 8 to Starlight City.'] },
     ],
     buildings: [
       { x: 5, y: 4, w: 5, h: 5, art: 'healHall', door: [7, 8], enter: ['center_c', 5, 7] },
@@ -792,7 +863,7 @@ function buildCape() {
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 15 && nx <= 16) return ['lagoon', nx - 5, 0];
-      if (ny < 0) return 'Road work on the BEACHLINE. (Coming soon!)';
+      if (ny < 0 && nx >= 15 && nx <= 16) return ['beachline', nx + 1, AREAS.beachline.MH - 1];
       if (nx < 0) return 'The RIVER ROAD is flooded. (Coming soon!)';
       if (nx >= W) return 'LAUNCH RANGE is restricted for now. (Coming soon!)';
     },
@@ -827,7 +898,7 @@ function buildCenter2(down = 'center') {
 const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
-  ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
+  ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -1241,7 +1312,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.29', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.30', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------
