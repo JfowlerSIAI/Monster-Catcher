@@ -521,6 +521,8 @@ function useMove(att, def0, aSide, mvId) {
   return next => {
     if (!B || B.over || att.hp <= 0 || sideMon(aSide) !== att) return next();
     const def = sideMon(dSide), aName = (aSide === 'foe' ? foeTag() : '') + nameOf(att), dName = (dSide === 'foe' ? foeTag().toLowerCase() : '') + nameOf(def);
+    if (!B.acted) B.acted = {}; B.acted[aSide] = true;
+    if (B.st[aSide].flinch) { B.st[aSide].flinch = false; return say([`${aName[0].toUpperCase() + aName.slice(1)} flinched and couldn't move!`], next); } // v0.26.13
     discoverMove(mvId);
     if (heldHook(att, 'choice') && !B.st[aSide].lock) B.st[aSide].lock = mvId;
     const steps = [msg(`${aName} used ${mv.name}!`)];
@@ -560,6 +562,7 @@ function useMove(att, def0, aSide, mvId) {
     if (eff === 0) steps.push(msg(`It doesn't affect ${dName}...`));
     else if (eff > 1) steps.push(msg("It's super effective!"));
     else if (eff < 1) steps.push(msg("It's not very effective..."));
+    if (ef && ef.kind === 'flinch' && dmg > 0) steps.push(n => { if (def.hp > 0 && !(B.acted || {})[dSide] && Math.random() * 100 < ef.chance) B.st[dSide].flinch = true; n(); }); // only if the user moved first
     if (ef && ef.kind === 'frostbite') steps.push(n => { if (def.hp > 0 && !def.status && !statusImmune(def, 'frb') && Math.random() * 100 < ef.chance) { def.status = 'frb'; say([`${dName} got frostbite!`], n); } else n(); });
     if (ef && ef.kind === 'poison') steps.push(n => { if (def.hp > 0 && !def.status && !statusImmune(def, 'psn') && Math.random() * 100 < ef.chance) { def.status = 'psn'; B.st[dSide].tox = 0; say([`${dName} was badly poisoned!`], n); } else n(); });
     // secondary effects of damaging moves (v0.18)
@@ -721,6 +724,7 @@ function residual(m, side, tick) {
 }
 function endOfTurn(next) {
   if (B.over) return;
+  B.acted = {}; B.st.me.flinch = B.st.foe.flinch = false;
   const steps = [];
   for (const [m, side] of [[lead(), 'me'], [B.foe, 'foe']]) {
     const nm = (side === 'foe' ? foeTag() : '') + nameOf(m);
@@ -967,6 +971,7 @@ function moveNotes(mvId, att, def) {
   const mv = MOVES[mvId], ef = mv.effect, n = [];
   if (ef) {
     if (ef.kind === 'priority') n.push('Goes first (+1)');
+    if (ef.kind === 'flinch') n.push(`${ef.chance}% flinch if you go first`);
     if (ef.kind === 'pivot') n.push('Hits, then you swap out');
     if (ef.kind === 'baton') n.push('Swap out; teammate keeps stat changes');
     if (ef.kind === 'poison') n.push(`${ef.chance}% bad poison`);
