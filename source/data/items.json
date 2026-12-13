@@ -519,6 +519,27 @@
     }
    },
    "desc": "Held: a bitter, zesty peel. Cures any status problem once, then it is used up. Grovepoint specialty."
+  },
+  "orbit_pod": {
+   "name": "ORBIT POD",
+   "price": 300,
+   "use": "battle",
+   "effect": {
+    "kind": "catch",
+    "mult": 1,
+    "cond": {
+     "types": [
+      "Electric",
+      "Flying"
+     ]
+    },
+    "bonus": 3,
+    "col": [
+     "#3a4a8a",
+     "#e8ecf4"
+    ]
+   },
+   "desc": "A Cape Halcyon pod with a tiny guidance fin. Works 3x better on Electric and Flying monsters."
   }
  },
  "shops": {
@@ -586,6 +607,28 @@
    "skill_zip_buzz",
    "skill_tangle_root",
    "skill_sun_soak"
+  ],
+  "cape_market": [
+   "seed_pod",
+   "herb_salve",
+   "herb_tonic",
+   "spark_bloom",
+   "cleanse_leaf",
+   "orbit_pod",
+   "herb_elixir",
+   "full_bloom",
+   "grand_remedy",
+   "panacea_moss",
+   "static_coil",
+   "down_plume",
+   "clear_berry"
+  ],
+  "cape_market_seeds": [
+   "skill_spark_jolt",
+   "skill_spark_relay",
+   "skill_gust",
+   "skill_dive_peck",
+   "skill_frost_puff"
   ]
  },
  "pickups": {
@@ -597,7 +640,12 @@
   "lagoon:7,31": "skill_tangle_root",
   "gate:27,22": "herb_tonic",
   "beach:4,1": "spark_bloom",
-  "lagoon:26,44": "mend_berry"
+  "lagoon:26,44": "mend_berry",
+  "ridge:15,6": "herb_tonic",
+  "ridge:3,23": "spark_bloom",
+  "ridge:23,20": "orange_peel",
+  "ridge:2,4": "herb_elixir",
+  "cape:3,6": "cleanse_leaf"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -612,7 +660,9 @@
   "beacon:29,4": "herb_elixir",
   "beach:17,30": "last_leaf",
   "lagoon:3,44": "herb_elixir",
-  "gate:27,36": "static_coil"
+  "gate:27,36": "static_coil",
+  "ridge:45,27": "full_bloom",
+  "cape:23,22": "herb_elixir"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",
