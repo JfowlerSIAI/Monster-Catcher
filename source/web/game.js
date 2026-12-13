@@ -739,7 +739,7 @@ function resetWorld(save) {
   if (save && (bad(px, py) || (save.v < 4 && save.area === 'trail'))) { if (bad(px, py)) [px, py] = AREA.start; bx = px; by = py + 1; }
   if (save && (bad(bx, by) || Math.abs(bx - px) + Math.abs(by - py) !== 1)) { bx = px; by = py; }
   player = ent(px, py, SPR.player, save ? save.dir : 'down');
-  buddy = ent(bx, by, SPR.moss, player.dir);
+  buddy = ent(bx, by, SPR.moss, player.dir); // art set by loadMonsters -> buddyArt()
   loadMonsters(save);
 }
 function warp(name, x, y, dirOverride) {
@@ -771,7 +771,7 @@ function blocked(x, y, self) {
   if (SOLID[tileAt(x, y)] || inBuilding(x, y)) return true;
   const n = npcAt(x, y); if (n && n !== self) return true;
   if (self !== player && player.x === x && player.y === y) return true;
-  if (self !== player && self !== buddy && buddy.x === x && buddy.y === y) return true;
+  if (self !== player && self !== buddy && !buddy.spr.none && buddy.x === x && buddy.y === y) return true;
   return false;
 }
 function startMove(e, d, dur) {
@@ -923,7 +923,7 @@ function hasSave() { try { return !!localStorage.getItem('mc_save'); } catch (e)
 function saveGame() { localStorage.setItem('mc_save', JSON.stringify(Object.assign({ v: 5, area: areaName, x: player.x, y: player.y, dir: player.dir, bx: buddy.x, by: buddy.y }, monsterSave()))); }
 function titleMenu() {
   openMenu({
-    x: 44, y: 88, w: 72, items: [
+    x: 44, y: 88, w: 72, i: hasSave() ? 1 : 0, items: [ // v0.26.11 (Rob): cursor starts on CONTINUE when a save exists
       { label: 'START', fn: () => { menu = null; goScene('world', () => { resetWorld(null); say(['Welcome to MOSSBROOK!', 'Your partner MOSSLING is right behind you.', 'Mom packed 10 SEED PODS and $300 for the ACORN MARKET. Thornwild Trail is north of town!']); }); } },
       { label: 'CONTINUE', disabled: !hasSave(), fn: () => { menu = null; goScene('world', () => { resetWorld(JSON.parse(localStorage.getItem('mc_save'))); }); } },
       { label: 'ABOUT', fn: () => { say(['MONSTER CATCHER v0.11 prototype.', 'D-pad: walk. A: talk / check. B: hold to run. START: menu. Day and night follow your real clock.', 'MOSSLING, monsters and places are original. Tile and character art: CC0 by ArMM1998 (see CREDITS).'], () => { }); } },
@@ -952,7 +952,7 @@ let turnT = 0, chain = false, bumpT = 0, emote = null;
 const BUDDY_LINES = ['MOSSLING wiggles its leaf happily!', 'MOSSLING nuzzles your hand.', 'MOSSLING hums a little tune.', 'MOSSLING spins around in a circle!', 'MOSSLING looks at you and smiles.'];
 function interact() {
   const [dx, dy] = DIRS[player.dir], fx = player.x + dx, fy = player.y + dy;
-  if (buddy.x === fx && buddy.y === fy) {
+  if (!buddy.spr.none && buddy.x === fx && buddy.y === fy) {
     buddy.dir = OPP[player.dir]; emote = { t: 1.4 }; sfx.happy();
     say([BUDDY_LINES[Math.floor(Math.random() * BUDDY_LINES.length)].replace('MOSSLING', companionName())]); return;
   }
@@ -1077,7 +1077,7 @@ function drawWorld() {
   drawScopeRustle(ox, oy);
   drawWanderers(ox, oy);
   for (const b of buildings) g.drawImage(b.img, b.x * TS - ox, b.y * TS - oy);
-  const ents = [buddy, ...npcs, player].sort((a, b) => a.py - b.py);
+  const ents = [...(buddy.spr.none ? [] : [buddy]), ...npcs, player].sort((a, b) => a.py - b.py);
   for (const e of ents) {
     const f = frameOf(e);
     let bob = 0;
@@ -1091,7 +1091,7 @@ function drawWorld() {
     g.fillStyle = C.k; g.fillRect(hx - 1, hy - 1, 10, 12); g.fillStyle = '#fff'; g.fillRect(hx, hy, 8, 10); g.fillRect(hx + 3, hy + 10, 2, 2);
     g.fillStyle = '#e8445a'; g.fillRect(hx + 3, hy + 1, 2, 5); g.fillRect(hx + 3, hy + 7, 2, 2);
   }
-  if (emote) { // heart bubble
+  if (emote && !buddy.spr.none) { // heart bubble
     const hx = buddy.px - ox + 4, hy = buddy.py - oy - 14;
     g.fillStyle = C.k; g.fillRect(hx - 1, hy - 1, 11, 10); g.fillStyle = '#fff'; g.fillRect(hx, hy, 9, 8); g.fillRect(hx + 3, hy + 8, 2, 2);
     g.fillStyle = '#e8445a'; g.fillRect(hx + 1, hy + 2, 3, 2); g.fillRect(hx + 5, hy + 2, 3, 2); g.fillRect(hx + 2, hy + 4, 5, 1); g.fillRect(hx + 3, hy + 5, 3, 1); g.fillRect(hx + 4, hy + 6, 1, 1); g.fillRect(hx + 1, hy + 1, 2, 1); g.fillRect(hx + 6, hy + 1, 2, 1);
@@ -1116,7 +1116,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.26.10', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.26.12', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

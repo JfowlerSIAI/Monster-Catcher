@@ -1,5 +1,5 @@
 {
- "_doc": "MASTER MONSTER INDEX (developer catalog). id = permanent hidden ID, never reused or renumbered. The player's in-game Index is discovery-ordered and derived at runtime. sprite: 16 rows; if mirror=true each row is the left 8 px and is mirrored. moves = level-up learnset [level, move id] (ids in data/moves.json); a monster knows its last 4 learned. Palette keys map row chars to colours ('.' = clear). abilities = 1-3 ability ids, each equally likely (no hidden abilities, Rob v0.16). Evolution keeps the ability's slot (index). niche = DEV NOTE ONLY, never shown in game UI or to the player. base = base stats: hp, atk (Attack), def (Defense), spa (Sp. Atk), spd (Sp. Def), spe (Speed). Physical moves use atk vs def, special moves spa vs spd. evYield = effort values awarded to each monster that took part in KO-ing it (EVs cap 252/stat, 510 total). Stats: floor((2*base + IV + floor(EV/4)) * L/100) + 5; HP adds L + 10. IVs 0-31 per stat, rolled when the monster is created. teach = moves this species can learn from SKILL SEED items (single use). tutor = moves the Inn tutor can teach this species (natural fits; also teachable by Skill Seed). seed = moves only a Skill Seed can teach. RULE: an evolved form never appears below its evolution level (wild tables, Trailscope, trainers); build_data.py fails the build otherwise. Trainers may opt out with \"underLevelOk\": true. moveTheme = what move types this line can use and why (can = types beyond its own; build fails if a learnable move breaks it). v0.26: abilities = ALL active (base forms 2, each evolution adds on top, finals 4). eggGroups = 1-2 of Avian/Mammalian/Reptilian/Mineral/Insectoid/Botanical/Anomalous (data for a future breeding system). female = chance a new monster is female (null = genderless).",
+ "_doc": "MASTER MONSTER INDEX (developer catalog). id = permanent hidden ID, never reused or renumbered. The player's in-game Index is discovery-ordered and derived at runtime. sprite: 16 rows; if mirror=true each row is the left 8 px and is mirrored. moves = level-up learnset [level, move id] (ids in data/moves.json); a monster knows its last 4 learned. Palette keys map row chars to colours ('.' = clear). abilities = 1-3 ability ids, each equally likely (no hidden abilities, Rob v0.16). Evolution keeps the ability's slot (index). niche = DEV NOTE ONLY, never shown in game UI or to the player. base = base stats: hp, atk (Attack), def (Defense), spa (Sp. Atk), spd (Sp. Def), spe (Speed). Physical moves use atk vs def, special moves spa vs spd. evYield = effort values awarded to each monster that took part in KO-ing it (EVs cap 252/stat, 510 total). Stats: floor((2*base + IV + floor(EV/4)) * L/100) + 5; HP adds L + 10. IVs 0-31 per stat, rolled when the monster is created. teach = moves this species can learn from SKILL SEED items (single use). tutor = moves the Inn tutor can teach this species (natural fits; also teachable by Skill Seed). seed = moves only a Skill Seed can teach. RULE: an evolved form never appears below its evolution level (wild tables, Trailscope, trainers); build_data.py fails the build otherwise. Trainers may opt out with \"underLevelOk\": true. moveTheme = what move types this line can use and why (can = types beyond its own; build fails if a learnable move breaks it). v0.26: abilities = ALL active (base forms 2, each evolution adds on top, finals 4). eggGroups = 1-2 of Avian/Mammalian/Reptilian/Mineral/Insectoid/Botanical/Anomalous (data for a future breeding system). female = chance a new monster is female (null = genderless). abilities = the species' ability POOL (v0.26.12, Rob): each monster rolls 2 (species that evolve) or 4 (final/single stage) from it, all active; an evolved form's pool starts with its pre-evolution's pool, and evolving keeps the rolled ones and rolls the rest from the new pool.",
  "species": [
   {
    "id": 1,
@@ -73,7 +73,9 @@
    "sprite": "mossling",
    "abilities": [
     "green_rally",
-    "sap_mend"
+    "sap_mend",
+    "sun_lover",
+    "waxy_leaves"
    ],
    "evYield": {
     "spa": 1
@@ -196,7 +198,11 @@
     "green_rally",
     "sap_mend",
     "sun_lover",
-    "waxy_leaves"
+    "waxy_leaves",
+    "bloom_burst",
+    "deep_roots",
+    "bright_mind",
+    "unshaken"
    ],
    "evYield": {
     "spa": 2
@@ -316,7 +322,9 @@
    ],
    "abilities": [
     "burr_coat",
-    "skittish"
+    "skittish",
+    "quick_feet",
+    "keen_eye"
    ],
    "evYield": {
     "spe": 1
@@ -443,8 +451,12 @@
    "abilities": [
     "burr_coat",
     "skittish",
+    "quick_feet",
+    "keen_eye",
+    "thistle_dash",
     "unshaken",
-    "quick_feet"
+    "green_rally",
+    "pincer"
    ],
    "evYield": {
     "spe": 2
@@ -566,7 +578,9 @@
    ],
    "abilities": [
     "soft_down",
-    "skittish"
+    "skittish",
+    "breezy",
+    "quick_feet"
    ],
    "evYield": {
     "spe": 1
@@ -695,7 +709,11 @@
     "soft_down",
     "skittish",
     "breezy",
-    "keen_eye"
+    "quick_feet",
+    "swoop",
+    "keen_eye",
+    "dive_bomb",
+    "scavenger"
    ],
    "evYield": {
     "spe": 2
@@ -815,7 +833,9 @@
     "barbed",
     "hive_rally",
     "venom_sac",
-    "prey_sense"
+    "prey_sense",
+    "poison_proof",
+    "quick_feet"
    ],
    "evYield": {
     "atk": 1
@@ -932,10 +952,12 @@
     "..k..k.."
    ],
    "abilities": [
-    "tide_rally",
+    "dew_drink",
     "sap_mend",
     "soft_down",
-    "water_veil"
+    "water_veil",
+    "tide_rally",
+    "hive_rally"
    ],
    "evYield": {
     "spd": 1
@@ -1060,7 +1082,9 @@
     "nightglow",
     "hive_rally",
     "scale_dust",
-    "skittish"
+    "dazzle_wings",
+    "skittish",
+    "prey_sense"
    ],
    "evYield": {
     "spa": 1
@@ -1176,7 +1200,9 @@
    ],
    "abilities": [
     "coquina_coat",
-    "bedrock"
+    "bedrock",
+    "tide_rally",
+    "stone_body"
    ],
    "evYield": {
     "def": 1
@@ -1306,7 +1332,11 @@
     "coquina_coat",
     "bedrock",
     "tide_rally",
-    "rock_rally"
+    "stone_body",
+    "tide_tempered",
+    "rock_rally",
+    "hard_shell",
+    "pincer"
    ],
    "evYield": {
     "def": 2
@@ -1426,8 +1456,10 @@
    "abilities": [
     "bedrock",
     "blowhole",
-    "rock_rally",
-    "unshaken"
+    "pressure_vent",
+    "unshaken",
+    "stone_body",
+    "rock_rally"
    ],
    "evYield": {
     "hp": 1
@@ -1537,7 +1569,9 @@
    ],
    "abilities": [
     "breezy",
-    "skittish"
+    "scavenger",
+    "skittish",
+    "keen_eye"
    ],
    "evYield": {
     "spe": 1
@@ -1662,9 +1696,13 @@
    ],
    "abilities": [
     "breezy",
+    "scavenger",
     "skittish",
+    "keen_eye",
+    "dive_bomb",
     "tide_rally",
-    "scavenger"
+    "feeding_frenzy",
+    "quick_feet"
    ],
    "evYield": {
     "spe": 2
@@ -1775,9 +1813,11 @@
    ],
    "abilities": [
     "beamglow",
-    "tide_rally",
     "live_wire",
-    "skittish"
+    "charge_sink",
+    "tide_rally",
+    "skittish",
+    "dazzle_wings"
    ],
    "evYield": {
     "spa": 1
@@ -1893,7 +1933,9 @@
    ],
    "abilities": [
     "spring_fed",
-    "unshaken"
+    "unshaken",
+    "stone_body",
+    "burrower"
    ],
    "evYield": {
     "def": 1
@@ -2016,8 +2058,12 @@
    "abilities": [
     "spring_fed",
     "unshaken",
+    "stone_body",
     "burrower",
-    "deep_spring"
+    "deep_spring",
+    "bedrock",
+    "rock_rally",
+    "hard_shell"
    ],
    "evYield": {
     "def": 2
@@ -2148,7 +2194,9 @@
     "reef_mend",
     "barbed",
     "sea_born",
-    "poison_proof"
+    "poison_proof",
+    "stone_body",
+    "hard_shell"
    ],
    "evYield": {
     "spd": 2
@@ -2273,8 +2321,10 @@
    "abilities": [
     "heat_shield",
     "skyfall",
+    "magma_core",
+    "frost_proof",
     "ember_rally",
-    "frost_proof"
+    "unshaken"
    ],
    "evYield": {
     "atk": 2
@@ -2390,7 +2440,9 @@
    ],
    "abilities": [
     "shell_tuck",
-    "tide_rally"
+    "dash_to_sea",
+    "tide_rally",
+    "skittish"
    ],
    "evYield": {
     "def": 1
@@ -2521,9 +2573,13 @@
    ],
    "abilities": [
     "shell_tuck",
+    "dash_to_sea",
     "tide_rally",
+    "skittish",
     "burrower",
-    "hard_shell"
+    "hard_shell",
+    "stone_body",
+    "sand_binder"
    ],
    "evYield": {
     "def": 2
@@ -2639,7 +2695,9 @@
     "nightglow",
     "skittish",
     "pincer",
-    "pale_phantom"
+    "pale_phantom",
+    "prey_sense",
+    "burrower"
    ],
    "evYield": {
     "spe": 1
@@ -2750,10 +2808,12 @@
     "........"
    ],
    "abilities": [
-    "sap_mend",
-    "green_rally",
     "sun_lover",
-    "waxy_leaves"
+    "deep_roots",
+    "sand_binder",
+    "waxy_leaves",
+    "sap_mend",
+    "green_rally"
    ],
    "evYield": {
     "spd": 1
@@ -2865,9 +2925,11 @@
    ],
    "abilities": [
     "barbed",
-    "tide_rally",
     "venom_sac",
-    "poison_proof"
+    "poison_proof",
+    "trailing_tendrils",
+    "tide_rally",
+    "breezy"
    ],
    "evYield": {
     "spd": 1
@@ -2982,9 +3044,11 @@
    ],
    "abilities": [
     "slow_graze",
-    "tide_rally",
     "thick_blubber",
-    "fairy_glow"
+    "fairy_glow",
+    "gentle_giant",
+    "tide_rally",
+    "water_veil"
    ],
    "evYield": {
     "hp": 2
@@ -3095,7 +3159,9 @@
    ],
    "abilities": [
     "echo_sense",
-    "skittish"
+    "skittish",
+    "quick_feet",
+    "water_veil"
    ],
    "evYield": {
     "spe": 1
@@ -3215,8 +3281,12 @@
    "abilities": [
     "echo_sense",
     "skittish",
+    "quick_feet",
     "water_veil",
-    "tide_rally"
+    "sonar_lock",
+    "bright_mind",
+    "tide_rally",
+    "gentle_giant"
    ],
    "evYield": {
     "spa": 2
@@ -3334,8 +3404,10 @@
    "abilities": [
     "salt_filter",
     "green_rally",
-    "unshaken",
-    "water_veil"
+    "prop_roots",
+    "water_veil",
+    "deep_roots",
+    "unshaken"
    ],
    "evYield": {
     "def": 1,
@@ -3449,9 +3521,11 @@
    ],
    "abilities": [
     "breezy",
-    "tide_rally",
+    "big_gulp",
     "keen_eye",
-    "big_gulp"
+    "feeding_frenzy",
+    "tide_rally",
+    "dive_bomb"
    ],
    "evYield": {
     "atk": 2
@@ -3564,9 +3638,11 @@
    ],
    "abilities": [
     "lagoon_glow",
-    "slow_graze",
+    "comb_shimmer",
     "fairy_glow",
-    "frost_proof"
+    "slow_graze",
+    "frost_proof",
+    "trailing_tendrils"
    ],
    "evYield": {
     "spa": 1
@@ -3678,6 +3754,8 @@
     "lagoon_glow",
     "skittish",
     "hive_mind",
+    "cold_light",
+    "dazzle_wings",
     "quick_feet"
    ],
    "evYield": {
@@ -3795,7 +3873,9 @@
     "hive_rally",
     "barbed",
     "fairy_glow",
-    "quick_feet"
+    "pollinate",
+    "quick_feet",
+    "sun_lover"
    ],
    "evYield": {
     "spe": 1
@@ -3900,7 +3980,9 @@
    ],
    "abilities": [
     "citrus_zest",
-    "green_rally"
+    "thick_rind",
+    "green_rally",
+    "sour_juice"
    ],
    "evYield": {
     "spe": 1
@@ -4028,9 +4110,13 @@
    ],
    "abilities": [
     "citrus_zest",
+    "thick_rind",
     "green_rally",
     "sour_juice",
-    "grove_spirit"
+    "grove_spirit",
+    "fairy_glow",
+    "pollinate",
+    "sun_lover"
    ],
    "evYield": {
     "spa": 2
@@ -4141,10 +4227,12 @@
     "........"
    ],
    "abilities": [
-    "hive_rally",
-    "sour_juice",
     "pincer",
-    "unshaken"
+    "sour_juice",
+    "sugar_rush",
+    "hive_rally",
+    "prey_sense",
+    "citrus_zest"
    ],
    "evYield": {
     "atk": 2

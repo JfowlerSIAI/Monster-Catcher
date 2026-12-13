@@ -1,5 +1,5 @@
 {
- "_doc": "MASTER ABILITY LIST. id = permanent key. hook = the battle-engine hook the effect uses; params configure it. Hooks: low_hp_boost (moves of `type` x mult at <=1/3 HP), escape (always flees wild battles), contact_recoil (physical attacker loses `fraction` max HP), damage_taken_mult (physical damage taken x mult), type_boost (moves of `type` x mult), contact_poison (`chance`% to poison a physical attacker), regen (heal `fraction` max HP each turn end), night_boost (all damage x mult at night), no_stat_drop (immune to foe stat drops), endure_full (at full HP, survives a knockout hit with 1 HP; not used up). v0.26 (Rob): every ability a species has is ALWAYS active (no rolling). Base forms start with some, each evolution adds more on top, final forms have 4.",
+ "_doc": "MASTER ABILITY LIST. id = permanent key. hook = the battle-engine hook the effect uses; params configure it. Hooks: low_hp_boost (moves of `type` x mult at <=1/3 HP), escape (always flees wild battles), contact_recoil (physical attacker loses `fraction` max HP), damage_taken_mult (physical damage taken x mult), type_boost (moves of `type` x mult), contact_poison (`chance`% to poison a physical attacker), regen (heal `fraction` max HP each turn end), night_boost (all damage x mult at night), no_stat_drop (immune to foe stat drops), endure_full (at full HP, survives a knockout hit with 1 HP; not used up). v0.26 (Rob): every ability a species has is ALWAYS active (no rolling). Base forms start with some, each evolution adds more on top, final forms have 4. v0.26.12 hooks: entry_lower (lowers foe `stat` 1 stage on entry), switch_heal (heals `fraction` max HP on switch-out), hit_raise (+1 `stat` when hit by a `category` move and survives), ko_raise (+1 `stat` on KO), absorb_type (immune to `type`, heals 1/4), stab_boost (STAB = mult), sure_hit (never misses or gets dodged), pinch_stat (`stat` x mult at <=1/3 HP), status_cure (`chance`% cure own status at end of turn), full_hp_boost (x mult vs foe at full HP), nve_boost (not-very-effective x mult), contact_lower (`chance`% lower contact attacker's `stat`), guts (`stat` x mult while statused).",
  "abilities": {
   "green_rally": {
    "name": "GREEN RALLY",
@@ -451,6 +451,197 @@
    "hook": "se_reduce",
    "params": {
     "mult": 0.75
+   }
+  },
+  "bloom_burst": {
+   "name": "BLOOM BURST",
+   "desc": "Knocking out a foe raises its SP. ATK.",
+   "hook": "ko_raise",
+   "params": {
+    "stat": "spa"
+   }
+  },
+  "thistle_dash": {
+   "name": "THISTLE DASH",
+   "desc": "Bolts when cornered: SPEED x1.5 at low HP.",
+   "hook": "pinch_stat",
+   "params": {
+    "stat": "spe",
+    "mult": 1.5
+   }
+  },
+  "swoop": {
+   "name": "SWOOP",
+   "desc": "Knocking out a foe raises its SPEED.",
+   "hook": "ko_raise",
+   "params": {
+    "stat": "spe"
+   }
+  },
+  "dew_drink": {
+   "name": "DEW DRINK",
+   "desc": "Drinks Water moves: immune to them and heals 1/4 HP.",
+   "hook": "absorb_type",
+   "params": {
+    "type": "Water"
+   }
+  },
+  "dazzle_wings": {
+   "name": "DAZZLE WINGS",
+   "desc": "Flashing wings lower the foe's ACCURACY when it enters.",
+   "hook": "entry_lower",
+   "params": {
+    "stat": "acc"
+   }
+  },
+  "tide_tempered": {
+   "name": "TIDE TEMPERED",
+   "desc": "Pounding surf hardens it: DEFENSE rises when hit by a physical move.",
+   "hook": "hit_raise",
+   "params": {
+    "stat": "def",
+    "category": "physical"
+   }
+  },
+  "pressure_vent": {
+   "name": "PRESSURE VENT",
+   "desc": "Jets of spray may lower the SPEED of foes that make contact.",
+   "hook": "contact_lower",
+   "params": {
+    "stat": "spe",
+    "chance": 30
+   }
+  },
+  "dive_bomb": {
+   "name": "DIVE BOMB",
+   "desc": "Hits 1.3x harder against a foe at full HP.",
+   "hook": "full_hp_boost",
+   "params": {
+    "mult": 1.3
+   }
+  },
+  "charge_sink": {
+   "name": "CHARGE SINK",
+   "desc": "Soaks up Electric moves: immune to them and heals 1/4 HP.",
+   "hook": "absorb_type",
+   "params": {
+    "type": "Electric"
+   }
+  },
+  "magma_core": {
+   "name": "MAGMA CORE",
+   "desc": "Feeds on Fire moves: immune to them and heals 1/4 HP.",
+   "hook": "absorb_type",
+   "params": {
+    "type": "Fire"
+   }
+  },
+  "dash_to_sea": {
+   "name": "DASH TO SEA",
+   "desc": "Races for the waves when in danger: SPEED x1.5 at low HP.",
+   "hook": "pinch_stat",
+   "params": {
+    "stat": "spe",
+    "mult": 1.5
+   }
+  },
+  "deep_roots": {
+   "name": "DEEP ROOTS",
+   "desc": "Restores 1/3 of its max HP when it switches out.",
+   "hook": "switch_heal",
+   "params": {
+    "fraction": 0.3333
+   }
+  },
+  "sand_binder": {
+   "name": "SAND BINDER",
+   "desc": "Binds the dune together: SP. DEF rises when hit by a special move.",
+   "hook": "hit_raise",
+   "params": {
+    "stat": "spd",
+    "category": "special"
+   }
+  },
+  "trailing_tendrils": {
+   "name": "TRAILING TENDRILS",
+   "desc": "Long tendrils may lower the SPEED of foes that make contact.",
+   "hook": "contact_lower",
+   "params": {
+    "stat": "spe",
+    "chance": 30
+   }
+  },
+  "gentle_giant": {
+   "name": "GENTLE GIANT",
+   "desc": "Its calm presence lowers the foe's ATTACK when it enters.",
+   "hook": "entry_lower",
+   "params": {
+    "stat": "atk"
+   }
+  },
+  "sonar_lock": {
+   "name": "SONAR LOCK",
+   "desc": "Locks on with sonar: its moves never miss and can't be dodged.",
+   "hook": "sure_hit",
+   "params": {}
+  },
+  "prop_roots": {
+   "name": "PROP ROOTS",
+   "desc": "Braces on stilt roots: DEFENSE rises when hit by a physical move.",
+   "hook": "hit_raise",
+   "params": {
+    "stat": "def",
+    "category": "physical"
+   }
+  },
+  "feeding_frenzy": {
+   "name": "FEEDING FRENZY",
+   "desc": "Knocking out a foe raises its ATTACK.",
+   "hook": "ko_raise",
+   "params": {
+    "stat": "atk"
+   }
+  },
+  "comb_shimmer": {
+   "name": "COMB SHIMMER",
+   "desc": "Rippling light finds a way through: not-very-effective moves hit 2x as hard.",
+   "hook": "nve_boost",
+   "params": {
+    "mult": 2
+   }
+  },
+  "cold_light": {
+   "name": "COLD LIGHT",
+   "desc": "Pure bioluminescence: same-type moves get 1.8x instead of 1.5x.",
+   "hook": "stab_boost",
+   "params": {
+    "mult": 1.8
+   }
+  },
+  "pollinate": {
+   "name": "POLLINATE",
+   "desc": "Fresh pollen may cure its status at the end of each turn (30%).",
+   "hook": "status_cure",
+   "params": {
+    "chance": 30
+   }
+  },
+  "thick_rind": {
+   "name": "THICK RIND",
+   "desc": "A tough peel: SP. DEF rises when hit by a special move.",
+   "hook": "hit_raise",
+   "params": {
+    "stat": "spd",
+    "category": "special"
+   }
+  },
+  "sugar_rush": {
+   "name": "SUGAR RUSH",
+   "desc": "A status problem fires it up: ATTACK x1.5 while it has one.",
+   "hook": "guts",
+   "params": {
+    "stat": "atk",
+    "mult": 1.5
    }
   }
  }
