@@ -540,6 +540,16 @@
     ]
    },
    "desc": "A Cape Halcyon pod with a tiny guidance fin. Works 3x better on Electric and Flying monsters."
+  },
+  "skill_chomp": {
+   "name": "SKILL SEED",
+   "price": 1000,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "chomp"
+   },
+   "desc": "Teaches CHOMP (Normal) to a compatible monster. Used up after one use."
   }
  },
  "shops": {

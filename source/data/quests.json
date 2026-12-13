@@ -238,6 +238,111 @@
     "item": "herb_elixir",
     "n": 2
    }
+  },
+  "show_pouchbill": {
+   "type": "show",
+   "species": 29,
+   "title": "Rocket bird",
+   "npc": {
+    "area": "cape",
+    "x": 19,
+    "y": 14,
+    "sprite": "boy",
+    "name": "Nova",
+    "dir": "up"
+   },
+   "ask": [
+    "I heard there's a bird on GLOWWATER LAGOON that dives like a rocket!",
+    "It has a giant pouch on its bill. Can you show me a POUCHBILL?"
+   ],
+   "remind": [
+    "Did you find the rocket bird? It dives for fish on the lagoon!"
+   ],
+   "thanks": [
+    "WHOA! Look at that pouch! It could hold a whole fish!",
+    "Thanks! Take these. Dad says they're the best pods for flying things."
+   ],
+   "after": [
+    "When I grow up I'm going to fly rockets. Or be a pelican. Still deciding."
+   ],
+   "reward": {
+    "money": 1500,
+    "item": "orbit_pod",
+    "n": 3
+   }
+  },
+  "crate_cape": {
+   "type": "deliver",
+   "title": "Juice for launch day",
+   "npc": {
+    "area": "ridge",
+    "x": 37,
+    "y": 14,
+    "sprite": "grower",
+    "name": "June",
+    "dir": "down"
+   },
+   "to": {
+    "area": "cape",
+    "x": 13,
+    "y": 10,
+    "sprite": "girl",
+    "name": "Rita",
+    "dir": "left"
+   },
+   "ask": [
+    "You look like you travel. RITA in CAPE HALCYON ordered a case of fresh juice for launch day.",
+    "Cape Halcyon is past GROVEPOINT, across GLOWWATER LAGOON. Could you take it?"
+   ],
+   "remind": [
+    "RITA runs the snack stand by the ORBIT MARKET in CAPE HALCYON."
+   ],
+   "deliverLines": [
+    "June's juice! Just in time for the launch crowd!",
+    "Thank you! Here, for your trouble."
+   ],
+   "thanks": [
+    "RITA got the juice? Wonderful. Thanks for hauling it all that way!"
+   ],
+   "after": [
+    "The best oranges grow on the old sand. Don't ask me why. They just do."
+   ],
+   "reward": {
+    "money": 2000,
+    "item": "herb_elixir",
+    "n": 1
+   }
+  },
+  "seed_peel": {
+   "type": "give",
+   "item": "orange_peel",
+   "title": "Launch-day cake",
+   "npc": {
+    "area": "cape",
+    "x": 24,
+    "y": 10,
+    "sprite": "elder",
+    "name": "Pip",
+    "dir": "left"
+   },
+   "ask": [
+    "I'm baking a launch-day cake, but I'm out of ORANGE PEEL.",
+    "They grow on CITRUS RIDGE and sell it in GROVEPOINT. Bring me one and I'll trade you a rare SKILL SEED."
+   ],
+   "remind": [
+    "Any luck finding an ORANGE PEEL? Try CITRUS RIDGE or the GROVE MARKET."
+   ],
+   "thanks": [
+    "Perfect! The cake will smell like the groves.",
+    "Here, a SKILL SEED you won't find in any shop. It teaches CHOMP!"
+   ],
+   "after": [
+    "Come back on launch day. There will be cake. Probably."
+   ],
+   "reward": {
+    "item": "skill_chomp",
+    "n": 1
+   }
   }
  }
 }
