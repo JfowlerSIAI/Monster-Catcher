@@ -1,0 +1,1457 @@
+{
+ "_doc": "MASTER TRAINER LIST. id = permanent key (saved in beaten list). area/x/y/dir = where they stand; sight = tiles they can see in front. team = [species id, level]. pay = $ per level of their highest monster. sprite = world sprite key. Lines: before (pre-battle), lose (said when beaten, in battle), after (talk again later). leader: true marks a gym leader (talk to battle); badge = badge id given on first win; gift = item given with the badge. underLevelOk: true lets a team break the evolution-level rule.",
+ "trainers": {
+  "wren": {
+   "class": "BIRDWATCHER",
+   "name": "Wren",
+   "area": "trail",
+   "x": 30,
+   "y": 44,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "birder",
+   "pay": 16,
+   "team": [
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "before": [
+    "Shh! You'll scare the birds!",
+    "...Too late. Let's battle!"
+   ],
+   "lose": [
+    "My birds flew off!"
+   ],
+   "after": [
+    "Fluffinches only show up in daylight.",
+    "At night, look for the glowing moths instead."
+   ]
+  },
+  "walt": {
+   "class": "RETIREE",
+   "name": "Walt",
+   "area": "trail",
+   "x": 27,
+   "y": 38,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "elder",
+   "pay": 20,
+   "team": [
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "before": [
+    "I moved here for the sunshine.",
+    "And the battles! Show me what you've got!"
+   ],
+   "lose": [
+    "Whew! You young folks are quick."
+   ],
+   "after": [
+    "Hop down the ledges east of here for a fast way back south."
+   ]
+  },
+  "coral": {
+   "class": "BEACHCOMBER",
+   "name": "Coral",
+   "area": "trail",
+   "x": 30,
+   "y": 30,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "beach",
+   "pay": 18,
+   "team": [
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ]
+   ],
+   "before": [
+    "I comb the sand by the pond every morning.",
+    "Want to see what I found?"
+   ],
+   "lose": [
+    "Washed out!"
+   ],
+   "after": [
+    "Folks drop things on the sandbar west of here.",
+    "Search the sand carefully!"
+   ]
+  },
+  "nico": {
+   "class": "BUG HUNTER",
+   "name": "Nico",
+   "area": "trail",
+   "x": 11,
+   "y": 18,
+   "dir": "right",
+   "sight": 2,
+   "sprite": "bugkid",
+   "pay": 14,
+   "team": [
+    [
+     7,
+     6
+    ],
+    [
+     9,
+     7
+    ]
+   ],
+   "before": [
+    "Everyone heading north has to pass my net!"
+   ],
+   "lose": [
+    "Bugged out..."
+   ],
+   "after": [
+    "THORNETS have poison barbs. Keep a CLEANSE LEAF handy!"
+   ]
+  },
+  "sandy": {
+   "class": "BEACHCOMBER",
+   "name": "Sandy",
+   "area": "trail",
+   "x": 20,
+   "y": 10,
+   "dir": "down",
+   "sight": 4,
+   "sprite": "beach",
+   "pay": 18,
+   "team": [
+    [
+     8,
+     7
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "before": [
+    "This cove is my favorite spot!",
+    "Let's make some waves!"
+   ],
+   "lose": [
+    "The tide turned on me!"
+   ],
+   "after": [
+    "There's a little sandy nook past the lake.",
+    "I bet something's buried there."
+   ]
+  },
+  "della": {
+   "class": "SCRUB RANGER",
+   "name": "Della",
+   "area": "trail",
+   "x": 17,
+   "y": 4,
+   "dir": "left",
+   "sight": 5,
+   "sprite": "ranger",
+   "pay": 24,
+   "team": [
+    [
+     7,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "before": [
+    "Halt! I'm the ranger of this scrub.",
+    "Only strong trainers may take the road to BEACON INLET!"
+   ],
+   "lose": [
+    "You've earned the road north."
+   ],
+   "after": [
+    "Crews cleared the inlet road.",
+    "BEACON INLET is just north. Good luck at the gym!"
+   ]
+  },
+  "finn": {
+   "class": "ANGLER",
+   "name": "Finn",
+   "area": "gate",
+   "x": 19,
+   "y": 6,
+   "dir": "right",
+   "sight": 6,
+   "sprite": "sailor",
+   "pay": 20,
+   "team": [
+    [
+     13,
+     7
+    ],
+    [
+     15,
+     8
+    ]
+   ],
+   "before": [
+    "The fish are biting and so am I!"
+   ],
+   "lose": [
+    "Reeled in by a rookie..."
+   ],
+   "after": [
+    "Lampkrill swarm the inlet at night. Pretty, huh?"
+   ]
+  },
+  "rocco": {
+   "class": "HIKER",
+   "name": "Rocco",
+   "area": "gate",
+   "x": 7,
+   "y": 21,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 22,
+   "team": [
+    [
+     12,
+     8
+    ],
+    [
+     10,
+     8
+    ]
+   ],
+   "before": [
+    "These coastal rocks are tougher than they look!"
+   ],
+   "lose": [
+    "Crumbled like sandstone!"
+   ],
+   "after": [
+    "Grass moves crack rock types wide open."
+   ]
+  },
+  "marla": {
+   "class": "BEACHCOMBER",
+   "name": "Marla",
+   "area": "gate",
+   "x": 22,
+   "y": 16,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "beach",
+   "pay": 20,
+   "team": [
+    [
+     10,
+     7
+    ],
+    [
+     13,
+     7
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "before": [
+    "Find anything good on the beach? I did: a battle!"
+   ],
+   "lose": [
+    "Washed out!"
+   ],
+   "after": [
+    "The tide brings in Coquill every morning."
+   ]
+  },
+  "shale": {
+   "class": "GYM CLIMBER",
+   "name": "Shale",
+   "area": "gym1",
+   "x": 1,
+   "y": 8,
+   "dir": "right",
+   "sight": 0,
+   "sprite": "hiker",
+   "pay": 30,
+   "team": [
+    [
+     12,
+     9
+    ],
+    [
+     10,
+     10
+    ]
+   ],
+   "before": [
+    "Bea keeps this tower standing. You have to get past me first!"
+   ],
+   "lose": [
+    "Solid... but not solid enough."
+   ],
+   "after": [
+    "Bea's monsters harden up before they hit back.",
+    "Strike hard early, before their DEF climbs too high."
+   ],
+   "gym": true,
+   "pool": [
+    12,
+    10
+   ],
+   "strategy": {
+    "name": "fortress",
+    "setup": {
+     "def": 1
+    }
+   },
+   "sets": {
+    "11": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "rock_slam",
+     "shell_crush",
+     "undertow"
+    ],
+    "12": [
+     "harden",
+     "grit_wall",
+     "stone_roll",
+     "rock_slam",
+     "shell_crush",
+     "spray_burst"
+    ],
+    "10": [
+     "harden",
+     "grit_wall",
+     "rock_slam",
+     "undertow",
+     "pebble_shot",
+     "dew_splash"
+    ],
+    "16": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "quake_stomp",
+     "rock_slam",
+     "cave_in"
+    ],
+    "17": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "quake_stomp",
+     "rock_slam",
+     "cave_in"
+    ],
+    "18": [
+     "harden",
+     "grit_wall",
+     "venom_spray",
+     "undertow",
+     "rock_slam",
+     "toxic_sting"
+    ],
+    "19": [
+     "harden",
+     "kindle",
+     "rock_slam",
+     "reentry",
+     "stone_roll",
+     "cinder_spit"
+    ]
+   }
+  },
+  "pearl": {
+   "class": "GYM KEEPER",
+   "name": "Pearl",
+   "area": "gym1",
+   "x": 8,
+   "y": 4,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "keeper2",
+   "pay": 30,
+   "team": [
+    [
+     13,
+     10
+    ],
+    [
+     10,
+     10
+    ]
+   ],
+   "before": [
+    "The light must never go out!"
+   ],
+   "lose": [
+    "The light flickers..."
+   ],
+   "after": [
+    "Bea's ace holds a MEND BERRY.",
+    "It heals itself once when it gets low, so plan for a second push."
+   ],
+   "gym": true,
+   "pool": [
+    13,
+    10
+   ],
+   "sets": {
+    "11": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "rock_slam",
+     "shell_crush",
+     "undertow"
+    ],
+    "12": [
+     "harden",
+     "grit_wall",
+     "stone_roll",
+     "rock_slam",
+     "shell_crush",
+     "spray_burst"
+    ],
+    "10": [
+     "harden",
+     "grit_wall",
+     "rock_slam",
+     "undertow",
+     "pebble_shot",
+     "dew_splash"
+    ],
+    "16": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "quake_stomp",
+     "rock_slam",
+     "cave_in"
+    ],
+    "17": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "quake_stomp",
+     "rock_slam",
+     "cave_in"
+    ],
+    "18": [
+     "harden",
+     "grit_wall",
+     "venom_spray",
+     "undertow",
+     "rock_slam",
+     "toxic_sting"
+    ],
+    "19": [
+     "harden",
+     "kindle",
+     "rock_slam",
+     "reentry",
+     "stone_roll",
+     "cinder_spit"
+    ]
+   }
+  },
+  "bea": {
+   "class": "LEADER",
+   "name": "Bea",
+   "area": "gym1",
+   "x": 5,
+   "y": 2,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "keeper",
+   "pay": 60,
+   "leader": true,
+   "badge": "coquina",
+   "gift": "skill_rock_slam",
+   "team": [
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   "before": [
+    "I'm Bea, keeper of the BEACON INLET light.",
+    "Storms have thrown everything at this rock, and it still stands.",
+    "Let's see if you can crack it!"
+   ],
+   "lose": [
+    "Well, I'll be. The rock gave way.",
+    "You've earned the COQUINA BADGE."
+   ],
+   "after": [
+    "That SKILL SEED teaches ROCK SLAM. Hit hard, stand firm.",
+    "Come back any time. This rock gets tougher the more badges you carry.",
+    "North of town, TURTLE BEACH runs up the coast to GROVEPOINT. West, the river road to BIGWATER opens soon."
+   ],
+   "gym": true,
+   "pool": [
+    10,
+    12,
+    11,
+    12,
+    10,
+    11
+   ],
+   "strategy": {
+    "name": "fortress",
+    "setup": {
+     "def": 2,
+     "spd": 2
+    },
+    "heal": 0.5
+   },
+   "sets": {
+    "11": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "rock_slam",
+     "shell_crush",
+     "undertow"
+    ],
+    "12": [
+     "harden",
+     "grit_wall",
+     "stone_roll",
+     "rock_slam",
+     "shell_crush",
+     "spray_burst"
+    ],
+    "10": [
+     "harden",
+     "grit_wall",
+     "rock_slam",
+     "undertow",
+     "pebble_shot",
+     "dew_splash"
+    ],
+    "16": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "quake_stomp",
+     "rock_slam",
+     "cave_in"
+    ],
+    "17": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "quake_stomp",
+     "rock_slam",
+     "cave_in"
+    ],
+    "18": [
+     "harden",
+     "grit_wall",
+     "venom_spray",
+     "undertow",
+     "rock_slam",
+     "toxic_sting"
+    ],
+    "19": [
+     "harden",
+     "kindle",
+     "rock_slam",
+     "reentry",
+     "stone_roll",
+     "cinder_spit"
+    ]
+   },
+   "aceItem": "mend_berry",
+   "teamItem": [
+    3,
+    "mend_berry"
+   ],
+   "_doc_strategy": "Fortress: raise DEF/SP.DEF, heal under half HP, grind down with heavy rock hits.",
+   "poolTiers": {
+    "0": [
+     10,
+     12,
+     11
+    ],
+    "2": [
+     12,
+     10,
+     16,
+     11
+    ],
+    "4": [
+     12,
+     16,
+     18,
+     19,
+     11
+    ],
+    "6": [
+     12,
+     19,
+     18,
+     11,
+     16,
+     17
+    ]
+   }
+  },
+  "cobble": {
+   "class": "GYM CLIMBER",
+   "name": "Cobble",
+   "area": "gym1",
+   "x": 10,
+   "y": 10,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "hiker",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    12,
+    12
+   ],
+   "sets": {
+    "11": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "rock_slam",
+     "shell_crush",
+     "undertow"
+    ],
+    "12": [
+     "harden",
+     "grit_wall",
+     "stone_roll",
+     "rock_slam",
+     "shell_crush",
+     "spray_burst"
+    ],
+    "10": [
+     "harden",
+     "grit_wall",
+     "rock_slam",
+     "undertow",
+     "pebble_shot",
+     "dew_splash"
+    ],
+    "16": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "quake_stomp",
+     "rock_slam",
+     "cave_in"
+    ],
+    "17": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "quake_stomp",
+     "rock_slam",
+     "cave_in"
+    ],
+    "18": [
+     "harden",
+     "grit_wall",
+     "venom_spray",
+     "undertow",
+     "rock_slam",
+     "toxic_sting"
+    ],
+    "19": [
+     "harden",
+     "kindle",
+     "rock_slam",
+     "reentry",
+     "stone_roll",
+     "cinder_spit"
+    ]
+   },
+   "strategy": {
+    "name": "fortress",
+    "setup": {
+     "def": 1
+    }
+   },
+   "team": [
+    [
+     12,
+     9
+    ],
+    [
+     12,
+     10
+    ]
+   ],
+   "before": [
+    "Want to test yourself against the wall? Let's go!"
+   ],
+   "lose": [
+    "Cracked clean through!"
+   ],
+   "after": [
+    "When Bea's team gets worn down, they soak in BRINE to heal.",
+    "Poison and frostbite keep chipping away while they stall."
+   ],
+   "poolTiers": {
+    "0": [
+     12,
+     12
+    ],
+    "4": [
+     12,
+     16
+    ]
+   }
+  },
+  "reef": {
+   "class": "GYM KEEPER",
+   "name": "Reef",
+   "area": "gym1",
+   "x": 10,
+   "y": 6,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "sailor",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    10,
+    12
+   ],
+   "sets": {
+    "11": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "rock_slam",
+     "shell_crush",
+     "undertow"
+    ],
+    "12": [
+     "harden",
+     "grit_wall",
+     "stone_roll",
+     "rock_slam",
+     "shell_crush",
+     "spray_burst"
+    ],
+    "10": [
+     "harden",
+     "grit_wall",
+     "rock_slam",
+     "undertow",
+     "pebble_shot",
+     "dew_splash"
+    ],
+    "16": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "quake_stomp",
+     "rock_slam",
+     "cave_in"
+    ],
+    "17": [
+     "harden",
+     "grit_wall",
+     "brine_soak",
+     "quake_stomp",
+     "rock_slam",
+     "cave_in"
+    ],
+    "18": [
+     "harden",
+     "grit_wall",
+     "venom_spray",
+     "undertow",
+     "rock_slam",
+     "toxic_sting"
+    ],
+    "19": [
+     "harden",
+     "kindle",
+     "rock_slam",
+     "reentry",
+     "stone_roll",
+     "cinder_spit"
+    ]
+   },
+   "team": [
+    [
+     10,
+     9
+    ],
+    [
+     12,
+     10
+    ]
+   ],
+   "before": [
+    "Every storm, this rock holds. So will I!"
+   ],
+   "lose": [
+    "The tide wins this time."
+   ],
+   "after": [
+    "It's not just DEF. GRIT WALL raises their SP. DEF too.",
+    "Stat drops, status and big hits before the setup are how you crack the fortress."
+   ],
+   "poolTiers": {
+    "0": [
+     10,
+     12
+    ],
+    "4": [
+     10,
+     18
+    ]
+   }
+  },
+  "kai": {
+   "class": "SUNBATHER",
+   "name": "Kai",
+   "area": "beach",
+   "x": 18,
+   "y": 10,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "beach",
+   "pay": 22,
+   "team": [
+    [
+     23,
+     21
+    ],
+    [
+     13,
+     22
+    ]
+   ],
+   "before": [
+    "Hey! You're blocking my sun!"
+   ],
+   "lose": [
+    "Ugh, now I'm sunburned AND beaten."
+   ],
+   "after": [
+    "DUNEWHISK grow in the dunes. Their roots hold the whole beach together."
+   ]
+  },
+  "dex": {
+   "class": "BEACHCOMBER",
+   "name": "Dex",
+   "area": "beach",
+   "x": 7,
+   "y": 22,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "boy",
+   "pay": 22,
+   "team": [
+    [
+     22,
+     22
+    ],
+    [
+     24,
+     23
+    ]
+   ],
+   "before": [
+    "Finders keepers! Let's battle for this stretch of sand!"
+   ],
+   "lose": [
+    "Washed up..."
+   ],
+   "after": [
+    "PALECLAW come out at night. In the day they hide in burrows."
+   ]
+  },
+  "lani": {
+   "class": "SURFER",
+   "name": "Lani",
+   "area": "beach",
+   "x": 14,
+   "y": 34,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "sailor",
+   "pay": 24,
+   "team": [
+    [
+     13,
+     22
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     24,
+     24
+    ]
+   ],
+   "before": [
+    "Waves are flat today. Guess I'll ride you instead!"
+   ],
+   "lose": [
+    "Wiped out!"
+   ],
+   "after": [
+    "Turtle nests are roped off. Lights out at night so the hatchlings find the sea."
+   ]
+  },
+  "ansel": {
+   "class": "BIRDER",
+   "name": "Ansel",
+   "area": "lagoon",
+   "x": 8,
+   "y": 4,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "birder",
+   "pay": 26,
+   "team": [
+    [
+     29,
+     29
+    ],
+    [
+     13,
+     30
+    ]
+   ],
+   "before": [
+    "Shh! You'll scare the POUCHBILL! ...Fine, we battle."
+   ],
+   "lose": [
+    "My life list is longer than my win list."
+   ],
+   "after": [
+    "POUCHBILL fold their wings and drop like stones. It never gets old."
+   ]
+  },
+  "reed": {
+   "class": "KAYAKER",
+   "name": "Reed",
+   "area": "lagoon",
+   "x": 9,
+   "y": 24,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "sailor",
+   "pay": 26,
+   "team": [
+    [
+     28,
+     30
+    ],
+    [
+     26,
+     31
+    ]
+   ],
+   "before": [
+    "I paddle these mangroves every day. Let's see your stroke!"
+   ],
+   "lose": [
+    "Capsized!"
+   ],
+   "after": [
+    "PODLING follow my kayak. They're clicking at me, I swear."
+   ]
+  },
+  "marisol": {
+   "class": "NATURALIST",
+   "name": "Marisol",
+   "area": "lagoon",
+   "x": 16,
+   "y": 36,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "girl",
+   "pay": 28,
+   "team": [
+    [
+     25,
+     30
+    ],
+    [
+     28,
+     31
+    ],
+    [
+     26,
+     32
+    ]
+   ],
+   "before": [
+    "This lagoon has more kinds of life than anywhere on the coast. Want to meet some?"
+   ],
+   "lose": [
+    "A fair result. Nature is like that."
+   ],
+   "after": [
+    "Come back after dark. The water itself glows when you stir it."
+   ]
+  },
+  "clem": {
+   "class": "LEADER",
+   "name": "Clem",
+   "area": "gym2",
+   "x": 5,
+   "y": 2,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "grower",
+   "pay": 60,
+   "leader": true,
+   "badge": "blossom",
+   "gift": "skill_zip_buzz",
+   "team": [
+    [
+     33,
+     11
+    ],
+    [
+     32,
+     11
+    ],
+    [
+     35,
+     12
+    ]
+   ],
+   "before": [
+    "I'm Clem. I keep these groves, and the groves keep me.",
+    "In a swarm, nobody works alone. Each one hands the work to the next.",
+    "Try to keep up!"
+   ],
+   "lose": [
+    "Whew! You outpaced the whole swarm.",
+    "The BLOSSOM BADGE is yours."
+   ],
+   "after": [
+    "That SKILL SEED teaches ZIP BUZZ. Every hit makes you faster.",
+    "Come back with more badges and my swarm will be bigger and quicker.",
+    "North is GLOWWATER LAGOON. South, TURTLE BEACH back to BEACON INLET."
+   ],
+   "gym": true,
+   "pool": [
+    33,
+    32,
+    35
+   ],
+   "poolTiers": {
+    "0": [
+     33,
+     32,
+     35
+    ],
+    "2": [
+     35,
+     33,
+     32,
+     32
+    ],
+    "4": [
+     32,
+     35,
+     33,
+     32,
+     35
+    ],
+    "6": [
+     35,
+     32,
+     33,
+     32,
+     33,
+     35
+    ]
+   },
+   "strategy": {
+    "name": "swarm",
+    "setup": {
+     "spe": 2
+    },
+    "relay": true,
+    "priority": true,
+    "heal": 0.4
+   },
+   "sets": {
+    "32": [
+     "limber_up",
+     "zip_buzz",
+     "hand_off",
+     "flit_strike",
+     "quick_hop",
+     "nectar_sip"
+    ],
+    "33": [
+     "limber_up",
+     "seed_pelt",
+     "acid_drip",
+     "leaf_flick",
+     "deep_sap",
+     "sun_soak"
+    ],
+    "34": [
+     "limber_up",
+     "seed_pelt",
+     "bramble_burst",
+     "acid_drip",
+     "deep_sap",
+     "sun_soak"
+    ],
+    "35": [
+     "zip_buzz",
+     "quick_hop",
+     "mandible_snap",
+     "pulp_crunch",
+     "war_cry",
+     "swoop"
+    ],
+    "6": [
+     "limber_up",
+     "hand_off",
+     "swoop",
+     "dive_peck",
+     "quick_hop",
+     "perch_rest"
+    ]
+   },
+   "aceItem": "last_leaf",
+   "teamItem": [
+    3,
+    "hive_wax"
+   ],
+   "_doc_strategy": "Swarm speed: boost SPEED, hand the boosts to a teammate, pick off weakened foes with priority."
+  },
+  "tansy": {
+   "class": "GYM PICKER",
+   "name": "Tansy",
+   "area": "gym2",
+   "x": 10,
+   "y": 4,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "picker",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    33,
+    35
+   ],
+   "poolTiers": {
+    "0": [
+     33,
+     35
+    ],
+    "4": [
+     35,
+     33,
+     32
+    ]
+   },
+   "strategy": {
+    "name": "swarm",
+    "setup": {
+     "spe": 1
+    },
+    "priority": true
+   },
+   "sets": {
+    "32": [
+     "limber_up",
+     "zip_buzz",
+     "hand_off",
+     "flit_strike",
+     "quick_hop",
+     "nectar_sip"
+    ],
+    "33": [
+     "limber_up",
+     "seed_pelt",
+     "acid_drip",
+     "leaf_flick",
+     "deep_sap",
+     "sun_soak"
+    ],
+    "34": [
+     "limber_up",
+     "seed_pelt",
+     "bramble_burst",
+     "acid_drip",
+     "deep_sap",
+     "sun_soak"
+    ],
+    "35": [
+     "zip_buzz",
+     "quick_hop",
+     "mandible_snap",
+     "pulp_crunch",
+     "war_cry",
+     "swoop"
+    ],
+    "6": [
+     "limber_up",
+     "hand_off",
+     "swoop",
+     "dive_peck",
+     "quick_hop",
+     "perch_rest"
+    ]
+   },
+   "team": [
+    [
+     33,
+     9
+    ],
+    [
+     35,
+     10
+    ]
+   ],
+   "before": [
+    "Picking season waits for nobody! Battle?"
+   ],
+   "lose": [
+    "Too slow... me, for once!"
+   ],
+   "after": [
+    "Clem's team speeds up before they really hit.",
+    "Strike early, before they get going."
+   ]
+  },
+  "pip": {
+   "class": "GYM PICKER",
+   "name": "Pip",
+   "area": "gym2",
+   "x": 1,
+   "y": 6,
+   "dir": "right",
+   "sight": 0,
+   "sprite": "picker",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    32,
+    33
+   ],
+   "poolTiers": {
+    "0": [
+     32,
+     33
+    ],
+    "4": [
+     32,
+     33,
+     35
+    ]
+   },
+   "strategy": {
+    "name": "swarm",
+    "setup": {
+     "spe": 1
+    },
+    "relay": true
+   },
+   "sets": {
+    "32": [
+     "limber_up",
+     "zip_buzz",
+     "hand_off",
+     "flit_strike",
+     "quick_hop",
+     "nectar_sip"
+    ],
+    "33": [
+     "limber_up",
+     "seed_pelt",
+     "acid_drip",
+     "leaf_flick",
+     "deep_sap",
+     "sun_soak"
+    ],
+    "34": [
+     "limber_up",
+     "seed_pelt",
+     "bramble_burst",
+     "acid_drip",
+     "deep_sap",
+     "sun_soak"
+    ],
+    "35": [
+     "zip_buzz",
+     "quick_hop",
+     "mandible_snap",
+     "pulp_crunch",
+     "war_cry",
+     "swoop"
+    ],
+    "6": [
+     "limber_up",
+     "hand_off",
+     "swoop",
+     "dive_peck",
+     "quick_hop",
+     "perch_rest"
+    ]
+   },
+   "team": [
+    [
+     32,
+     9
+    ],
+    [
+     33,
+     10
+    ]
+   ],
+   "before": [
+    "Bzzz! Want to see a relay?"
+   ],
+   "lose": [
+    "The relay dropped the baton..."
+   ],
+   "after": [
+    "Watch for HAND OFF. One monster powers up, then passes the boosts to a teammate.",
+    "Knock out the one that's boosting before it can pass them on."
+   ]
+  },
+  "juniper": {
+   "class": "GYM PICKER",
+   "name": "Juniper",
+   "area": "gym2",
+   "x": 10,
+   "y": 8,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "grower",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    35,
+    32
+   ],
+   "poolTiers": {
+    "0": [
+     35,
+     32
+    ],
+    "4": [
+     35,
+     32,
+     33
+    ]
+   },
+   "strategy": {
+    "name": "swarm",
+    "priority": true
+   },
+   "sets": {
+    "32": [
+     "limber_up",
+     "zip_buzz",
+     "hand_off",
+     "flit_strike",
+     "quick_hop",
+     "nectar_sip"
+    ],
+    "33": [
+     "limber_up",
+     "seed_pelt",
+     "acid_drip",
+     "leaf_flick",
+     "deep_sap",
+     "sun_soak"
+    ],
+    "34": [
+     "limber_up",
+     "seed_pelt",
+     "bramble_burst",
+     "acid_drip",
+     "deep_sap",
+     "sun_soak"
+    ],
+    "35": [
+     "zip_buzz",
+     "quick_hop",
+     "mandible_snap",
+     "pulp_crunch",
+     "war_cry",
+     "swoop"
+    ],
+    "6": [
+     "limber_up",
+     "hand_off",
+     "swoop",
+     "dive_peck",
+     "quick_hop",
+     "perch_rest"
+    ]
+   },
+   "team": [
+    [
+     35,
+     9
+    ],
+    [
+     32,
+     10
+    ]
+   ],
+   "before": [
+    "The fastest picker gets the ripest fruit!"
+   ],
+   "lose": [
+    "Bruised fruit..."
+   ],
+   "after": [
+    "When you're worn down, Clem's team finishes you with moves that always go first.",
+    "Don't leave a weakened monster in to take a cheap shot."
+   ]
+  }
+ }
+}

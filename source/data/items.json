@@ -1,0 +1,634 @@
+{
+ "_doc": "MASTER ITEM LIST. id = permanent key. price in $ (0 = not sold). use: battle/field/both. effect kinds: catch, heal (pct of max HP, living monsters), revive (fainted -> pct of max HP), cure (status id or 'all'), restore (full HP + all status, living), hold (held item, one per monster; hold.hook = heal_berry/cure_berry/regen/type_boost/choice/survive, consume = used up), teach (single-use SKILL SEED: teaches `move` to a species whose `teach` list has it). Statuses: psn = badly poisoned (n/16 per turn, counter resets on switch), frb = frostbite (1/16 per turn, special damage dealt x0.5); brn, par, slp planned. Freeze does not exist (v0.12). legacy maps retired item ids to replacements for old saves. pickups: one-time route items (visible sacks). hiddenPickups: one-time items found by pressing A on a plain tile. legacyPickups: old pickup keys -> new keys (v0.10 trail rebuild), so collected items stay collected. wildHeld: [item, % chance] a wild monster carries it (wild only).",
+ "currency": "$",
+ "items": {
+  "seed_pod": {
+   "name": "SEED POD",
+   "price": 200,
+   "use": "battle",
+   "effect": {
+    "kind": "catch",
+    "mult": 1,
+    "col": [
+     "#d83828",
+     "#f4f0e6"
+    ]
+   },
+   "desc": "Throw at a weakened wild monster to catch it. Sold in every market."
+  },
+  "cleanse_leaf": {
+   "name": "CLEANSE LEAF",
+   "price": 100,
+   "use": "both",
+   "effect": {
+    "kind": "cure",
+    "status": "psn"
+   },
+   "desc": "A bitter leaf that cures bad poison."
+  },
+  "skill_stare_down": {
+   "name": "SKILL SEED",
+   "price": 300,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "stare_down"
+   },
+   "desc": "Teaches STARE DOWN (Normal) to a compatible monster. Used up when taught."
+  },
+  "skill_gust": {
+   "name": "SKILL SEED",
+   "price": 600,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "gust"
+   },
+   "desc": "Teaches GUST (Flying) to a compatible monster. Used up when taught."
+  },
+  "skill_pebble_shot": {
+   "name": "SKILL SEED",
+   "price": 700,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "pebble_shot"
+   },
+   "desc": "Teaches PEBBLE SHOT (Rock) to a compatible monster. Used up when taught."
+  },
+  "skill_sun_soak": {
+   "name": "SKILL SEED",
+   "price": 700,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "sun_soak"
+   },
+   "desc": "Teaches SUN SOAK (Grass) to a compatible monster. Used up when taught."
+  },
+  "skill_spark_jolt": {
+   "name": "SKILL SEED",
+   "price": 900,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "spark_jolt"
+   },
+   "desc": "Teaches SPARK JOLT (Electric) to a compatible monster. Used up when taught."
+  },
+  "skill_headlong": {
+   "name": "SKILL SEED",
+   "price": 800,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "headlong"
+   },
+   "desc": "Teaches HEADLONG (Normal) to a compatible monster. Used up when taught."
+  },
+  "skill_frost_puff": {
+   "name": "SKILL SEED",
+   "price": 900,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "frost_puff"
+   },
+   "desc": "Teaches FROST PUFF (Ice) to a compatible monster. Used up when taught."
+  },
+  "herb_salve": {
+   "name": "HERB SALVE",
+   "price": 200,
+   "use": "both",
+   "effect": {
+    "kind": "heal",
+    "pct": 25
+   },
+   "desc": "A soothing salve. Restores 25% of max HP."
+  },
+  "herb_tonic": {
+   "name": "HERB TONIC",
+   "price": 450,
+   "use": "both",
+   "effect": {
+    "kind": "heal",
+    "pct": 50
+   },
+   "desc": "A strong herbal drink. Restores 50% of max HP."
+  },
+  "herb_elixir": {
+   "name": "HERB ELIXIR",
+   "price": 900,
+   "use": "both",
+   "effect": {
+    "kind": "heal",
+    "pct": 100
+   },
+   "desc": "A rare elixir. Fully restores HP."
+  },
+  "spark_bloom": {
+   "name": "SPARK BLOOM",
+   "price": 800,
+   "use": "both",
+   "effect": {
+    "kind": "revive",
+    "pct": 10
+   },
+   "desc": "Revives a fainted monster with 10% of max HP."
+  },
+  "full_bloom": {
+   "name": "FULL BLOOM",
+   "price": 2500,
+   "use": "both",
+   "effect": {
+    "kind": "revive",
+    "pct": 100
+   },
+   "desc": "Revives a fainted monster with full HP."
+  },
+  "burn_balm": {
+   "name": "BURN BALM",
+   "price": 150,
+   "use": "both",
+   "effect": {
+    "kind": "cure",
+    "status": "brn"
+   },
+   "desc": "A cooling balm that cures a burn."
+  },
+  "unknot_root": {
+   "name": "UNKNOT ROOT",
+   "price": 150,
+   "use": "both",
+   "effect": {
+    "kind": "cure",
+    "status": "par"
+   },
+   "desc": "A tingly root that cures paralysis."
+  },
+  "rouse_mint": {
+   "name": "ROUSE MINT",
+   "price": 150,
+   "use": "both",
+   "effect": {
+    "kind": "cure",
+    "status": "slp"
+   },
+   "desc": "A sharp mint that wakes a sleeping monster."
+  },
+  "ember_charm": {
+   "name": "EMBER CHARM",
+   "price": 150,
+   "use": "both",
+   "effect": {
+    "kind": "cure",
+    "status": "frb"
+   },
+   "desc": "A warm charm that heals frostbite."
+  },
+  "panacea_moss": {
+   "name": "PANACEA MOSS",
+   "price": 400,
+   "use": "both",
+   "effect": {
+    "kind": "cure",
+    "status": "all"
+   },
+   "desc": "Cures every status problem."
+  },
+  "grand_remedy": {
+   "name": "GRAND REMEDY",
+   "price": 1800,
+   "use": "both",
+   "effect": {
+    "kind": "restore"
+   },
+   "desc": "Fully restores HP and cures every status problem."
+  },
+  "mend_berry": {
+   "name": "MEND BERRY",
+   "price": 400,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "heal_berry",
+     "at": 0.5,
+     "pct": 25,
+     "consume": true
+    }
+   },
+   "desc": "Held: eaten at half HP or less to restore 25% HP."
+  },
+  "clear_berry": {
+   "name": "CLEAR BERRY",
+   "price": 300,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "cure_berry",
+     "status": [
+      "psn",
+      "frb"
+     ],
+     "consume": true
+    }
+   },
+   "desc": "Held: eaten to cure bad poison or frostbite."
+  },
+  "honeycomb": {
+   "name": "HONEYCOMB",
+   "price": 0,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "regen",
+     "fraction": 0.0625
+    }
+   },
+   "desc": "Held: restores 1/16 of max HP at the end of every turn."
+  },
+  "fern_sprig": {
+   "name": "FERN SPRIG",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Grass",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Grass moves deal 20% more damage."
+  },
+  "tide_pearl": {
+   "name": "TIDE PEARL",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Water",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Water moves deal 20% more damage."
+  },
+  "hive_wax": {
+   "name": "HIVE WAX",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Bug",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Bug moves deal 20% more damage."
+  },
+  "down_plume": {
+   "name": "DOWN PLUME",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Flying",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Flying moves deal 20% more damage."
+  },
+  "oath_band": {
+   "name": "OATH BAND",
+   "price": 0,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "choice",
+     "category": "physical",
+     "mult": 1.5
+    }
+   },
+   "desc": "Held: physical moves deal 50% more damage, but the holder is locked into its first move until it switches out."
+  },
+  "last_leaf": {
+   "name": "LAST LEAF",
+   "price": 1500,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "survive",
+     "consume": true
+    }
+   },
+   "desc": "Held: at full HP, survives a knockout hit with 1 HP. Used up."
+  },
+  "skill_flit_strike": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "flit_strike"
+   },
+   "desc": "Teaches FLIT STRIKE (Bug) to a compatible monster. Used up when taught."
+  },
+  "skill_spark_relay": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "spark_relay"
+   },
+   "desc": "Teaches SPARK RELAY (Electric) to a compatible monster. Used up when taught."
+  },
+  "salt_stone": {
+   "name": "SALT STONE",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Rock",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Rock moves deal 20% more damage."
+  },
+  "static_coil": {
+   "name": "STATIC COIL",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Electric",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Electric moves deal 20% more damage."
+  },
+  "skill_rock_slam": {
+   "name": "SKILL SEED",
+   "price": 1500,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "rock_slam"
+   },
+   "desc": "Teaches ROCK SLAM (Rock) to a compatible monster. Used up when taught."
+  },
+  "skill_spray_burst": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "spray_burst"
+   },
+   "desc": "Teaches SPRAY BURST (Water) to a compatible monster. Used up when taught."
+  },
+  "skill_dive_peck": {
+   "name": "SKILL SEED",
+   "price": 1000,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "dive_peck"
+   },
+   "desc": "Teaches DIVE PECK (Flying) to a compatible monster. Used up when taught."
+  },
+  "skill_harden": {
+   "name": "SKILL SEED",
+   "price": 500,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "harden"
+   },
+   "desc": "Teaches HARDEN (Normal) to a compatible monster. Used up when taught."
+  },
+  "sprout_pod": {
+   "name": "SPROUT POD",
+   "price": 300,
+   "use": "battle",
+   "effect": {
+    "kind": "catch",
+    "mult": 1,
+    "cond": {
+     "maxLv": 15
+    },
+    "bonus": 2.5,
+    "col": [
+     "#58b040",
+     "#f4f0e6"
+    ]
+   },
+   "desc": "A Mossbrook pod. Works 2.5x better on monsters Lv15 or lower."
+  },
+  "kelp_pod": {
+   "name": "KELP POD",
+   "price": 300,
+   "use": "battle",
+   "effect": {
+    "kind": "catch",
+    "mult": 1,
+    "cond": {
+     "types": [
+      "Water"
+     ]
+    },
+    "bonus": 3,
+    "col": [
+     "#2a8a8a",
+     "#f4f0e6"
+    ]
+   },
+   "desc": "A Beacon Inlet pod woven from kelp. Works 3x better on Water monsters."
+  },
+  "zest_pod": {
+   "name": "ZEST POD",
+   "price": 300,
+   "use": "battle",
+   "effect": {
+    "kind": "catch",
+    "mult": 1,
+    "cond": {
+     "types": [
+      "Bug",
+      "Grass"
+     ]
+    },
+    "bonus": 3,
+    "col": [
+     "#f09030",
+     "#f4f0e6"
+    ]
+   },
+   "desc": "A Grovepoint pod with a citrus scent. Works 3x better on Bug and Grass monsters."
+  },
+  "skill_zip_buzz": {
+   "name": "SKILL SEED",
+   "price": 1000,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "zip_buzz"
+   },
+   "desc": "Teaches ZIP BUZZ (Bug) to a compatible monster. Used up after one use."
+  },
+  "skill_tangle_root": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "tangle_root"
+   },
+   "desc": "Teaches TANGLE ROOT (Grass) to a compatible monster. Used up after one use."
+  },
+  "orange_peel": {
+   "name": "ORANGE PEEL",
+   "price": 600,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "cure_berry",
+     "status": [
+      "psn",
+      "frb",
+      "brn",
+      "par",
+      "slp"
+     ],
+     "consume": true
+    }
+   },
+   "desc": "Held: a bitter, zesty peel. Cures any status problem once, then it is used up. Grovepoint specialty."
+  }
+ },
+ "shops": {
+  "acorn_market": [
+   "seed_pod",
+   "herb_salve",
+   "herb_tonic",
+   "spark_bloom",
+   "cleanse_leaf",
+   "sprout_pod",
+   "burn_balm",
+   "unknot_root",
+   "rouse_mint",
+   "mend_berry",
+   "fern_sprig",
+   "down_plume"
+  ],
+  "acorn_market_seeds": [
+   "skill_stare_down",
+   "skill_gust",
+   "skill_sun_soak"
+  ],
+  "beacon_market": [
+   "seed_pod",
+   "herb_salve",
+   "herb_tonic",
+   "spark_bloom",
+   "cleanse_leaf",
+   "kelp_pod",
+   "herb_elixir",
+   "ember_charm",
+   "clear_berry",
+   "last_leaf",
+   "tide_pearl",
+   "salt_stone",
+   "static_coil"
+  ],
+  "beacon_market_seeds": [
+   "skill_harden",
+   "skill_pebble_shot",
+   "skill_dive_peck",
+   "skill_spray_burst",
+   "skill_rock_slam",
+   "skill_spark_jolt",
+   "skill_spark_relay"
+  ],
+  "grove_market": [
+   "seed_pod",
+   "herb_salve",
+   "herb_tonic",
+   "spark_bloom",
+   "cleanse_leaf",
+   "zest_pod",
+   "herb_elixir",
+   "full_bloom",
+   "panacea_moss",
+   "grand_remedy",
+   "orange_peel",
+   "mend_berry",
+   "hive_wax",
+   "fern_sprig"
+  ],
+  "grove_market_seeds": [
+   "skill_flit_strike",
+   "skill_zip_buzz",
+   "skill_tangle_root",
+   "skill_sun_soak"
+  ]
+ },
+ "pickups": {
+  "trail:2,29": "skill_headlong",
+  "trail:15,40": "skill_frost_puff",
+  "trail:22,9": "herb_salve",
+  "gate:3,9": "skill_dive_peck",
+  "beach:3,11": "kelp_pod",
+  "lagoon:7,31": "skill_tangle_root",
+  "gate:27,22": "herb_tonic",
+  "beach:4,1": "spark_bloom",
+  "lagoon:26,44": "mend_berry"
+ },
+ "legacy": {
+  "berry_tonic": "herb_salve",
+  "grand_tonic": "herb_tonic",
+  "thaw_charm": "ember_charm"
+ },
+ "hiddenPickups": {
+  "trail:36,15": "herb_elixir",
+  "trail:2,20": "panacea_moss",
+  "trail:36,26": "honeycomb",
+  "trail:3,14": "oath_band",
+  "beacon:29,4": "herb_elixir",
+  "beach:17,30": "last_leaf",
+  "lagoon:3,44": "herb_elixir",
+  "gate:27,36": "static_coil"
+ },
+ "legacyPickups": {
+  "trail:20,10": "trail:2,29",
+  "trail:3,17": "trail:15,40",
+  "trail:21,36": "trail:22,9",
+  "gate:16,21": "gate:27,36"
+ },
+ "wildHeld": [
+  [
+   "mend_berry",
+   3
+  ],
+  [
+   "clear_berry",
+   2
+  ]
+ ],
+ "_doc_shops": "v0.25 (Rob): every market sells the shared CORE (seed_pod, herb_salve, herb_tonic, spark_bloom, cleanse_leaf); the rest is local specialty. Specialty pods: SPROUT POD (Mossbrook), KELP POD (Beacon Inlet), ZEST POD (Grovepoint)."
+}

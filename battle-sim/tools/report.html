@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monster Catcher balance report</title>
+<meta name="claude:search" content="Balance report for the original monster-catching game Monster Catcher, from thousands of headless AI-versus-AI battles with random pairings and random move sets. Shows each species' win rate, a species-versus-species matchup grid, move impact and ability results, in a dark retro game style.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b2f45;--panel:#353a55;--deep:#1f2236;--ink:#e8ebf7;--dim:#9aa2c6;--acc:#f3c7d4;--hot:#b8325a;--win:#5fd27a;--lose:#ff7a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+h1{font:700 clamp(30px,5vw,48px)/1.05 Silkscreen,monospace;margin:8px 0 10px;color:var(--acc)}
+h2{font:700 22px/1.2 Silkscreen,monospace;margin:36px 0 6px;color:var(--acc)}
+p{max-width:70ch}.dim{color:var(--dim)}.tiny{font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.kpi{background:var(--panel);border-radius:10px;padding:10px 14px}.kpi b{display:block;font:700 26px/1.1 Silkscreen,monospace}.kpi span{font-size:13px;color:var(--dim)}
+.card{background:var(--panel);border-radius:12px;padding:14px 16px}
+.bars .r{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bars .t{height:16px;background:var(--deep);border-radius:4px;position:relative;overflow:hidden}
+.bars .f{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.bars .mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#fff6}
+.bars .ci{position:absolute;top:6px;height:4px;background:#0007}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.sub{font-size:12px;color:var(--dim)}
+.ty{display:inline-block;font:700 10px Inter;color:#fff;padding:1px 5px;border-radius:4px;margin-right:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{padding:6px 8px;text-align:right;white-space:nowrap}th{color:var(--dim);font-weight:600;font-size:12px}
+td:first-child,th:first-child{text-align:left}
+tbody tr:nth-child(odd){background:#ffffff08}
+.mx td{text-align:center;font-size:12px;padding:6px 4px;font-variant-numeric:tabular-nums}
+.mx th{font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 2px;text-align:left}
+.mx th.rowh,.mx th:first-child{writing-mode:horizontal-tb;transform:none;text-align:left}
+.pos{color:var(--win)}.neg{color:var(--lose)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main id="m"><h1>Balance report</h1><p class="dim">Loading…</p></main>
+<script>
+{
+const S = /*SUMMARY*/null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pct = x => x == null ? '–' : (x * 100).toFixed(1) + '%';
+const col = r => r == null ? 'transparent' : `hsl(${Math.round(r * 130)},55%,${30 + Math.abs(r - .5) * 30}%)`;
+const ty = t => `<span class="ty" style="background:${esc(S.typeCol[t] || '#666')}">${esc(t)}</span>`;
+const sp = S.species, top = sp[0], bot = sp[sp.length - 1];
+const bars = (list, key, ckey, nkey) => list.filter(s => s[key] != null).sort((a, b) => b[key] - a[key]).map(s => `<div class="r"><span>${esc(s.name)}<br><span class="sub">${s.types.map(ty).join('')} ${s.stage ? 'evolved' : 'base'} · n=${s[nkey]}${key === 'r1' && s.rS != null ? ` · same-stage ${pct(s.rS)}` : ''}</span></span>
+  <div class="t"><div class="f" style="width:${s[key] * 100}%;background:${col(s[key])}"></div><div class="ci" style="left:${Math.max(0, s[key] - s[ckey]) * 100}%;width:${Math.min(1, 2 * s[ckey]) * 100}%"></div><div class="mid"></div></div><b>${pct(s[key])}</b></div>`).join('');
+const p = S.params, spread = top.r1 != null ? top.r1 - bot.r1 : 0;
+document.getElementById('m').innerHTML = `
+<h1>${esc(top.name)} wins most, ${esc(bot.name)} least</h1>
+<p>${S.battles.toLocaleString()} AI-vs-AI battles, Lv ${p.level}, random species pairings and random sets, ${p.ai === 'optimal' ? 'Optimal' : 'Smart'} AI on both sides. In 1v1, ${esc(top.name)} wins ${pct(top.r1)} and ${esc(bot.name)} wins ${pct(bot.r1)}: a ${(spread * 100).toFixed(0)}-point spread across the roster. Evolved and base forms meet at the same level, so evolution stage drives much of that; each bar also shows the win rate against the same stage only.</p>
+<div class="kpis"><div class="kpi"><b>${S.n1.toLocaleString()}</b><span>1v1 battles</span></div><div class="kpi"><b>${S.nT.toLocaleString()}</b><span>${p.size}v${p.size} team battles</span></div>
+<div class="kpi"><b>${S.avgTurns1.toFixed(1)}</b><span>avg turns, 1v1</span></div><div class="kpi"><b>${S.avgTurnsT.toFixed(1)}</b><span>avg turns, teams</span></div><div class="kpi"><b>${S.draws}</b><span>draws (150-turn cap)</span></div></div>
+<div class="hero">
+ <div class="card bars"><h2 style="margin-top:0">1v1 win rate</h2><p class="tiny dim">Bar = win rate, dark tick = 95% interval, white line = 50%.</p>${bars(sp, 'r1', 'c1', 'n1')}</div>
+ <div class="card bars"><h2 style="margin-top:0">Team win rate</h2><p class="tiny dim">How often a team that includes the species wins (${p.size}v${p.size}).</p>${bars(sp, 'rT', 'cT', 'nT')}</div>
+</div>
+<h2>Matchups</h2><p class="dim tiny">Row species' win rate against the column species, 1v1. Green favours the row.</p>
+<div class="card scroll"><table class="mx"><thead><tr><th></th>${sp.map(s => `<th>${esc(s.name)}</th>`).join('')}</tr></thead><tbody>
+</tbody></table></div>
+<h2>Moves</h2><p class="dim tiny">Impact = carriers' win rate minus their species' average, so a move only looks good if it helps the monsters that learn it. Uses = average times used per battle when carried.</p>
+<div class="card scroll"><table><thead><tr><th>Move</th><th>Type</th><th>Cat</th><th>Pow</th><th>Acc</th><th>Carried</th><th>Uses</th><th>Win when carried</th><th>Impact</th></tr></thead><tbody>
+${S.moves.map(m => `<tr><td>${esc(m.name)}</td><td style="text-align:left">${ty(m.type)}</td><td>${esc(m.cat)}</td><td>${m.cat === 'status' ? '–' : m.pow}</td><td>${m.acc}</td><td>${m.carried.toLocaleString()}</td><td>${m.usesPer.toFixed(2)}</td><td>${pct(m.rate)}</td><td class="${m.impact > .005 ? 'pos' : m.impact < -.005 ? 'neg' : ''}">${m.impact > 0 ? '+' : ''}${(m.impact * 100).toFixed(1)}</td></tr>`).join('')}
+</tbody></table></div>
+${S.items && S.params.items !== false ? `<h2>Held items</h2><p class="dim tiny">Impact = holders' win rate minus their species' average.</p><div class="card scroll"><table><thead><tr><th>Item</th><th>Monsters</th><th>Win rate</th><th>Impact</th></tr></thead><tbody>${S.items.map(a => `<tr><td>${esc(a.name)}</td><td>${a.n.toLocaleString()}</td><td>${pct(a.rate)}</td><td class="${a.impact > .005 ? 'pos' : a.impact < -.005 ? 'neg' : ''}">${a.impact > 0 ? '+' : ''}${(a.impact * 100).toFixed(1)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+<div class="grid2">
+<div><h2>Abilities</h2><div class="card scroll"><table><thead><tr><th>Ability</th><th>Monsters</th><th>Win rate</th></tr></thead><tbody>${S.abilities.map(a => `<tr><td>${esc(a.name)}</td><td>${a.n.toLocaleString()}</td><td>${pct(a.rate)} <span class="sub">±${(a.c * 100).toFixed(1)}</span></td></tr>`).join('')}</tbody></table></div></div>
+<div><h2>Natures</h2><div class="card scroll"><table><thead><tr><th>Nature</th><th>Monsters</th><th>Win rate</th></tr></thead><tbody>${S.natures.map(a => `<tr><td>${esc(a.name)}</td><td>${a.n.toLocaleString()}</td><td>${pct(a.rate)}</td></tr>`).join('')}</tbody></table></div></div>
+</div>
+<h2>Method</h2><p class="dim">Every battle runs the game's own battle code headless: damage rolls, crits, accuracy and evasion, speed, abilities and poison. Sets are random: random IVs and nature, 252/252 EVs in the two best stats, every ability of the species (all are always active), four legal moves weighted toward strong STAB attacks${p.items !== false ? ', and a random held item (type boosters only for a type the monster attacks with; 15% hold nothing)' : ''}. The AI picks moves by expected damage and KO chances${p.ai === 'optimal' ? ', then tests every option with simulated battles' : ''}. Ability win rates are the win rates of the species that have each ability, and natures are not controlled for species, so read them as rough. Run ${esc(new Date(S.when).toLocaleString())}, ${S.seconds.toFixed(0)} s.</p>`;
+// matrix body (built separately for clarity)
+const order = sp.map(s => S.matrixIds.indexOf(s.id));
+document.querySelector('.mx tbody').innerHTML = order.map((ri, k) => `<tr><th class="rowh">${esc(sp[k].name)}</th>${order.map(ci => { const v = S.matrix[ri][ci]; return v ? `<td style="background:${col(v.r)}" title="n=${v.n}">${Math.round(v.r * 100)}</td>` : '<td>·</td>'; }).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>

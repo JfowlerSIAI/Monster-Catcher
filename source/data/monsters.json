@@ -1,0 +1,4476 @@
+{
+ "_doc": "MASTER MONSTER INDEX (developer catalog). id = permanent hidden ID, never reused or renumbered. The player's in-game Index is discovery-ordered and derived at runtime. sprite: 16 rows; if mirror=true each row is the left 8 px and is mirrored. moves = level-up learnset [level, move id] (ids in data/moves.json); a monster knows its last 4 learned. Palette keys map row chars to colours ('.' = clear). abilities = 1-3 ability ids, each equally likely (no hidden abilities, Rob v0.16). Evolution keeps the ability's slot (index). niche = DEV NOTE ONLY, never shown in game UI or to the player. base = base stats: hp, atk (Attack), def (Defense), spa (Sp. Atk), spd (Sp. Def), spe (Speed). Physical moves use atk vs def, special moves spa vs spd. evYield = effort values awarded to each monster that took part in KO-ing it (EVs cap 252/stat, 510 total). Stats: floor((2*base + IV + floor(EV/4)) * L/100) + 5; HP adds L + 10. IVs 0-31 per stat, rolled when the monster is created. teach = moves this species can learn from SKILL SEED items (single use). tutor = moves the Inn tutor can teach this species (natural fits; also teachable by Skill Seed). seed = moves only a Skill Seed can teach. RULE: an evolved form never appears below its evolution level (wild tables, Trailscope, trainers); build_data.py fails the build otherwise. Trainers may opt out with \"underLevelOk\": true. moveTheme = what move types this line can use and why (can = types beyond its own; build fails if a learnable move breaks it). v0.26: abilities = ALL active (base forms 2, each evolution adds on top, finals 4). eggGroups = 1-2 of Avian/Mammalian/Reptilian/Mineral/Insectoid/Botanical/Anomalous (data for a future breeding system). female = chance a new monster is female (null = genderless).",
+ "species": [
+  {
+   "id": 1,
+   "name": "MOSSLING",
+   "line": "mossling",
+   "stage": 0,
+   "types": [
+    "Grass"
+   ],
+   "base": {
+    "hp": 45,
+    "atk": 48,
+    "def": 50,
+    "spa": 58,
+    "spd": 55,
+    "spe": 44
+   },
+   "catchRate": 45,
+   "xp": 64,
+   "evolve": {
+    "to": 2,
+    "level": 16
+   },
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "leaf_flick"
+    ],
+    [
+     4,
+     "bristle"
+    ],
+    [
+     7,
+     "vine_lash"
+    ],
+    [
+     10,
+     "seed_pelt"
+    ],
+    [
+     13,
+     "sun_soak"
+    ],
+    [
+     18,
+     "bloom"
+    ],
+    [
+     23,
+     "body_check"
+    ],
+    [
+     28,
+     "deep_sap"
+    ],
+    [
+     34,
+     "timber_slam"
+    ],
+    [
+     40,
+     "bramble_burst"
+    ]
+   ],
+   "desc": "A shy sprout creature. The leaf on its head perks up when it feels safe beside a friend.",
+   "sprite": "mossling",
+   "abilities": [
+    "green_rally",
+    "sap_mend"
+   ],
+   "evYield": {
+    "spa": 1
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "headlong",
+    "harden",
+    "tangle_root"
+   ],
+   "niche": "Bulky special attacker that heals itself.",
+   "moveTheme": {
+    "can": [
+     "Grass",
+     "Normal"
+    ],
+    "why": "A moss blob: plant growth, sunlight healing and soft body blows. No Fire, Electric, Ice, Rock or Flying power: it has no heat, charge, cold, stone or wings."
+   },
+   "eggGroups": [
+    "Botanical"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 2,
+   "name": "MOSSVINE",
+   "line": "mossling",
+   "stage": 1,
+   "types": [
+    "Grass"
+   ],
+   "base": {
+    "hp": 65,
+    "atk": 68,
+    "def": 66,
+    "spa": 80,
+    "spd": 74,
+    "spe": 58
+   },
+   "catchRate": 45,
+   "xp": 142,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "leaf_flick"
+    ],
+    [
+     1,
+     "bristle"
+    ],
+    [
+     1,
+     "vine_lash"
+    ],
+    [
+     10,
+     "seed_pelt"
+    ],
+    [
+     13,
+     "sun_soak"
+    ],
+    [
+     16,
+     "deep_sap"
+    ],
+    [
+     20,
+     "bloom"
+    ],
+    [
+     26,
+     "body_check"
+    ],
+    [
+     32,
+     "timber_slam"
+    ],
+    [
+     38,
+     "bramble_burst"
+    ]
+   ],
+   "desc": "Its sprout has grown into a curling vine it uses to swing between low branches.",
+   "mirror": true,
+   "palette": {
+    "k": "#1b1b2a",
+    "w": "#ffffff",
+    "g": "#9be35a",
+    "G": "#3f8e2a",
+    "f": "#6cc492",
+    "F": "#3e8466",
+    "p": "#ff94ad"
+   },
+   "sprite": [
+    "......kk",
+    ".....kgg",
+    "....kgGk",
+    "...kkgk.",
+    "..kffkk.",
+    ".kffffff",
+    "kffffffk",
+    "kfkkffff",
+    "kfkwffff",
+    "kpffffff",
+    "kffffffF",
+    ".kFfffFk",
+    "..kFFFFk",
+    ".kgkFFkk",
+    "kgGk.kk.",
+    ".kk....."
+   ],
+   "abilities": [
+    "green_rally",
+    "sap_mend",
+    "sun_lover",
+    "waxy_leaves"
+   ],
+   "evYield": {
+    "spa": 2
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "headlong",
+    "harden",
+    "tangle_root"
+   ],
+   "niche": "Bulky special attacker that heals itself.",
+   "moveTheme": {
+    "can": [
+     "Grass",
+     "Normal"
+    ],
+    "why": "A moss blob: plant growth, sunlight healing and soft body blows. No Fire, Electric, Ice, Rock or Flying power: it has no heat, charge, cold, stone or wings."
+   },
+   "eggGroups": [
+    "Botanical"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 3,
+   "name": "BURRBIT",
+   "line": "burrbit",
+   "stage": 0,
+   "types": [
+    "Normal"
+   ],
+   "base": {
+    "hp": 40,
+    "atk": 45,
+    "def": 38,
+    "spa": 30,
+    "spd": 36,
+    "spe": 56
+   },
+   "catchRate": 190,
+   "xp": 50,
+   "evolve": {
+    "to": 4,
+    "level": 12
+   },
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "stare_down"
+    ],
+    [
+     4,
+     "burr_toss"
+    ],
+    [
+     7,
+     "static_snap"
+    ],
+    [
+     10,
+     "quick_hop"
+    ],
+    [
+     14,
+     "limber_up"
+    ],
+    [
+     18,
+     "pebble_shot"
+    ],
+    [
+     22,
+     "hind_kick"
+    ],
+    [
+     27,
+     "body_check"
+    ],
+    [
+     33,
+     "headlong"
+    ]
+   ],
+   "desc": "Sticky burrs cling to its fur. It sheds them along trails, which is how new thistles spread.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a1c14",
+    "w": "#ffffff",
+    "b": "#c08a58",
+    "B": "#8a5a34",
+    "p": "#f4a0a8",
+    "y": "#7a8a2e"
+   },
+   "sprite": [
+    "...kk...",
+    "..kbk...",
+    "..kbpk..",
+    "..kbpk..",
+    "..kbbk..",
+    "..kbbkkk",
+    ".kbbbbbb",
+    "kbbkkbbb",
+    "kbbwkbbb",
+    "kbbbbbbp",
+    "kybbbbbb",
+    ".kbbbybb",
+    ".kBbbbbb",
+    "..kBBBBB",
+    "..kbk.kk",
+    "..kk...."
+   ],
+   "abilities": [
+    "burr_coat",
+    "skittish"
+   ],
+   "evYield": {
+    "spe": 1
+   },
+   "tutor": [],
+   "seed": [
+    "spark_jolt",
+    "spark_relay"
+   ],
+   "niche": "Fast revenge-killer with priority.",
+   "moveTheme": {
+    "can": [
+     "Electric",
+     "Grass",
+     "Normal",
+     "Rock"
+    ],
+    "why": "A burr-covered scrub hare: fast kicks and charges, thrown burrs, static built up in its fur as it bolts through dry scrub, and pebbles flicked by its hind legs. No Water, Ice, Fire or Flying."
+   },
+   "eggGroups": [
+    "Mammalian",
+    "Botanical"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 4,
+   "name": "THISTLEHARE",
+   "line": "burrbit",
+   "stage": 1,
+   "types": [
+    "Normal",
+    "Grass"
+   ],
+   "base": {
+    "hp": 62,
+    "atk": 70,
+    "def": 56,
+    "spa": 52,
+    "spd": 56,
+    "spe": 82
+   },
+   "catchRate": 60,
+   "xp": 128,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "stare_down"
+    ],
+    [
+     1,
+     "burr_toss"
+    ],
+    [
+     1,
+     "static_snap"
+    ],
+    [
+     10,
+     "quick_hop"
+    ],
+    [
+     12,
+     "seed_pelt"
+    ],
+    [
+     15,
+     "limber_up"
+    ],
+    [
+     18,
+     "bramble_burst"
+    ],
+    [
+     22,
+     "hind_kick"
+    ],
+    [
+     27,
+     "timber_slam"
+    ],
+    [
+     32,
+     "war_cry"
+    ],
+    [
+     38,
+     "headlong"
+    ]
+   ],
+   "desc": "A crown of purple thistle blooms between its ears. It drums the ground to warn the warren.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a1c14",
+    "w": "#ffffff",
+    "b": "#a8784a",
+    "B": "#74482a",
+    "p": "#b05ad0",
+    "P": "#e09af0",
+    "g": "#4f9e2f"
+   },
+   "sprite": [
+    "..kk..kP",
+    ".kbk.kPp",
+    ".kbk.kpg",
+    ".kbkkkgk",
+    ".kbbbbbb",
+    "kbbbbbbb",
+    "kbkkbbbb",
+    "kbwkbbbb",
+    "kbbbbbbb",
+    "kbbbbbBk",
+    ".kbbbbbb",
+    ".kBbbbbb",
+    "kBBbbbbb",
+    "kBkBBBBB",
+    "kk.kbk.k",
+    "...kk..."
+   ],
+   "abilities": [
+    "burr_coat",
+    "skittish",
+    "unshaken",
+    "quick_feet"
+   ],
+   "evYield": {
+    "spe": 2
+   },
+   "tutor": [
+    "sun_soak",
+    "hand_off"
+   ],
+   "seed": [
+    "pebble_shot",
+    "spark_jolt",
+    "spark_relay",
+    "tangle_root"
+   ],
+   "niche": "Fast revenge-killer with priority.",
+   "moveTheme": {
+    "can": [
+     "Electric",
+     "Grass",
+     "Normal",
+     "Rock"
+    ],
+    "why": "A burr-covered scrub hare: fast kicks and charges, thrown burrs, static built up in its fur as it bolts through dry scrub, and pebbles flicked by its hind legs. No Water, Ice, Fire or Flying."
+   },
+   "eggGroups": [
+    "Mammalian",
+    "Botanical"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 5,
+   "name": "FLUFFINCH",
+   "line": "fluffinch",
+   "stage": 0,
+   "types": [
+    "Normal",
+    "Flying"
+   ],
+   "base": {
+    "hp": 38,
+    "atk": 42,
+    "def": 36,
+    "spa": 40,
+    "spd": 38,
+    "spe": 60
+   },
+   "catchRate": 200,
+   "xp": 50,
+   "evolve": {
+    "to": 6,
+    "level": 14
+   },
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "bristle"
+    ],
+    [
+     3,
+     "gust"
+    ],
+    [
+     7,
+     "swoop"
+    ],
+    [
+     11,
+     "quick_hop"
+    ],
+    [
+     15,
+     "shrill_cry"
+    ],
+    [
+     19,
+     "wing_cut"
+    ],
+    [
+     24,
+     "perch_rest"
+    ],
+    [
+     29,
+     "dive_peck"
+    ]
+   ],
+   "desc": "A ball of down with a beak. On windy days whole flocks bounce along the grass like dandelion seeds.",
+   "mirror": true,
+   "palette": {
+    "k": "#1f2433",
+    "w": "#ffffff",
+    "c": "#bfe3f5",
+    "C": "#78aed0",
+    "o": "#f09a30",
+    "y": "#ffd23f"
+   },
+   "sprite": [
+    "........",
+    "......ky",
+    ".....kyk",
+    "....kkcc",
+    "...kcccc",
+    "..kccccc",
+    ".kcckkcc",
+    ".kccwkcc",
+    "kcccccco",
+    "kCccccck",
+    "kCCcwwww",
+    ".kCCwwww",
+    "..kCwwww",
+    "...kkkkk",
+    "....ko..",
+    "....kk.."
+   ],
+   "abilities": [
+    "soft_down",
+    "skittish"
+   ],
+   "evYield": {
+    "spe": 1
+   },
+   "tutor": [
+    "headlong",
+    "flit_strike"
+   ],
+   "seed": [],
+   "niche": "Early bird with priority; future hazard removal (Defog-style).",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Flying",
+     "Normal"
+    ],
+    "why": "A fluffy scrub bird: wing and beak attacks, wind, and darting strikes learned from snapping up insects. No Ice or Electric: down keeps it warm, it holds no charge."
+   },
+   "eggGroups": [
+    "Avian"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 6,
+   "name": "GALEFINCH",
+   "line": "fluffinch",
+   "stage": 1,
+   "types": [
+    "Normal",
+    "Flying"
+   ],
+   "base": {
+    "hp": 58,
+    "atk": 64,
+    "def": 52,
+    "spa": 62,
+    "spd": 54,
+    "spe": 88
+   },
+   "catchRate": 90,
+   "xp": 122,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "bristle"
+    ],
+    [
+     1,
+     "gust"
+    ],
+    [
+     1,
+     "swoop"
+    ],
+    [
+     11,
+     "quick_hop"
+    ],
+    [
+     14,
+     "flit_strike"
+    ],
+    [
+     16,
+     "shrill_cry"
+    ],
+    [
+     18,
+     "wing_cut"
+    ],
+    [
+     24,
+     "perch_rest"
+    ],
+    [
+     27,
+     "hand_off"
+    ],
+    [
+     30,
+     "limber_up"
+    ],
+    [
+     36,
+     "gale_burst"
+    ],
+    [
+     42,
+     "dive_peck"
+    ]
+   ],
+   "desc": "Its tail streamers catch the wind. It can ride a breeze for an hour without a single flap.",
+   "mirror": true,
+   "palette": {
+    "k": "#1f2433",
+    "w": "#ffffff",
+    "c": "#8fc6ea",
+    "C": "#3f7fb8",
+    "o": "#f09a30",
+    "y": "#ffd23f"
+   },
+   "sprite": [
+    ".....kyy",
+    "....kyyk",
+    "....kccc",
+    "...kcccc",
+    "..kccccc",
+    "k.kckkcc",
+    "Ckccwkcc",
+    "kCkcccco",
+    "kCCcccko",
+    ".kCCwwww",
+    "..kCwwww",
+    "..kCwwww",
+    "...kkCCC",
+    "....kCkk",
+    "...kCk..",
+    "...kk..."
+   ],
+   "abilities": [
+    "soft_down",
+    "skittish",
+    "breezy",
+    "keen_eye"
+   ],
+   "evYield": {
+    "spe": 2
+   },
+   "tutor": [
+    "headlong"
+   ],
+   "seed": [],
+   "niche": "Early bird with priority; future hazard removal (Defog-style).",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Flying",
+     "Normal"
+    ],
+    "why": "A fluffy scrub bird: wing and beak attacks, wind, and darting strikes learned from snapping up insects. No Ice or Electric: down keeps it warm, it holds no charge."
+   },
+   "eggGroups": [
+    "Avian"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 7,
+   "name": "THORNET",
+   "line": "thornet",
+   "stage": 0,
+   "types": [
+    "Bug",
+    "Poison"
+   ],
+   "base": {
+    "hp": 55,
+    "atk": 65,
+    "def": 50,
+    "spa": 32,
+    "spd": 40,
+    "spe": 58
+   },
+   "catchRate": 160,
+   "xp": 56,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "thorn_prick"
+    ],
+    [
+     4,
+     "stare_down"
+    ],
+    [
+     7,
+     "swoop"
+    ],
+    [
+     9,
+     "toxic_sting"
+    ],
+    [
+     12,
+     "flit_strike"
+    ],
+    [
+     16,
+     "mandible_snap"
+    ],
+    [
+     20,
+     "venom_spray"
+    ],
+    [
+     25,
+     "acid_drip"
+    ],
+    [
+     30,
+     "drone_hum"
+    ],
+    [
+     36,
+     "shrill_cry"
+    ]
+   ],
+   "desc": "Hides among thorny bushes. Brush past one and it buzzes out, stinger first.",
+   "mirror": true,
+   "palette": {
+    "k": "#1b1b2a",
+    "w": "#ffffff",
+    "y": "#f5c933",
+    "d": "#4a3a20",
+    "g": "#6fbf3a",
+    "a": "#cfefff"
+   },
+   "sprite": [
+    "........",
+    "....k...",
+    ".....k..",
+    "..kk..kk",
+    ".kaak.ky",
+    ".kaaakyy",
+    "..kaakyy",
+    "..kkkyky",
+    "....kyky",
+    "....kyyw",
+    "...kdddd",
+    "...kyyyy",
+    "..kgdddd",
+    "...kyyyy",
+    "....kkgk",
+    ".....k.k"
+   ],
+   "abilities": [
+    "barbed",
+    "hive_rally",
+    "venom_sac",
+    "prey_sense"
+   ],
+   "evYield": {
+    "atk": 1
+   },
+   "tutor": [
+    "gust",
+    "harden"
+   ],
+   "seed": [
+    "headlong",
+    "zip_buzz"
+   ],
+   "niche": "Poison spreader; future hazard setter.",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Flying",
+     "Normal",
+     "Poison"
+    ],
+    "why": "A palmetto hornet: stings, venom, wing gusts and a hard chitin shell. No Electric or Rock power."
+   },
+   "eggGroups": [
+    "Insectoid"
+   ],
+   "female": 0.75
+  },
+  {
+   "id": 8,
+   "name": "DEWMITE",
+   "line": "dewmite",
+   "stage": 0,
+   "types": [
+    "Water",
+    "Bug"
+   ],
+   "base": {
+    "hp": 55,
+    "atk": 40,
+    "def": 52,
+    "spa": 62,
+    "spd": 58,
+    "spe": 40
+   },
+   "catchRate": 170,
+   "xp": 54,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     5,
+     "bubble_shell"
+    ],
+    [
+     9,
+     "silk_snare"
+    ],
+    [
+     13,
+     "mandible_snap"
+    ],
+    [
+     17,
+     "undertow"
+    ],
+    [
+     21,
+     "rime_spray"
+    ],
+    [
+     25,
+     "brine_soak"
+    ],
+    [
+     30,
+     "tide_ram"
+    ],
+    [
+     36,
+     "riptide"
+    ]
+   ],
+   "desc": "Gathers morning dew into the bubble on its back. At dawn the grass glitters with them.",
+   "mirror": true,
+   "palette": {
+    "k": "#14283a",
+    "w": "#ffffff",
+    "l": "#7fd0f6",
+    "L": "#3a8ed0",
+    "m": "#5a4a6a"
+   },
+   "sprite": [
+    "........",
+    "........",
+    ".....kkk",
+    "....klll",
+    "...kllww",
+    "...klwll",
+    "..klllll",
+    "..kLllll",
+    "..kkkkkk",
+    ".kmmmmmm",
+    "kmmkkmmm",
+    "kmmwkmmm",
+    "kmmmmmmm",
+    ".kmmmmmm",
+    "..kmkkmk",
+    "..k..k.."
+   ],
+   "abilities": [
+    "tide_rally",
+    "sap_mend",
+    "soft_down",
+    "water_veil"
+   ],
+   "evYield": {
+    "spd": 1
+   },
+   "tutor": [
+    "frost_puff",
+    "stare_down",
+    "spray_burst",
+    "harden"
+   ],
+   "seed": [
+    "headlong",
+    "flit_strike",
+    "zip_buzz"
+   ],
+   "niche": "Defensive wall; future Haze user.",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Ice",
+     "Normal",
+     "Water"
+    ],
+    "why": "A dew-gathering mite: water from its dew bubble, bug bites, and frost when its dew freezes on cold dawns. No Rock or Electric."
+   },
+   "eggGroups": [
+    "Insectoid"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 9,
+   "name": "GLIMMOTH",
+   "line": "glimmoth",
+   "stage": 0,
+   "types": [
+    "Bug",
+    "Dark"
+   ],
+   "base": {
+    "hp": 55,
+    "atk": 44,
+    "def": 40,
+    "spa": 65,
+    "spd": 50,
+    "spe": 58
+   },
+   "catchRate": 120,
+   "xp": 64,
+   "night": true,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "dust_glow"
+    ],
+    [
+     5,
+     "bristle"
+    ],
+    [
+     8,
+     "night_nip"
+    ],
+    [
+     12,
+     "swoop"
+    ],
+    [
+     16,
+     "shade_veil"
+    ],
+    [
+     20,
+     "silk_snare"
+    ],
+    [
+     25,
+     "drone_hum"
+    ],
+    [
+     30,
+     "ambush"
+    ],
+    [
+     36,
+     "gale_burst"
+    ]
+   ],
+   "desc": "Only flies after dark. The glowing spots on its wings blink in time with the stars.",
+   "mirror": true,
+   "palette": {
+    "k": "#140f22",
+    "w": "#ffffff",
+    "p": "#6a4aa0",
+    "P": "#3e2a6a",
+    "y": "#ffe96a",
+    "m": "#2a1f40"
+   },
+   "sprite": [
+    "........",
+    "......k.",
+    "kk.....k",
+    "kpkk...k",
+    "kpypk.km",
+    "kyyypkmm",
+    "kpyppkmw",
+    "kpppppkm",
+    ".kpPpkmm",
+    ".kPPpkmm",
+    "kpPypkmm",
+    "kpyyPkmm",
+    "kpPPk.km",
+    ".kkk...k",
+    "........",
+    "........"
+   ],
+   "abilities": [
+    "nightglow",
+    "hive_rally",
+    "scale_dust",
+    "skittish"
+   ],
+   "evYield": {
+    "spa": 1
+   },
+   "tutor": [
+    "gust",
+    "flit_strike"
+   ],
+   "seed": [
+    "headlong"
+   ],
+   "niche": "Night-time special attacker.",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Dark",
+     "Flying",
+     "Normal"
+    ],
+    "why": "A night moth: glowing wing dust, ambush bites in the dark and wing gusts. Its glow is dust, not electricity, and it has no cold, so no Electric or Ice."
+   },
+   "eggGroups": [
+    "Insectoid"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 10,
+   "name": "COQUILL",
+   "line": "coquill",
+   "stage": 0,
+   "types": [
+    "Rock",
+    "Water"
+   ],
+   "base": {
+    "hp": 45,
+    "atk": 52,
+    "def": 70,
+    "spa": 35,
+    "spd": 45,
+    "spe": 25
+   },
+   "catchRate": 160,
+   "xp": 60,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "harden"
+    ],
+    [
+     4,
+     "pebble_shot"
+    ],
+    [
+     8,
+     "dew_splash"
+    ],
+    [
+     12,
+     "undertow"
+    ],
+    [
+     14,
+     "rock_slam"
+    ],
+    [
+     18,
+     "grit_wall"
+    ],
+    [
+     23,
+     "brine_soak"
+    ],
+    [
+     28,
+     "shell_crush"
+    ],
+    [
+     34,
+     "riptide"
+    ]
+   ],
+   "desc": "A clam of packed coquina shells. It digs into the inlet rocks and lets the tide wash over it.",
+   "mirror": true,
+   "palette": {
+    "k": "#3a2418",
+    "o": "#f2b48a",
+    "O": "#c8705a",
+    "w": "#fff4e0"
+   },
+   "sprite": [
+    "........",
+    "........",
+    "........",
+    "......kk",
+    "....kkoo",
+    "...koOoo",
+    "..koOoOo",
+    "..kOoOoO",
+    ".koOoOoO",
+    ".kOoOoOo",
+    ".kkkkkkk",
+    "..kwwwww",
+    "..kwkwww",
+    "..kwwwww",
+    "...kkkkk",
+    "........"
+   ],
+   "abilities": [
+    "coquina_coat",
+    "bedrock"
+   ],
+   "evYield": {
+    "def": 1
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "tide_ram",
+    "spray_burst"
+   ],
+   "evolve": {
+    "to": 11,
+    "level": 11
+   },
+   "niche": "Physical wall; future entry-hazard setter (rock shards).",
+   "moveTheme": {
+    "can": [
+     "Normal",
+     "Rock",
+     "Water"
+    ],
+    "why": "A coquina-shell clam: stone shell slams, tide and spray, and bracing its shell. No Flying, Grass or Electric, and no reckless charges."
+   },
+   "eggGroups": [
+    "Mineral"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 11,
+   "name": "COQUARCH",
+   "line": "coquill",
+   "stage": 1,
+   "types": [
+    "Rock",
+    "Water"
+   ],
+   "base": {
+    "hp": 65,
+    "atk": 78,
+    "def": 95,
+    "spa": 50,
+    "spd": 62,
+    "spe": 30
+   },
+   "catchRate": 60,
+   "xp": 150,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "harden"
+    ],
+    [
+     1,
+     "pebble_shot"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     11,
+     "undertow"
+    ],
+    [
+     14,
+     "rock_slam"
+    ],
+    [
+     18,
+     "grit_wall"
+    ],
+    [
+     20,
+     "tide_ram"
+    ],
+    [
+     24,
+     "brine_soak"
+    ],
+    [
+     30,
+     "shell_crush"
+    ],
+    [
+     36,
+     "riptide"
+    ],
+    [
+     42,
+     "body_check"
+    ]
+   ],
+   "desc": "Its shell grows into a stone arch. Old keepers used them as harbor markers at low tide.",
+   "mirror": true,
+   "palette": {
+    "k": "#30201a",
+    "o": "#f2b48a",
+    "O": "#c8705a",
+    "g": "#9a948a",
+    "w": "#fff4e0"
+   },
+   "sprite": [
+    "........",
+    ".....kkk",
+    "...kkgoo",
+    "..kgggoo",
+    ".kggoOoo",
+    ".kgoOoOo",
+    "kgoOoOoO",
+    "kgOoOoOo",
+    "kgoOoOoO",
+    "kkkkkkkk",
+    "kwwwkwww",
+    "kwwkkwww",
+    "kwwwwwww",
+    ".kwwwwww",
+    ".kgk.kgk",
+    ".kk..kk."
+   ],
+   "abilities": [
+    "coquina_coat",
+    "bedrock",
+    "tide_rally",
+    "rock_rally"
+   ],
+   "evYield": {
+    "def": 2
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "spray_burst"
+   ],
+   "niche": "Physical wall; future entry-hazard setter (rock shards).",
+   "moveTheme": {
+    "can": [
+     "Normal",
+     "Rock",
+     "Water"
+    ],
+    "why": "A coquina-shell clam: stone shell slams, tide and spray, and bracing its shell. No Flying, Grass or Electric, and no reckless charges."
+   },
+   "eggGroups": [
+    "Mineral"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 12,
+   "name": "PUFFSTONE",
+   "line": "puffstone",
+   "stage": 0,
+   "types": [
+    "Rock",
+    "Water"
+   ],
+   "base": {
+    "hp": 60,
+    "atk": 55,
+    "def": 65,
+    "spa": 60,
+    "spd": 55,
+    "spe": 20
+   },
+   "catchRate": 120,
+   "xp": 90,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "harden"
+    ],
+    [
+     5,
+     "spray_burst"
+    ],
+    [
+     9,
+     "pebble_shot"
+    ],
+    [
+     13,
+     "stone_roll"
+    ],
+    [
+     17,
+     "rock_slam"
+    ],
+    [
+     21,
+     "grit_wall"
+    ],
+    [
+     26,
+     "body_check"
+    ],
+    [
+     31,
+     "riptide"
+    ],
+    [
+     36,
+     "shell_crush"
+    ],
+    [
+     42,
+     "headlong"
+    ]
+   ],
+   "desc": "A grumpy boulder with a hole on top. When waves crash beneath it, it puffs sea spray high into the air.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a2a30",
+    "g": "#aaa69c",
+    "G": "#7c786e",
+    "w": "#ffffff",
+    "l": "#8fd8f8"
+   },
+   "sprite": [
+    ".......w",
+    "......lw",
+    ".......l",
+    ".....kkk",
+    "...kkggk",
+    "..kgggGk",
+    ".kgggGGg",
+    ".kgGgggg",
+    "kggggggg",
+    "kgkkgggg",
+    "kgwkgggg",
+    "kggggggg",
+    "kgGggkkk",
+    ".kgGgggg",
+    "..kkGGgg",
+    "....kkkk"
+   ],
+   "abilities": [
+    "bedrock",
+    "blowhole",
+    "rock_rally",
+    "unshaken"
+   ],
+   "evYield": {
+    "hp": 1
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "tide_ram"
+   ],
+   "niche": "Sturdy lead that always gets a move off; future weather setter (sea spray).",
+   "moveTheme": {
+    "can": [
+     "Normal",
+     "Rock",
+     "Water"
+    ],
+    "why": "A blowhole boulder: rock slams, sea spray forced up through its hole, and rolling charges. No Grass, Electric or Flying."
+   },
+   "eggGroups": [
+    "Mineral"
+   ],
+   "female": null
+  },
+  {
+   "id": 13,
+   "name": "GULLIT",
+   "line": "gullit",
+   "stage": 0,
+   "types": [
+    "Water",
+    "Flying"
+   ],
+   "base": {
+    "hp": 40,
+    "atk": 50,
+    "def": 35,
+    "spa": 45,
+    "spd": 35,
+    "spe": 62
+   },
+   "catchRate": 190,
+   "xp": 52,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "gust"
+    ],
+    [
+     5,
+     "dew_splash"
+    ],
+    [
+     9,
+     "swoop"
+    ],
+    [
+     13,
+     "quick_hop"
+    ],
+    [
+     17,
+     "dive_peck"
+    ],
+    [
+     21,
+     "shrill_cry"
+    ],
+    [
+     25,
+     "perch_rest"
+    ],
+    [
+     30,
+     "undertow"
+    ]
+   ],
+   "desc": "A scrappy young gull that follows fishing boats through the inlet, begging loudly.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a3038",
+    "w": "#ffffff",
+    "g": "#9aa4b4",
+    "o": "#f0a030"
+   },
+   "sprite": [
+    "........",
+    "........",
+    ".....kkk",
+    "....kwww",
+    "...kwwww",
+    "...kwkww",
+    "...kwwwo",
+    "....kwoo",
+    "..kkgwww",
+    ".kgggwww",
+    "kggggwww",
+    ".kgggwww",
+    "..kkgwww",
+    "....kwww",
+    ".....kok",
+    "......kk"
+   ],
+   "abilities": [
+    "breezy",
+    "skittish"
+   ],
+   "evYield": {
+    "spe": 1
+   },
+   "tutor": [],
+   "seed": [
+    "spray_burst"
+   ],
+   "evolve": {
+    "to": 14,
+    "level": 20
+   },
+   "niche": "Fast pivot and scout; future Defog-style hazard clearer.",
+   "moveTheme": {
+    "can": [
+     "Flying",
+     "Normal",
+     "Water"
+    ],
+    "why": "A harbor gull: dives, wind, pecks and spray. No Electric or Bug strikes."
+   },
+   "eggGroups": [
+    "Avian"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 14,
+   "name": "GULLOFT",
+   "line": "gullit",
+   "stage": 1,
+   "types": [
+    "Water",
+    "Flying"
+   ],
+   "base": {
+    "hp": 65,
+    "atk": 80,
+    "def": 55,
+    "spa": 65,
+    "spd": 55,
+    "spe": 90
+   },
+   "catchRate": 60,
+   "xp": 150,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "gust"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     1,
+     "swoop"
+    ],
+    [
+     13,
+     "quick_hop"
+    ],
+    [
+     17,
+     "dive_peck"
+    ],
+    [
+     20,
+     "shrill_cry"
+    ],
+    [
+     24,
+     "wing_cut"
+    ],
+    [
+     28,
+     "spray_burst"
+    ],
+    [
+     32,
+     "perch_rest"
+    ],
+    [
+     38,
+     "gale_burst"
+    ],
+    [
+     44,
+     "riptide"
+    ]
+   ],
+   "desc": "Rides the sea breeze over the lighthouse for hours without a single flap.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a3038",
+    "w": "#ffffff",
+    "g": "#9aa4b4",
+    "G": "#5a6474",
+    "o": "#f0a030"
+   },
+   "sprite": [
+    "........",
+    "kk......",
+    "kgk..kkk",
+    "kggkkwww",
+    ".kgggwkw",
+    ".kgggwww",
+    "..kggwwo",
+    "..kgggoo",
+    "...kgwww",
+    "..kggwww",
+    ".kgggwww",
+    ".kggGwww",
+    "..kkGwww",
+    "....kwww",
+    ".....kok",
+    "......kk"
+   ],
+   "abilities": [
+    "breezy",
+    "skittish",
+    "tide_rally",
+    "scavenger"
+   ],
+   "evYield": {
+    "spe": 2
+   },
+   "tutor": [],
+   "seed": [],
+   "niche": "Fast pivot and scout; future Defog-style hazard clearer.",
+   "moveTheme": {
+    "can": [
+     "Flying",
+     "Normal",
+     "Water"
+    ],
+    "why": "A harbor gull: dives, wind, pecks and spray. No Electric or Bug strikes."
+   },
+   "eggGroups": [
+    "Avian"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 15,
+   "name": "LAMPKRILL",
+   "line": "lampkrill",
+   "stage": 0,
+   "types": [
+    "Water",
+    "Electric"
+   ],
+   "base": {
+    "hp": 42,
+    "atk": 30,
+    "def": 40,
+    "spa": 62,
+    "spd": 50,
+    "spe": 58
+   },
+   "catchRate": 170,
+   "xp": 58,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     4,
+     "beam_flash"
+    ],
+    [
+     8,
+     "spark_jolt"
+    ],
+    [
+     12,
+     "spray_burst"
+    ],
+    [
+     16,
+     "glow_charge"
+    ],
+    [
+     20,
+     "rime_spray"
+    ],
+    [
+     25,
+     "undertow"
+    ],
+    [
+     30,
+     "arc_flare"
+    ],
+    [
+     36,
+     "riptide"
+    ]
+   ],
+   "desc": "Swarms gather under the lighthouse at night. Sailors once mistook their glow for the beacon itself.",
+   "mirror": true,
+   "palette": {
+    "k": "#3a1838",
+    "p": "#f4a0c0",
+    "P": "#d86aa0",
+    "w": "#ffffff",
+    "y": "#ffe860"
+   },
+   "sprite": [
+    "..y.....",
+    "..yk....",
+    "....k...",
+    ".....kkk",
+    "....kppp",
+    "...kpppp",
+    "...kpwkp",
+    "...kpppp",
+    "..kPpPpP",
+    "..kpPpPp",
+    "...kPpPp",
+    "...kpPpP",
+    "....kPpP",
+    "...kk.kp",
+    "..k..k.k",
+    "........"
+   ],
+   "abilities": [
+    "beamglow",
+    "tide_rally",
+    "live_wire",
+    "skittish"
+   ],
+   "evYield": {
+    "spa": 1
+   },
+   "tutor": [],
+   "seed": [
+    "spark_relay",
+    "frost_puff"
+   ],
+   "niche": "Night special attacker that lowers accuracy.",
+   "moveTheme": {
+    "can": [
+     "Electric",
+     "Ice",
+     "Normal",
+     "Water"
+    ],
+    "why": "A glowing krill: bioelectric light (real charge, unlike Glimmoth's dust), sea spray, and chill from the cold upwelling water it swarms in."
+   },
+   "eggGroups": [
+    "Anomalous"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 16,
+   "name": "KARSTLING",
+   "line": "karstling",
+   "stage": 0,
+   "types": [
+    "Rock",
+    "Ground"
+   ],
+   "base": {
+    "hp": 55,
+    "atk": 60,
+    "def": 70,
+    "spa": 30,
+    "spd": 45,
+    "spe": 25
+   },
+   "catchRate": 90,
+   "xp": 95,
+   "evolve": {
+    "to": 17,
+    "level": 32
+   },
+   "home": "Great Sink (Springs) - not yet wild",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "harden"
+    ],
+    [
+     5,
+     "mud_fling"
+    ],
+    [
+     9,
+     "pebble_shot"
+    ],
+    [
+     14,
+     "quake_stomp"
+    ],
+    [
+     18,
+     "grit_wall"
+    ],
+    [
+     22,
+     "rock_slam"
+    ],
+    [
+     27,
+     "brine_soak"
+    ],
+    [
+     34,
+     "cave_in"
+    ]
+   ],
+   "desc": "A lump of pale limestone that lives in sinkhole walls. Spring water seeping through its pores keeps it cool and mends its chips.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a2a30",
+    "g": "#e6dcc0",
+    "G": "#b8aa88",
+    "b": "#5aa8d8",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "........",
+    "........",
+    "....kkkk",
+    "..kkgggg",
+    ".kgggGgg",
+    "kggGgggg",
+    "kgggggbg",
+    "kgwkgggg",
+    "kgkkggGg",
+    "kggggggg",
+    "kgGgggbg",
+    ".kggGggg",
+    ".kkggggg",
+    "..kkkkkk",
+    "........"
+   ],
+   "abilities": [
+    "spring_fed",
+    "unshaken"
+   ],
+   "evYield": {
+    "def": 1
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "rock_slam"
+   ],
+   "niche": "Slow regen wall that slows foes; future hazard setter (sinkholes).",
+   "moveTheme": {
+    "can": [
+     "Ground",
+     "Normal",
+     "Rock",
+     "Water"
+    ],
+    "why": "A living limestone lump from sinkhole walls: ground tremors and collapses, flung marl, stone hits, and the spring water that seeps through it. No Fire, Grass or Flying."
+   },
+   "eggGroups": [
+    "Mineral"
+   ],
+   "female": null
+  },
+  {
+   "id": 17,
+   "name": "SINKMAW",
+   "line": "karstling",
+   "stage": 1,
+   "types": [
+    "Rock",
+    "Ground"
+   ],
+   "base": {
+    "hp": 85,
+    "atk": 95,
+    "def": 105,
+    "spa": 40,
+    "spd": 70,
+    "spe": 30
+   },
+   "catchRate": 45,
+   "xp": 175,
+   "home": "Great Sink (Springs) - not yet wild",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "harden"
+    ],
+    [
+     1,
+     "mud_fling"
+    ],
+    [
+     1,
+     "pebble_shot"
+    ],
+    [
+     14,
+     "quake_stomp"
+    ],
+    [
+     18,
+     "grit_wall"
+    ],
+    [
+     22,
+     "rock_slam"
+    ],
+    [
+     27,
+     "brine_soak"
+    ],
+    [
+     32,
+     "cave_in"
+    ],
+    [
+     38,
+     "shell_crush"
+    ],
+    [
+     44,
+     "war_cry"
+    ]
+   ],
+   "desc": "A cavern-mouthed limestone hulk. When it opens wide, the ground around it sags, and careless foes tumble in.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a2a30",
+    "g": "#dcd0b0",
+    "G": "#a89878",
+    "b": "#3a7aa8",
+    "d": "#40362a",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "....kkkk",
+    "..kkgggg",
+    ".kgggGgg",
+    "kggGgggg",
+    "kgwkgggg",
+    "kgkkgGgg",
+    "kggggggg",
+    "kgkkkkkk",
+    "kgkddddd",
+    "kgkddddd",
+    "kgkkkkkk",
+    "kggggGgg",
+    "kgGggbgg",
+    ".kggggGg",
+    ".kkkgggg",
+    "...kkkkk"
+   ],
+   "abilities": [
+    "spring_fed",
+    "unshaken",
+    "burrower",
+    "deep_spring"
+   ],
+   "evYield": {
+    "def": 2
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "rock_slam"
+   ],
+   "niche": "Bulky physical wall-breaker; slows foes with tremors.",
+   "moveTheme": {
+    "can": [
+     "Ground",
+     "Normal",
+     "Rock",
+     "Water"
+    ],
+    "why": "A living limestone lump from sinkhole walls: ground tremors and collapses, flung marl, stone hits, and the spring water that seeps through it. No Fire, Grass or Flying."
+   },
+   "eggGroups": [
+    "Mineral"
+   ],
+   "female": null
+  },
+  {
+   "id": 18,
+   "name": "CORALITH",
+   "line": "coralith",
+   "stage": 0,
+   "types": [
+    "Rock",
+    "Bug"
+   ],
+   "base": {
+    "hp": 85,
+    "atk": 60,
+    "def": 95,
+    "spa": 60,
+    "spd": 110,
+    "spe": 35
+   },
+   "catchRate": 45,
+   "xp": 160,
+   "home": "Dry Tortugas reef (The Keys) - not yet wild",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "harden"
+    ],
+    [
+     1,
+     "thorn_prick"
+    ],
+    [
+     6,
+     "dew_splash"
+    ],
+    [
+     10,
+     "pebble_shot"
+    ],
+    [
+     15,
+     "venom_spray"
+    ],
+    [
+     20,
+     "grit_wall"
+    ],
+    [
+     25,
+     "undertow"
+    ],
+    [
+     30,
+     "acid_drip"
+    ],
+    [
+     33,
+     "brine_soak"
+    ],
+    [
+     36,
+     "rock_slam"
+    ],
+    [
+     42,
+     "toxic_sting"
+    ],
+    [
+     48,
+     "riptide"
+    ]
+   ],
+   "desc": "A colony of tiny reef animals living inside a branching stone shell. Its stinging polyps poison anything that brushes the reef.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a2a30",
+    "g": "#f08a78",
+    "G": "#c85a58",
+    "y": "#ffd27a",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "...k...k",
+    "..kgk.kg",
+    ".kgGk.kg",
+    ".kgk.kgy",
+    "..kgkkgk",
+    "...kggGk",
+    "..kggggg",
+    "..kgwkgg",
+    ".kgkkggg",
+    ".kggggyg",
+    "kgGgggGg",
+    "kggygggg",
+    ".kgggGgg",
+    "..kkgggg",
+    "....kkkk",
+    "........"
+   ],
+   "abilities": [
+    "reef_mend",
+    "barbed",
+    "sea_born",
+    "poison_proof"
+   ],
+   "evYield": {
+    "spd": 2
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "spray_burst"
+   ],
+   "niche": "Status-spreading regenerating wall.",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Normal",
+     "Poison",
+     "Rock",
+     "Water"
+    ],
+    "why": "A living coral colony: stone skeleton, stinging venomous polyps, tiny-creature swarming, and the sea around the reef. No Fire, Grass, Flying or Electric."
+   },
+   "eggGroups": [
+    "Mineral",
+    "Insectoid"
+   ],
+   "female": null
+  },
+  {
+   "id": 19,
+   "name": "EMBERITE",
+   "line": "emberite",
+   "stage": 0,
+   "types": [
+    "Rock",
+    "Fire"
+   ],
+   "base": {
+    "hp": 60,
+    "atk": 100,
+    "def": 80,
+    "spa": 75,
+    "spd": 60,
+    "spe": 55
+   },
+   "catchRate": 45,
+   "xp": 165,
+   "home": "Launch Range (Space Coast) - not yet wild",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "harden"
+    ],
+    [
+     1,
+     "cinder_spit"
+    ],
+    [
+     7,
+     "pebble_shot"
+    ],
+    [
+     12,
+     "stone_roll"
+    ],
+    [
+     17,
+     "kindle"
+    ],
+    [
+     23,
+     "rock_slam"
+    ],
+    [
+     29,
+     "body_check"
+    ],
+    [
+     35,
+     "reentry"
+    ],
+    [
+     42,
+     "shell_crush"
+    ],
+    [
+     48,
+     "headlong"
+    ]
+   ],
+   "desc": "A meteorite fragment that never cooled. It is drawn to the launch towers, perhaps hoping to ride one back to the sky.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a2a30",
+    "g": "#5a4a48",
+    "G": "#3a2e2e",
+    "o": "#ff8a2a",
+    "y": "#ffd860",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "......yo",
+    "....kkko",
+    ".kkkgggk",
+    "kgggoGgk",
+    "kgGggggo",
+    "kggwkggg",
+    "kggkkgog",
+    "kgggggGg",
+    "kgoGgggg",
+    "kggggogg",
+    ".kgGgggg",
+    ".kkgggok",
+    "...kkkkk",
+    "........",
+    "........"
+   ],
+   "abilities": [
+    "heat_shield",
+    "skyfall",
+    "ember_rally",
+    "frost_proof"
+   ],
+   "evYield": {
+    "atk": 2
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "rock_slam"
+   ],
+   "niche": "Setup sweeper (Kindle) with recoil nukes.",
+   "moveTheme": {
+    "can": [
+     "Fire",
+     "Normal",
+     "Rock"
+    ],
+    "why": "A still-burning meteorite: re-entry heat and cinders, stone impacts and rolling charges. No Water, Grass or Electric: it boils water off and has no charge."
+   },
+   "eggGroups": [
+    "Mineral",
+    "Anomalous"
+   ],
+   "female": null
+  },
+  {
+   "id": 20,
+   "name": "SHELLHATCH",
+   "line": "shellhatch",
+   "stage": 0,
+   "types": [
+    "Water",
+    "Ground"
+   ],
+   "base": {
+    "hp": 50,
+    "atk": 50,
+    "def": 65,
+    "spa": 35,
+    "spd": 45,
+    "spe": 30
+   },
+   "catchRate": 120,
+   "xp": 64,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     5,
+     "harden"
+    ],
+    [
+     9,
+     "mud_fling"
+    ],
+    [
+     13,
+     "sand_dash"
+    ],
+    [
+     17,
+     "undertow"
+    ],
+    [
+     21,
+     "bubble_shell"
+    ],
+    [
+     25,
+     "quake_stomp"
+    ],
+    [
+     29,
+     "flipper_beat"
+    ],
+    [
+     33,
+     "brine_soak"
+    ]
+   ],
+   "desc": "Hatchlings dig out of dune nests on moonlit nights and race for the waves by starlight.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "G": "#3f6b48",
+    "g": "#6ea86a",
+    "f": "#7cc4b8",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "........",
+    "........",
+    "........",
+    ".....kkk",
+    "....kGgG",
+    "...kGgGg",
+    "..kgGgkk",
+    "..kGgkff",
+    ".kkkkfwk",
+    "kffkkfff",
+    "kfffkfff",
+    ".kffkfff",
+    "..kk.kff",
+    "......kk",
+    "........"
+   ],
+   "abilities": [
+    "shell_tuck",
+    "tide_rally"
+   ],
+   "evYield": {
+    "def": 1
+   },
+   "tutor": [
+    "body_check"
+   ],
+   "seed": [
+    "spray_burst"
+   ],
+   "evolve": {
+    "to": 21,
+    "level": 34
+   },
+   "niche": "Slow bulky pivot that grinds with Ground and Water chip.",
+   "moveTheme": {
+    "can": [
+     "Ground",
+     "Normal",
+     "Water"
+    ],
+    "why": "A sea turtle: flipper strikes and sea water, plus digging nests in the dunes (Ground). No Fire or Electric."
+   },
+   "eggGroups": [
+    "Reptilian"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 21,
+   "name": "DUNEBACK",
+   "line": "shellhatch",
+   "stage": 1,
+   "types": [
+    "Water",
+    "Ground"
+   ],
+   "base": {
+    "hp": 85,
+    "atk": 80,
+    "def": 105,
+    "spa": 55,
+    "spd": 75,
+    "spe": 40
+   },
+   "catchRate": 45,
+   "xp": 170,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     1,
+     "harden"
+    ],
+    [
+     1,
+     "mud_fling"
+    ],
+    [
+     13,
+     "sand_dash"
+    ],
+    [
+     17,
+     "undertow"
+    ],
+    [
+     21,
+     "bubble_shell"
+    ],
+    [
+     25,
+     "quake_stomp"
+    ],
+    [
+     29,
+     "flipper_beat"
+    ],
+    [
+     34,
+     "burrow_strike"
+    ],
+    [
+     40,
+     "brine_soak"
+    ],
+    [
+     46,
+     "cave_in"
+    ],
+    [
+     52,
+     "riptide"
+    ]
+   ],
+   "desc": "Returns to the beach where it hatched to dig its own nest. Its shell is crusted with sand and barnacles.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "G": "#4a5a36",
+    "s": "#d8c08a",
+    "f": "#6ab0a4",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "........",
+    "....kkkk",
+    "...kGsGs",
+    "..kGsGsG",
+    ".kGsGsGs",
+    ".kGsGsGs",
+    "kkkkkkkk",
+    "kffkkfff",
+    "kfffkfwk",
+    "kfffkfff",
+    ".kffkfff",
+    ".kffkkff",
+    "..kk..kf",
+    "......kk",
+    "........"
+   ],
+   "abilities": [
+    "shell_tuck",
+    "tide_rally",
+    "burrower",
+    "hard_shell"
+   ],
+   "evYield": {
+    "def": 2
+   },
+   "tutor": [
+    "body_check"
+   ],
+   "seed": [
+    "spray_burst"
+   ],
+   "niche": "Slow bulky pivot that grinds with Ground and Water chip.",
+   "moveTheme": {
+    "can": [
+     "Ground",
+     "Normal",
+     "Water"
+    ],
+    "why": "A sea turtle: flipper strikes and sea water, plus digging nests in the dunes (Ground). No Fire or Electric."
+   },
+   "eggGroups": [
+    "Reptilian"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 22,
+   "name": "PALECLAW",
+   "line": "paleclaw",
+   "stage": 0,
+   "types": [
+    "Ground",
+    "Ghost"
+   ],
+   "base": {
+    "hp": 60,
+    "atk": 75,
+    "def": 70,
+    "spa": 30,
+    "spd": 40,
+    "spe": 80
+   },
+   "catchRate": 150,
+   "xp": 90,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "sand_dash"
+    ],
+    [
+     5,
+     "bristle"
+    ],
+    [
+     9,
+     "mud_fling"
+    ],
+    [
+     14,
+     "night_nip"
+    ],
+    [
+     18,
+     "quake_stomp"
+    ],
+    [
+     23,
+     "burrow_strike"
+    ],
+    [
+     28,
+     "ambush"
+    ],
+    [
+     33,
+     "shade_veil"
+    ],
+    [
+     38,
+     "cave_in"
+    ]
+   ],
+   "desc": "A sand-colored crab that vanishes into its burrow in a blink. Beachgoers see it only as a ghostly blur at night.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "p": "#efe2bc",
+    "P": "#c8b07a",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "........",
+    "........",
+    "........",
+    "......kk",
+    "..kk..kw",
+    "..kpk..k",
+    ".kppk..k",
+    ".kPpk.kk",
+    "..kk.kpp",
+    "..kkkppp",
+    ".k.kpPpp",
+    "k..kpppp",
+    "..k.kkkk",
+    ".k..k.k.",
+    "........"
+   ],
+   "abilities": [
+    "nightglow",
+    "skittish",
+    "pincer",
+    "pale_phantom"
+   ],
+   "evYield": {
+    "spe": 1
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [],
+   "niche": "Fast night revenge-killer with priority.",
+   "moveTheme": {
+    "can": [
+     "Dark",
+     "Ground",
+     "Normal"
+    ],
+    "why": "A nocturnal ghost crab: burrowing and sand (its type), pinches, and night-time ambushes from the dark. No Water attacks: it lives above the tide line."
+   },
+   "eggGroups": [
+    "Insectoid"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 23,
+   "name": "DUNEWHISK",
+   "line": "dunewhisk",
+   "stage": 0,
+   "types": [
+    "Grass"
+   ],
+   "base": {
+    "hp": 55,
+    "atk": 55,
+    "def": 55,
+    "spa": 65,
+    "spd": 70,
+    "spe": 50
+   },
+   "catchRate": 170,
+   "xp": 70,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "leaf_flick"
+    ],
+    [
+     5,
+     "burr_toss"
+    ],
+    [
+     9,
+     "mud_fling"
+    ],
+    [
+     13,
+     "sun_soak"
+    ],
+    [
+     17,
+     "seed_pelt"
+    ],
+    [
+     22,
+     "deep_sap"
+    ],
+    [
+     27,
+     "tangle_root"
+    ],
+    [
+     32,
+     "bloom"
+    ],
+    [
+     38,
+     "bramble_burst"
+    ]
+   ],
+   "desc": "Its deep roots hold the dunes together. When the wind blows, its seed heads hiss like the surf.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "y": "#e8d27a",
+    "g": "#8cc060",
+    "G": "#4f8a3a",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "......k.",
+    ".....kyk",
+    "....kyk.",
+    "...kyk..",
+    "....k.ky",
+    "...kyk.k",
+    "....k..k",
+    ".......k",
+    ".....kgk",
+    "....kgGk",
+    "....kgwk",
+    "...kggGk",
+    "...kgggk",
+    "....kGgk",
+    "....kkkk",
+    "........"
+   ],
+   "abilities": [
+    "sap_mend",
+    "green_rally",
+    "sun_lover",
+    "waxy_leaves"
+   ],
+   "evYield": {
+    "spd": 1
+   },
+   "tutor": [],
+   "seed": [
+    "tangle_root"
+   ],
+   "niche": "Sturdy special-defensive sapper.",
+   "moveTheme": {
+    "can": [
+     "Grass",
+     "Ground",
+     "Normal"
+    ],
+    "why": "Sea oats: seeds, leaves and sap, and sand flung by roots that bind the dunes (Ground)."
+   },
+   "eggGroups": [
+    "Botanical"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 24,
+   "name": "SAILSTING",
+   "line": "sailsting",
+   "stage": 0,
+   "types": [
+    "Water"
+   ],
+   "base": {
+    "hp": 70,
+    "atk": 40,
+    "def": 45,
+    "spa": 75,
+    "spd": 95,
+    "spe": 55
+   },
+   "catchRate": 140,
+   "xp": 80,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     6,
+     "acid_drip"
+    ],
+    [
+     11,
+     "venom_spray"
+    ],
+    [
+     16,
+     "spray_burst"
+    ],
+    [
+     21,
+     "long_sting"
+    ],
+    [
+     26,
+     "undertow"
+    ],
+    [
+     31,
+     "toxic_sting"
+    ],
+    [
+     36,
+     "brine_soak"
+    ],
+    [
+     42,
+     "riptide"
+    ]
+   ],
+   "desc": "Drifts wherever the wind pushes its blue sail. Washed-up ones can still sting days later.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a2448",
+    "b": "#7ab8f0",
+    "B": "#4a78d0",
+    "p": "#b070d0",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "........",
+    "......kk",
+    ".....kbb",
+    "....kbBb",
+    "...kbbBb",
+    "..kbbbbb",
+    "..kbwkbb",
+    "..kbbbbb",
+    "...kkkkk",
+    "....kp.k",
+    "....kp.p",
+    "...kp..p",
+    "...p..p.",
+    "..p...p.",
+    "........"
+   ],
+   "abilities": [
+    "barbed",
+    "tide_rally",
+    "venom_sac",
+    "poison_proof"
+   ],
+   "evYield": {
+    "spd": 1
+   },
+   "tutor": [],
+   "seed": [],
+   "niche": "Poison spreader with good SP.DEF.",
+   "moveTheme": {
+    "can": [
+     "Normal",
+     "Poison",
+     "Water"
+    ],
+    "why": "A drifting man-o'-war: sea water and its long venomous tendrils (Poison)."
+   },
+   "eggGroups": [
+    "Anomalous"
+   ],
+   "female": null
+  },
+  {
+   "id": 25,
+   "name": "MANAWEE",
+   "line": "manawee",
+   "stage": 0,
+   "types": [
+    "Water",
+    "Fairy"
+   ],
+   "base": {
+    "hp": 110,
+    "atk": 55,
+    "def": 75,
+    "spa": 70,
+    "spd": 90,
+    "spe": 30
+   },
+   "catchRate": 60,
+   "xp": 150,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     1,
+     "twinkle"
+    ],
+    [
+     7,
+     "soft_song"
+    ],
+    [
+     13,
+     "bubble_shell"
+    ],
+    [
+     19,
+     "spray_burst"
+    ],
+    [
+     25,
+     "body_check"
+    ],
+    [
+     31,
+     "brine_soak"
+    ],
+    [
+     37,
+     "lumen_burst"
+    ],
+    [
+     43,
+     "riptide"
+    ],
+    [
+     49,
+     "deep_sap"
+    ]
+   ],
+   "desc": "A gentle giant that grazes seagrass in warm lagoons. Boaters say its humming calms the water.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "g": "#9aa4b0",
+    "G": "#6a7484",
+    "p": "#f0b0c8",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "........",
+    "........",
+    "....kkkk",
+    "...kgggg",
+    "..kggggg",
+    "..kgwkgg",
+    ".kgpgggg",
+    ".kgggkkk",
+    "kgggkggg",
+    "kggggggg",
+    "kGgggggg",
+    ".kGggggg",
+    "..kkGggg",
+    "....kkkk",
+    "........"
+   ],
+   "abilities": [
+    "slow_graze",
+    "tide_rally",
+    "thick_blubber",
+    "fairy_glow"
+   ],
+   "evYield": {
+    "hp": 2
+   },
+   "tutor": [],
+   "seed": [],
+   "niche": "Bulky healer that softens physical attackers.",
+   "moveTheme": {
+    "can": [
+     "Fairy",
+     "Grass",
+     "Normal",
+     "Water"
+    ],
+    "why": "A seagrass-grazing manatee: lagoon water, a calming gentle aura (Fairy), and the seagrass it grazes (Grass sap)."
+   },
+   "eggGroups": [
+    "Mammalian"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 26,
+   "name": "PODLING",
+   "line": "podling",
+   "stage": 0,
+   "types": [
+    "Water",
+    "Psychic"
+   ],
+   "base": {
+    "hp": 55,
+    "atk": 55,
+    "def": 45,
+    "spa": 70,
+    "spd": 55,
+    "spe": 75
+   },
+   "catchRate": 90,
+   "xp": 80,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     5,
+     "mind_ping"
+    ],
+    [
+     9,
+     "quick_hop"
+    ],
+    [
+     14,
+     "echo_pulse"
+    ],
+    [
+     19,
+     "undertow"
+    ],
+    [
+     24,
+     "still_mind"
+    ],
+    [
+     29,
+     "spray_burst"
+    ],
+    [
+     35,
+     "mind_surge"
+    ],
+    [
+     42,
+     "riptide"
+    ]
+   ],
+   "desc": "Travels in playful pods. It finds fish in murky water by listening to its own clicks.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "b": "#6a9ad8",
+    "l": "#d8e8f4",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    ".......k",
+    "......kb",
+    ".....kbb",
+    "....kbbb",
+    "...kbbbb",
+    "...kbwkb",
+    "..kbbbbb",
+    "..kbbbll",
+    "..kbblll",
+    ".kbblkll",
+    "kbbbllll",
+    "kbkbllll",
+    "kk.kblll",
+    "....kkkk",
+    "........"
+   ],
+   "abilities": [
+    "echo_sense",
+    "skittish"
+   ],
+   "evYield": {
+    "spe": 1
+   },
+   "tutor": [],
+   "seed": [],
+   "evolve": {
+    "to": 27,
+    "level": 36
+   },
+   "niche": "Fast special sweeper.",
+   "moveTheme": {
+    "can": [
+     "Normal",
+     "Psychic",
+     "Water"
+    ],
+    "why": "A lagoon dolphin: water, quick leaps, and sonar clicks it reads like a sixth sense (Psychic)."
+   },
+   "eggGroups": [
+    "Mammalian"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 27,
+   "name": "PODSAGE",
+   "line": "podling",
+   "stage": 1,
+   "types": [
+    "Water",
+    "Psychic"
+   ],
+   "base": {
+    "hp": 72,
+    "atk": 75,
+    "def": 65,
+    "spa": 85,
+    "spd": 75,
+    "spe": 100
+   },
+   "catchRate": 45,
+   "xp": 180,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     1,
+     "mind_ping"
+    ],
+    [
+     1,
+     "quick_hop"
+    ],
+    [
+     14,
+     "echo_pulse"
+    ],
+    [
+     19,
+     "undertow"
+    ],
+    [
+     24,
+     "still_mind"
+    ],
+    [
+     29,
+     "spray_burst"
+    ],
+    [
+     35,
+     "mind_surge"
+    ],
+    [
+     42,
+     "riptide"
+    ],
+    [
+     48,
+     "tide_ram"
+    ]
+   ],
+   "desc": "Leads its pod through the mangrove channels. Old fishers swear it reads their minds.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "b": "#4a78c0",
+    "l": "#d8e8f4",
+    "m": "#e070c0",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    ".......k",
+    "......kb",
+    ".....kbb",
+    "....kbbb",
+    "...kbbbm",
+    "..kbbbmm",
+    "..kbwkbb",
+    ".kbbbbbb",
+    ".kbbbbll",
+    ".kbbllll",
+    "kbbblkll",
+    "kbbbllll",
+    "kbkbllll",
+    "kk.kblll",
+    "....kkkk",
+    "........"
+   ],
+   "abilities": [
+    "echo_sense",
+    "skittish",
+    "water_veil",
+    "tide_rally"
+   ],
+   "evYield": {
+    "spa": 2
+   },
+   "tutor": [],
+   "seed": [],
+   "niche": "Fast special sweeper.",
+   "moveTheme": {
+    "can": [
+     "Normal",
+     "Psychic",
+     "Water"
+    ],
+    "why": "A lagoon dolphin: water, quick leaps, and sonar clicks it reads like a sixth sense (Psychic)."
+   },
+   "eggGroups": [
+    "Mammalian"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 28,
+   "name": "ROOTWADE",
+   "line": "rootwade",
+   "stage": 0,
+   "types": [
+    "Grass",
+    "Water"
+   ],
+   "base": {
+    "hp": 70,
+    "atk": 80,
+    "def": 85,
+    "spa": 50,
+    "spd": 70,
+    "spe": 30
+   },
+   "catchRate": 100,
+   "xp": 110,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "vine_lash"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     7,
+     "harden"
+    ],
+    [
+     12,
+     "burr_toss"
+    ],
+    [
+     17,
+     "undertow"
+    ],
+    [
+     22,
+     "tangle_root"
+    ],
+    [
+     27,
+     "bubble_shell"
+    ],
+    [
+     32,
+     "timber_slam"
+    ],
+    [
+     38,
+     "deep_sap"
+    ],
+    [
+     44,
+     "tide_ram"
+    ]
+   ],
+   "desc": "Wades the lagoon shallows on arching prop roots. Fish and crabs shelter among its legs.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "g": "#5aa048",
+    "G": "#2f6a30",
+    "b": "#7a5030",
+    "l": "#7ab8e0",
+    "L": "#4a90c8",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "...kkkkk",
+    "..kgGggg",
+    ".kgGgggG",
+    "kggGgggg",
+    "kgGgwkgg",
+    "kggGgggg",
+    ".kkkgggg",
+    "....kbbb",
+    "....kbbb",
+    "...kbkbb",
+    "..kb.kbk",
+    ".kb..kb.",
+    ".kb.kb..",
+    "llllllll",
+    "LlLlLlLl",
+    "........"
+   ],
+   "abilities": [
+    "salt_filter",
+    "green_rally",
+    "unshaken",
+    "water_veil"
+   ],
+   "evYield": {
+    "def": 1,
+    "hp": 1
+   },
+   "tutor": [],
+   "seed": [
+    "tangle_root"
+   ],
+   "niche": "Physical wall that slows foes.",
+   "moveTheme": {
+    "can": [
+     "Grass",
+     "Normal",
+     "Water"
+    ],
+    "why": "A mangrove: wood, roots and sap in brackish water."
+   },
+   "eggGroups": [
+    "Botanical"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 29,
+   "name": "POUCHBILL",
+   "line": "pouchbill",
+   "stage": 0,
+   "types": [
+    "Flying",
+    "Water"
+   ],
+   "base": {
+    "hp": 75,
+    "atk": 90,
+    "def": 65,
+    "spa": 45,
+    "spd": 55,
+    "spe": 70
+   },
+   "catchRate": 100,
+   "xp": 120,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "gust"
+    ],
+    [
+     6,
+     "dew_splash"
+    ],
+    [
+     11,
+     "swoop"
+    ],
+    [
+     16,
+     "undertow"
+    ],
+    [
+     21,
+     "wing_cut"
+    ],
+    [
+     26,
+     "scoop_dive"
+    ],
+    [
+     31,
+     "perch_rest"
+    ],
+    [
+     36,
+     "tide_ram"
+    ],
+    [
+     42,
+     "dive_peck"
+    ]
+   ],
+   "desc": "Folds its wings and drops into the lagoon like a stone, coming up with a pouch full of fish.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "w": "#f4f0e6",
+    "y": "#f0c040",
+    "o": "#e08a40",
+    "b": "#8a6a50"
+   },
+   "sprite": [
+    "........",
+    "....kkkk",
+    "...kwwww",
+    "...kwwkw",
+    "...kwwww",
+    "....kyyy",
+    ".....kyo",
+    ".....koo",
+    "..kk.koo",
+    ".kbbkkoo",
+    "kbbbbkko",
+    "kbbbbbbb",
+    ".kbbbbbb",
+    "..kkbbbb",
+    "....kkyk",
+    ".....k.k"
+   ],
+   "abilities": [
+    "breezy",
+    "tide_rally",
+    "keen_eye",
+    "big_gulp"
+   ],
+   "evYield": {
+    "atk": 2
+   },
+   "tutor": [],
+   "seed": [],
+   "niche": "Physical attacker with crit-fishing dives.",
+   "moveTheme": {
+    "can": [
+     "Flying",
+     "Normal",
+     "Water"
+    ],
+    "why": "A diving pelican: wings, plunges and the water it scoops."
+   },
+   "eggGroups": [
+    "Avian"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 30,
+   "name": "COMBGLIM",
+   "line": "combglim",
+   "stage": 0,
+   "types": [
+    "Water",
+    "Fairy"
+   ],
+   "base": {
+    "hp": 55,
+    "atk": 30,
+    "def": 45,
+    "spa": 85,
+    "spd": 80,
+    "spe": 65
+   },
+   "catchRate": 120,
+   "xp": 95,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "twinkle"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     6,
+     "soft_song"
+    ],
+    [
+     11,
+     "bubble_shell"
+    ],
+    [
+     16,
+     "spray_burst"
+    ],
+    [
+     21,
+     "brine_soak"
+    ],
+    [
+     26,
+     "rime_spray"
+    ],
+    [
+     32,
+     "lumen_burst"
+    ],
+    [
+     38,
+     "riptide"
+    ]
+   ],
+   "desc": "On winter nights its comb rows ripple with rainbow light. Scoop one up and it fades to clear glass.",
+   "mirror": true,
+   "palette": {
+    "k": "#304060",
+    "c": "#d8f0f8",
+    "r": "#f080a0",
+    "g": "#80e0a0",
+    "b": "#80a8f0",
+    "p": "#c090f0",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "........",
+    "......kk",
+    ".....kcc",
+    "....kccc",
+    "...kcrcc",
+    "...kccgc",
+    "..kcwkcc",
+    "..kcbccc",
+    "..kcrccp",
+    "..kccgcc",
+    "...kccbc",
+    "...kcccc",
+    "....kccc",
+    ".....kkk",
+    "........"
+   ],
+   "abilities": [
+    "lagoon_glow",
+    "slow_graze",
+    "fairy_glow",
+    "frost_proof"
+   ],
+   "evYield": {
+    "spa": 1
+   },
+   "tutor": [],
+   "seed": [],
+   "niche": "Night special attacker that weakens physical foes.",
+   "moveTheme": {
+    "can": [
+     "Fairy",
+     "Ice",
+     "Normal",
+     "Water"
+    ],
+    "why": "A comb jelly: shimmering rainbow cilia (Fairy, not electric light), sea water, and the cold winter water it blooms in (Ice)."
+   },
+   "eggGroups": [
+    "Anomalous"
+   ],
+   "female": null
+  },
+  {
+   "id": 31,
+   "name": "GLOWMOTE",
+   "line": "glowmote",
+   "stage": 0,
+   "types": [
+    "Water",
+    "Psychic"
+   ],
+   "base": {
+    "hp": 40,
+    "atk": 25,
+    "def": 40,
+    "spa": 90,
+    "spd": 60,
+    "spe": 95
+   },
+   "catchRate": 140,
+   "xp": 90,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     1,
+     "mind_ping"
+    ],
+    [
+     6,
+     "quick_hop"
+    ],
+    [
+     11,
+     "still_mind"
+    ],
+    [
+     16,
+     "echo_pulse"
+    ],
+    [
+     21,
+     "spray_burst"
+    ],
+    [
+     27,
+     "limber_up"
+    ],
+    [
+     33,
+     "mind_surge"
+    ],
+    [
+     39,
+     "riptide"
+    ]
+   ],
+   "desc": "A swarm of tiny plankton that thinks as one. On summer nights every wave it touches flashes blue.",
+   "mirror": true,
+   "palette": {
+    "k": "#1a2a48",
+    "y": "#80e8ff",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "..y.....",
+    "....kk..",
+    "...kyyk.",
+    "...kywk.",
+    "....kk.k",
+    ".y....ky",
+    "......kk",
+    "..kk....",
+    ".kyyk..y",
+    ".kyyk.kk",
+    "..kk.kyy",
+    "y....kyw",
+    "......kk",
+    "...y....",
+    "........"
+   ],
+   "abilities": [
+    "lagoon_glow",
+    "skittish",
+    "hive_mind",
+    "quick_feet"
+   ],
+   "evYield": {
+    "spe": 1
+   },
+   "tutor": [],
+   "seed": [],
+   "niche": "Frail, fast special glass cannon.",
+   "moveTheme": {
+    "can": [
+     "Normal",
+     "Psychic",
+     "Water"
+    ],
+    "why": "A glowing plankton swarm: sea water and a shared swarm mind (Psychic). Its glow is chemical, so no Electric."
+   },
+   "eggGroups": [
+    "Anomalous"
+   ],
+   "female": null
+  },
+  {
+   "id": 32,
+   "name": "BLOSSBEE",
+   "line": "blossbee",
+   "stage": 0,
+   "types": [
+    "Bug",
+    "Fairy"
+   ],
+   "base": {
+    "hp": 50,
+    "atk": 60,
+    "def": 45,
+    "spa": 60,
+    "spd": 55,
+    "spe": 95
+   },
+   "catchRate": 120,
+   "xp": 90,
+   "home": "Citrus Ridge orange groves (Route 6) - not yet wild",
+   "moves": [
+    [
+     1,
+     "quick_hop"
+    ],
+    [
+     1,
+     "thorn_prick"
+    ],
+    [
+     5,
+     "twinkle"
+    ],
+    [
+     9,
+     "zip_buzz"
+    ],
+    [
+     14,
+     "limber_up"
+    ],
+    [
+     19,
+     "nectar_sip"
+    ],
+    [
+     24,
+     "flit_strike"
+    ],
+    [
+     29,
+     "hand_off"
+    ],
+    [
+     34,
+     "drone_hum"
+    ],
+    [
+     40,
+     "lumen_burst"
+    ],
+    [
+     46,
+     "toxic_sting"
+    ]
+   ],
+   "desc": "Works the orange blossoms from dawn to dusk. A whole grove smells sweet when its hive is happy.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "w": "#ffffff",
+    "p": "#f8c8d8",
+    "y": "#f0c030"
+   },
+   "sprite": [
+    "........",
+    ".pw...k.",
+    "pwww..k.",
+    "wwwwkkkk",
+    ".wwkyyyy",
+    "...kywky",
+    "...kyyyy",
+    "....kkkk",
+    "...kykyy",
+    "...kkykk",
+    "...kykyy",
+    "....kkyy",
+    ".....kkk",
+    "......kk",
+    ".......k",
+    "........"
+   ],
+   "abilities": [
+    "hive_rally",
+    "barbed",
+    "fairy_glow",
+    "quick_feet"
+   ],
+   "evYield": {
+    "spe": 1
+   },
+   "tutor": [],
+   "seed": [],
+   "niche": "Fast support that hands off speed boosts.",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Fairy",
+     "Normal",
+     "Poison"
+    ],
+    "why": "An orange-blossom bee: insect strikes, a stinger (Poison) and blossom magic (Fairy)."
+   },
+   "eggGroups": [
+    "Insectoid"
+   ],
+   "female": 0.875
+  },
+  {
+   "id": 33,
+   "name": "RINDLET",
+   "line": "rindlet",
+   "stage": 0,
+   "types": [
+    "Grass"
+   ],
+   "base": {
+    "hp": 55,
+    "atk": 50,
+    "def": 55,
+    "spa": 60,
+    "spd": 55,
+    "spe": 70
+   },
+   "catchRate": 140,
+   "xp": 70,
+   "home": "Citrus Ridge orange groves (Route 6) - not yet wild",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "leaf_flick"
+    ],
+    [
+     5,
+     "seed_pelt"
+    ],
+    [
+     9,
+     "acid_drip"
+    ],
+    [
+     13,
+     "limber_up"
+    ],
+    [
+     18,
+     "burr_toss"
+    ],
+    [
+     23,
+     "sun_soak"
+    ],
+    [
+     27,
+     "deep_sap"
+    ]
+   ],
+   "desc": "Falls from the orange trees before it is ripe and rolls off to see the world.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "g": "#6ab040",
+    "G": "#3a7a2a",
+    "o": "#f09030",
+    "O": "#c86818",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "......kg",
+    ".....kgG",
+    "......kk",
+    "....kkoo",
+    "...kooOo",
+    "..kooooo",
+    "..koowko",
+    ".koooooo",
+    ".kOooooo",
+    ".kOooooo",
+    ".kOOoooo",
+    "..kOOooo",
+    "...kkOoo",
+    ".....kkk",
+    "........",
+    "........"
+   ],
+   "abilities": [
+    "citrus_zest",
+    "green_rally"
+   ],
+   "evYield": {
+    "spe": 1
+   },
+   "tutor": [],
+   "seed": [
+    "tangle_root"
+   ],
+   "evolve": {
+    "to": 34,
+    "level": 28
+   },
+   "niche": "Fast special Grass sweeper.",
+   "moveTheme": {
+    "can": [
+     "Grass",
+     "Normal",
+     "Poison"
+    ],
+    "why": "A citrus sprite: leaves, seeds and sap, plus the sour acid of its fruit (Poison)."
+   },
+   "eggGroups": [
+    "Botanical"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 34,
+   "name": "ZESTRAL",
+   "line": "rindlet",
+   "stage": 1,
+   "types": [
+    "Grass",
+    "Fairy"
+   ],
+   "base": {
+    "hp": 70,
+    "atk": 70,
+    "def": 75,
+    "spa": 80,
+    "spd": 75,
+    "spe": 85
+   },
+   "catchRate": 45,
+   "xp": 170,
+   "home": "Citrus Ridge orange groves (Route 6) - not yet wild",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "leaf_flick"
+    ],
+    [
+     1,
+     "seed_pelt"
+    ],
+    [
+     1,
+     "acid_drip"
+    ],
+    [
+     13,
+     "limber_up"
+    ],
+    [
+     18,
+     "burr_toss"
+    ],
+    [
+     23,
+     "sun_soak"
+    ],
+    [
+     27,
+     "deep_sap"
+    ],
+    [
+     28,
+     "bloom"
+    ],
+    [
+     34,
+     "tangle_root"
+    ],
+    [
+     40,
+     "bramble_burst"
+    ],
+    [
+     46,
+     "toxic_sting"
+    ]
+   ],
+   "desc": "The spirit of an old grove tree. Its fruit is said to cure any cold, if it lets you pick one.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "g": "#6ab040",
+    "G": "#3a7a2a",
+    "o": "#f09030",
+    "O": "#c86818",
+    "b": "#7a5030",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "..kgk.kg",
+    ".kgGgkgG",
+    "..kgGkgg",
+    "...kkkoo",
+    "..kooOoo",
+    ".kooooOo",
+    ".koowkoo",
+    "kooooooo",
+    "kOoooooo",
+    "kOOooooo",
+    ".kOOoooo",
+    "..kkkbbk",
+    "....kbbk",
+    "...kgbbk",
+    "..kgg.kk",
+    "........"
+   ],
+   "abilities": [
+    "citrus_zest",
+    "green_rally",
+    "sour_juice",
+    "grove_spirit"
+   ],
+   "evYield": {
+    "spa": 2
+   },
+   "tutor": [],
+   "seed": [
+    "tangle_root"
+   ],
+   "niche": "Fast special Grass sweeper.",
+   "moveTheme": {
+    "can": [
+     "Grass",
+     "Normal",
+     "Poison"
+    ],
+    "why": "A citrus sprite: leaves, seeds and sap, plus the sour acid of its fruit (Poison)."
+   },
+   "eggGroups": [
+    "Botanical"
+   ],
+   "female": 0.5
+  },
+  {
+   "id": 35,
+   "name": "JUICEJAW",
+   "line": "juicejaw",
+   "stage": 0,
+   "types": [
+    "Bug"
+   ],
+   "base": {
+    "hp": 65,
+    "atk": 95,
+    "def": 75,
+    "spa": 35,
+    "spd": 55,
+    "spe": 75
+   },
+   "catchRate": 90,
+   "xp": 110,
+   "home": "Citrus Ridge orange groves (Route 6) - not yet wild",
+   "moves": [
+    [
+     1,
+     "quick_hop"
+    ],
+    [
+     1,
+     "bump"
+    ],
+    [
+     5,
+     "zip_buzz"
+    ],
+    [
+     10,
+     "bristle"
+    ],
+    [
+     15,
+     "mandible_snap"
+    ],
+    [
+     20,
+     "swoop"
+    ],
+    [
+     25,
+     "war_cry"
+    ],
+    [
+     30,
+     "pulp_crunch"
+    ],
+    [
+     36,
+     "flit_strike"
+    ],
+    [
+     42,
+     "headlong"
+    ]
+   ],
+   "desc": "A shiny green beetle that chews into fallen oranges. It buzzes like a tiny engine when it flies.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "G": "#2f8a5a",
+    "g": "#5ac890",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "..k....k",
+    "...k..kk",
+    "....kkGG",
+    "...kGGGg",
+    "..kGgwkg",
+    "..kGgggg",
+    ".kkkkkkk",
+    "kGGgGgkg",
+    "kGgGgGkg",
+    "kGgggGkg",
+    ".kGggGkg",
+    "..kGgGkg",
+    "k..kkkkk",
+    ".k.k.k..",
+    "........"
+   ],
+   "abilities": [
+    "hive_rally",
+    "sour_juice",
+    "pincer",
+    "unshaken"
+   ],
+   "evYield": {
+    "atk": 2
+   },
+   "tutor": [],
+   "seed": [],
+   "niche": "Fast physical attacker with priority.",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Flying",
+     "Normal"
+    ],
+    "why": "A fruit beetle: biting jaws and buzzing flight (Flying swoops)."
+   },
+   "eggGroups": [
+    "Insectoid"
+   ],
+   "female": 0.5
+  }
+ ],
+ "routes": {
+  "thornwild": {
+   "name": "THORNWILD TRAIL",
+   "levels": [
+    3,
+    6
+   ],
+   "day": [
+    [
+     3,
+     40
+    ],
+    [
+     5,
+     30
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     8,
+     15
+    ]
+   ],
+   "night": [
+    [
+     3,
+     40
+    ],
+    [
+     9,
+     30
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     8,
+     15
+    ]
+   ],
+   "band": [
+    3,
+    12
+   ]
+  },
+  "inlet_road": {
+   "name": "BEACON INLET ROAD",
+   "levels": [
+    6,
+    9
+   ],
+   "day": [
+    [
+     3,
+     20
+    ],
+    [
+     13,
+     30
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     12,
+     10
+    ],
+    [
+     5,
+     20
+    ]
+   ],
+   "night": [
+    [
+     15,
+     30
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     12,
+     10
+    ],
+    [
+     9,
+     20
+    ],
+    [
+     8,
+     15
+    ]
+   ],
+   "band": [
+    5,
+    16
+   ]
+  },
+  "turtle_beach": {
+   "name": "TURTLE BEACH",
+   "levels": [
+    19,
+    25
+   ],
+   "day": [
+    [
+     23,
+     30
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     24,
+     15
+    ],
+    [
+     22,
+     10
+    ]
+   ],
+   "night": [
+    [
+     20,
+     30
+    ],
+    [
+     22,
+     30
+    ],
+    [
+     24,
+     15
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     23,
+     10
+    ]
+   ],
+   "band": [
+    10,
+    30
+   ]
+  },
+  "lagoon": {
+   "name": "GLOWWATER LAGOON",
+   "levels": [
+    27,
+    33
+   ],
+   "day": [
+    [
+     28,
+     25
+    ],
+    [
+     29,
+     25
+    ],
+    [
+     26,
+     20
+    ],
+    [
+     25,
+     15
+    ],
+    [
+     13,
+     15
+    ]
+   ],
+   "night": [
+    [
+     15,
+     40
+    ],
+    [
+     28,
+     25
+    ],
+    [
+     26,
+     20
+    ],
+    [
+     22,
+     15
+    ]
+   ],
+   "_doc_nightSeason": "Real Indian River Lagoon glow: dinoflagellates Jun-Oct (GLOWMOTE), comb jellies Oct-May (COMBGLIM). Real-world month picks the table.",
+   "nightSeason": [
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "table": [
+      [
+       31,
+       30
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       28,
+       15
+      ],
+      [
+       26,
+       15
+      ],
+      [
+       22,
+       10
+      ]
+     ]
+    },
+    {
+     "months": [
+      10
+     ],
+     "table": [
+      [
+       31,
+       20
+      ],
+      [
+       30,
+       20
+      ],
+      [
+       15,
+       25
+      ],
+      [
+       28,
+       15
+      ],
+      [
+       26,
+       10
+      ],
+      [
+       22,
+       10
+      ]
+     ]
+    },
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "table": [
+      [
+       30,
+       30
+      ],
+      [
+       15,
+       30
+      ],
+      [
+       28,
+       15
+      ],
+      [
+       26,
+       15
+      ],
+      [
+       22,
+       10
+      ]
+     ]
+    }
+   ],
+   "band": [
+    14,
+    36
+   ]
+  }
+ }
+}

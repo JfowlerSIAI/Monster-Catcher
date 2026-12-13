@@ -1,0 +1,457 @@
+{
+ "_doc": "MASTER ABILITY LIST. id = permanent key. hook = the battle-engine hook the effect uses; params configure it. Hooks: low_hp_boost (moves of `type` x mult at <=1/3 HP), escape (always flees wild battles), contact_recoil (physical attacker loses `fraction` max HP), damage_taken_mult (physical damage taken x mult), type_boost (moves of `type` x mult), contact_poison (`chance`% to poison a physical attacker), regen (heal `fraction` max HP each turn end), night_boost (all damage x mult at night), no_stat_drop (immune to foe stat drops), endure_full (at full HP, survives a knockout hit with 1 HP; not used up). v0.26 (Rob): every ability a species has is ALWAYS active (no rolling). Base forms start with some, each evolution adds more on top, final forms have 4.",
+ "abilities": {
+  "green_rally": {
+   "name": "GREEN RALLY",
+   "desc": "Powers up Grass moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Grass",
+    "mult": 1.5
+   }
+  },
+  "hive_rally": {
+   "name": "HIVE RALLY",
+   "desc": "Powers up Bug moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Bug",
+    "mult": 1.5
+   }
+  },
+  "tide_rally": {
+   "name": "TIDE RALLY",
+   "desc": "Powers up Water moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Water",
+    "mult": 1.5
+   }
+  },
+  "sap_mend": {
+   "name": "SAP MEND",
+   "desc": "Slowly restores HP each turn.",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "skittish": {
+   "name": "SKITTISH",
+   "desc": "Always gets away from wild battles.",
+   "hook": "escape",
+   "params": {}
+  },
+  "burr_coat": {
+   "name": "BURR COAT",
+   "desc": "Burrs hurt foes that make contact.",
+   "hook": "contact_recoil",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "soft_down": {
+   "name": "SOFT DOWN",
+   "desc": "Fluffy down softens physical hits.",
+   "hook": "damage_taken_mult",
+   "params": {
+    "mult": 0.8
+   }
+  },
+  "breezy": {
+   "name": "BREEZY",
+   "desc": "Powers up Flying moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Flying",
+    "mult": 1.2
+   }
+  },
+  "barbed": {
+   "name": "BARBED",
+   "desc": "May poison foes that make contact.",
+   "hook": "contact_poison",
+   "params": {
+    "chance": 30
+   }
+  },
+  "nightglow": {
+   "name": "NIGHTGLOW",
+   "desc": "Hits harder after dark.",
+   "hook": "night_boost",
+   "params": {
+    "mult": 1.2
+   }
+  },
+  "unshaken": {
+   "name": "UNSHAKEN",
+   "desc": "Foes can't lower its stats.",
+   "hook": "no_stat_drop",
+   "params": {}
+  },
+  "coquina_coat": {
+   "name": "COQUINA COAT",
+   "desc": "Packed shell plates soften physical hits.",
+   "hook": "damage_taken_mult",
+   "params": {
+    "mult": 0.8
+   }
+  },
+  "bedrock": {
+   "name": "BEDROCK",
+   "desc": "At full HP, it survives any single hit with 1 HP.",
+   "hook": "endure_full",
+   "params": {}
+  },
+  "beamglow": {
+   "name": "BEAMGLOW",
+   "desc": "Its lamp shines brighter after dark.",
+   "hook": "night_boost",
+   "params": {
+    "mult": 1.2
+   }
+  },
+  "spring_fed": {
+   "name": "SPRING FED",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   },
+   "desc": "Cool spring water slowly restores HP each turn."
+  },
+  "reef_mend": {
+   "name": "REEF MEND",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   },
+   "desc": "Living coral slowly regrows, restoring HP each turn."
+  },
+  "heat_shield": {
+   "name": "HEAT SHIELD",
+   "hook": "damage_taken_mult",
+   "params": {
+    "mult": 0.8
+   },
+   "desc": "A scorched crust softens physical hits."
+  },
+  "skyfall": {
+   "name": "SKYFALL",
+   "hook": "type_boost",
+   "params": {
+    "type": "Rock",
+    "mult": 1.2
+   },
+   "desc": "Powers up Rock moves."
+  },
+  "shell_tuck": {
+   "name": "SHELL TUCK",
+   "desc": "Tucks into its shell to soften physical hits.",
+   "hook": "damage_taken_mult",
+   "params": {
+    "mult": 0.8
+   }
+  },
+  "lagoon_glow": {
+   "name": "LAGOON GLOW",
+   "desc": "Glows brighter, and hits harder, after dark.",
+   "hook": "night_boost",
+   "params": {
+    "mult": 1.2
+   }
+  },
+  "slow_graze": {
+   "name": "SLOW GRAZE",
+   "desc": "Calm grazing restores a little HP each turn.",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "echo_sense": {
+   "name": "ECHO SENSE",
+   "desc": "Powers up Psychic moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Psychic",
+    "mult": 1.2
+   }
+  },
+  "salt_filter": {
+   "name": "SALT FILTER",
+   "desc": "Filters salt from the water to restore HP each turn.",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "citrus_zest": {
+   "name": "CITRUS ZEST",
+   "desc": "Powers up Grass moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Grass",
+    "mult": 1.2
+   }
+  },
+  "sour_juice": {
+   "name": "SOUR JUICE",
+   "desc": "Sour juice hurts foes that make contact.",
+   "hook": "contact_recoil",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "sun_lover": {
+   "name": "SUN LOVER",
+   "desc": "Hits harder in daylight.",
+   "hook": "day_boost",
+   "params": {
+    "mult": 1.2
+   }
+  },
+  "waxy_leaves": {
+   "name": "WAXY LEAVES",
+   "desc": "Waxy leaves soften special hits.",
+   "hook": "damage_taken_mult",
+   "params": {
+    "mult": 0.8,
+    "category": "special"
+   }
+  },
+  "scale_dust": {
+   "name": "SCALE DUST",
+   "desc": "Powdery wing scales soften special hits.",
+   "hook": "damage_taken_mult",
+   "params": {
+    "mult": 0.8,
+    "category": "special"
+   }
+  },
+  "quick_feet": {
+   "name": "QUICK FEET",
+   "desc": "Naturally quick: SPEED x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "spe",
+    "mult": 1.2
+   }
+  },
+  "stone_body": {
+   "name": "STONE BODY",
+   "desc": "A body like solid rock: DEFENSE x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "def",
+    "mult": 1.2
+   }
+  },
+  "pincer": {
+   "name": "PINCER",
+   "desc": "Crushing claws or jaws: ATTACK x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "atk",
+    "mult": 1.2
+   }
+  },
+  "bright_mind": {
+   "name": "BRIGHT MIND",
+   "desc": "A clever mind: SP.ATK x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "spa",
+    "mult": 1.2
+   }
+  },
+  "keen_eye": {
+   "name": "KEEN EYE",
+   "desc": "Spots weak points: raises its critical-hit stage by 1.",
+   "hook": "crit_up",
+   "params": {
+    "stages": 1
+   }
+  },
+  "venom_sac": {
+   "name": "VENOM SAC",
+   "desc": "Powers up Poison moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Poison",
+    "mult": 1.2
+   }
+  },
+  "live_wire": {
+   "name": "LIVE WIRE",
+   "desc": "Powers up Electric moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Electric",
+    "mult": 1.2
+   }
+  },
+  "burrower": {
+   "name": "BURROWER",
+   "desc": "Powers up Ground moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Ground",
+    "mult": 1.2
+   }
+  },
+  "fairy_glow": {
+   "name": "FAIRY GLOW",
+   "desc": "Powers up Fairy moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Fairy",
+    "mult": 1.2
+   }
+  },
+  "hive_mind": {
+   "name": "HIVE MIND",
+   "desc": "A swarm thinking as one. Powers up Psychic moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Psychic",
+    "mult": 1.2
+   }
+  },
+  "rock_rally": {
+   "name": "ROCK RALLY",
+   "desc": "Powers up Rock moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Rock",
+    "mult": 1.5
+   }
+  },
+  "ember_rally": {
+   "name": "EMBER RALLY",
+   "desc": "Powers up Fire moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Fire",
+    "mult": 1.5
+   }
+  },
+  "poison_proof": {
+   "name": "POISON PROOF",
+   "desc": "Its own venom protects it: it can't be poisoned.",
+   "hook": "status_immune",
+   "params": {
+    "status": [
+     "psn"
+    ]
+   }
+  },
+  "frost_proof": {
+   "name": "FROST PROOF",
+   "desc": "Never gets frostbite.",
+   "hook": "status_immune",
+   "params": {
+    "status": [
+     "frb"
+    ]
+   }
+  },
+  "water_veil": {
+   "name": "WATER VEIL",
+   "desc": "A wet body halves damage from Fire moves.",
+   "hook": "resist_type",
+   "params": {
+    "types": [
+     "Fire"
+    ],
+    "mult": 0.5
+   }
+  },
+  "thick_blubber": {
+   "name": "THICK BLUBBER",
+   "desc": "Thick blubber halves damage from Fire and Ice moves.",
+   "hook": "resist_type",
+   "params": {
+    "types": [
+     "Fire",
+     "Ice"
+    ],
+    "mult": 0.5
+   }
+  },
+  "pale_phantom": {
+   "name": "PALE PHANTOM",
+   "desc": "Vanishes like a ghost across the sand. SPEED x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "spe",
+    "mult": 1.2
+   }
+  },
+  "deep_spring": {
+   "name": "DEEP SPRING",
+   "desc": "Spring water fills its hollow body. Adds the Water type to itself.",
+   "hook": "extra_type",
+   "params": {
+    "type": "Water"
+   }
+  },
+  "sea_born": {
+   "name": "SEA BORN",
+   "desc": "A reef creature through and through. Adds the Water type to itself.",
+   "hook": "extra_type",
+   "params": {
+    "type": "Water"
+   }
+  },
+  "blowhole": {
+   "name": "BLOWHOLE",
+   "desc": "Sea spray roars through its vents. Powers up Water moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Water",
+    "mult": 1.3
+   }
+  },
+  "grove_spirit": {
+   "name": "GROVE SPIRIT",
+   "desc": "The old grove's magic shields it. SP.DEF x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "spd",
+    "mult": 1.2
+   }
+  },
+  "scavenger": {
+   "name": "SCAVENGER",
+   "desc": "Knocking out a foe restores 1/4 of its max HP.",
+   "hook": "ko_heal",
+   "params": {
+    "fraction": 0.25
+   }
+  },
+  "big_gulp": {
+   "name": "BIG GULP",
+   "desc": "Swallows its catch: knocking out a foe restores 1/4 of its max HP.",
+   "hook": "ko_heal",
+   "params": {
+    "fraction": 0.25
+   }
+  },
+  "prey_sense": {
+   "name": "PREY SENSE",
+   "desc": "Hits 1.25x harder against foes with a status problem.",
+   "hook": "status_hit_boost",
+   "params": {
+    "mult": 1.25
+   }
+  },
+  "hard_shell": {
+   "name": "HARD SHELL",
+   "desc": "Takes 25% less damage from super-effective moves.",
+   "hook": "se_reduce",
+   "params": {
+    "mult": 0.75
+   }
+  }
+ }
+}
