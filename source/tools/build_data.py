@@ -10,11 +10,6 @@ IT = json.load(open(os.path.join(SRC, 'data', 'items.json')))
 TR = json.load(open(os.path.join(SRC, 'data', 'trainers.json')))['trainers']
 QS = json.load(open(os.path.join(SRC, 'data', 'quests.json')))['quests']
 TY = json.load(open(os.path.join(SRC, 'data', 'types.json')))
-# Dev-only spoiler data (gitignored): niches live in data/private/niches.json, merged here if present.
-_NP = os.path.join(SRC, 'data', 'private', 'niches.json')
-NICHES = json.load(open(_NP)) if os.path.exists(_NP) else None
-if NICHES is not None:
-    for _s in M['species']: _s.setdefault('niche', NICHES.get(str(_s['id'])))
 ABILITY_HOOKS = {'low_hp_boost', 'type_boost', 'night_boost', 'day_boost', 'regen', 'escape', 'contact_recoil', 'contact_poison', 'damage_taken_mult', 'no_stat_drop', 'endure_full', 'stat_mult', 'crit_up', 'status_immune', 'resist_type', 'extra_type', 'ko_heal', 'status_hit_boost', 'se_reduce'}
 EGGS = {'Avian', 'Mammalian', 'Reptilian', 'Mineral', 'Insectoid', 'Botanical', 'Anomalous'}
 ids = set(); types = set(TY['types'])
@@ -30,7 +25,7 @@ for s in M['species']:
     assert 'hiddenAbility' not in s, (s['name'], 'no hidden abilities (Rob v0.16)')
     th = s.get('moveTheme'); assert th and th.get('why'), (s['name'], 'missing moveTheme')
     for mv in [x for _, x in s['moves']] + s['tutor'] + s['seed']: assert MV[mv]['type'] in set(th['can']) | set(s['types']), (s['name'], mv, 'off-theme move type', MV[mv]['type'])
-    assert NICHES is None or s.get('niche'), (s['name'], 'missing niche dev note (data/private/niches.json)')
+    assert s.get('niche'), (s['name'], 'missing niche dev note')
     assert set(s['base']) == {'hp','atk','def','spa','spd','spe'}, s['name']
     for t in s['tutor'] + s['seed']: assert t in MV, (s['name'], t)
     assert not set(s['tutor']) & set(s['seed']), s['name']

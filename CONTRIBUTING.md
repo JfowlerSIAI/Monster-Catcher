@@ -10,6 +10,4 @@ Standing rules:
 6. **UI rule:** A always confirms / digs deeper, B always backs out.
 7. **No secrets in the repo:** no keystores, API keys (`GEMINI_API_KEY` / `OPENAI_API_KEY` come from your environment), or personal info.
 
-8. **Spoiler/dev-only data stays out of the repo.** Line niches, per-species access to future mechanics (hazards, weather, screens, Hand Off, etc.), and per-gym-leader plans live in gitignored `private/` folders (`source/data/private/`, `design/private/`). `build_data.py` merges `source/data/private/niches.json` when present. If `monsters.json` ever gains `niche` fields, run `python3 -I source/tools/split_private.py source` before committing.
-
 Work on a branch and open a pull request.

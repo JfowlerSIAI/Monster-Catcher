@@ -25,10 +25,6 @@ After adding monster art: `python3 -I source/tools/build_atlas.py source` (regen
 
 `source/debug.keystore` is deliberately **not committed**. If missing, `build.sh` generates a fresh local debug keystore automatically. Consequence: an APK signed with your local key cannot install over one signed with a different key (uninstall first). Builds for Rob's phone are signed with his own key. Never commit keystores.
 
-### Private dev data
-
-Dev-only spoiler notes live in gitignored `private/` folders and are not in this repo. The build works without them.
-
 ### Play in a browser
 
 Open `source/web/index.html` (or serve `source/web/` with any static server).

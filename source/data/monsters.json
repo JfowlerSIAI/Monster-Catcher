@@ -86,6 +86,7 @@
     "harden",
     "tangle_root"
    ],
+   "niche": "Bulky special attacker that heals itself.",
    "moveTheme": {
     "can": [
      "Grass",
@@ -208,6 +209,7 @@
     "harden",
     "tangle_root"
    ],
+   "niche": "Bulky special attacker that heals itself.",
    "moveTheme": {
     "can": [
      "Grass",
@@ -324,6 +326,7 @@
     "spark_jolt",
     "spark_relay"
    ],
+   "niche": "Fast revenge-killer with priority.",
    "moveTheme": {
     "can": [
      "Electric",
@@ -456,6 +459,7 @@
     "spark_relay",
     "tangle_root"
    ],
+   "niche": "Fast revenge-killer with priority.",
    "moveTheme": {
     "can": [
      "Electric",
@@ -572,6 +576,7 @@
     "flit_strike"
    ],
    "seed": [],
+   "niche": "Early bird with priority; future hazard removal (Defog-style).",
    "moveTheme": {
     "can": [
      "Bug",
@@ -699,6 +704,7 @@
     "headlong"
    ],
    "seed": [],
+   "niche": "Early bird with priority; future hazard removal (Defog-style).",
    "moveTheme": {
     "can": [
      "Bug",
@@ -822,6 +828,7 @@
     "headlong",
     "zip_buzz"
    ],
+   "niche": "Poison spreader; future hazard setter.",
    "moveTheme": {
     "can": [
      "Bug",
@@ -944,6 +951,7 @@
     "flit_strike",
     "zip_buzz"
    ],
+   "niche": "Defensive wall; future Haze user.",
    "moveTheme": {
     "can": [
      "Bug",
@@ -1064,6 +1072,7 @@
    "seed": [
     "headlong"
    ],
+   "niche": "Night-time special attacker.",
    "moveTheme": {
     "can": [
      "Bug",
@@ -1183,6 +1192,7 @@
     "to": 11,
     "level": 11
    },
+   "niche": "Physical wall; future entry-hazard setter (rock shards).",
    "moveTheme": {
     "can": [
      "Normal",
@@ -1307,6 +1317,7 @@
    "seed": [
     "spray_burst"
    ],
+   "niche": "Physical wall; future entry-hazard setter (rock shards).",
    "moveTheme": {
     "can": [
      "Normal",
@@ -1427,6 +1438,7 @@
    "seed": [
     "tide_ram"
    ],
+   "niche": "Sturdy lead that always gets a move off; future weather setter (sea spray).",
    "moveTheme": {
     "can": [
      "Normal",
@@ -1538,6 +1550,7 @@
     "to": 14,
     "level": 20
    },
+   "niche": "Fast pivot and scout; future Defog-style hazard clearer.",
    "moveTheme": {
     "can": [
      "Flying",
@@ -1658,6 +1671,7 @@
    },
    "tutor": [],
    "seed": [],
+   "niche": "Fast pivot and scout; future Defog-style hazard clearer.",
    "moveTheme": {
     "can": [
      "Flying",
@@ -1773,6 +1787,7 @@
     "spark_relay",
     "frost_puff"
    ],
+   "niche": "Night special attacker that lowers accuracy.",
    "moveTheme": {
     "can": [
      "Electric",
@@ -1889,6 +1904,7 @@
    "seed": [
     "rock_slam"
    ],
+   "niche": "Slow regen wall that slows foes; future hazard setter (sinkholes).",
    "moveTheme": {
     "can": [
      "Ground",
@@ -2012,6 +2028,7 @@
    "seed": [
     "rock_slam"
    ],
+   "niche": "Bulky physical wall-breaker; slows foes with tremors.",
    "moveTheme": {
     "can": [
      "Ground",
@@ -2142,6 +2159,7 @@
    "seed": [
     "spray_burst"
    ],
+   "niche": "Status-spreading regenerating wall.",
    "moveTheme": {
     "can": [
      "Bug",
@@ -2267,6 +2285,7 @@
    "seed": [
     "rock_slam"
    ],
+   "niche": "Setup sweeper (Kindle) with recoil nukes.",
    "moveTheme": {
     "can": [
      "Fire",
@@ -2386,6 +2405,7 @@
     "to": 21,
     "level": 34
    },
+   "niche": "Slow bulky pivot that grinds with Ground and Water chip.",
    "moveTheme": {
     "can": [
      "Ground",
@@ -2514,6 +2534,7 @@
    "seed": [
     "spray_burst"
    ],
+   "niche": "Slow bulky pivot that grinds with Ground and Water chip.",
    "moveTheme": {
     "can": [
      "Ground",
@@ -2627,6 +2648,7 @@
     "stare_down"
    ],
    "seed": [],
+   "niche": "Fast night revenge-killer with priority.",
    "moveTheme": {
     "can": [
      "Dark",
@@ -2740,6 +2762,7 @@
    "seed": [
     "tangle_root"
    ],
+   "niche": "Sturdy special-defensive sapper.",
    "moveTheme": {
     "can": [
      "Grass",
@@ -2851,6 +2874,7 @@
    },
    "tutor": [],
    "seed": [],
+   "niche": "Poison spreader with good SP.DEF.",
    "moveTheme": {
     "can": [
      "Normal",
@@ -2967,6 +2991,7 @@
    },
    "tutor": [],
    "seed": [],
+   "niche": "Bulky healer that softens physical attackers.",
    "moveTheme": {
     "can": [
      "Fairy",
@@ -3081,6 +3106,7 @@
     "to": 27,
     "level": 36
    },
+   "niche": "Fast special sweeper.",
    "moveTheme": {
     "can": [
      "Normal",
@@ -3197,6 +3223,7 @@
    },
    "tutor": [],
    "seed": [],
+   "niche": "Fast special sweeper.",
    "moveTheme": {
     "can": [
      "Normal",
@@ -3318,6 +3345,7 @@
    "seed": [
     "tangle_root"
    ],
+   "niche": "Physical wall that slows foes.",
    "moveTheme": {
     "can": [
      "Grass",
@@ -3430,6 +3458,7 @@
    },
    "tutor": [],
    "seed": [],
+   "niche": "Physical attacker with crit-fishing dives.",
    "moveTheme": {
     "can": [
      "Flying",
@@ -3544,6 +3573,7 @@
    },
    "tutor": [],
    "seed": [],
+   "niche": "Night special attacker that weakens physical foes.",
    "moveTheme": {
     "can": [
      "Fairy",
@@ -3655,6 +3685,7 @@
    },
    "tutor": [],
    "seed": [],
+   "niche": "Frail, fast special glass cannon.",
    "moveTheme": {
     "can": [
      "Normal",
@@ -3771,6 +3802,7 @@
    },
    "tutor": [],
    "seed": [],
+   "niche": "Fast support that hands off speed boosts.",
    "moveTheme": {
     "can": [
      "Bug",
@@ -3881,6 +3913,7 @@
     "to": 34,
     "level": 28
    },
+   "niche": "Fast special Grass sweeper.",
    "moveTheme": {
     "can": [
      "Grass",
@@ -4006,6 +4039,7 @@
    "seed": [
     "tangle_root"
    ],
+   "niche": "Fast special Grass sweeper.",
    "moveTheme": {
     "can": [
      "Grass",
@@ -4117,6 +4151,7 @@
    },
    "tutor": [],
    "seed": [],
+   "niche": "Fast physical attacker with priority.",
    "moveTheme": {
     "can": [
      "Bug",

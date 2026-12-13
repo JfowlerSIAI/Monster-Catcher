@@ -20,6 +20,3 @@ source/art/ai/*.state.json
 *.swp
 __pycache__/
 node_modules/
-# Dev-only spoiler data (niches, per-species surprise access, gym leader plans). Local only.
-private/
-**/private/
