@@ -602,7 +602,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "round puff of cream down with no visible legs, two oversized leaf-shaped wing tufts, a crest of white dandelion-seed filaments, tiny beak"
   },
   {
    "id": 6,
@@ -734,7 +735,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "slim bird with three long ribbon tail streamers curling like wind currents, swirl markings on its wings, a weathervane-shaped plume crest"
   },
   {
    "id": 7,
@@ -1545,7 +1547,7 @@
      "undertow"
     ]
    ],
-   "desc": "A scrappy young gull that follows fishing boats through the inlet, begging loudly.",
+   "desc": "A scrappy chick with a shell cap and a finned tail. It follows fishing boats through the inlet, begging loudly.",
    "mirror": true,
    "palette": {
     "k": "#2a3038",
@@ -1600,7 +1602,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "stocky seabird chick wearing a cap of white shell scutes, a fish-fin tail instead of tail feathers, wave-curl crest, webbed fin-wings"
   },
   {
    "id": 14,
@@ -1675,7 +1678,7 @@
      "riptide"
     ]
    ],
-   "desc": "Rides the sea breeze over the lighthouse for hours without a single flap.",
+   "desc": "Its fin-tipped wings ride the sea breeze over the lighthouse for hours without a single flap.",
    "mirror": true,
    "palette": {
     "k": "#2a3038",
@@ -1729,7 +1732,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "big seabird with fin-tipped wings, a tall foam-white wave crest, a tail like a fish fluke, shell plates on its brow"
   },
   {
    "id": 15,
@@ -2490,7 +2494,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "hatchling whose shell is packed sand studded with tiny shells, moon-pale glowing spots, spade-shaped flippers, face clearly visible"
   },
   {
    "id": 21,
@@ -2635,7 +2640,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "big creature whose shell is a little sand dune with sea oats sprouting from it and barnacle clusters, spade flippers, face clearly visible"
   },
   {
    "id": 22,
@@ -2758,7 +2764,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "pale sand-coloured crab spirit, eyes on tall stalks glowing pale blue, legs fading into wisps of smoke, one oversized claw (solid, not see-through)"
   },
   {
    "id": 23,
@@ -3108,7 +3115,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "big gentle grey-blue sea cow, paddle fins shaped like flower petals, a soft pink blossom mark on its back, a halo of floating seagrass ribbons, whiskered snout"
   },
   {
    "id": 26,
@@ -3224,7 +3232,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small grey dolphin-like creature with a glowing violet gem on its forehead and shimmering violet fin edges"
   },
   {
    "id": 27,
@@ -3345,7 +3354,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "larger dolphin-like sage, a fin crest that drapes like a hood, two long glowing whisker feelers, a third-eye gem on its brow"
   },
   {
    "id": 28,
@@ -3586,7 +3596,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "pelican-like bird whose throat pouch glows with a swirl of water inside, wave-patterned wings, a crest of three feather spikes"
   },
   {
    "id": 30,
@@ -4297,7 +4308,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "beetle whose shell is a glossy orange-rind dome with fruit-segment lines, mandibles curled like peeled zest, green leaf wings"
   },
   {
    "id": 36,
@@ -4364,7 +4376,7 @@
      "headlong"
     ]
    ],
-   "desc": "A small, short-eared rabbit that hides in the cane rows. It dives into the canals when chased.",
+   "desc": "A small rabbit with cane-leaf ears and a striped, jointed coat. It hides in the cane rows and dives into the canals when chased.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -4416,7 +4428,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small rabbit with long ears shaped like sugarcane leaves, body striped with cane-stalk joint rings, a cane-tassel tail"
   },
   {
    "id": 37,
@@ -4540,7 +4553,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "hare with ears that fold back into fins, webbed feet, a rippling blue water pattern on its fur, a frond-like tail rudder"
   },
   {
    "id": 38,
@@ -4905,7 +4919,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "snail whose shell is a spiralling whirlpool of water, eyes on tall stalks, translucent-looking but solid blue body"
   },
   {
    "id": 41,
@@ -5030,7 +5045,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "snail whose whirlpool shell is studded with bright pink egg-like orbs, toxic violet drips on its foot"
   },
   {
    "id": 42,
@@ -5399,7 +5415,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "fluffy raptor chick with an oversized sickle-shaped hook beak, spiral-shell markings in its eyes"
   },
   {
    "id": 45,
@@ -5524,7 +5541,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "hovering raptor with spiral-shell patterns on its wings, a sickle hook beak, a fish-fin tail"
   },
   {
    "id": 46,
@@ -5591,7 +5609,7 @@
      "tide_ram"
     ]
    ],
-   "desc": "A playful otter pup that slides down muddy banks into the river, over and over.",
+   "desc": "A playful pup whose tail flows like a ribbon of water. It slides down muddy banks into the river, over and over.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -5644,7 +5662,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "otter pup whose tail is a flowing ribbon of water, a collar of bubbles, round river-stone pads on its paws"
   },
   {
    "id": 47,
@@ -5769,7 +5788,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "otter wrestler with river-stone knuckle plates, a sash-like stripe across its chest, a tail that ends in a water whip"
   },
   {
    "id": 48,
@@ -5890,7 +5910,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small turtle whose shell is a stack of smooth river stones, a sun-disc marking on its head"
   },
   {
    "id": 49,
@@ -6015,7 +6036,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "turtle with a mossy rock-slab shell bristling with small crystals and a spiky stone ridge"
   },
   {
    "id": 50,
@@ -6137,7 +6159,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "dragonfly nymph with an oversized hinged scoop jaw folded under its face, water-droplet gems along its back"
   },
   {
    "id": 51,
@@ -6263,7 +6286,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "dragonfly with four stained-glass wings, tail ending in a dart point, big ringed compound eyes, speed-streak markings"
   },
   {
    "id": 52,
@@ -6630,7 +6654,8 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "night": true
+   "night": true,
+   "look": "thin needle-snouted fish with fins of drifting shadow smoke and one glowing red eye"
   },
   {
    "id": 55,
@@ -6756,7 +6781,8 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "night": true
+   "night": true,
+   "look": "armoured fish plated in obsidian-black diamond scales, a needle jaw lined with teeth, fins of dark shadow"
   },
   {
    "id": 56,
@@ -6823,7 +6849,7 @@
      "pulp_crunch"
     ]
    ],
-   "desc": "A tiny legless-looking lizard. It dives into sand and swims under it like a fish.",
+   "desc": "A tiny lizard with goggle-like eye scales and a shovel-tipped tail. It dives into sand and swims under it like a fish.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -6876,7 +6902,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "tiny lizard with stubby limbs, sand-coloured, a shimmering blue tail ending in a shovel tip, goggle-like eye scales"
   },
   {
    "id": 57,
@@ -7001,7 +7028,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "legless sand-swimmer with beetle-shell plates on its back, feeler antennae, a long flicking tongue"
   },
   {
    "id": 58,
@@ -7069,7 +7097,7 @@
      "hand_off"
     ]
    ],
-   "desc": "A bold blue jay that lands on hikers' hats. It lives in family groups that guard each other.",
+   "desc": "A bold bird with a shield-shaped crest. It lands on hikers' hats and lives in family groups that guard each other.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -7123,7 +7151,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "bold blue bird with an oversized shield-shaped crest, barred wings with white star tips"
   },
   {
    "id": 59,
@@ -7249,7 +7278,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "blue bird with a crown of acorn caps for a crest and a pouch-like tail full of acorns"
   },
   {
    "id": 60,
@@ -7374,7 +7404,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "fluffy chick whose static-charged down stands on end, a lightning-bolt crest, feet like ceramic insulator cups"
   },
   {
    "id": 61,
@@ -7503,7 +7534,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "osprey-like raptor, wings edged in crackling yellow stripes, zigzag bolt tail feathers, sparking eyes"
   },
   {
    "id": 62,
@@ -7570,7 +7602,7 @@
      "trample"
     ]
    ],
-   "desc": "A pink-nosed armadillo pup. It leaps straight up when startled, which surprises everyone.",
+   "desc": "A pink-nosed pup with rivet-studded bands and dish ears. It leaps straight up when startled, which surprises everyone.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -7623,7 +7655,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "armadillo pup with banded shell plates studded with rivet-like knobs, oversized dish-shaped ears, springy hind legs"
   },
   {
    "id": 63,
@@ -7748,7 +7781,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "armadillo creature banded with granite plates and quartz studs, its tail a spiked stone knob"
   },
   {
    "id": 64,
@@ -7819,7 +7853,7 @@
      "silt_surge"
     ]
    ],
-   "desc": "A baby tortoise the size of a cookie. It already knows how to dig.",
+   "desc": "A tortoise the size of a cookie, with shovel claws and a sprout on its earthen shell. It already knows how to dig.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -7872,7 +7906,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "cookie-sized tortoise with shovel-shaped front claws and a shell like a little dome of earth with a sprout on top"
   },
   {
    "id": 65,
@@ -7998,7 +8033,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "tortoise with tunnel openings in the sides of its earthen shell and shovel claws"
   },
   {
    "id": 66,
@@ -8130,7 +8166,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "old tortoise whose shell is a grassy hillside with wildflowers and tiny burrow doors, a mossy beard"
   },
   {
    "id": 67,
@@ -8250,7 +8287,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "two tiny black bugs joined at the tail, heart-shaped red wing markings, a glowing red joint"
   },
   {
    "id": 68,
@@ -8375,7 +8413,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "a swarm of paired bugs forming one heart-shaped body, acid-green drips, red glowing joints"
   },
   {
    "id": 69,
@@ -8442,7 +8481,7 @@
      "girder_swing"
     ]
    ],
-   "desc": "A little road sign that hops between orange barrels. Its arrow points wherever it likes.",
+   "desc": "A small plated lizard with an arrow-shaped tail. It hops between orange barrels and points its tail wherever it likes.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -8496,7 +8535,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "small living lizard-like creature with reflective orange-and-white metal plates grown into its hide, a flat plated crest it raises like a warning, an arrow-shaped tail. NOT a sign or object"
   },
   {
    "id": 70,
@@ -8564,7 +8604,7 @@
      "girder_swing"
     ]
    ],
-   "desc": "It plants itself at a fork and sends travelers the wrong way. Detours here are never on the map.",
+   "desc": "It plants itself at a fork and fans its arrow crests three ways at once. Detours here are never on the map.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -8622,7 +8662,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "larger plated reptile with three arrow-shaped metal crest plates fanning in different directions, dark shadow markings, sly face. NOT a signpost or object"
   },
   {
    "id": 71,
@@ -8741,7 +8782,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "wiry calf with oversized horns curled like lassos, dust-coloured coat with glowing brand-like marks, a whip tail"
   },
   {
    "id": 72,
@@ -8865,7 +8907,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "bull with horns as wide as a gate, boulder-like hooves, plates of packed earth on its shoulders"
   },
   {
    "id": 73,
@@ -8989,7 +9032,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "leggy rust-brown chick on very long stilt legs with jointed rings, a flame-shaped crown patch"
   },
   {
    "id": 74,
@@ -9118,7 +9162,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "crane with feathered wingtips bunched like fists, a red crown shaped like a headband, kicking pose"
   },
   {
    "id": 75,
@@ -9240,7 +9285,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "tiny owl on long legs with goggle-like eye rings and shovel-shaped ear tufts"
   },
   {
    "id": 76,
@@ -9366,7 +9412,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "owl with stone-plated wings, lantern-glowing eyes, earth-brown with tunnel-stripe markings (no fire)"
   },
   {
    "id": 77,
@@ -9851,7 +9898,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "antlion larva with funnel-shaped sand jaws, a cone-shaped sandy body"
   },
   {
    "id": 81,
@@ -9977,7 +10025,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "lacewing with lace wings patterned like sand drifts and glowing amber eyes"
   },
   {
    "id": 82,
@@ -10097,7 +10146,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "bear cub with honeycomb-patterned fur patches, sticky honey-gold paw pads, antenna-like ear tufts"
   },
   {
    "id": 83,
@@ -10221,7 +10271,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "huge bear with bark-like plates in its fur, claws like sand-pine branches, honey-amber eyes"
   },
   {
    "id": 84,
@@ -10341,7 +10392,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "spider with a round body shaped like a trapdoor lid, many glowing violet eyes, silk threads like hair"
   },
   {
    "id": 85,
@@ -10466,7 +10518,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "spider with a glowing red hourglass, thorny-spiked legs, a cape-like web shroud"
   },
   {
    "id": 86,
@@ -10587,7 +10640,8 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "night": true
+   "night": true,
+   "look": "pale cricket with legs like violin bows and tuning-fork antennae"
   },
   {
    "id": 87,
@@ -10713,7 +10767,8 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "night": true
+   "night": true,
+   "look": "cricket with shadow-dark body, wings rippled with sound-wave patterns, moon-white eyes"
   },
   {
    "id": 88,
@@ -11078,7 +11133,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "monkey with a tail coiled like a spring, a banana-yellow mane, oversized hand-like feet"
   },
   {
    "id": 91,
@@ -11202,7 +11258,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "boxing monkey with wrapped fists, a spring-coil tail, a mane tied back like a headband (no grin)"
   },
   {
    "id": 92,
@@ -11321,7 +11378,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "pale fish with fins of ice crystal and frosty vapour trailing from its gills"
   },
   {
    "id": 93,
@@ -11633,7 +11691,7 @@
      "riptide"
     ]
    ],
-   "desc": "A young bass with a big appetite. It strikes at anything shiny.",
+   "desc": "A young bass with a glowing lure on its brow and a big appetite. It strikes at anything shiny.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -11686,7 +11744,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "young bass with a glowing lure dangling from its brow, green scales with gold rings, oversized jaw"
   },
   {
    "id": 96,
@@ -11810,7 +11869,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "huge bass with a cavernous maw, a glowing lure, a spiny dorsal fin like a crown"
   },
   {
    "id": 97,
@@ -11847,7 +11907,7 @@
     ],
     [
      3,
-     "dew_splash"
+     "marsh_lunge"
     ],
     [
      9,
@@ -11856,6 +11916,10 @@
     [
      15,
      "undertow"
+    ],
+    [
+     18,
+     "lie_low"
     ],
     [
      21,
@@ -11882,7 +11946,7 @@
      "death_roll"
     ]
    ],
-   "desc": "A striped gator hatchling. It chirps for its mother, who is never far away.",
+   "desc": "It waits in the shallows with only its marsh-fire eyes above the water. It chirps for its mother, who is never far away.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -11931,12 +11995,13 @@
      "Normal",
      "Water"
     ],
-    "why": "An alligator: swamp water, ambush rolls in the dark (Dark), and the ancient power of the Everglades' apex reptile (Dragon)."
+    "why": "An ambush predator hidden in tea-dark swamp water: it lies motionless like a log, then bursts out and rolls its prey under (Water/Dark: priority lunge, lie-low setup, bites and rolls). At its peak it is the glades' ancient dragon-king, older than the swamp itself (Dragon: primal bites and Aeon Jaws). Physical only: no beams, no elemental breath."
    },
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small draconic gator hatchling, dark tea-brown and swamp green with shadow stripes, stubby nub horns, a row of sawgrass-blade spines down its back, big glowing marsh-fire green eyes, wary ambush crouch, whole body visible, floating on background"
   },
   {
    "id": 98,
@@ -11973,7 +12038,7 @@
     ],
     [
      3,
-     "dew_splash"
+     "marsh_lunge"
     ],
     [
      9,
@@ -11982,6 +12047,10 @@
     [
      15,
      "undertow"
+    ],
+    [
+     18,
+     "lie_low"
     ],
     [
      21,
@@ -12008,7 +12077,7 @@
      "death_roll"
     ]
    ],
-   "desc": "A young gator that floats like a log. Only its eyes and nostrils break the water.",
+   "desc": "The log that isn't a log. Shadow pools around it in the water, and only its glowing eyes show before it strikes.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -12041,7 +12110,7 @@
     "dusk_rally",
     "grit",
     "keen_eye",
-    "dew_drink"
+    "murk_lurk"
    ],
    "evYield": {
     "atk": 2
@@ -12059,12 +12128,13 @@
      "Normal",
      "Water"
     ],
-    "why": "An alligator: swamp water, ambush rolls in the dark (Dark), and the ancient power of the Everglades' apex reptile (Dragon)."
+    "why": "An ambush predator hidden in tea-dark swamp water: it lies motionless like a log, then bursts out and rolls its prey under (Water/Dark: priority lunge, lie-low setup, bites and rolls). At its peak it is the glades' ancient dragon-king, older than the swamp itself (Dragon: primal bites and Aeon Jaws). Physical only: no beams, no elemental breath."
    },
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "young draconic gator that looks like a dark mossy log: bark-textured back, swept-back horns, a frill of sawgrass-blade spines, a pool of violet shadow clinging to its belly and tail, glowing marsh-fire eyes, low lurking pose, whole body visible, floating on background"
   },
   {
    "id": 99,
@@ -12097,7 +12167,7 @@
     ],
     [
      3,
-     "dew_splash"
+     "marsh_lunge"
     ],
     [
      9,
@@ -12106,6 +12176,10 @@
     [
      15,
      "undertow"
+    ],
+    [
+     18,
+     "lie_low"
     ],
     [
      21,
@@ -12129,14 +12203,14 @@
     ],
     [
      46,
-     "elder_wrath"
+     "aeon_jaws"
     ],
     [
      52,
      "death_roll"
     ]
    ],
-   "desc": "The ruler of the River of Grass. Its bellow shakes the sawgrass, and nothing in the glades challenges it.",
+   "desc": "The ancient dragon-king of the River of Grass, older than the swamp itself. Its sawgrass mane bristles when it bellows.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -12169,10 +12243,10 @@
     "dusk_rally",
     "grit",
     "keen_eye",
-    "dew_drink",
+    "murk_lurk",
     "dragon_heart",
     "wyrm_rally",
-    "hard_shell",
+    "tough_hide",
     "feeding_frenzy"
    ],
    "evYield": {
@@ -12192,12 +12266,13 @@
      "Normal",
      "Water"
     ],
-    "why": "An alligator: swamp water, ambush rolls in the dark (Dark), and the ancient power of the Everglades' apex reptile (Dragon)."
+    "why": "An ambush predator hidden in tea-dark swamp water: it lies motionless like a log, then bursts out and rolls its prey under (Water/Dark: priority lunge, lie-low setup, bites and rolls). At its peak it is the glades' ancient dragon-king, older than the swamp itself (Dragon: primal bites and Aeon Jaws). Physical only: no beams, no elemental breath."
    },
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "regal ancient dragon-crocodile king: a crown crest of curved horns, a long mane of sawgrass blades, sail-like fins along its spine, dark scales with glowing green seams like old runes, marsh-fire eyes, shadow drifting from its jaws, majestic and menacing"
   },
   {
    "id": 100,
@@ -12568,7 +12643,8 @@
     "Avian"
    ],
    "female": 0.5,
-   "night": true
+   "night": true,
+   "look": "brown wading chick speckled with glowing white star spots, a long curved probing bill"
   },
   {
    "id": 103,
@@ -12695,7 +12771,8 @@
     "Avian"
    ],
    "female": 0.5,
-   "night": true
+   "night": true,
+   "look": "ghostly wading bird with ragged smoky wings, a wisp tail, hollow glowing eyes, long curved bill"
   },
   {
    "id": 104,
@@ -12814,7 +12891,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "whirligig beetle with split eyes (one pair on top, one below), a spiral-patterned shell, ripple rings around it drawn as solid blue"
   },
   {
    "id": 105,
@@ -13181,7 +13259,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "black-and-white chick with a tiny red streak and a beak shaped like a drill bit"
   },
   {
    "id": 108,
@@ -13306,7 +13385,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "woodpecker bird (not a bug) with a spiral drill beak, leaf-green wing patch, amber sap gems in its red crest"
   },
   {
    "id": 109,
@@ -13430,7 +13510,8 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "night": true
+   "night": true,
+   "look": "whiskered fish with long faintly glowing barbels, eyes hidden under a brow ridge, tea-brown smoky fins"
   },
   {
    "id": 110,
@@ -13558,7 +13639,8 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "night": true
+   "night": true,
+   "look": "black catfish with fin spines like wasp stingers and glowing whisker tips"
   },
   {
    "id": 111,
@@ -13923,7 +14005,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "huge turtle with a jagged rock-ridge shell, beaked jaws open, a glowing pink worm-lure tongue"
   },
   {
    "id": 114,
@@ -14043,7 +14126,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "young python with knot-shaped shadow patterns, glowing eyes, coiled in a loose knot"
   },
   {
    "id": 115,
@@ -14168,7 +14252,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "giant constrictor with a hood-like frill and toxic violet diamond patterns"
   },
   {
    "id": 116,
@@ -14534,7 +14619,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "pale pink chick with a soft flat spoon bill and a shrimp-shaped crest"
   },
   {
    "id": 119,
@@ -14659,7 +14745,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "brilliant pink wader with coral-fan wing feathers and a faintly glowing spoon bill"
   },
   {
    "id": 120,
@@ -14779,7 +14866,8 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "night": true
+   "night": true,
+   "look": "spotted kitten with palmetto-frond-shaped ears and shadow spots that drift off its fur"
   },
   {
    "id": 121,
@@ -14903,7 +14991,8 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "night": true
+   "night": true,
+   "look": "panther with a mane of shadow, glowing rosette spots, a smoke-wisp tail tip"
   },
   {
    "id": 122,
@@ -14971,7 +15060,7 @@
      "anvil_drop"
     ]
    ],
-   "desc": "A dock cleat that hops off when no one is looking. Boats tied to it drift away.",
+   "desc": "A crab with a steel shell shaped like a dock cleat. Boats tied to its horns tend to drift away.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -15024,7 +15113,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "small crab whose grown steel shell has two horn-like prongs like a dock cleat, rope-like tendrils on its legs, barnacles. NOT an object"
   },
   {
    "id": 123,
@@ -15092,7 +15182,7 @@
      "anvil_drop"
     ]
    ],
-   "desc": "A whole stretch of dock that opens a hidden mouth. Pelicans have learned not to perch on it.",
+   "desc": "Its back is a row of plank-like steel plates that looks just like a dock. Pelicans have learned not to perch on it.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -15149,7 +15239,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "big plated lurker whose back is a row of plank-shaped steel plates like a dock, a hidden wide mouth with steel teeth, stubby legs. A creature, NOT a dock"
   },
   {
    "id": 124,
@@ -15270,7 +15361,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "bright green parrot chick with a crest shaped like a speech bubble"
   },
   {
    "id": 125,
@@ -15395,7 +15487,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "parrot with mirror-sheen wing feathers and a flared multicolour crest like a megaphone"
   },
   {
    "id": 126,
@@ -15514,7 +15607,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small sand crab with a surfboard-shaped shell and feathery antennae"
   },
   {
    "id": 127,
@@ -15640,7 +15734,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "striped caterpillar with spiky passionflower-tendril horns"
   },
   {
    "id": 128,
@@ -15768,7 +15863,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "hanging chrysalis with gold rivet spots arranged like clockwork and a sleepy face"
   },
   {
    "id": 129,
@@ -15902,7 +15998,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "butterfly with long striped wings with lightning-shaped edges and a hurricane-eye swirl on each wing"
   },
   {
    "id": 130,
@@ -16021,7 +16118,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "water bird with a very long neck like a spear shaft, a spearhead-shaped bill, fin-like wings"
   },
   {
    "id": 131,
@@ -16138,7 +16236,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "black-and-white raptor with a forked tail like two blades and diamond kite patterns on its wings"
   },
   {
    "id": 132,
@@ -16259,7 +16358,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "banded young snake with a glowing lure tail tip"
   },
   {
    "id": 133,
@@ -16385,7 +16485,8 @@
    "eggGroups": [
     "Reptilian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "snake with a glowing cotton-white mouth, fin-like hood, toxic dripping fangs"
   },
   {
    "id": 134,
@@ -16504,7 +16605,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "masked kit with a mask of living shadow, hand-like paws, a ringed tail"
   },
   {
    "id": 135,
@@ -16627,7 +16729,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "bandit beast with a shadow-cloak tail of glowing rings and lockpick-like claws"
   },
   {
    "id": 136,
@@ -16747,7 +16850,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "dog-sized fawn with key-shaped spots and fairy sparkle markings"
   },
   {
    "id": 137,
@@ -16871,7 +16975,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "tiny stag with velvet antlers shaped like old keys and dotted with blossoms, sea-glass eyes"
   },
   {
    "id": 138,
@@ -16991,7 +17096,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "scrappy chick with blade-like spurs and a headband-shaped crest"
   },
   {
    "id": 139,
@@ -17116,7 +17222,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "rooster brawler with wing feathers bunched like boxing gloves, a flame-mohawk comb, blade spurs"
   },
   {
    "id": 140,
@@ -17237,7 +17344,8 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small conch with a rock-spiked spiral shell, eyes on stalks, a claw-like foot"
   },
   {
    "id": 141,
@@ -17362,7 +17470,8 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "large conch with a crown of spikes and a pink-lipped shell that glows, regal"
   },
   {
    "id": 142,
@@ -17481,7 +17590,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "pirate seabird with a red balloon-like throat pouch, wings like tattered black sails, hooked beak"
   },
   {
    "id": 143,
@@ -17600,7 +17710,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "silvery fry with mirror scales and bubble gills"
   },
   {
    "id": 144,
@@ -17723,7 +17834,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "tarpon-like fish with huge mirror-plate scales and a crown-shaped dorsal fin"
   },
   {
    "id": 145,
@@ -18037,7 +18149,7 @@
      "anvil_drop"
     ]
    ],
-   "desc": "A hermit crab that moved into a gold coin purse. It clinks when it walks.",
+   "desc": "A hermit crab whose shell is grown from fused gold coin plates. It clinks when it walks.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -18091,7 +18203,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "hermit crab whose shell is grown from fused gold coin plates, metal-plated claws"
   },
   {
    "id": 148,
@@ -18217,7 +18330,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "big crab whose back is a mound of fused coin plates and gem studs, heavy plated claws"
   },
   {
    "id": 149,
@@ -18335,7 +18449,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "parrotfish with a beak, geometric rainbow scales, a crest fin"
   },
   {
    "id": 150,
@@ -18403,7 +18518,7 @@
      "storm_lance"
     ]
    ],
-   "desc": "A small service tower on tracks. It rolls up to anything that looks like a rocket.",
+   "desc": "A little beetle plated with girder-like armour. It crawls up to anything that looks like a rocket.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -18456,7 +18571,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "small beetle-like creature with steel girder plating on its back, a radio-mast antenna, tread-like legs. A creature, NOT a tower or machine"
   },
   {
    "id": 151,
@@ -18524,7 +18640,7 @@
      "storm_lance"
     ]
    ],
-   "desc": "A towering launch gantry. When it charges up, the lights of the whole range flicker.",
+   "desc": "A towering plated mantis with latticed limbs like a launch gantry. When it charges up, the lights of the whole range flicker.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -18581,7 +18697,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "towering mantis-like creature whose limbs are latticed steel plating like a launch gantry, glowing coil joints, fierce face. A creature, NOT a structure"
   },
   {
    "id": 152,
@@ -18645,7 +18762,7 @@
      "jet_stream"
     ]
    ],
-   "desc": "A broken satellite that came down near the range. It still beeps, and it seems to want to go back up.",
+   "desc": "It fell from the sky near the range, wings plated like solar panels. It still beeps, and it seems to want to go back up.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -18702,7 +18819,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "bird-like creature with metal wings plated like solar panels grown from its body, a dish-shaped crest, a blinking antenna. A creature, NOT a satellite"
   },
   {
    "id": 153,
@@ -18766,7 +18884,7 @@
      "cryo_burst"
     ]
    ],
-   "desc": "A frost-covered fuel tank that wanders the range at night. The air around it is cold enough to sting.",
+   "desc": "A round creature with banded steel plating crusted in frost. It wanders the range at night, and the air around it stings with cold.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -18822,7 +18940,8 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": null
+   "female": null,
+   "look": "round creature with a frost-crusted banded steel shell like a fuel tank, frost vapour venting from its back, stubby legs. A creature, NOT a tank"
   },
   {
    "id": 154,
@@ -18890,7 +19009,7 @@
      "anvil_drop"
     ]
    ],
-   "desc": "A scoop bucket that wandered off a mine. It digs holes for fun and fills them back in.",
+   "desc": "A plated mole with scoop-shaped steel claws. It digs holes for fun and fills them back in.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -18943,7 +19062,8 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": null
+   "female": null,
+   "look": "small mole with scoop-shaped steel claws and a plated snout. A creature, NOT a bucket"
   },
   {
    "id": 155,
@@ -19011,7 +19131,7 @@
      "anvil_drop"
     ]
    ],
-   "desc": "A walking dragline taller than a church. Its bucket can lift a truck full of earth in one bite.",
+   "desc": "A plated giant whose long neck ends in a bucket-shaped steel jaw. One bite lifts a truck full of earth.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -19068,7 +19188,8 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": null
+   "female": null,
+   "look": "huge plated beast with a long boom-like neck ending in a steel bucket jaw, tread-plated feet. A creature, NOT a machine"
   },
   {
    "id": 156,
@@ -19136,7 +19257,7 @@
      "shell_crush"
     ]
    ],
-   "desc": "A black fossil tooth that floats a little above the ground. It bites ankles.",
+   "desc": "A ghostly shark fry with a body like a black fossil tooth. It floats a little above the ground and bites ankles.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -19190,7 +19311,8 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": null
+   "female": null,
+   "look": "small ghostly shark fry whose body is a black fossil tooth with ghostly fins and tail, hollow eyes"
   },
   {
    "id": 157,
@@ -19557,7 +19679,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "kitten with a glowing third-eye gem, a twin-tipped tail that floats, crystal-ball eyes"
   },
   {
    "id": 160,
@@ -19683,7 +19806,8 @@
    "eggGroups": [
     "Mammalian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "ghostly cat with candle-flame tail tips and a third-eye gem"
   },
   {
    "id": 161,
@@ -19996,7 +20120,7 @@
      "backburn"
     ]
    ],
-   "desc": "An old lantern on a camp porch. It lights itself at midnight, always for exactly one visitor.",
+   "desc": "A moth-like spirit whose glow hangs in a cage of iron ribs. It lights itself on camp porches at midnight, always for exactly one visitor.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -20054,7 +20178,8 @@
     "Anomalous"
    ],
    "female": null,
-   "night": true
+   "night": true,
+   "look": "moth-like spirit whose glowing body hangs inside a cage of iron ribs it grew, like a lantern, dusty wings, hollow eyes. A creature, NOT a lantern"
   },
   {
    "id": 164,
@@ -20118,7 +20243,7 @@
      "girder_swing"
     ]
    ],
-   "desc": "An old iron cannon on the fort wall. On foggy nights it fires by itself, and no ball ever lands.",
+   "desc": "A ghostly beast with iron-plated hide and a cannon-bore mouth. On foggy nights it fires from the fort wall, and no ball ever lands.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -20174,7 +20299,8 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": null
+   "female": null,
+   "look": "ghostly beast with iron-plated hide and a cannon-bore mouth, smoke trailing from it, eerie eyes. A creature, NOT a cannon"
   },
   {
    "id": 165,
@@ -20538,7 +20664,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small goby with a sucker belly, fists for pectoral fins, a headband-stripe"
   },
   {
    "id": 168,
@@ -20898,7 +21025,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "wriggling larva with a snorkel tail that glows, buzzing ripples"
   },
   {
    "id": 171,
@@ -21024,7 +21152,8 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "mosquito with a crimson glass-like abdomen, a rapier needle, sound-wave patterned wings"
   },
   {
    "id": 172,
@@ -21260,7 +21389,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "pale cavefish with stone plates, no eyes but glowing crystal sense pits along its body"
   },
   {
    "id": 174,
@@ -21498,7 +21628,8 @@
    "eggGroups": [
     "Avian"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "tern with soot-black wave-tipped wings, smoke-trail tail streamers, sea-foam rings around its eyes"
   }
  ],
  "routes": {

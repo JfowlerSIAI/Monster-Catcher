@@ -1436,7 +1436,7 @@
   },
   "cryo_shell": {
    "name": "CRYO SHELL",
-   "desc": "Insulated walls soften special hits.",
+   "desc": "Frost-crusted steel plates soften special hits.",
    "hook": "damage_taken_mult",
    "params": {
     "mult": 0.8,
@@ -1445,7 +1445,7 @@
   },
   "heavy_bucket": {
    "name": "HEAVY BUCKET",
-   "desc": "Massive scoop: ATTACK x1.2 in battle.",
+   "desc": "Massive scoop claws and jaws: ATTACK x1.2 in battle.",
    "hook": "stat_mult",
    "params": {
     "stat": "atk",
@@ -1564,6 +1564,14 @@
    "hook": "regen",
    "params": {
     "fraction": 0.0625
+   }
+  },
+  "murk_lurk": {
+   "name": "MURK LURK",
+   "desc": "Hidden in tea-dark water: hits harder after dark.",
+   "hook": "night_boost",
+   "params": {
+    "mult": 1.2
    }
   }
  }
