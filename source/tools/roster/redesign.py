@@ -175,6 +175,7 @@ R2 = {
  118: 'pale pink puffball creature on two thin stilt legs with a big flat spoon-shaped bill, a crest of curled shrimp-tail feathers, tiny stub wings; NOT a realistic bird chick',
  119: 'elegant pink wading creature with a branching coral antler crest, wings of fanned coral plates, a glowing flat spoon bill, long stilt legs; NOT a realistic spoonbill',
  130: 'serpentine water-bird creature with an extremely long scaled snake-like neck coiled in an S, a spearhead-shaped bill, fin-like wings with wave stripes, a finned tail; NOT a realistic bird',
+ 28: 'a walking mangrove creature, NOT a tree: a squat round trunk-body with a clear face in the bark (two big glowing amber eyes, a wide mouth), a leafy crown like a mop of hair, it stands on six arching prop-root legs mid-stride, little fish and a crab peeking out from between its root legs as part of its body, wary pose',
  136: 'tiny fawn-like fairy creature with oversized leaf-shaped ears, a glowing keyhole-shaped mark on its forehead, sea-glass sparkle spots, a fluffy cloud-like tail, tiny hooves; NOT a realistic deer',
 }
 for s in M['species']:

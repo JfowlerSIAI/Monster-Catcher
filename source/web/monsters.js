@@ -302,17 +302,17 @@ function drawTeam() {
 }
 function updateCard(dt) {
   // LEFT/RIGHT: page. UP/DOWN: move/ability cursor on MOVES (details show live). L/R: previous/next monster.
-  const n = team.length, m = team[card.i];
+  const L = card.list || team, n = L.length, m = L[card.i];
   if (jp('right')) { card.page = (card.page + 1) % 4; card.pick = 0; sfx.move(); }
   else if (jp('left')) { card.page = (card.page + 3) % 4; card.pick = 0; sfx.move(); }
   else if (jp('r') || jp('l')) { card.i = (card.i + (jp('r') ? 1 : n - 1)) % n; card.pick = 0; sfx.move(); }
   else if (card.page >= 2 && (navPressed('down', dt) || navPressed('up', dt))) { const k = card.page === 2 ? m.moves.length : abilsOf(m).length; card.pick = ((card.pick || 0) + (keys.down ? 1 : k - 1)) % k; sfx.move(); }
-  else if (jp('b') || jp('start')) { sfx.back(); if (teamView) teamView.sel = card.i; card = null; }
+  else if (jp('b') || jp('start')) { sfx.back(); if (teamView && !card.list) teamView.sel = card.i; card = null; }
 }
 function drawCard(c) {
-  const m = team[c.i], s = SPECIES[m.id], mx = maxHp(m);
+  const m = (c.list || team)[c.i], s = SPECIES[m.id], mx = maxHp(m);
   box(0, 0, VW, VH);
-  text(['INFO', 'STATS', 'MOVES', 'ABILITIES'][c.page], 6, 11, C.uiB, 7); text(`${c.page + 1}/4 <>   L/R ${c.i + 1}/${team.length}`, 154, 11, '#7a84a0', 5.5, { right: true });
+  text(['INFO', 'STATS', 'MOVES', 'ABILITIES'][c.page], 6, 11, C.uiB, 7); text(`${c.page + 1}/4 <>   L/R ${c.i + 1}/${(c.list || team).length}`, 154, 11, '#7a84a0', 5.5, { right: true });
   if (c.page === 0) {
     g.fillStyle = '#d8f0e0'; g.fillRect(6, 15, 44, 44);
     g.drawImage(MSPR[m.id].front, 6, 13 + (Math.floor(time * 2) % 2), 44, 44);
@@ -1727,7 +1727,7 @@ const RMAP = {
   gyms: ['bi', 'bw', 'gp', 'ch', 'sc', 'pr', 'sl', 'fk'],
   built: { ph: 'MOSSBROOK', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON' },
   // where each area sits: a town, or a fraction along a road
-  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], river: ['pr', 'ch', .8, 'RIVER ROAD'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
+  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], river: ['pr', 'ch', .8, 'RIVER ROAD'], reef: ['gp', 'ch', .08, 'SHIPWRECK REEF'], bone: ['gp', 'bw', .45, 'BONE VALLEY PITS'], spirit: ['pr', 'ch', .6, 'SPIRIT CAMP'], fort: ['pr', 'ch', .92, 'OLD FORT'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
 };
 const rmXY = ([x, y]) => [16 + x * .085, 13 + (y - 90) * .085];
 function drawRegionMap() {
@@ -1852,64 +1852,87 @@ function storeMon(m) {
   let b = [...Array(BOXES).keys()].find(i => boxMons(i).length < BOX_CAP);
   if (b === undefined) b = BOXES - 1; m.box = b; storage.push(m); return b;
 }
-function pcOpen() { say(['You booted up the PC.', 'MONSTER STORAGE: 8 boxes, 30 monsters each.'], pcMenu); }
-function pcMenu() {
-  openMenu({
-    x: 76, y: 30, w: 80, onBack: () => { menu = null; }, items: [
-      { label: 'WITHDRAW', fn: () => { menu = null; pcView = { mode: 'withdraw', box: 0, sel: 0 }; } },
-      { label: 'DEPOSIT', fn: () => { menu = null; pcDeposit(); } },
-      { label: 'MOVE', fn: () => { menu = null; pcView = { mode: 'move', box: 0, sel: 0, held: null }; } },
-    ]
-  });
+function pcOpen() { say(['You booted up the PC.', 'MONSTER STORAGE: 8 boxes, 30 monsters each.'], () => { pcView = { box: 0, side: 'team', ti: 0, sel: 0, held: null }; }); }
+// v0.34 (Rob 12-14): one screen for TEAM (left column) and BOX (right grid). A on a monster: DEPOSIT/WITHDRAW, MOVE, SUMMARY.
+// While holding (MOVE), A on any slot places it there; on an occupied slot the two monsters trade places (team <-> box in one press).
+// L/R change box (also while holding). B drops what you hold, then closes the PC.
+function pcMenu() { pcView = { box: 0, side: 'team', ti: 0, sel: 0, held: null }; }
+const freeBox = pref => [pref, ...Array(BOXES).keys()].find(i => boxMons(i).length < BOX_CAP);
+function pcToBox(m, b) { team.splice(team.indexOf(m), 1); m.box = b; healMon(m); storage.push(m); if (m.comp) setFollower(null); }
+function pcToTeam(m) { storage.splice(storage.indexOf(m), 1); delete m.box; team.push(m); }
+function pcAt(v) { return v.side === 'team' ? team[v.ti] : boxMons(v.box)[v.sel]; }
+function pcPlace(v) {
+  const h = v.held, occ = pcAt(v), inTeam = team.includes(h);
+  if (occ === h) { v.held = null; sfx.back(); return; }
+  if (occ) { // trade places
+    const oTeam = team.includes(occ);
+    if (inTeam && oTeam) { const i = team.indexOf(h), j = team.indexOf(occ); team[i] = occ; team[j] = h; }
+    else if (!inTeam && !oTeam) { const i = storage.indexOf(h), j = storage.indexOf(occ); storage[i] = occ; storage[j] = h; [h.box, occ.box] = [occ.box, h.box]; }
+    else { const tm = inTeam ? h : occ, bx = inTeam ? occ : h, ti = team.indexOf(tm), si = storage.indexOf(bx);
+      team[ti] = bx; storage[si] = tm; tm.box = bx.box; delete bx.box; healMon(tm); if (tm.comp) setFollower(null); }
+  } else if (v.side === 'team') {
+    if (inTeam) { team.splice(team.indexOf(h), 1); team.push(h); }
+    else { if (team.length >= 6) { sfx.bump(); say(['Your team is full! Place it on a team member to trade places.']); return; } pcToTeam(h); }
+  } else {
+    if (inTeam && team.length <= 1) { sfx.bump(); say(["You can't store your last monster!"]); return; }
+    if (h.box !== v.box && boxMons(v.box).length >= BOX_CAP) { sfx.bump(); say([`BOX ${v.box + 1} is full!`]); return; }
+    if (inTeam) pcToBox(h, v.box); else { storage.splice(storage.indexOf(h), 1); h.box = v.box; storage.push(h); }
+  }
+  v.held = null; sfx.save();
 }
-function pcDeposit() {
-  pickMon('Deposit which monster?', m => {
-    if (team.length <= 1) { say(["You can't deposit your last monster!"], pcDeposit); return; }
-    const b = [...Array(BOXES).keys()].find(i => boxMons(i).length < BOX_CAP);
-    if (b === undefined) { say(['Every box is full!'], pcMenu); return; }
-    team.splice(team.indexOf(m), 1); m.box = b; healMon(m); storage.push(m); if (m.comp) setFollower(null); sfx.save();
-    say([`${nameOf(m)} was stored in BOX ${b + 1} and fully healed.`], pcDeposit);
-  }, pcMenu);
+function pcActions(v, m) {
+  const inTeam = team.includes(m), L = inTeam ? team : boxMons(v.box), back = () => { menu = null; };
+  const items = [
+    inTeam ? { label: 'DEPOSIT', fn: () => { menu = null;
+        if (team.length <= 1) { sfx.bump(); say(["You can't deposit your last monster!"]); return; }
+        const b = freeBox(v.box); if (b === undefined) { sfx.bump(); say(['Every box is full!']); return; }
+        pcToBox(m, b); v.ti = Math.min(v.ti, Math.max(0, team.length - 1)); sfx.save(); say([`${nameOf(m)} was stored in BOX ${b + 1} and fully healed.`]); } }
+      : { label: 'WITHDRAW', fn: () => { menu = null;
+        if (team.length >= 6) { sfx.bump(); say(['Your team is full! Use MOVE and place it on a team member to trade places.']); return; }
+        pcToTeam(m); sfx.save(); say([`${nameOf(m)} joined your team.`]); } },
+    { label: 'MOVE', fn: () => { menu = null; v.held = m; sfx.ok(); } },
+    { label: 'SUMMARY', fn: () => { menu = null; card = { i: L.indexOf(m), page: 0, list: L.slice() }; } },
+  ];
+  openMenu({ x: 84, y: 40, w: 72, onBack: back, items });
 }
 function updatePC(dt) {
-  const v = pcView, list = boxMons(v.box);
-  if (jp('l') || jp('r')) { v.box = (v.box + (jp('r') ? 1 : BOXES - 1)) % BOXES; v.sel = 0; sfx.move(); return; }
-  if (navPressed('right', dt)) { v.sel = Math.min(BOX_CAP - 1, v.sel + 1); sfx.move(); }
-  else if (navPressed('left', dt)) { v.sel = Math.max(0, v.sel - 1); sfx.move(); }
-  else if (navPressed('down', dt)) { v.sel = Math.min(BOX_CAP - 1, v.sel + 6); sfx.move(); }
-  else if (navPressed('up', dt)) { v.sel = Math.max(0, v.sel - 6); sfx.move(); }
-  else if (jp('b')) { sfx.back(); if (v.held) { v.held = null; return; } pcView = null; pcMenu(); }
-  else if (jp('a')) {
-    const m = list[v.sel];
-    if (v.mode === 'withdraw') {
-      if (!m) { sfx.bump(); return; }
-      if (team.length >= 6) { say(['Your team is full! (6 max)']); return; }
-      storage.splice(storage.indexOf(m), 1); delete m.box; team.push(m); sfx.save(); say([`${nameOf(m)} joined your team.`]);
-    } else if (!v.held) { if (!m) { sfx.bump(); return; } v.held = m; sfx.ok(); }
-    else {
-      if (v.held.box !== v.box && list.length >= BOX_CAP) { say([`BOX ${v.box + 1} is full!`]); return; }
-      // place: move held monster to this box at the cursor position
-      storage.splice(storage.indexOf(v.held), 1); v.held.box = v.box;
-      const after = boxMons(v.box), at = after[v.sel]; if (at) storage.splice(storage.indexOf(at), 0, v.held); else storage.push(v.held);
-      sfx.ok(); v.held = null;
-    }
+  const v = pcView;
+  if (jp('l') || jp('r')) { v.box = (v.box + (jp('r') ? 1 : BOXES - 1)) % BOXES; sfx.move(); return; }
+  if (v.side === 'team') {
+    if (navPressed('down', dt)) { v.ti = (v.ti + 1) % 6; sfx.move(); }
+    else if (navPressed('up', dt)) { v.ti = (v.ti + 5) % 6; sfx.move(); }
+    else if (navPressed('right', dt)) { v.side = 'box'; v.sel = Math.min(4, Math.floor(v.ti * 5 / 6)) * 6; sfx.move(); }
+  } else {
+    const c = v.sel % 6;
+    if (navPressed('right', dt)) { if (c < 5) { v.sel++; sfx.move(); } }
+    else if (navPressed('left', dt)) { if (c > 0) v.sel--; else { v.side = 'team'; v.ti = Math.min(5, Math.round(Math.floor(v.sel / 6) * 6 / 5)); } sfx.move(); }
+    else if (navPressed('down', dt)) { v.sel = (v.sel + 6) % BOX_CAP; sfx.move(); }
+    else if (navPressed('up', dt)) { v.sel = (v.sel + BOX_CAP - 6) % BOX_CAP; sfx.move(); }
+  }
+  if (jp('b')) { sfx.back(); if (v.held) { v.held = null; return; } pcView = null; return; }
+  if (jp('a')) {
+    if (v.held) { pcPlace(v); return; }
+    const m = pcAt(v); if (!m) { sfx.bump(); return; }
+    sfx.ok(); pcActions(v, m);
   }
 }
 function drawPC() {
-  const v = pcView, list = boxMons(v.box);
+  const v = pcView, list = boxMons(v.box), bob = Math.floor(time * 4) % 2;
   box(0, 0, VW, VH);
-  text(`< BOX ${v.box + 1} >`, 8, 13, C.uiB, 7); text(`${list.length}/${BOX_CAP}  L/R: box`, 152, 12, '#7a84a0', 5, { right: true });
-  text(v.mode === 'withdraw' ? 'WITHDRAW' : v.held ? `MOVING ${nameOf(v.held)}` : 'MOVE', 8, 22, v.held ? '#c07018' : '#5a6070', 5);
-  for (let i = 0; i < BOX_CAP; i++) {
-    const cx = 8 + (i % 6) * 24, cy = 26 + Math.floor(i / 6) * 17, m = list[i];
-    g.fillStyle = i === v.sel ? '#d8f0e0' : '#eef0e6'; g.fillRect(cx, cy, 22, 16);
-    if (m) { g.globalAlpha = m === v.held ? .4 : 1; g.drawImage(MSPR[m.id].front, cx + 3, cy, 16, 16); g.globalAlpha = 1; }
-    if (i === v.sel) { g.fillStyle = C.uiB; g.fillRect(cx, cy, 22, 1); g.fillRect(cx, cy + 15, 22, 1); g.fillRect(cx, cy, 1, 16); g.fillRect(cx + 21, cy, 1, 16); }
-  }
-  const m = list[v.sel];
-  text(m ? `${nameOf(m)}  Lv${m.lv}  HP ${m.hp}/${maxHp(m)}` : '(empty)', 8, 120, C.uiB, 5.5);
-  text(`TEAM ${team.length}/6`, 152, 120, '#7a84a0', 5, { right: true });
-  text(v.mode === 'withdraw' ? 'A: withdraw  B: back' : v.held ? 'A: place here  B: cancel' : 'A: pick up  B: back', 8, 134, '#a0a6b8', 5);
+  text('TEAM', 6, 11, C.uiB, 6); text(`< BOX ${v.box + 1} >`, 46, 11, C.uiB, 7); text(`${list.length}/${BOX_CAP}`, 154, 11, '#7a84a0', 5, { right: true });
+  const cell = (cx, cy, w, h, m, sel, lv) => {
+    g.fillStyle = sel ? '#d8f0e0' : '#eef0e6'; g.fillRect(cx, cy, w, h);
+    if (m) { g.globalAlpha = m === v.held ? .35 : 1; g.drawImage(MSPR[m.id].icon || MSPR[m.id].front, cx + 1, cy + (h - 16) / 2 - (sel && !v.held && bob ? 1 : 0), 16, 16); g.globalAlpha = 1;
+      if (lv) text(`${m.lv}`, cx + w - 1, cy + h - 3, m.hp > 0 ? C.uiB : '#c03028', 5, { right: true }); }
+    if (sel) { g.fillStyle = v.held ? '#e09030' : C.uiB; g.fillRect(cx, cy, w, 1); g.fillRect(cx, cy + h - 1, w, 1); g.fillRect(cx, cy, 1, h); g.fillRect(cx + w - 1, cy, 1, h); }
+  };
+  for (let i = 0; i < 6; i++) cell(4, 15 + i * 17, 36, 16, team[i], v.side === 'team' && v.ti === i, true);
+  for (let i = 0; i < BOX_CAP; i++) cell(45 + (i % 6) * 19, 15 + Math.floor(i / 6) * 17, 18, 16, list[i], v.side === 'box' && v.sel === i, false);
+  if (v.held) { const hx = v.side === 'team' ? 26 : 45 + (v.sel % 6) * 19 + 6, hy = v.side === 'team' ? 15 + v.ti * 17 - 8 : 15 + Math.floor(v.sel / 6) * 17 - 8; g.drawImage(MSPR[v.held.id].icon || MSPR[v.held.id].front, hx, hy - bob, 16, 16); }
+  const m = pcAt(v);
+  text(m ? `${nameOf(m)}  Lv${m.lv}  HP ${m.hp}/${maxHp(m)}` : '(empty)', 6, 122, C.uiB, 5.5);
+  if (m) SPECIES[m.id].types.forEach((t, k) => { g.fillStyle = TYPECOL[t]; g.fillRect(140 + k * 8, 118, 6, 4); });
+  text(v.held ? `MOVING ${nameOf(v.held)}: A place/trade  B cancel` : 'A: options  L/R: box  B: close', 6, 136, v.held ? '#c07018' : '#a0a6b8', 5);
 }
 
 // ---------- BATTLE SIM terminal: practice battles (no XP, money or catching; team restored after) ----------

@@ -2246,6 +2246,288 @@
    "after": [
     "Gators float like logs. If a log blinks, back away slow."
    ]
+  },
+  "marina": {
+   "class": "SCUBA DIVER",
+   "name": "Marina",
+   "area": "reef",
+   "x": 21,
+   "y": 14,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "beach",
+   "pay": 22,
+   "team": [
+    [
+     147,
+     22
+    ],
+    [
+     143,
+     22
+    ],
+    [
+     24,
+     23
+    ]
+   ],
+   "before": [
+    "Bubbles! That means a challenger."
+   ],
+   "lose": [
+    "Out of air... figuratively."
+   ],
+   "after": [
+    "COINCLAW live in the old coin chests. They pinch if you reach in."
+   ]
+  },
+  "hank": {
+   "class": "TREASURE HUNTER",
+   "name": "Hank",
+   "area": "reef",
+   "x": 12,
+   "y": 3,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "sailor",
+   "pay": 24,
+   "team": [
+    [
+     145,
+     22
+    ],
+    [
+     13,
+     23
+    ]
+   ],
+   "before": [
+    "Every doubloon on this bar is MINE!"
+   ],
+   "lose": [
+    "Fine. Keep your doubloons."
+   ],
+   "after": [
+    "The ghosts down there hum a sea shanty. I've almost got the words."
+   ]
+  },
+  "shelly": {
+   "class": "SWIMMER",
+   "name": "Shelly",
+   "area": "reef",
+   "x": 20,
+   "y": 25,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "beach",
+   "pay": 22,
+   "team": [
+    [
+     149,
+     24
+    ],
+    [
+     147,
+     23
+    ]
+   ],
+   "before": [
+    "Race you to the reef!"
+   ],
+   "lose": [
+    "You win. I'll take the long way back."
+   ],
+   "after": [
+    "BEAKFIN chew coral and spit out sand. This whole beach came out of them!"
+   ]
+  },
+  "rex": {
+   "class": "FOSSIL HUNTER",
+   "name": "Rex",
+   "area": "bone",
+   "x": 14,
+   "y": 10,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 20,
+   "team": [
+    [
+     156,
+     18
+    ],
+    [
+     64,
+     17
+    ]
+   ],
+   "before": [
+    "Careful! You're standing on ten million years."
+   ],
+   "lose": [
+    "Back to digging, I suppose."
+   ],
+   "after": [
+    "TOOTHSHARD are fossil teeth that never stopped biting."
+   ]
+  },
+  "gil": {
+   "class": "MINER",
+   "name": "Gil",
+   "area": "bone",
+   "x": 34,
+   "y": 21,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 21,
+   "team": [
+    [
+     154,
+     19
+    ],
+    [
+     158,
+     19
+    ]
+   ],
+   "before": [
+    "Hard hat area! Prove you belong here."
+   ],
+   "lose": [
+    "You dig deeper than I do."
+   ],
+   "after": [
+    "BUCKETLING dig holes all day and fill them back in. Just like my old job."
+   ]
+  },
+  "iris": {
+   "class": "MEDIUM",
+   "name": "Iris",
+   "area": "spirit",
+   "x": 8,
+   "y": 15,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "keeper",
+   "pay": 30,
+   "team": [
+    [
+     160,
+     32
+    ],
+    [
+     163,
+     31
+    ]
+   ],
+   "before": [
+    "The spirits told me you would come. They did not say you would win."
+   ],
+   "lose": [
+    "...They did not mention this part."
+   ],
+   "after": [
+    "My SEANCAT sees what I only feel."
+   ]
+  },
+  "faye": {
+   "class": "CAMPER",
+   "name": "Faye",
+   "area": "spirit",
+   "x": 27,
+   "y": 11,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "girl",
+   "pay": 26,
+   "team": [
+    [
+     161,
+     30
+    ],
+    [
+     159,
+     30
+    ],
+    [
+     9,
+     31
+    ]
+   ],
+   "before": [
+    "Don't follow the lights! ...Unless you battle me first."
+   ],
+   "lose": [
+    "The lights must have led you here."
+   ],
+   "after": [
+    "WISPLET only lead you home if they like you. Be nice to them."
+   ]
+  },
+  "cole": {
+   "class": "REENACTOR",
+   "name": "Cole",
+   "area": "fort",
+   "x": 12,
+   "y": 16,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "ranger",
+   "pay": 28,
+   "team": [
+    [
+     165,
+     31
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     164,
+     32
+    ]
+   ],
+   "before": [
+    "Halt! Who goes there? ...I've always wanted to say that."
+   ],
+   "lose": [
+    "Fall back! Fall back!"
+   ],
+   "after": [
+    "Some nights the cannon beast on the east wall fires by itself. Nobody ever finds the ball."
+   ]
+  },
+  "ana": {
+   "class": "PARK GUIDE",
+   "name": "Ana",
+   "area": "fort",
+   "x": 32,
+   "y": 20,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "girl",
+   "pay": 26,
+   "team": [
+    [
+     11,
+     31
+    ],
+    [
+     13,
+     30
+    ]
+   ],
+   "before": [
+    "Welcome to the OLD FORT! Tour starts with a battle."
+   ],
+   "lose": [
+    "And that concludes the tour."
+   ],
+   "after": [
+    "The walls are coquina, shell stone. Cannonballs just sank into it."
+   ]
   }
  }
 }
