@@ -21,7 +21,7 @@ NEW = [  # new finals on existing 2-stage lines
       look='tall gentle forest guardian creature cloaked in thick green moss, a crown of curling fern fronds, vine-wrapped arms ending in leafy hands, a mossy beard, kind glowing green eyes, sturdy root-like feet'),
  dict(id=180, frm=47, name='CASCADON', bst=500, mid=400, ev={'atk': 3}, ab=['troop_call', 'river_play'],
       add=[[35, 'riptide']], desc='It stands in waterfalls to train. Its mane of white water never stops falling.',
-      look='powerful upright otter-like water brawler with a flowing mane of falling white water, banded forearms like river stones, webbed fists, a fierce grin of determination, sleek dark-blue fur with foam markings'),
+      look='towering upright water brawler with a sleek blue-grey body, a wave-crest mane of falling white water, chest and forearms armoured in river-stone plates, fists wrapped in swirling water, a tail ending in a crashing wave, stern fierce eyes; NOT a realistic otter'),
  dict(id=181, frm=59, name='SENTRIJAY', bst=490, mid=400, ev={'spe': 2, 'atk': 1}, ab=['keen_eye', 'unshaken'],
       add=[[35, 'dive_peck']], desc='Keeps watch from the tallest oak. Its blue crest flares like a flame when danger comes near.',
       look='large crested jay creature with a tall blue crest that flares like a flame, armour-like acorn-cap plates on its shoulders, bright banded wings, sharp watchful eyes, perched upright like a sentry'),

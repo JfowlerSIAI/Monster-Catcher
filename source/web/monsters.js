@@ -12,7 +12,25 @@ function monSprites() {
     if (s.sprite === 'mossling') MSPR[s.id] = { front: mk(MOSS_FRONT, MOSS_PAL), back: mk(MOSS_BACK, MOSS_PAL) };
     else { const rows = s.mirror ? mir(s.sprite) : s.sprite; MSPR[s.id] = { front: mk(rows, s.palette), back: mk(flip(rows), s.palette) }; }
   }
+  evoSizes(); // v0.38.1 (Rob: Marshjaw drew smaller than Snapling)
   const v = MSPR[2].icon || MSPR[2].front; SPR.vine = { down: [v, v, v], up: [v, v, v], left: [v, v, v], right: [v, v, v] };
+}
+
+// v0.38.1: an evolved form never looks smaller than its earlier stage. Size = sqrt(bbox area) of the front art;
+// walking each chain from the final back, an earlier stage bigger than (next / 1.12) is scaled down (bottom-centred).
+function sprSize(c) { const x = document.createElement('canvas'); x.width = c.width; x.height = c.height; const q = x.getContext('2d'); q.drawImage(c, 0, 0);
+  const d = q.getImageData(0, 0, c.width, c.height).data; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y++) for (let i = 0; i < c.width; i++) if (d[(y * c.width + i) * 4 + 3] > 40) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  return x1 < 0 ? 0 : Math.sqrt((x1 - x0 + 1) * (y1 - y0 + 1)) / c.width; }
+function sprShrink(c, f) { const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const q = o.getContext('2d'); q.imageSmoothingEnabled = true;
+  q.drawImage(c, (c.width - c.width * f) / 2, c.height - c.height * f, c.width * f, c.height * f); return o; }
+function evoSizes() {
+  const pre = {}; for (const s of DATA.species) if (s.evolve) pre[s.evolve.to] = s.id;
+  for (const s of DATA.species) { if (s.evolve) continue; // start at each final
+    let id = s.id, size = sprSize(MSPR[id].front);
+    while (pre[id] != null) { const p = pre[id], sp = MSPR[p], ps = sprSize(sp.front), cap = size / 1.12;
+      if (ps > cap && ps > 0) { const f = cap / ps; sp.front = sprShrink(sp.front, f); sp.back = sprShrink(sp.back, f); size = cap; } else size = ps;
+      id = p; } }
 }
 
 // ---------- monster instances ----------
@@ -474,7 +492,7 @@ function seq(steps, done) { const run = i => i >= steps.length ? done && done() 
 const msg = (...m) => next => say(m, next);
 // v0.26 (Rob): every ability a species has is active at once (base forms 2, evolutions add more, finals 4).
 // v0.26.12 (Rob): species ability list = POOL; each monster rolls abilN(id) of it (2 if it can still evolve, else 4), all active
-const abilN = id => SPECIES[id].evolve ? 2 : 4;
+const abilN = id => !SPECIES[id].evolve ? 4 : DATA.species.some(s => s.evolve && s.evolve.to === id) ? 3 : 2; // v0.38.1 (Rob): every evolution adds one: 2 -> 3 -> 4 (2-stage: 2 -> 4)
 function rollAbils(id, keep, wish) {
   const pool = SPECIES[id].abilities, n = Math.min(4, Math.max(abilN(id), (keep || []).filter(a => pool.includes(a)).length)), out = []; // v0.37: never drop abilities a saved monster already has (a final that gained an evolution)
   for (const a of [wish].concat(keep || [])) if (a && pool.includes(a) && !out.includes(a) && out.length < n) out.push(a);

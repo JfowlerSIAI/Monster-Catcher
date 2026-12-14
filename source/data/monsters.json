@@ -22517,10 +22517,10 @@
    "desc": "It stands in waterfalls to train. Its mane of white water never stops falling.",
    "mirror": true,
    "palette": {
-    "k": "#24282e",
-    "A": "#543b26",
-    "a": "#937359",
-    "B": "#c0b3a0",
+    "k": "#1e2630",
+    "A": "#3a5468",
+    "a": "#6f8ea6",
+    "B": "#d8e6ee",
     "w": "#ffffff"
    },
    "sprite": [
@@ -22573,7 +22573,7 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "powerful upright otter-like water brawler with a flowing mane of falling white water, banded forearms like river stones, webbed fists, a fierce grin of determination, sleek dark-blue fur with foam markings",
+   "look": "towering upright water brawler with a sleek blue-grey body, a wave-crest mane of falling white water, chest and forearms armoured in river-stone plates, fists wrapped in swirling water, a tail ending in a crashing wave, stern fierce eyes; NOT a realistic otter",
    "regroup": 1
   },
   {
