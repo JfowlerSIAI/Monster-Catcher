@@ -36,7 +36,7 @@ function addEVs(m, y) { // cap 252 per stat, 510 total; HP rises with max HP
   if (m.hp > 0) m.hp += maxHp(m) - old;
 }
 const xpFor = lv => lv ** 3;
-const XP_MULT = 3; // v0.26.12 (Rob: triple EXP)
+const XP_MULT = 2; // v0.34.1 (Rob 12-14: 3x felt too high; was 3 since v0.26.12)
 const nameOf = m => SPECIES[m.id].name;
 function learnset(id, lv) { const ms = []; for (const [l, mv] of SPECIES[id].moves) if (l <= lv && !ms.includes(mv)) ms.push(mv); return ms.slice(-MAX_MOVES); }
 const MAX_MOVES = 6;
