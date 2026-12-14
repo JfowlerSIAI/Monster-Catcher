@@ -27,9 +27,11 @@ POOL = {97: ['log_float', 'night_edge', 'dusk_rally', 'grit'],
 DESC = {97: "It waits in the shallows with only its marsh-fire eyes above the water. It chirps for its mother, who is never far away.",
         98: "The log that isn't a log. Shadow pools around it in the water, and only its glowing eyes show before it strikes.",
         99: "The ancient dragon-king of the River of Grass, older than the swamp itself. Its sawgrass mane bristles when it bellows."}
-LOOK = {97: "small draconic gator hatchling, dark tea-brown and swamp green with shadow stripes, stubby nub horns, a row of sawgrass-blade spines down its back, big glowing marsh-fire green eyes, wary ambush crouch, whole body visible, floating on background",
-        98: "young draconic gator that looks like a dark mossy log: bark-textured back, swept-back horns, a frill of sawgrass-blade spines, a pool of violet shadow clinging to its belly and tail, glowing marsh-fire eyes, low lurking pose, whole body visible, floating on background",
-        99: "regal ancient dragon-crocodile king: a crown crest of curved horns, a long mane of sawgrass blades, sail-like fins along its spine, dark scales with glowing green seams like old runes, marsh-fire eyes, shadow drifting from its jaws, majestic and menacing"}
+LOOK = {  # mirrors ai_prompts LOOKX+MOOD (ra05, Rob 12-14)
+    97: 'small dragon-gator hatchling lurking low, dark tea-brown scales like swamp water with drifting shadow stripes, glowing marsh-green eyes, a row of sawgrass-blade spines, stubby nub horns, ambush crouch, tiny bared fangs. Small but hostile: crouched, glaring narrowed eyes, tiny bared teeth, NO smile.',
+    98: 'young dragon-gator ambush predator: long low body of dark tea-brown scales fading into living shadow along its belly and tail like murky water, bark-ridged back with sawgrass spines, swept-back horns, narrowed glowing green eyes, jaws parted showing fangs. Menacing ambush predator: low predatory stance, narrowed glowing eyes, bared teeth, NO smile, dangerous not cute.',
+    99: 'ancient dragon-king of the glades: massive crocodilian dragon with a crown of curved horns, leathery wings folded along its back, a mane of sawgrass blades, dark scales split by glowing green rune-like seams, shadow pouring from its jaws, rearing on powerful legs, rows of fangs; regal and terrifying. Terrifying apex dragon: low predatory stance, narrowed glowing eyes, jaws open showing rows of bared fangs, NO smile, dangerous not cute, much bigger and more draconic than the previous cell.',
+}
 for s in M['species']:
     i = s['id']
     if i not in POOL: continue

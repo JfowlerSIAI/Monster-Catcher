@@ -233,6 +233,10 @@ RDACCEPT = {  # sheet -> {cell as drawn: id} once checked by eye; default = all 
 GIVEUP = set()  # 12-14: build thread reworked the 10 twice-failed concepts (look field) -> redrawn in rx07+
 # Failed twice with props: concept rewritten so the prop idea is a body feature (overrides monsters.json `look`).
 LOOKX = {
+    # Gladewyrm line redo (Rob 12-14): ambush predator hidden in tea-dark swamp water (Dark) -> the glades' ancient dragon-king (Dragon).
+    97: 'small dragon-gator hatchling lurking low, dark tea-brown scales like swamp water with drifting shadow stripes, glowing marsh-green eyes, a row of sawgrass-blade spines, stubby nub horns, ambush crouch, tiny bared fangs',
+    98: 'young dragon-gator ambush predator: long low body of dark tea-brown scales fading into living shadow along its belly and tail like murky water, bark-ridged back with sawgrass spines, swept-back horns, narrowed glowing green eyes, jaws parted showing fangs',
+    99: 'ancient dragon-king of the glades: massive crocodilian dragon with a crown of curved horns, leathery wings folded along its back, a mane of sawgrass blades, dark scales split by glowing green rune-like seams, shadow pouring from its jaws, rearing on powerful legs, rows of fangs; regal and terrifying',
     124: 'bright green parrot chick with a big puffed-out throat sac that glows soft cream, short ruffled crest feathers, curious eyes',
     125: 'large parrot with a huge flared ruff of feathers around its head like a frilled lizard, mirror-sheen wing feathers, multicolour crest',
     126: 'small mole-crab with a smooth flat oval shell with one fin ridge down its middle, digging claws, feathery antennae',
@@ -373,6 +377,7 @@ for sid, ids in list({f'rd{n + 1:02d}': b for n, b in enumerate(_rb)}.items()) +
 _rb = _rb + list(_rx.values())
 # ra = monster-readability redo (Rob 12-14: Rootwade + audit of sprites that read as plants/objects/rocks/blobs/people).
 # Briefs rewritten by the build thread in monsters.json `look`. Layout frozen in layout-ra.json.
+NODEF = {('ra03', 145)}  # pale lavender foam body: defringe ate it
 AUDIT = [28, 23, 34, 38, 39, 52, 53, 77, 78, 79, 93, 94, 105, 111, 112, 116, 117, 169, 17, 18, 33, 153, 168, 31, 145, 146, 166, 174]
 _LAYA = os.path.join(AI, 'layout-ra.json')
 if os.path.exists(_LAYA): _ra = json.load(open(_LAYA))
@@ -393,6 +398,7 @@ for sid, ids in sorted(_ra.items()):
     for cell, mid in acc.items():
         r, c = divmod(cell - 1, 3); f = .9 if SP[mid].get('evolve') else 1; gl = mid in GLASS
         rg = {'region': REGION[(sid, mid)]} if (sid, mid) in REGION else {}
+        rg |= {'nodefringe': True} if (sid, mid) in NODEF else {}
         sh['cells'] += [{'row': r, 'col': c, 'name': f'mon{mid}F', 'group': f'mon{mid}', 'fill': f, 'glass': gl, **rg},
                         {'row': r, 'col': c, 'name': f'mon{mid}I', 'size': [16, 16], 'colors': 10, 'glass': gl, **rg}]
     lines = []
