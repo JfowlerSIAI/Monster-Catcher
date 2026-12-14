@@ -3233,7 +3233,7 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "small grey dolphin-like creature with a glowing violet gem on its forehead and shimmering violet fin edges"
+   "look": "small floating creature shaped like a teardrop, its body made of swirling solid violet-blue water, two fin-like ear flaps, a glowing third eye on its forehead, a forked comet tail; NOT a realistic dolphin"
   },
   {
    "id": 27,
@@ -5663,7 +5663,7 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "otter pup whose tail is a flowing ribbon of water, a collar of bubbles, round river-stone pads on its paws"
+   "look": "small round water-droplet-shaped creature with a whiskered otter-like face and tiny paws, a smooth river pebble set in its forehead, a bubble collar, its tail a flowing ribbon of water; NOT a realistic otter"
   },
   {
    "id": 47,
@@ -5789,7 +5789,7 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "otter wrestler with river-stone knuckle plates, a sash-like stripe across its chest, a tail that ends in a water whip"
+   "look": "upright brawler creature with a chest and knuckles armoured in river-stone plates, sleek blue-grey body, a wave-crest mane, a tail ending in a fist-shaped knot of water; NOT a realistic otter"
   },
   {
    "id": 48,
@@ -8167,7 +8167,7 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "old tortoise whose shell is a grassy hillside with wildflowers and tiny burrow doors, a mossy beard"
+   "look": "huge ancient tortoise with head and legs, its shell a mossy grassy mound with wildflowers growing in it, a long moss beard; the shell is one smooth unbroken mound"
   },
   {
    "id": 67,
@@ -8414,7 +8414,7 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "a swarm of paired bugs forming one heart-shaped body, acid-green drips, red glowing joints"
+   "look": "large beetle-like bug with a rounded red-and-black shell, glowing red joints, acid-green drips from its mandibles"
   },
   {
    "id": 69,
@@ -8783,7 +8783,7 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "wiry calf with oversized horns curled like lassos, dust-coloured coat with glowing brand-like marks, a whip tail"
+   "look": "small calf-like beast with hide of dusty brown stone plates, oversized lasso-curled horns glowing orange at the tips, glowing brand-like sigils on its flanks, a whip tail with a flame-shaped tuft; NOT a realistic calf"
   },
   {
    "id": 72,
@@ -10641,7 +10641,7 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "pale cricket with legs like violin bows and tuning-fork antennae"
+   "look": "pale cricket with long curved bow-shaped hind legs and two thin antennae with tiny forked tips"
   },
   {
    "id": 87,
@@ -11134,7 +11134,7 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "monkey with a tail coiled like a spring, a banana-yellow mane, oversized hand-like feet"
+   "look": "impish round creature that bounces on a coiled spring-shaped tail, oversized hands for feet, a banana-yellow fringe mane, huge round ears with swirl markings; NOT a realistic monkey"
   },
   {
    "id": 91,
@@ -11259,7 +11259,7 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "boxing monkey with wrapped fists, a spring-coil tail, a mane tied back like a headband (no grin)"
+   "look": "upright imp brawler with oversized fur-wrapped fists like boxing mitts grown from its arms, a coiled spring tail, a tall yellow mohawk mane, stern face; NOT a realistic monkey"
   },
   {
    "id": 92,
@@ -14620,7 +14620,7 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "pale pink chick with a soft flat spoon bill and a shrimp-shaped crest"
+   "look": "pale pink puffball creature on two thin stilt legs with a big flat spoon-shaped bill, a crest of curled shrimp-tail feathers, tiny stub wings; NOT a realistic bird chick"
   },
   {
    "id": 119,
@@ -14746,7 +14746,7 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "brilliant pink wader with coral-fan wing feathers and a faintly glowing spoon bill"
+   "look": "elegant pink wading creature with a branching coral antler crest, wings of fanned coral plates, a glowing flat spoon bill, long stilt legs; NOT a realistic spoonbill"
   },
   {
    "id": 120,
@@ -15362,7 +15362,7 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "bright green parrot chick with a crest shaped like a speech bubble"
+   "look": "bright green parrot chick with a big puffed-out throat sac that glows soft cream, short ruffled crest feathers, curious eyes"
   },
   {
    "id": 125,
@@ -15488,7 +15488,7 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "parrot with mirror-sheen wing feathers and a flared multicolour crest like a megaphone"
+   "look": "large parrot with a huge flared ruff of feathers around its head like a frilled lizard, mirror-sheen wing feathers, multicolour crest"
   },
   {
    "id": 126,
@@ -15608,7 +15608,7 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "small sand crab with a surfboard-shaped shell and feathery antennae"
+   "look": "small mole-crab with a smooth flat oval shell with one fin ridge down its middle, digging claws, feathery antennae"
   },
   {
    "id": 127,
@@ -16119,7 +16119,7 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "water bird with a very long neck like a spear shaft, a spearhead-shaped bill, fin-like wings"
+   "look": "serpentine water-bird creature with an extremely long scaled snake-like neck coiled in an S, a spearhead-shaped bill, fin-like wings with wave stripes, a finned tail; NOT a realistic bird"
   },
   {
    "id": 131,
@@ -16851,7 +16851,7 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "dog-sized fawn with key-shaped spots and fairy sparkle markings"
+   "look": "tiny fawn-like fairy creature with oversized leaf-shaped ears, a glowing keyhole-shaped mark on its forehead, sea-glass sparkle spots, a fluffy cloud-like tail, tiny hooves; NOT a realistic deer"
   },
   {
    "id": 137,
@@ -17471,7 +17471,7 @@
     "Mineral"
    ],
    "female": 0.5,
-   "look": "large conch with a crown of spikes and a pink-lipped shell that glows, regal"
+   "look": "large spiral conch snail with a crown of tall spikes on its shell, a glowing pink shell opening, stern eyes on stalks"
   },
   {
    "id": 142,
@@ -17591,7 +17591,7 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "pirate seabird with a red balloon-like throat pouch, wings like tattered black sails, hooked beak"
+   "look": "dark seabird with a big red balloon-like throat pouch, ragged black wings with holes like torn sails, a hooked beak, a white mask-shaped marking on its face feathers"
   },
   {
    "id": 143,
@@ -18698,7 +18698,7 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "towering mantis-like creature whose limbs are latticed steel plating like a launch gantry, glowing coil joints, fierce face. A creature, NOT a structure"
+   "look": "tall praying-mantis insect with a green-grey exoskeleton, riveted steel plates grown over its forelimbs, glowing blue coil-like joints, fierce insect face with mandibles"
   },
   {
    "id": 152,

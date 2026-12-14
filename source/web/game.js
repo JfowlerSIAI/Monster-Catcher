@@ -1420,7 +1420,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.33', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.33.1', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

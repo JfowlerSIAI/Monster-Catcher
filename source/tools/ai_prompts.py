@@ -168,11 +168,11 @@ def expr(s_):
 
 def desc3(s_):
     pre = [o for o in SP.values() if (o.get('evolve') or {}).get('to') == s_['id']]
-    look = (s_.get('look') or NOTES.get(s_['id'], s_['desc'])).strip()
+    look = (LOOKX.get(s_['id']) or s_.get('look') or NOTES.get(s_['id'], s_['desc'])).strip()
     look += '' if look.endswith('.') else '.'
     evo = " Evolved form of the creature in the previous cell: same colours, clearly bigger and more developed." if pre and pre[0]['id'] in _cur else ""
     theme = ' and '.join(THEME[t] for t in s_['types'])
-    mood = (' ' + MOOD[s_['id']]) if s_['id'] in MOOD else ''
+    mood = (' ' + MOOD[s_['id']]) if s_['id'] in MOOD and s_['id'] not in LOOKX else ''
     return f"{theme} themed creature, {expr(s_)} expression. {look}{mood}{evo} Main colours: {hexes(s_)}."
 
 
@@ -199,7 +199,7 @@ GACCEPT = {
     'g09': {1: 171},
     'h02': {1: 112, 2: 145, 3: 146, 4: 163},  # Springwyrm not drawn; Porchglow drawn under Candlepine
 }
-REGION = {('h02', 112): [0, 0, .34, .462], ('h02', 163): [.05, .449, .29, .7]}
+REGION = {('rx08', 136): [.032, .033, .345, .342], ('rx05', 159): [.02, .36, .33, .66], ('rx05', 164): [.68, .35, .985, .66], ('h02', 112): [0, 0, .34, .462], ('h02', 163): [.05, .449, .29, .7]}
 DROPHUE = {('h02', 163): [55, 170]}  # tree stacked on lantern
 # Redesign redraw (build thread 12-14, Rob: no plain real animals; Steel = metal-plated creatures, not objects).
 # Art briefs come from monsters.json `look`. Priority lines first. Old art stays until the redraw comes back.
@@ -224,6 +224,24 @@ RDACCEPT = {  # sheet -> {cell as drawn: id} once checked by eye; default = all 
     'rd13': {6: 160, 7: 167, 8: 170, 9: 171},
     'rd14': {1: 172, 3: 175, 5: 173},  # Springwyrm tail drawn in cell 4 (dropped)
     'rx01': {1: 70, 2: 97, 3: 98, 7: 99, 5: 147},
+    'rx02': {1: 14, 3: 40, 6: 64, 8: 67},
+    'rx03': {2: 74},
+    'rx04': {2: 128, 3: 129, 5: 135, 7: 140},
+    'rx05': {1: 143, 2: 144, 4: 159, 5: 163, 6: 164},
+}
+# Failed twice (12-14): plain-animal ones keep their current art, no more redraws.
+GIVEUP = set()  # 12-14: build thread reworked the 10 twice-failed concepts (look field) -> redrawn in rx07+
+# Failed twice with props: concept rewritten so the prop idea is a body feature (overrides monsters.json `look`).
+LOOKX = {
+    124: 'bright green parrot chick with a big puffed-out throat sac that glows soft cream, short ruffled crest feathers, curious eyes',
+    125: 'large parrot with a huge flared ruff of feathers around its head like a frilled lizard, mirror-sheen wing feathers, multicolour crest',
+    126: 'small mole-crab with a smooth flat oval shell with one fin ridge down its middle, digging claws, feathery antennae',
+    142: 'dark seabird with a big red balloon-like throat pouch, ragged black wings with holes like torn sails, a hooked beak, a white mask-shaped marking on its face feathers',
+    66: 'huge ancient tortoise with head and legs, its shell a mossy grassy mound with wildflowers growing in it, a long moss beard; the shell is one smooth unbroken mound',
+    68: 'large beetle-like bug with a rounded red-and-black shell, glowing red joints, acid-green drips from its mandibles',
+    151: 'tall praying-mantis insect with a green-grey exoskeleton, riveted steel plates grown over its forelimbs, glowing blue coil-like joints, fierce insect face with mandibles',
+    86: 'pale cricket with long curved bow-shaped hind legs and two thin antennae with tiny forked tips',
+    141: 'large spiral conch snail with a crown of tall spikes on its shell, a glowing pink shell opening, stern eyes on stalks',
 }
 # Extra art direction appended to a species' brief (Rob 12-14: Gladewyrm looked happy, not dangerous).
 MOOD = {
@@ -320,7 +338,7 @@ _sheets_rd = {f'rd{n + 1:02d}': b for n, b in enumerate(_rb)} | _rx
 _arr = lambda k: os.path.exists(os.path.join(AI, 'raw', k + '.png'))
 _ok = {m for k, b in _sheets_rd.items() if _arr(k) for m in (RDACCEPT[k].values() if k in RDACCEPT else b)}
 _open = {m for k, b in _rx.items() if not _arr(k) for m in b}
-_todo = [m for m in REDRAW if m not in _ok and m not in _open and any(_arr(k) and m in b for k, b in _sheets_rd.items())]
+_todo = [m for m in REDRAW if m not in _ok and m not in _open and m not in GIVEUP and any(_arr(k) and m in b for k, b in _sheets_rd.items())]
 if _todo:
     _tl = {}
     for _m in _todo: _tl.setdefault(SP[_m]['line'], []).append(_m)
@@ -343,8 +361,9 @@ for sid, ids in list({f'rd{n + 1:02d}': b for n, b in enumerate(_rb)}.items()) +
     sh = {'id': sid, 'kind': 'monsters', 'grid': [3, 3], 'defaults': {'size': [48, 48], 'colors': 16, 'outline': False, 'anchor': 'bottom'}, 'cells': []}
     for cell, mid in acc.items():
         r, c = divmod(cell - 1, 3); f = .9 if SP[mid].get('evolve') else 1; gl = mid in GLASS
-        sh['cells'] += [{'row': r, 'col': c, 'name': f'mon{mid}F', 'group': f'mon{mid}', 'fill': f, 'glass': gl},
-                        {'row': r, 'col': c, 'name': f'mon{mid}I', 'size': [16, 16], 'colors': 10, 'glass': gl}]
+        rg = {'region': REGION[(sid, mid)]} if (sid, mid) in REGION else {}
+        sh['cells'] += [{'row': r, 'col': c, 'name': f'mon{mid}F', 'group': f'mon{mid}', 'fill': f, 'glass': gl, **rg},
+                        {'row': r, 'col': c, 'name': f'mon{mid}I', 'size': [16, 16], 'colors': 10, 'glass': gl, **rg}]
     lines = []
     for i, mid in enumerate(ids):
         lines.append(f"{POS[i]}: {desc3(SP[mid])}"); _cur.add(mid)

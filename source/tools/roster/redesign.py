@@ -154,5 +154,30 @@ for s in M['species']:
         s['look'] = look
         if desc: s['desc'] = desc
         n += 1
+
+# Round 2 (12-14): art-thread prop fixes (LOOKX in ai_prompts.py) + stronger rework for species that redrew as plain animals
+R2 = {
+ 124: 'bright green parrot chick with a big puffed-out throat sac that glows soft cream, short ruffled crest feathers, curious eyes',
+ 125: 'large parrot with a huge flared ruff of feathers around its head like a frilled lizard, mirror-sheen wing feathers, multicolour crest',
+ 126: 'small mole-crab with a smooth flat oval shell with one fin ridge down its middle, digging claws, feathery antennae',
+ 142: 'dark seabird with a big red balloon-like throat pouch, ragged black wings with holes like torn sails, a hooked beak, a white mask-shaped marking on its face feathers',
+ 66: 'huge ancient tortoise with head and legs, its shell a mossy grassy mound with wildflowers growing in it, a long moss beard; the shell is one smooth unbroken mound',
+ 68: 'large beetle-like bug with a rounded red-and-black shell, glowing red joints, acid-green drips from its mandibles',
+ 151: 'tall praying-mantis insect with a green-grey exoskeleton, riveted steel plates grown over its forelimbs, glowing blue coil-like joints, fierce insect face with mandibles',
+ 86: 'pale cricket with long curved bow-shaped hind legs and two thin antennae with tiny forked tips',
+ 141: 'large spiral conch snail with a crown of tall spikes on its shell, a glowing pink shell opening, stern eyes on stalks',
+ 26: 'small floating creature shaped like a teardrop, its body made of swirling solid violet-blue water, two fin-like ear flaps, a glowing third eye on its forehead, a forked comet tail; NOT a realistic dolphin',
+ 46: 'small round water-droplet-shaped creature with a whiskered otter-like face and tiny paws, a smooth river pebble set in its forehead, a bubble collar, its tail a flowing ribbon of water; NOT a realistic otter',
+ 47: 'upright brawler creature with a chest and knuckles armoured in river-stone plates, sleek blue-grey body, a wave-crest mane, a tail ending in a fist-shaped knot of water; NOT a realistic otter',
+ 71: 'small calf-like beast with hide of dusty brown stone plates, oversized lasso-curled horns glowing orange at the tips, glowing brand-like sigils on its flanks, a whip tail with a flame-shaped tuft; NOT a realistic calf',
+ 90: 'impish round creature that bounces on a coiled spring-shaped tail, oversized hands for feet, a banana-yellow fringe mane, huge round ears with swirl markings; NOT a realistic monkey',
+ 91: 'upright imp brawler with oversized fur-wrapped fists like boxing mitts grown from its arms, a coiled spring tail, a tall yellow mohawk mane, stern face; NOT a realistic monkey',
+ 118: 'pale pink puffball creature on two thin stilt legs with a big flat spoon-shaped bill, a crest of curled shrimp-tail feathers, tiny stub wings; NOT a realistic bird chick',
+ 119: 'elegant pink wading creature with a branching coral antler crest, wings of fanned coral plates, a glowing flat spoon bill, long stilt legs; NOT a realistic spoonbill',
+ 130: 'serpentine water-bird creature with an extremely long scaled snake-like neck coiled in an S, a spearhead-shaped bill, fin-like wings with wave stripes, a finned tail; NOT a realistic bird',
+ 136: 'tiny fawn-like fairy creature with oversized leaf-shaped ears, a glowing keyhole-shaped mark on its forehead, sea-glass sparkle spots, a fluffy cloud-like tail, tiny hooves; NOT a realistic deer',
+}
+for s in M['species']:
+    if s['id'] in R2: s['look'] = R2[s['id']]
 json.dump(M, open(F, 'w'), indent=1, ensure_ascii=False)
 print('redesigned', n, 'species;', sum(1 for v in R.values() if v[1]), 'desc rewrites')

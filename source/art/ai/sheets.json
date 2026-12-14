@@ -5956,7 +5956,84 @@
     "outline": false,
     "anchor": "bottom"
    },
-   "cells": []
+   "cells": [
+    {
+     "row": 0,
+     "col": 0,
+     "name": "mon14F",
+     "group": "mon14",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 0,
+     "name": "mon14I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "name": "mon40F",
+     "group": "mon40",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "name": "mon40I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "name": "mon64F",
+     "group": "mon64",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "name": "mon64I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "name": "mon67F",
+     "group": "mon67",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "name": "mon67I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    }
+   ]
   },
   {
    "id": "rx03",
@@ -5974,7 +6051,27 @@
     "outline": false,
     "anchor": "bottom"
    },
-   "cells": []
+   "cells": [
+    {
+     "row": 0,
+     "col": 1,
+     "name": "mon74F",
+     "group": "mon74",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "name": "mon74I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    }
+   ]
   },
   {
    "id": "rx04",
@@ -5992,7 +6089,84 @@
     "outline": false,
     "anchor": "bottom"
    },
-   "cells": []
+   "cells": [
+    {
+     "row": 0,
+     "col": 1,
+     "name": "mon128F",
+     "group": "mon128",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "name": "mon128I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "name": "mon129F",
+     "group": "mon129",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "name": "mon129I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "name": "mon135F",
+     "group": "mon135",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "name": "mon135I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "name": "mon140F",
+     "group": "mon140",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "name": "mon140I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    }
+   ]
   },
   {
    "id": "rx05",
@@ -6010,7 +6184,557 @@
     "outline": false,
     "anchor": "bottom"
    },
-   "cells": []
+   "cells": [
+    {
+     "row": 0,
+     "col": 0,
+     "name": "mon143F",
+     "group": "mon143",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 0,
+     "name": "mon143I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "name": "mon144F",
+     "group": "mon144",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "name": "mon144I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "name": "mon159F",
+     "group": "mon159",
+     "fill": 0.9,
+     "glass": false,
+     "region": [
+      0.02,
+      0.36,
+      0.33,
+      0.66
+     ]
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "name": "mon159I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false,
+     "region": [
+      0.02,
+      0.36,
+      0.33,
+      0.66
+     ]
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "name": "mon163F",
+     "group": "mon163",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "name": "mon163I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "name": "mon164F",
+     "group": "mon164",
+     "fill": 1,
+     "glass": false,
+     "region": [
+      0.68,
+      0.35,
+      0.985,
+      0.66
+     ]
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "name": "mon164I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false,
+     "region": [
+      0.68,
+      0.35,
+      0.985,
+      0.66
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rx06",
+   "kind": "monsters",
+   "grid": [
+    3,
+    3
+   ],
+   "defaults": {
+    "size": [
+     48,
+     48
+    ],
+    "colors": 16,
+    "outline": false,
+    "anchor": "bottom"
+   },
+   "cells": [
+    {
+     "row": 0,
+     "col": 0,
+     "name": "mon66F",
+     "group": "mon66",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 0,
+     "name": "mon66I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "name": "mon68F",
+     "group": "mon68",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "name": "mon68I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "name": "mon86F",
+     "group": "mon86",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "name": "mon86I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "name": "mon124F",
+     "group": "mon124",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "name": "mon124I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "name": "mon125F",
+     "group": "mon125",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "name": "mon125I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "name": "mon126F",
+     "group": "mon126",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "name": "mon126I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "name": "mon141F",
+     "group": "mon141",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "name": "mon141I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "name": "mon142F",
+     "group": "mon142",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "name": "mon142I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "name": "mon151F",
+     "group": "mon151",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "name": "mon151I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    }
+   ]
+  },
+  {
+   "id": "rx07",
+   "kind": "monsters",
+   "grid": [
+    3,
+    3
+   ],
+   "defaults": {
+    "size": [
+     48,
+     48
+    ],
+    "colors": 16,
+    "outline": false,
+    "anchor": "bottom"
+   },
+   "cells": [
+    {
+     "row": 0,
+     "col": 0,
+     "name": "mon26F",
+     "group": "mon26",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 0,
+     "name": "mon26I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "name": "mon46F",
+     "group": "mon46",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "name": "mon46I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "name": "mon47F",
+     "group": "mon47",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "name": "mon47I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "name": "mon71F",
+     "group": "mon71",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "name": "mon71I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "name": "mon90F",
+     "group": "mon90",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "name": "mon90I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "name": "mon91F",
+     "group": "mon91",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "name": "mon91I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "name": "mon118F",
+     "group": "mon118",
+     "fill": 0.9,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "name": "mon118I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "name": "mon119F",
+     "group": "mon119",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "name": "mon119I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "name": "mon130F",
+     "group": "mon130",
+     "fill": 1,
+     "glass": false
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "name": "mon130I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false
+    }
+   ]
+  },
+  {
+   "id": "rx08",
+   "kind": "monsters",
+   "grid": [
+    3,
+    3
+   ],
+   "defaults": {
+    "size": [
+     48,
+     48
+    ],
+    "colors": 16,
+    "outline": false,
+    "anchor": "bottom"
+   },
+   "cells": [
+    {
+     "row": 0,
+     "col": 0,
+     "name": "mon136F",
+     "group": "mon136",
+     "fill": 0.9,
+     "glass": false,
+     "region": [
+      0.032,
+      0.033,
+      0.345,
+      0.342
+     ]
+    },
+    {
+     "row": 0,
+     "col": 0,
+     "name": "mon136I",
+     "size": [
+      16,
+      16
+     ],
+     "colors": 10,
+     "glass": false,
+     "region": [
+      0.032,
+      0.033,
+      0.345,
+      0.342
+     ]
+    }
+   ]
   },
   {
    "id": "t01-route1",
