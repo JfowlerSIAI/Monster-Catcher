@@ -8,7 +8,7 @@ const SKEY = 'mcsim_v1';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ALL_IDS = DATA.species.map(s => s.id);
-const STAT_L = { hp: 'HP', atk: 'ATK', def: 'DEF', spa: 'SPA', spd: 'SPD', spe: 'SPE' };
+const STAT_L = { hp: 'HP', atk: 'ATK', def: 'DEF', spa: 'S. ATK', spd: 'S. DEF', spe: 'SPD' };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = n => Math.floor(Math.random() * n);
 const pick = a => a[rnd(a.length)];

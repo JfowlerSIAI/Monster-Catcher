@@ -13,11 +13,11 @@ def dr(f=0.5): return {'kind': 'drain', 'fraction': f}
 def rc(f=0.33): return {'kind': 'recoil', 'fraction': f}
 M = {
  # Steel
- 'rivet_jab': ('RIVET JAB', 'Steel', 'physical', 40, 100, 30, PRIO, 'A fast metal jab that always strikes first.'),
- 'scrap_fling': ('SCRAP FLING', 'Steel', 'physical', 55, 100, 20, lf('def', 1, 30), 'Hurls jagged scrap. May lower the foe\'s DEFENSE.'),
- 'girder_swing': ('GIRDER SWING', 'Steel', 'physical', 90, 90, 10, None, 'Swings a heavy steel beam. Hard to aim.'),
- 'anvil_drop': ('ANVIL DROP', 'Steel', 'physical', 110, 100, 5, ls('spe'), 'Drops its full weight on the foe. Lowers its own SPEED.'),
- 'rail_shot': ('RAIL SHOT', 'Steel', 'special', 80, 100, 15, CRIT, 'Fires a magnetic slug. High critical-hit rate.'),
+ 'rivet_jab': ('IRON JAB', 'Steel', 'physical', 40, 100, 30, PRIO, 'A fast, metal-plated jab that always strikes first.'),
+ 'scrap_fling': ('PLATE SHARDS', 'Steel', 'physical', 55, 100, 20, lf('def', 1, 30), 'Hurls jagged scrap. May lower the foe\'s DEFENSE.'),
+ 'girder_swing': ('IRON SWING', 'Steel', 'physical', 90, 90, 10, None, 'Swings a heavy, metal-plated limb. Hard to aim.'),
+ 'anvil_drop': ('IRONFALL', 'Steel', 'physical', 110, 100, 5, ls('spe'), 'Drops its full metal-plated weight on the foe. Lowers its own SPEED.'),
+ 'rail_shot': ('MAGNET SHOT', 'Steel', 'special', 80, 100, 15, CRIT, 'Fires a magnetized metal shard. High critical-hit rate.'),
  'plate_brace': ('PLATE BRACE', 'Steel', 'status', 0, 100, 15, rs('def', 2), 'Locks its plates together. Sharply raises DEFENSE.'),
  # Fighting
  'quick_jab': ('QUICK JAB', 'Fighting', 'physical', 40, 100, 30, PRIO, 'A lightning-fast jab that always strikes first.'),
@@ -39,8 +39,8 @@ M = {
  # Dragon
  'scale_rake': ('SCALE RAKE', 'Dragon', 'physical', 60, 100, 20, CRIT, 'Rakes with armored scales. High critical-hit rate.'),
  'primal_bite': ('PRIMAL BITE', 'Dragon', 'physical', 90, 95, 10, fl(20), 'An ancient, crushing bite. May make the foe flinch.'),
- 'wyrm_pulse': ('WYRM PULSE', 'Dragon', 'special', 85, 100, 10, lf('spd', 1, 20), 'A wave of draconic power. May lower SP. DEF.'),
- 'elder_wrath': ('ELDER WRATH', 'Dragon', 'special', 120, 90, 5, ls('spa', 2), 'Unleashes old fury. Sharply lowers its own SP. ATK.'),
+ 'wyrm_pulse': ('WYRM PULSE', 'Dragon', 'special', 85, 100, 10, lf('spd', 1, 20), 'A wave of draconic power. May lower S. DEF.'),
+ 'elder_wrath': ('ELDER WRATH', 'Dragon', 'special', 120, 90, 5, ls('spa', 2), 'Unleashes old fury. Sharply lowers its own S. ATK.'),
  # Ice
  'chill_bite': ('CHILL BITE', 'Ice', 'physical', 60, 100, 20, fb(20), 'A freezing bite. May give the foe frostbite.'),
  'frost_lance': ('FROST LANCE', 'Ice', 'special', 90, 95, 10, fb(10), 'A spear of ice. May give the foe frostbite.'),
@@ -49,29 +49,29 @@ M = {
  # Fire
  'scorch': ('SCORCH', 'Fire', 'special', 65, 100, 15, lf('atk', 1, 20), 'Searing heat. May lower the foe\'s ATTACK.'),
  'flame_lash': ('FLAME LASH', 'Fire', 'physical', 70, 100, 15, CRIT, 'A whip of flame. High critical-hit rate.'),
- 'backburn': ('BACKBURN', 'Fire', 'special', 90, 100, 10, ls('spa'), 'A controlled burn that spends its fuel. Lowers its own SP. ATK.'),
+ 'backburn': ('BACKBURN', 'Fire', 'special', 90, 100, 10, ls('spa'), 'A controlled burn that spends its fuel. Lowers its own S. ATK.'),
  'ash_cloud': ('ASH CLOUD', 'Fire', 'status', 0, 90, 20, lf('spe', 2), 'Choking smoke and ash. Sharply lowers the foe\'s SPEED.'),
  'wildfire': ('WILDFIRE', 'Fire', 'special', 110, 85, 5, None, 'A raging blaze. Hard to aim.'),
  'blaze_dash': ('BLAZE DASH', 'Fire', 'physical', 45, 100, 25, PRIO, 'A burning dash that strikes first.'),
  # Dark
  'sly_jab': ('SLY JAB', 'Dark', 'physical', 40, 100, 30, PRIO, 'A sneaky poke before the foe is ready.'),
  'gnash': ('GNASH', 'Dark', 'physical', 90, 95, 10, ls('def'), 'A savage bite that leaves it open. Lowers its own DEFENSE.'),
- 'dusk_pulse': ('DUSK PULSE', 'Dark', 'special', 80, 100, 15, lf('spd', 1, 20), 'A wave of gloom. May lower SP. DEF.'),
- 'jeer': ('JEER', 'Dark', 'status', 0, 100, 20, lf('spa', 2), 'Mocks the foe. Sharply lowers its SP. ATK.'),
- 'death_roll': ('DEATH ROLL', 'Dark', 'physical', 100, 90, 5, fl(30), 'Clamps on and rolls. Hard to aim; may make the foe flinch.'),
+ 'dusk_pulse': ('DUSK PULSE', 'Dark', 'special', 80, 100, 15, lf('spd', 1, 20), 'A wave of gloom. May lower S. DEF.'),
+ 'jeer': ('JEER', 'Dark', 'status', 0, 100, 20, lf('spa', 2), 'Mocks the foe. Sharply lowers its S. ATK.'),
+ 'death_roll': ('SAVAGE TWIST', 'Dark', 'physical', 100, 90, 5, fl(30), 'Clamps on and wrenches hard. Hard to aim; may make the foe flinch.'),
  'pilfer': ('PILFER', 'Dark', 'physical', 55, 100, 20, lf('atk', 1, 30), 'Snatches at the foe. May lower its ATTACK.'),
  # Poison
  'sludge_lob': ('SLUDGE LOB', 'Poison', 'special', 85, 95, 10, ps(30), 'Lobs toxic sludge. May badly poison.'),
  'venom_fang': ('VENOM FANG', 'Poison', 'physical', 60, 100, 20, ps(30), 'A venomous bite. May badly poison.'),
- 'miasma': ('MIASMA', 'Poison', 'status', 0, 90, 20, lf('spd', 2), 'A sickly fog. Sharply lowers the foe\'s SP. DEF.'),
- 'coil_crush': ('COIL CRUSH', 'Poison', 'physical', 90, 90, 10, lf('spe'), 'Squeezes in tight coils. Lowers the foe\'s SPEED.'),
+ 'miasma': ('MIASMA', 'Poison', 'status', 0, 90, 20, lf('spd', 2), 'A sickly fog. Sharply lowers the foe\'s S. DEF.'),
+ 'coil_crush': ('TOXIC SQUEEZE', 'Poison', 'physical', 90, 90, 10, lf('spe'), 'Squeezes in tight coils. Lowers the foe\'s SPEED.'),
  # Psychic
- 'trance': ('TRANCE', 'Psychic', 'status', 0, 100, 15, rs('spa', 2), 'Sinks into a trance. Sharply raises SP. ATK.'),
+ 'trance': ('TRANCE', 'Psychic', 'status', 0, 100, 15, rs('spa', 2), 'Sinks into a trance. Sharply raises S. ATK.'),
  'astral_ray': ('ASTRAL RAY', 'Psychic', 'special', 110, 85, 5, None, 'A beam from beyond. Hard to aim.'),
  'mind_crush': ('MIND CRUSH', 'Psychic', 'physical', 75, 100, 15, lf('def', 1, 20), 'A blow guided by thought. May lower DEFENSE.'),
  # Fairy
  'sprite_jab': ('SPRITE JAB', 'Fairy', 'physical', 65, 100, 20, lf('atk', 1, 20), 'A sparkling jab. May lower the foe\'s ATTACK.'),
- 'wonder_beam': ('WONDER BEAM', 'Fairy', 'special', 80, 100, 15, lf('spa', 1, 20), 'A dazzling beam. May lower SP. ATK.'),
+ 'wonder_beam': ('WONDER BEAM', 'Fairy', 'special', 80, 100, 15, lf('spa', 1, 20), 'A dazzling beam. May lower S. ATK.'),
  'starlight': ('STARLIGHT', 'Fairy', 'special', 110, 85, 5, None, 'Calls down starlight. Hard to aim.'),
  # Electric / Flying / Water / Bug / Rock / Normal
  'storm_lance': ('STORM LANCE', 'Electric', 'special', 120, 70, 5, None, 'A huge bolt of lightning. Very hard to aim.'),
@@ -81,7 +81,7 @@ M = {
  'jet_squirt': ('JET SQUIRT', 'Water', 'physical', 40, 100, 30, PRIO, 'A quick jet of water that strikes first.'),
  'eddy_turn': ('EDDY TURN', 'Water', 'special', 60, 100, 20, {'kind': 'pivot'}, 'Hits with a swirl of water, then swaps out.'),
  'blood_draw': ('BLOOD DRAW', 'Bug', 'physical', 55, 100, 20, dr(), 'Pierces and drinks. Heals half the damage dealt.'),
- 'geode_beam': ('GEODE BEAM', 'Rock', 'special', 80, 100, 15, lf('spd', 1, 20), 'Light split through crystal. May lower SP. DEF.'),
+ 'geode_beam': ('GEODE BEAM', 'Rock', 'special', 80, 100, 15, lf('spd', 1, 20), 'Light split through crystal. May lower S. DEF.'),
  'roll_up': ('ROLL UP', 'Normal', 'physical', 30, 100, 30, rs('def', 1, 100), 'Rolls into a ball and bumps the foe. Raises DEFENSE.'),
  'trample': ('TRAMPLE', 'Normal', 'physical', 85, 100, 15, lf('def', 1, 30), 'Stomps the foe flat. May lower DEFENSE.'),
 }

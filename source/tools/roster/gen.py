@@ -38,7 +38,7 @@ GEN = [  # generic fillers for the new types
  ('dirt_rally', 'DIRT RALLY', 'low_hp_boost', {'type': 'Ground', 'mult': 1.5}, 'Powers up Ground moves when HP is low.'),
  ('last_stand', 'LAST STAND', 'low_hp_boost', {'type': 'Normal', 'mult': 1.5}, 'Powers up Normal moves when HP is low.'),
  ('tough_hide', 'TOUGH HIDE', 'damage_taken_mult', {'mult': 0.8}, 'A tough hide softens physical hits.'),
- ('steady_mind', 'STEADY MIND', 'stat_mult', {'stat': 'spd', 'mult': 1.2}, 'Calm and steady: SP. DEF x1.2 in battle.'),
+ ('steady_mind', 'STEADY MIND', 'stat_mult', {'stat': 'spd', 'mult': 1.2}, 'Calm and steady: S. DEF x1.2 in battle.'),
  ('grit', 'GRIT', 'guts', {'stat': 'atk', 'mult': 1.5}, 'Fights harder when hurt: ATTACK x1.5 while it has a status problem.'),
  ('calm_waters', 'CALM WATERS', 'regen', {'fraction': 0.0625}, 'Rests in the water: restores a little HP each turn.'),
  ('adrenaline', 'ADRENALINE', 'pinch_stat', {'stat': 'spe', 'mult': 1.5}, 'A rush when cornered: SPEED x1.5 at low HP.'),

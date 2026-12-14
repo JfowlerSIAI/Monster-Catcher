@@ -5,12 +5,12 @@ import sys, os, json
 S = sys.argv[1]; P = lambda f: os.path.join(S, 'data', f)
 M = json.load(open(P('monsters.json'))); MV = json.load(open(P('moves.json'))); AB = json.load(open(P('abilities.json')))
 MV['moves'].update({
- 'marsh_lunge': {'name': 'MARSH LUNGE', 'type': 'Water', 'category': 'physical', 'power': 40, 'accuracy': 100, 'pp': 30,
-                 'effect': {'kind': 'priority'}, 'desc': 'Bursts out of still water before the foe can react. Strikes first.'},
+ 'marsh_lunge': {'name': 'SURGE LUNGE', 'type': 'Water', 'category': 'physical', 'power': 40, 'accuracy': 100, 'pp': 30,
+                 'effect': {'kind': 'priority'}, 'desc': 'Lunges in on a rush of water before the foe can react. Strikes first.'},
  'lie_low': {'name': 'LIE LOW', 'type': 'Dark', 'category': 'status', 'power': 0, 'accuracy': 100, 'pp': 20,
-             'effect': {'kind': 'raise_self', 'stat': 'atk', 'stages': 2}, 'desc': 'Sinks motionless into dark water and coils to strike. Sharply raises ATK.'},
+             'effect': {'kind': 'raise_self', 'stat': 'atk', 'stages': 2}, 'desc': 'Goes perfectly still and waits for an opening. Sharply raises ATK.'},
  'aeon_jaws': {'name': 'AEON JAWS', 'type': 'Dragon', 'category': 'physical', 'power': 120, 'accuracy': 90, 'pp': 5,
-               'effect': {'kind': 'lower_self', 'stat': 'spe', 'stages': 1, 'chance': 100}, 'desc': 'Jaws older than the swamp close with ancient force. Lowers its own SPEED.'},
+               'effect': {'kind': 'lower_self', 'stat': 'spe', 'stages': 1, 'chance': 100}, 'desc': 'Ancient jaws close with crushing force. Lowers its own SPEED.'},
 })
 AB['abilities']['murk_lurk'] = {'name': 'MURK LURK', 'desc': 'Hidden in tea-dark water: hits harder after dark.', 'hook': 'night_boost', 'params': {'mult': 1.2}}
 # off-theme flavor text on redesigned Steel lines (abilities keep ids/effects)

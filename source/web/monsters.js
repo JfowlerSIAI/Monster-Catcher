@@ -23,7 +23,7 @@ const NATURES = DATA.natures, NATURE_IDS = Object.keys(NATURES);
 const natMult = (m, k) => { const n = NATURES[m.nature]; return n.up === k ? 1.1 : n.down === k ? .9 : 1; };
 const statOf = (m, k) => Math.floor((rawStat(m, k) + 5) * natMult(m, k));
 // nature effect label, e.g. '(+ATK -DEF)' or '(neutral)' (Rob: always show with the name)
-const NAT_SN = { atk: 'ATK', def: 'DEF', spa: 'SPA', spd: 'SPD', spe: 'SPE' };
+const NAT_SN = { atk: 'ATK', def: 'DEF', spa: 'S. ATK', spd: 'S. DEF', spe: 'SPD' };
 const natFx = id => { const n = NATURES[id]; return n && n.up && n.up !== n.down ? `(+${NAT_SN[n.up]} -${NAT_SN[n.down]})` : '(neutral)'; };
 const natFull = id => `${NATURES[id].name} ${natFx(id)}`;
 const rollNature = () => NATURE_IDS[Math.floor(Math.random() * NATURE_IDS.length)];
@@ -168,7 +168,7 @@ function indexLines(id) {
 }
 const IDX_ROWS = 5;
 // base-stat radar (v0.14): fixed 0-120 scale so species compare; evolved form's outline overlaid once discovered
-const RADAR_KEYS = [['hp', 'HP'], ['atk', 'ATK'], ['def', 'DEF'], ['spe', 'SPE'], ['spd', 'SPD'], ['spa', 'SPA']];
+const RADAR_KEYS = [['hp', 'HP'], ['atk', 'ATK'], ['def', 'DEF'], ['spe', 'SPD'], ['spd', 'S. DEF'], ['spa', 'S. ATK']];
 function drawRadar(s) {
   const cx = 34, cy = 114, R = 21, pt = (i, v) => { const a = -Math.PI / 2 + i * Math.PI / 3, k = Math.min(120, v) / 120 * R; return [cx + Math.cos(a) * k, cy + Math.sin(a) * k]; };
   const poly = (vals, fill, stroke) => { g.beginPath(); vals.forEach((v, i) => { const [x, y] = pt(i, v); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1; g.stroke(); } };
@@ -182,7 +182,7 @@ function drawRadar(s) {
   RADAR_KEYS.forEach(([k, l], i) => { const [x, y] = pt(i, 146); text(l, x, y + 2, '#7a84a0', 3.6, { center: true }); });
   const tot = RADAR_KEYS.reduce((a, [k]) => a + s.base[k], 0), X = 70;
   text('BASE STATS', X, 94, '#7a84a0', 4.6); text('0-120 scale', 154, 94, '#a0a6b8', 4, { right: true });
-  [['hp', 'HP'], ['atk', 'ATTACK'], ['def', 'DEFENSE'], ['spa', 'SP. ATK'], ['spd', 'SP. DEF'], ['spe', 'SPEED']].forEach(([k, l], i) => {
+  [['hp', 'HP'], ['atk', 'ATTACK'], ['def', 'DEFENSE'], ['spa', 'S. ATK'], ['spd', 'S. DEF'], ['spe', 'SPEED']].forEach(([k, l], i) => {
     const x = X + (i % 2) * 44, y = 103 + (i >> 1) * 8; text(l, x, y, '#5a6070', 4.4); text(String(s.base[k]), x + 40, y, C.uiB, 4.6, { right: true });
   });
   text('TOTAL', X, 129, '#5a6070', 4.6); text(String(tot), X + 40, 129, C.uiB, 5, { right: true });
@@ -319,22 +319,22 @@ function drawCard(c) {
     text(s.name, 56, 22, C.uiB, 8); drawGender(Math.round(58 + measure(s.name, 8)), 15, m.gender); text(`Lv ${m.lv}   No. ${indexCode(m.id)}`, 56, 30.5, C.uiB, 6);
     s.types.forEach((t, i) => typeTag(t, 56 + i * 44, 33, 42));
     text(`ITEM  ${heldName(m)}`, 56, 50, m.item ? C.uiB : '#a0a6b8', 5.5);
-    { const n = NATURES[m.nature]; text(`${n.name} ${natFx(m.nature)}`, 56, 58, C.uiB, 4.8); }
+    { const n = NATURES[m.nature]; text(`${n.name} ${natFx(m.nature)}`, 56, 58, C.uiB, 4.2); }
     text(m.hp <= 0 ? 'FAINTED' : m.status ? STATUS_NAME[m.status] : 'STATUS OK', 154, 58, m.hp <= 0 ? '#c03028' : m.status ? '#a040a0' : '#3a8a4a', m.status ? 5 : 6, { right: true });
     text('HP', 6, 70, C.uiB, 6); hpBar(20, 66, 90, m.hp, mx); text(`${m.hp}/${mx}`, 154, 70, C.uiB, 6, { right: true });
     const base = xpFor(m.lv), nxt = xpFor(m.lv + 1), f = Math.min(1, (m.xp - base) / (nxt - base));
     text('EXP', 6, 80, C.uiB, 6); g.fillStyle = C.uiB; g.fillRect(20, 76, 92, 5); g.fillStyle = '#f8f8f0'; g.fillRect(21, 77, 90, 3); g.fillStyle = '#4890e8'; g.fillRect(21, 77, Math.floor(90 * f), 3);
     text(`${Math.max(0, nxt - m.xp)} to Lv${m.lv + 1}`, 154, 80, C.uiB, 6, { right: true });
-    const st = [['HP', mx], ['ATTACK', statOf(m, 'atk')], ['DEFENSE', statOf(m, 'def')], ['SP. ATK', statOf(m, 'spa')], ['SP. DEF', statOf(m, 'spd')], ['SPEED', statOf(m, 'spe')]];
+    const st = [['HP', mx], ['ATTACK', statOf(m, 'atk')], ['DEFENSE', statOf(m, 'def')], ['S. ATK', statOf(m, 'spa')], ['S. DEF', statOf(m, 'spd')], ['SPEED', statOf(m, 'spe')]];
     g.fillStyle = '#eef0e6'; g.fillRect(4, 84, 152, 32);
     st.forEach(([k, v], i) => { const x = 8 + (i % 2) * 76, y = 93 + (i >> 1) * 10; text(k, x, y, '#5a6070', 6); text(String(v), x + 66, y, C.uiB, 6, { right: true }); });
     text('ABILITIES', 6, 126, '#7a84a0', 4.6); abilsOf(m).forEach((ab, i) => text(ABIL[ab].name, 42 + (i % 2) * 58, 126 + (i >> 1) * 9, C.uiB, 5));
   } else if (c.page === 1) {
-    { const n = NATURES[m.nature], L = { atk: 'ATK', def: 'DEF', spa: 'SP.ATK', spd: 'SP.DEF', spe: 'SPEED' };
-      text(s.name + `  Lv ${m.lv}`, 6, 24, C.uiB, 7); text(natFull(m.nature), 154, 24, '#5a6070', 6, { right: true }); }
+    { const n = NATURES[m.nature], L = { atk: 'ATK', def: 'DEF', spa: 'S. ATK', spd: 'S. DEF', spe: 'SPEED' };
+      text(s.name + `  Lv ${m.lv}`, 6, 24, C.uiB, 7); text(natFull(m.nature), 154, 24, '#5a6070', 4.4, { right: true }); }
     const cols = [['STAT', 8, 0], ['VALUE', 74, 1], ['BASE', 100, 1], ['IV', 124, 1], ['EV', 152, 1]];
     cols.forEach(([h, x, r]) => text(h, x, 36, '#7a84a0', 6, r ? { right: true } : {}));
-    ['HP', 'ATTACK', 'DEFENSE', 'SP. ATK', 'SP. DEF', 'SPEED'].forEach((lab, i) => {
+    ['HP', 'ATTACK', 'DEFENSE', 'S. ATK', 'S. DEF', 'SPEED'].forEach((lab, i) => {
       const k = STATS[i], y = 48 + i * 12;
       g.fillStyle = i % 2 ? '#f8f8f0' : '#eef0e6'; g.fillRect(4, y - 8, 152, 11);
       const nm = k === 'hp' ? 1 : natMult(m, k);
@@ -419,7 +419,7 @@ function drawFlash() {
 // ---------- battle ----------
 let B = null;
 // stat stages -6..+6 (atk def spa spd spe acc eva) and crit 0..3; reset on switch-out
-const STAGE_NAME = { atk: 'ATTACK', def: 'DEFENSE', spa: 'SP. ATK', spd: 'SP. DEF', spe: 'SPEED', acc: 'ACCURACY', eva: 'EVASION' };
+const STAGE_NAME = { atk: 'ATTACK', def: 'DEFENSE', spa: 'S. ATK', spd: 'S. DEF', spe: 'SPEED', acc: 'ACCURACY', eva: 'EVASION' };
 const freshStages = () => ({ atk: 0, def: 0, spa: 0, spd: 0, spe: 0, acc: 0, eva: 0, crit: 0, tox: 0 }); // tox = bad-poison counter (resets on switch-out)
 const ACC_STAGE = s => s >= 0 ? (3 + s) / 3 : 3 / (3 - s);
 const CRIT_RATE = [1 / 24, 1 / 8, 1 / 2, 1];
@@ -807,7 +807,7 @@ function levelUp(m, then) {
   }
   const ev = SPECIES[m.id].evolve; if (ev && m.lv >= ev.level && !B.evo.includes(m)) B.evo.push(m);
   say([`${nameOf(m)} grew to Lv ${m.lv}!`], () => {
-    B.lvPop = { m, rows: ['HP', 'ATTACK', 'DEFENSE', 'SP. ATK', 'SP. DEF', 'SPEED'].map((l, i) => [l, before[i], after[i]]), done: () => later.length ? say(later, then) : then() };
+    B.lvPop = { m, rows: ['HP', 'ATTACK', 'DEFENSE', 'S. ATK', 'S. DEF', 'SPEED'].map((l, i) => [l, before[i], after[i]]), done: () => later.length ? say(later, then) : then() };
   });
 }
 function battleSwitch(i) {
@@ -1313,19 +1313,19 @@ function drawBattleInfo() {
     text(`Held item: ${heldName(m)}`, X, 54, C.uiB, 4.6);
     if (m.status) text(STATUS_NAME[m.status], RX, 53.5, '#a040a0', 5, { right: true });
     g.fillStyle = '#9aa4c0'; g.fillRect(X, 57, RX - X, 1);
-    [['ATK', 'atk'], ['DEF', 'def'], ['SPA', 'spa'], ['SPD', 'spd'], ['SPE', 'spe'], ['ACC', 'acc'], ['EVA', 'eva'], ['CRT', 'crit']].forEach(([l, k], i) => {
-      const y = 66 + i * 8; text(l, X, y, C.uiB, 4.6);
+    [['ATK', 'atk'], ['DEF', 'def'], ['S. ATK', 'spa'], ['S. DEF', 'spd'], ['SPD', 'spe'], ['ACC', 'acc'], ['EVA', 'eva'], ['CRT', 'crit']].forEach(([l, k], i) => {
+      const y = 66 + i * 8; text(l, X, y, C.uiB, 4.2);
       if (k === 'crit') stagePips(X + 16, y, st.crit, 0, 3); else stagePips(X + 16, y, st[k]);
       text(st[k] ? (st[k] > 0 ? '+' : '') + st[k] : '', X + 70, y, st[k] > 0 ? '#38a050' : '#d04838', 4.4);
     });
     const sx = 123;
     text('HP', sx, 66, C.uiB, 4.6); text(`${m.hp}/${maxHp(m)}`, RX, 66, C.uiB, 4.6, { right: true });
-    [['ATK', 'atk'], ['DEF', 'def'], ['SPA', 'spa'], ['SPD', 'spd'], ['SPE', 'spe']].forEach(([l, k], i) => {
+    [['ATK', 'atk'], ['DEF', 'def'], ['S. ATK', 'spa'], ['S. DEF', 'spd'], ['SPD', 'spe']].forEach(([l, k], i) => {
       const y = 74 + i * 8, nm = natMult(m, k), c = nm > 1 ? '#c03028' : nm < 1 ? '#3060b0' : C.uiB;
       text(l, sx, y, c, 4.6); text(`${statOf(m, k)}`, RX, y, c, 4.6, { right: true });
     });
     g.fillStyle = '#9aa4c0'; g.fillRect(X, 128, RX - X, 1);
-    const SN = { atk: 'ATK', def: 'DEF', spa: 'SPA', spd: 'SPD', spe: 'SPE' };
+    const SN = { atk: 'ATK', def: 'DEF', spa: 'S. ATK', spd: 'S. DEF', spe: 'SPD' };
     const wildFoe = v.tgt && !B.trainer && !B.practice, pods = wildFoe ? podIds() : [];
     text(`Nature: ${natFull(m.nature)}`, X, pods.length ? 134 : 137, C.uiB, 4.6);
     if (pods.length) { const best = pods.reduce((a, id) => catchChance(id, m) > catchChance(a, m) ? id : a, pods[0]);
@@ -1401,7 +1401,7 @@ function drawBattleInfo() {
 // IVs (how many wishes it meets) at 20+.
 // The chain breaks if you flee from the scoped monster, let the patch go (walk 9+ tiles away), or leave the area.
 // Scan cooldown 3 s. While a patch is out, random encounters are paused. "Not nearby": 15% miss chance per scan.
-const IV_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'], IV_LABEL = { hp: 'HP', atk: 'ATK', def: 'DEF', spa: 'SPA', spd: 'SPD', spe: 'SPE' };
+const IV_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'], IV_LABEL = { hp: 'HP', atk: 'ATK', def: 'DEF', spa: 'S. ATK', spd: 'S. DEF', spe: 'SPD' };
 let scopeView = null, scopePatch = null, scopeCool = 0; // patch: {x, y, area, m}
 // v0.25: a route may swap its night table by real-world month (Glowwater Lagoon: summer plankton, winter comb jellies)
 function routeTbl(R) { const mo = clockNow().getMonth() + 1, n = isNight(), s = ((n ? R.nightSeason : R.daySeason) || []).find(x => x.months.includes(mo)); return s ? s.table : n ? R.night : R.day; } // v0.30: daySeason too (Beachline lovebug swarms)
@@ -1716,7 +1716,7 @@ function drawQuestLog() {
     text(r.goal, 12, y + 13.5, r.done ? '#9aa0b0' : C.uiB, 4.4); text(r.where, 12, y + 19, '#7a84a0', 4); });
   if (rows.length > 5) text(`${top + 1}-${Math.min(rows.length, top + 5)} of ${rows.length}`, 148, 16, '#7a84a0', 4.4, { right: true });
 }
-function updateTC() { if (tcView.quests && (jp('up') || jp('down'))) { const n = questRows().length; tcView.top = Math.max(0, Math.min(Math.max(0, n - 5), (tcView.top || 0) + (jp('down') ? 1 : -1))); } if (jp('b') || jp('start')) { sfx.back(); const wasMap = tcView.map; tcView = null; if (!wasMap) pauseMenu(); } }
+function updateTC() { if (tcView.map && !(jp('b') || jp('start'))) return updateRegionMap(); if (tcView.quests && (jp('up') || jp('down'))) { const n = questRows().length; tcView.top = Math.max(0, Math.min(Math.max(0, n - 5), (tcView.top || 0) + (jp('down') ? 1 : -1))); } if (jp('b') || jp('start')) { sfx.back(); const wasMap = tcView.map; tcView = null; if (!wasMap) pauseMenu(); } }
 // ---------- region map (v0.18): wall map in every Inn. Sabalia draft layout (design/sabalia-map.png), source px -> screen.
 // Only built places are named; the rest of the region is a faint outline of roads still to come.
 const RMAP = {
@@ -1725,30 +1725,69 @@ const RMAP = {
   towns: { su: [210, 262], pr: [840, 382], sr: [915, 517], sc: [1050, 705], ch: [1290, 667], gp: [1328, 847], bi: [1357, 975], ph: [1372, 1103], bw: [960, 997], sl: [1072, 1275], nb: [1342, 1305], fk: [705, 1478] },
   roads: [['ph', 'bi'], ['ph', 'bw'], ['bi', 'bw'], ['bi', 'gp'], ['bw', 'sc'], ['gp', 'ch'], ['bw', 'gp'], ['sc', 'ch'], ['sc', 'sr'], ['sr', 'pr'], ['pr', 'ch'], ['su', 'pr'], ['bw', 'sl'], ['ph', 'nb'], ['sl', 'nb'], ['nb', 'fk']],
   gyms: ['bi', 'bw', 'gp', 'ch', 'sc', 'pr', 'sl', 'fk'],
-  built: { ph: 'MOSSBROOK', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON' },
+  built: { ph: 'PALM HAVEN', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON' },
   // where each area sits: a town, or a fraction along a road
   areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], river: ['pr', 'ch', .8, 'RIVER ROAD'], reef: ['gp', 'ch', .08, 'SHIPWRECK REEF'], bone: ['gp', 'bw', .45, 'BONE VALLEY PITS'], spirit: ['pr', 'ch', .6, 'SPIRIT CAMP'], fort: ['pr', 'ch', .92, 'OLD FORT'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
 };
 const rmXY = ([x, y]) => [16 + x * .085, 13 + (y - 90) * .085];
+// v0.35 (Rob 12-14): interactive region map. No labels on the map: D-pad moves a cursor that snaps between places,
+// the bottom bar names the selected place. L/R zooms (fit / 2x on the cursor). Dead ends sit on a short spur.
+const RM_SPURS = { // dead end: [name, at (town key or [a,b,frac]), offset in map units, line]
+  launch: ['LAUNCH RANGE', 'ch', [90, -40], 'Dead end off Cape Halcyon'], reef: ['SHIPWRECK REEF', 'gp', [120, 0], 'Dead end off Grovepoint'],
+  bone: ['BONE VALLEY PITS', ['gp', 'bw', .3], [-28, 148], 'Dead end off Route 6'],
+  spirit: ['SPIRIT CAMP', ['pr', 'ch', .62], [0, -70], 'Dead end off Route 12'], fort: ['OLD FORT', ['pr', 'ch', .88], [-10, 80], 'Dead end off Route 12'] };
+const RM_BUILT_ROADS = [['ph', 'bi', 1], ['bi', 'gp', 1], ['gp', 'ch', 1], ['gp', 'bw', .5], ['ch', 'sc', .5], ['ch', 'pr', .55]];
+const RM_ROUTES = { trail: 1, gate: 2, beach: 5, ridge: 6, lagoon: 7, beachline: 8, river: 12 };
+const RM_GYM = { bi: 'coquina', gp: 'blossom', ch: 'liftoff' };
+const rmLerp = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f), rmAt = s => typeof s === 'string' ? RMAP.towns[s] : rmLerp(RMAP.towns[s[0]], RMAP.towns[s[1]], s[2]);
+function rmPlaces() { // every selectable place: {key, kind, p (map units), name, line}
+  const out = [];
+  for (const [k, p] of Object.entries(RMAP.towns)) { const nm = RMAP.built[k], b = RM_GYM[k];
+    out.push({ key: k, kind: 'town', p, name: nm || '???', line: !nm ? 'Not yet explored' : k === 'ph' ? 'Your hometown' : b ? `Gym: ${BADGES[b].name} BADGE${badges.includes(b) ? ' (earned)' : ''}` : 'Town' }); }
+  for (const [k, n] of Object.entries(RM_ROUTES)) { const a = RMAP.areas[k]; out.push({ key: k, kind: 'route', p: rmLerp(RMAP.towns[a[0]], RMAP.towns[a[1]], a[2]), name: a[3], line: `Route ${n}` }); }
+  for (const [k, [nm, from, off, line]] of Object.entries(RM_SPURS)) { const p = rmAt(from); out.push({ key: k, kind: 'dead', from: p, p: [p[0] + off[0], p[1] + off[1]], name: nm, line }); }
+  return out;
+}
+function rmHereKey() { if (RM_SPURS[areaName] || RM_ROUTES[areaName]) return areaName; const a = RMAP.areas[areaName] || RMAP.areas.town; return a[0]; }
+function rmView(places) { // map units -> screen: fit (z1) or 2x centered on the cursor (z2)
+  const z2 = tcView.zoom, c = z2 ? rmXY(places[tcView.cur].p) : [80, 73], s = z2 ? 2 : .93, o = [80, 69];
+  return p => { const [x, y] = rmXY(p); return [o[0] + (x - c[0]) * s, o[1] + (y - c[1]) * s]; };
+}
+function updateRegionMap() {
+  const P = rmPlaces();
+  if (tcView.cur == null) { const h = rmHereKey(); tcView.cur = Math.max(0, P.findIndex(q => q.key === h)); }
+  if (jp('l') || jp('r')) { tcView.zoom = !tcView.zoom; sfx.ok(); }
+  const dirs = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  for (const [d, [ux, uy]] of Object.entries(dirs)) { if (!jp(d)) continue;
+    const [cx, cy] = rmXY(P[tcView.cur].p); let best = -1, bs = 1e9;
+    P.forEach((q, i) => { if (i === tcView.cur) return; const [x, y] = rmXY(q.p), dx = x - cx, dy = y - cy, along = dx * ux + dy * uy, side = Math.abs(dx * uy - dy * ux);
+      if (along <= .5) return; const sc = along + side * (side > along * 1.5 ? 6 : 2); if (sc < bs) { bs = sc; best = i; } });
+    if (best >= 0) { tcView.cur = best; sfx.move ? sfx.move() : 0; } }
+}
 function drawRegionMap() {
+  const P = rmPlaces(); if (tcView.cur == null) { const h = rmHereKey(); tcView.cur = Math.max(0, P.findIndex(q => q.key === h)); }
+  const V = rmView(P), T = RMAP.towns, sc = tcView.zoom ? 2 : .93;
   g.fillStyle = '#5a9ccc'; g.fillRect(0, 0, VW, VH);
-  g.fillStyle = '#8fc070'; g.beginPath(); RMAP.coast.forEach((p, i) => { const [x, y] = rmXY(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill();
-  g.fillStyle = '#4a8ac0'; g.beginPath(); g.ellipse(...rmXY([1075, 925]), 8, 5, 0, 0, 7); g.fill(); // big lake
-  g.fillStyle = '#8fc070'; for (const p of RMAP.keys) { const [x, y] = rmXY(p); g.fillRect(x - 1.5, y - 1, 3, 2); }
-  const T = RMAP.towns, line = (a, b, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(...rmXY(a)); g.lineTo(...rmXY(b)); g.stroke(); };
+  g.fillStyle = '#8fc070'; g.beginPath(); RMAP.coast.forEach((p, i) => { const [x, y] = V(p); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill();
+  g.fillStyle = '#4a8ac0'; g.beginPath(); g.ellipse(...V([1075, 925]), 8 * sc, 5 * sc, 0, 0, 7); g.fill(); // big lake
+  g.fillStyle = '#8fc070'; for (const p of RMAP.keys) { const [x, y] = V(p); g.fillRect(x - 1.5 * sc, y - 1 * sc, 3 * sc, 2 * sc); }
+  const line = (a, b, col, w) => { g.strokeStyle = col; g.lineWidth = w * sc; g.beginPath(); g.moveTo(...V(a)); g.lineTo(...V(b)); g.stroke(); };
   for (const [a, b] of RMAP.roads) line(T[a], T[b], 'rgba(90,70,40,.35)', 1);
-  line(T.ph, T.bi, '#7a4a20', 2); line(T.bi, T.gp, '#7a4a20', 2); // built roads (Thornwild Trail + Beacon Inlet Road, Turtle Beach)
-  line(T.gp, T.gp.map((v, i) => v + (T.ch[i] - v) * .6), '#7a4a20', 2); // Glowwater Lagoon, as far as the closed bridge
-  for (const [k, p] of Object.entries(T)) { const [x, y] = rmXY(p), b = RMAP.built[k];
-    g.fillStyle = b ? '#283048' : 'rgba(40,48,72,.35)'; g.fillRect(x - 2.5, y - 2.5, 5, 5);
-    g.fillStyle = b ? (RMAP.gyms.includes(k) ? '#d04030' : '#fff') : 'rgba(255,255,255,.5)'; g.fillRect(x - 1.5, y - 1.5, 3, 3); }
-  for (const [k, nm] of Object.entries(RMAP.built)) { const [x, y] = rmXY(T[k]); text(nm, x - 4, y + 1.5, '#fff', 4.4, { right: true, outline: '#283048' }); }
-  // you are here
-  const a = RMAP.areas[areaName] || RMAP.areas.town, here = a.length > 1 ? T[a[0]].map((v, i) => v + (T[a[1]][i] - v) * a[2]) : T[a[0]];
-  const [hx, hy] = rmXY(here), blink = Math.floor(performance.now() / 300) % 2;
-  if (blink) { g.fillStyle = '#f0c030'; g.fillRect(hx - 2, hy - 2, 4, 4); g.fillStyle = '#283048'; g.fillRect(hx - 1, hy - 1, 2, 2); }
-  box(0, 0, VW, 12); text('SABALIA', 5, 9, C.uiB, 6); text('B to close', VW - 5, 9, '#7a84a0', 4.4, { right: true });
-  box(0, VH - 13, VW, 13); text(`You are in ${a[3] || RMAP.built[a[0]]}`, VW / 2, VH - 4.5, C.uiB, 5.5, { center: true });
+  for (const [a, b, f] of RM_BUILT_ROADS) line(T[a], rmLerp(T[a], T[b], f), '#7a4a20', 2);
+  const k = tcView.zoom ? 1.6 : 1;
+  for (const q of P) { const [x, y] = V(q.p);
+    if (q.kind === 'dead') { line(q.from, q.p, '#7a4a20', 1.2); const r = 3 * k; g.fillStyle = '#283048'; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill();
+      g.fillStyle = '#f0e0b0'; g.fillRect(x - k, y - k, 2 * k, 2 * k); }
+    else if (q.kind === 'route') { g.fillStyle = '#7a4a20'; g.fillRect(x - 1.5 * k, y - 1.5 * k, 3 * k, 3 * k); g.fillStyle = '#e8d8a8'; g.fillRect(x - .5 * k, y - .5 * k, k, k); }
+    else { const b = RMAP.built[q.key]; g.fillStyle = b ? '#283048' : 'rgba(40,48,72,.35)'; g.fillRect(x - 2.5 * k, y - 2.5 * k, 5 * k, 5 * k);
+      g.fillStyle = b ? (RMAP.gyms.includes(q.key) ? '#d04030' : '#fff') : 'rgba(255,255,255,.5)'; g.fillRect(x - 1.5 * k, y - 1.5 * k, 3 * k, 3 * k); } }
+  const t = performance.now(), here = P.find(q => q.key === rmHereKey()), sel = P[tcView.cur];
+  if (here && Math.floor(t / 300) % 2) { const [hx, hy] = V(here.p); g.fillStyle = '#f0c030'; g.fillRect(hx - 2 * k, hy - 2 * k, 4 * k, 4 * k); g.fillStyle = '#283048'; g.fillRect(hx - k, hy - k, 2 * k, 2 * k); }
+  { const [x, y] = V(sel.p), r = 5 * k + (Math.floor(t / 400) % 2), L = 2.5; g.fillStyle = '#fff'; // cursor: four corner brackets
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const cx = x + sx * r, cy = y + sy * r; g.fillRect(Math.min(cx, cx - sx * L), cy - (sy > 0 ? 1 : 0), L, 1); g.fillRect(cx - (sx > 0 ? 1 : 0), Math.min(cy, cy - sy * L), 1, L); } }
+  box(0, 0, VW, 12); text('SABALIA', 5, 9, C.uiB, 6); text(`L/R ${tcView.zoom ? 'ZOOM OUT' : 'ZOOM IN'}  B CLOSE`, VW - 5, 9, '#7a84a0', 4.4, { right: true });
+  box(0, VH - 19, VW, 19); text(sel.name, 6, VH - 11, C.uiB, 5.5); text(sel.line, 6, VH - 4, '#7a84a0', 4.4);
+  if (here && sel === here) text('YOU ARE HERE', VW - 6, VH - 11, '#c08a10', 4.4, { right: true });
 }
 function drawBadge(id, x, y) { // coquina: fan shell; blossom: five-petal orange blossom
   const b = BADGES[id];

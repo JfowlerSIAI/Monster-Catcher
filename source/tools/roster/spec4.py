@@ -31,7 +31,7 @@ R += [D('spearneck', ['SPEARNECK'], [['Water', 'Flying']], [], [440], 'PS', 'ser
  D('forkite', ['FORKITE'], [['Flying']], [], [460], 'SS', 'bird', ('#1a1a28', '#f8f8f8', '#3a3a50'),
   home='Tamiami Trail cypress tops (Route 16)', why='A swallow-tailed kite: glides on high winds for hours and snatches prey in midair.',
   niche='Fast special Flying sweeper.', desc=['A black-and-white kite with a forked tail. It eats, drinks and even bathes in flight.'],
-  eggs=['Avian'], sig=('forked_tail', 'FORKED TAIL', 'stat_mult', {'stat': 'spa', 'mult': 1.2}, 'Perfect control on the wind: SP. ATK x1.2 in battle.'),
+  eggs=['Avian'], sig=('forked_tail', 'FORKED TAIL', 'stat_mult', {'stat': 'spa', 'mult': 1.2}, 'Perfect control on the wind: S. ATK x1.2 in battle.'),
   moves=['bump', 'gust', 'swoop', 'air_dart', 'wing_cut', 'limber_up', 'scoop_dive', 'perch_rest', 'gale_burst', 'jet_stream'], final=[]),
  D('gapelet', ['GAPELET', 'GAPEFANG'], [['Poison'], ['Poison', 'Water']], [30], [255, 440], 'PT', 'serp', ('#5a5038', '#a09878', '#f8f8f0'),
   home='Tamiami Trail swamps (Route 16)', why='A cottonmouth: venom fangs, a white gaping threat display, and swamp water it swims through (Water).',

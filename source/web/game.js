@@ -263,12 +263,12 @@ function buildTown() {
   fill(11, 3, 2, 2, 'T'); fill(19, 22, 2, 2, 'T'); fill(2, 2, 1, 3, 'T'); fill(28, 9, 2, 2, 'T');
   for (const [a, b] of [[3, 8], [4, 9], [11, 13], [11, 14], [20, 10], [21, 11], [9, 15], [10, 16], [26, 19], [27, 18], [4, 16], [3, 24], [12, 20], [13, 19], [18, 6], [19, 7], [27, 11]]) m[b][a] = '*';
   return {
-    name: 'MOSSBROOK', MW: W, MH: H, map: m, route: null,
+    name: 'PALM HAVEN', MW: W, MH: H, map: m, route: null,
     signs: [
-      { x: 11, y: 10, text: ['MOSSBROOK', 'A quiet town where little things grow.'] },
+      { x: 11, y: 10, text: ['PALM HAVEN', 'A quiet town where little things grow.'] },
       { x: 17, y: 3, text: ['NORTH: Thornwild Trail', 'Wild monsters roam the tall grass. Bring a partner!'] },
       { x: 9, y: 8, text: ['SPROUT LAB', 'Research on creature growth and habitats.'] },
-      { x: 20, y: 7, text: ['MOSSBROOK POND', 'Please do not feed the Driplets.'] },
+      { x: 20, y: 7, text: ['PALM HAVEN POND', 'Please do not feed the Driplets.'] },
       { x: 27, y: 23, text: ['INN', 'Free healing for every monster. Ask about forgotten moves!'] },
       { x: 7, y: 13, text: ['ACORN MARKET', 'Seed Pods, medicine and Skill Seeds.'] },
     ],
@@ -358,7 +358,7 @@ function buildTrail() {
   return {
     name: 'THORNWILD TRAIL', MW: W, MH: H, map: m, route: 'thornwild', start: [19, 56],
     signs: [
-      { x: 21, y: 56, text: ['THORNWILD TRAIL', 'NORTH: Beacon Inlet Road.  SOUTH: Mossbrook.'] },
+      { x: 21, y: 56, text: ['THORNWILD TRAIL', 'NORTH: Beacon Inlet Road.  SOUTH: Palm Haven.'] },
       { x: 17, y: 47, text: ['WEST: Tall grass. Wild monsters everywhere!', "EAST: Ranger's Walk. Local trainers love a battle."] },
       { x: 33, y: 26, text: ['LEDGES AHEAD', 'Hop down for a quick way back south. No climbing up!'] },
       { x: 17, y: 11, text: ['SANDBAR COVE', 'Beachcombers welcome. Please leave the shells for others.'] },
@@ -1189,7 +1189,7 @@ function buildCape() {
     },
   };
 }
-// ---------- healing center interiors (one per town; Mossbrook's Inn) ----------
+// ---------- healing center interiors (one per town; Palm Haven's Inn) ----------
 // Legend (indoor maps): . floor, W wall, C counter, Q storage PC, V battle-sim terminal, U stairs,
 // p potted plant, t table, m door mat. Stairs are warp tiles; the mat row exits to the town door.
 function buildCenter(up = 'center2', out = ['town', 24, 24]) {
@@ -1440,7 +1440,7 @@ function saveGame() { localStorage.setItem('mc_save', JSON.stringify(Object.assi
 function titleMenu() {
   openMenu({
     x: 44, y: 88, w: 72, i: hasSave() ? 1 : 0, items: [ // v0.26.11 (Rob): cursor starts on CONTINUE when a save exists
-      { label: 'START', fn: () => { menu = null; goScene('world', () => { resetWorld(null); say(['Welcome to MOSSBROOK!', 'Your partner MOSSLING is right behind you.', 'Mom packed 10 SEED PODS and $300 for the ACORN MARKET. Thornwild Trail is north of town!']); }); } },
+      { label: 'START', fn: () => { menu = null; goScene('world', () => { resetWorld(null); say(['Welcome to PALM HAVEN!', 'Your partner MOSSLING is right behind you.', 'Mom packed 10 SEED PODS and $300 for the ACORN MARKET. Thornwild Trail is north of town!']); }); } },
       { label: 'CONTINUE', disabled: !hasSave(), fn: () => { menu = null; goScene('world', () => { resetWorld(JSON.parse(localStorage.getItem('mc_save'))); }); } },
       { label: 'ABOUT', fn: () => { say(['MONSTER CATCHER v0.11 prototype.', 'D-pad: walk. A: talk / check. B: hold to run. START: menu. Day and night follow your real clock.', 'MOSSLING, monsters and places are original. Tile and character art: CC0 by ArMM1998 (see CREDITS).'], () => { }); } },
     ]
@@ -1633,7 +1633,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.34.2', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.35', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

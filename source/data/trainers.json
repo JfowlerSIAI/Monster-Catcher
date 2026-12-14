@@ -603,7 +603,7 @@
     3,
     "mend_berry"
    ],
-   "_doc_strategy": "Fortress: raise DEF/SP.DEF, heal under half HP, grind down with heavy rock hits.",
+   "_doc_strategy": "Fortress: raise DEF/S. DEF, heal under half HP, grind down with heavy rock hits.",
    "poolTiers": {
     "0": [
      10,
@@ -729,7 +729,7 @@
     "Cracked clean through!"
    ],
    "after": [
-    "When Bea's team gets worn down, they soak in BRINE to heal.",
+    "When Bea's team gets worn down, they use COOL SOAK to heal.",
     "Poison and frostbite keep chipping away while they stall."
    ],
    "poolTiers": {
@@ -833,7 +833,7 @@
     "The tide wins this time."
    ],
    "after": [
-    "It's not just DEF. GRIT WALL raises their SP. DEF too.",
+    "It's not just DEF. GRIT WALL raises their S. DEF too.",
     "Stat drops, status and big hits before the setup are how you crack the fortress."
    ],
    "poolTiers": {
@@ -1788,7 +1788,7 @@
     "Engine cutoff..."
    ],
    "after": [
-    "VEGA's team charges up before it fires. GLOW CHARGE sharply raises SP. ATK.",
+    "VEGA's team charges up before it fires. GLOW CHARGE sharply raises S. ATK.",
     "Hit them hard while they're still charging."
    ]
   },

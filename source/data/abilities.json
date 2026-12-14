@@ -257,7 +257,7 @@
   },
   "bright_mind": {
    "name": "BRIGHT MIND",
-   "desc": "A clever mind: SP.ATK x1.2 in battle.",
+   "desc": "A clever mind: S. ATK x1.2 in battle.",
    "hook": "stat_mult",
    "params": {
     "stat": "spa",
@@ -414,7 +414,7 @@
   },
   "grove_spirit": {
    "name": "GROVE SPIRIT",
-   "desc": "The old grove's magic shields it. SP.DEF x1.2 in battle.",
+   "desc": "The old grove's magic shields it. S. DEF x1.2 in battle.",
    "hook": "stat_mult",
    "params": {
     "stat": "spd",
@@ -455,7 +455,7 @@
   },
   "bloom_burst": {
    "name": "BLOOM BURST",
-   "desc": "Knocking out a foe raises its SP. ATK.",
+   "desc": "Knocking out a foe raises its S. ATK.",
    "hook": "ko_raise",
    "params": {
     "stat": "spa"
@@ -555,7 +555,7 @@
   },
   "sand_binder": {
    "name": "SAND BINDER",
-   "desc": "Binds the dune together: SP. DEF rises when hit by a special move.",
+   "desc": "Binds the dune together: S. DEF rises when hit by a special move.",
    "hook": "hit_raise",
    "params": {
     "stat": "spd",
@@ -628,7 +628,7 @@
   },
   "thick_rind": {
    "name": "THICK RIND",
-   "desc": "A tough peel: SP. DEF rises when hit by a special move.",
+   "desc": "A tough peel: S. DEF rises when hit by a special move.",
    "hook": "hit_raise",
    "params": {
     "stat": "spd",
@@ -861,7 +861,7 @@
   },
   "steady_mind": {
    "name": "STEADY MIND",
-   "desc": "Calm and steady: SP. DEF x1.2 in battle.",
+   "desc": "Calm and steady: S. DEF x1.2 in battle.",
    "hook": "stat_mult",
    "params": {
     "stat": "spd",
@@ -1083,7 +1083,7 @@
   },
   "burn_renewal": {
    "name": "BURN RENEWAL",
-   "desc": "Regrows after the burn: knocking out a foe raises its SP. ATK.",
+   "desc": "Regrows after the burn: knocking out a foe raises its S. ATK.",
    "hook": "ko_raise",
    "params": {
     "stat": "spa"
@@ -1158,7 +1158,7 @@
   },
   "current_comb": {
    "name": "CURRENT COMB",
-   "desc": "Bends with the flow: SP. DEF rises when hit by a special move.",
+   "desc": "Bends with the flow: S. DEF rises when hit by a special move.",
    "hook": "hit_raise",
    "params": {
     "stat": "spd",
@@ -1328,7 +1328,7 @@
   },
   "forked_tail": {
    "name": "FORKED TAIL",
-   "desc": "Perfect control on the wind: SP. ATK x1.2 in battle.",
+   "desc": "Perfect control on the wind: S. ATK x1.2 in battle.",
    "hook": "stat_mult",
    "params": {
     "stat": "spa",
@@ -1418,7 +1418,7 @@
   },
   "countdown": {
    "name": "COUNTDOWN",
-   "desc": "Final countdown: SP. ATK x1.5 at low HP.",
+   "desc": "Final countdown: S. ATK x1.5 at low HP.",
    "hook": "pinch_stat",
    "params": {
     "stat": "spa",
