@@ -1573,6 +1573,26 @@
    "params": {
     "mult": 1.2
    }
+  },
+  "veil_entry": {
+   "name": "VEIL ENTRY",
+   "desc": "Takes half damage from the first hit after it comes in.",
+   "hook": "veil_entry",
+   "params": {}
+  },
+  "phase_step": {
+   "name": "PHASE STEP",
+   "desc": "Can always switch out or run, even when trapped or bound.",
+   "hook": "free_switch",
+   "params": {}
+  },
+  "safe_passage": {
+   "name": "SAFE PASSAGE",
+   "desc": "When it switches out, the incoming teammate is cured of status, or heals 1/8 HP.",
+   "hook": "pass_mend",
+   "params": {
+    "fraction": 0.125
+   }
   }
  }
 }

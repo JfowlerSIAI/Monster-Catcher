@@ -3077,6 +3077,20 @@
    },
    "desc": "Brings a snowstorm for 5 turns.",
    "added_in": "0.43"
+  },
+  "crossing_over": {
+   "name": "CROSSING OVER",
+   "type": "Ghost",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "charge",
+    "vanish": true,
+    "pivot": true
+   },
+   "desc": "The user slips out of reach for a turn, strikes from beyond, then swaps out with a teammate."
   }
  }
 }

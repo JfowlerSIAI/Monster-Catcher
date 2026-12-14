@@ -10,7 +10,7 @@ IT = json.load(open(os.path.join(SRC, 'data', 'items.json')))
 TR = json.load(open(os.path.join(SRC, 'data', 'trainers.json')))['trainers']
 QS = json.load(open(os.path.join(SRC, 'data', 'quests.json')))['quests']
 TY = json.load(open(os.path.join(SRC, 'data', 'types.json')))
-ABILITY_HOOKS = {'entry_lower', 'switch_heal', 'hit_raise', 'ko_raise', 'absorb_type', 'stab_boost', 'sure_hit', 'pinch_stat', 'status_cure', 'full_hp_boost', 'nve_boost', 'contact_lower', 'guts', 'low_hp_boost', 'type_boost', 'night_boost', 'day_boost', 'regen', 'escape', 'contact_recoil', 'contact_poison', 'damage_taken_mult', 'no_stat_drop', 'endure_full', 'stat_mult', 'crit_up', 'status_immune', 'resist_type', 'extra_type', 'ko_heal', 'status_hit_boost', 'se_reduce'}
+ABILITY_HOOKS = {'entry_lower', 'switch_heal', 'hit_raise', 'ko_raise', 'absorb_type', 'stab_boost', 'sure_hit', 'pinch_stat', 'status_cure', 'full_hp_boost', 'nve_boost', 'contact_lower', 'guts', 'low_hp_boost', 'type_boost', 'night_boost', 'day_boost', 'regen', 'escape', 'contact_recoil', 'contact_poison', 'damage_taken_mult', 'no_stat_drop', 'endure_full', 'stat_mult', 'crit_up', 'status_immune', 'resist_type', 'extra_type', 'ko_heal', 'status_hit_boost', 'se_reduce', 'veil_entry', 'free_switch', 'pass_mend'}
 EGGS = {'Avian', 'Mammalian', 'Reptilian', 'Mineral', 'Insectoid', 'Botanical', 'Anomalous'}
 ids = set(); types = set(TY['types'])
 for s in M['species']:

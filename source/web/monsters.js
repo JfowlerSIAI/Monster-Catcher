@@ -568,7 +568,7 @@ const msg = (...m) => next => say(m, next);
 const abilN = id => !SPECIES[id].evolve ? 4 : DATA.species.some(s => s.evolve && s.evolve.to === id) ? 3 : 2; // v0.38.1 (Rob): every evolution adds one: 2 -> 3 -> 4 (2-stage: 2 -> 4)
 function rollAbils(id, keep, wish) {
   const pool = SPECIES[id].abilities, n = Math.min(4, Math.max(abilN(id), (keep || []).filter(a => pool.includes(a)).length)), out = []; // v0.37: never drop abilities a saved monster already has (a final that gained an evolution)
-  for (const a of [wish].concat(keep || [])) if (a && pool.includes(a) && !out.includes(a) && out.length < n) out.push(a);
+  for (const a of [wish].concat(SPECIES[id].sig || [], keep || [])) if (a && pool.includes(a) && !out.includes(a) && out.length < n) out.push(a);
   const rest = pool.filter(a => !out.includes(a));
   while (out.length < n && rest.length) out.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
   return out;
@@ -667,7 +667,7 @@ function canActStep(m, side, go, n) {
   if (m.status === 'par' && Math.random() < .25) { st.charge = null; return say([`${N} is paralyzed! It can't move!`], n); }
   conf();
 }
-const isTrapped = side => { const st = B.st[side], m = sideMon(side); if (!m || monTypes(m).includes('Ghost')) return false; return !!(st.trapped || st.bind); };
+const isTrapped = side => { const st = B.st[side], m = sideMon(side); if (!m || monTypes(m).includes('Ghost') || abHook(m, 'free_switch')) return false; return !!(st.trapped || st.bind); };
 // ---- hazards on entry ----
 function hazardStep(side) {
   return n => {
@@ -762,7 +762,7 @@ function useMove(att, def0, aSide, mvId0) {
     if (!B.acted) B.acted = {}; B.acted[aSide] = true;
     if (S.flinch) { S.flinch = false; S.charge = null; return say([`${aName[0].toUpperCase() + aName.slice(1)} flinched and couldn't move!`], next); } // v0.26.13
     // v0.43: recharge / sleep / paralysis / confusion may stop the move; a charged two-turn move fires whatever was picked
-    canActStep(att, aSide, () => { const rel = S.charge && MOVES[S.charge] ? S.charge : null; S.charge = null; const id = rel || mvId0; if (!id || !MOVES[id]) return next(); useMoveNow(att, aSide, dSide, id, !!rel, next); }, next);
+    canActStep(att, aSide, () => { const rel = S.charge && MOVES[S.charge] ? S.charge : null; S.charge = null; S.vanish = false; const id = rel || mvId0; if (!id || !MOVES[id]) return next(); useMoveNow(att, aSide, dSide, id, !!rel, next); }, next);
   };
 }
 function useMoveNow(att, aSide, dSide, mvId, released, next) {
@@ -773,8 +773,9 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
     if (!mv.effect || mv.effect.kind !== 'protect') S.protN = 0;
     if (heldHook(att, 'choice') && !B.st[aSide].lock) B.st[aSide].lock = mvId;
     const steps = [msg(`${aName} used ${mv.name}!`)];
-    if (mv.effect && mv.effect.kind === 'charge' && !released && !(mv.effect.sun && wxNow() === 'sun')) { S.charge = mvId; steps.push(msg(`${aName[0].toUpperCase() + aName.slice(1)} is gathering power!`)); return seq(steps, next); }
+    if (mv.effect && mv.effect.kind === 'charge' && !released && !(mv.effect.sun && wxNow() === 'sun')) { S.charge = mvId; S.vanish = !!mv.effect.vanish; steps.push(msg(`${aName[0].toUpperCase() + aName.slice(1)} ${S.vanish ? 'slipped beyond the veil!' : 'is gathering power!'}`)); return seq(steps, next); }
     const selfMv = mv.effect && ['raise_self', 'heal', 'baton', 'protect', 'weather', 'screen', 'mist', 'haze', 'hazard'].includes(mv.effect.kind);
+    if (!selfMv && B.st[dSide].vanish && B.st[dSide].charge) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} is out of reach!`)); return seq(steps, next); } // v0.45: two-turn vanish (CROSSING OVER)
     if (!selfMv && B.st[dSide].prot) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} protected itself!`)); return seq(steps, next); }
     if (!selfMv && !abHook(att, 'sure_hit') && Math.random() * 100 >= mv.accuracy * ACC_STAGE(Math.max(-6, Math.min(6, B.st[aSide].acc - B.st[dSide].eva)))) { steps.push(msg('But it missed!')); return seq(steps, next); }
     const ef = mv.effect;
@@ -808,11 +809,13 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
     const dc = calcDamage(att, def, aSide, mvId), eff = dc.eff;
     const crit = eff !== 0 && Math.random() < CRIT_RATE[Math.min(3, B.st[aSide].crit + (ef && ef.kind === 'high_crit' ? 1 : 0) + ((abHook(att, 'crit_up') || {}).stages || 0))];
     let dmg = eff === 0 ? 0 : Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (crit ? 1.5 : 1)); // one of 16 rolls, 85%..100%; crit x1.5
+    const veil = dmg > 0 && !B.st[dSide].veilUsed && abHook(def, 'veil_entry'); if (veil) { B.st[dSide].veilUsed = true; dmg = Math.max(1, Math.floor(dmg / 2)); } // v0.45: first hit after coming in is halved
     const endure = dmg >= def.hp && def.hp >= maxHp(def) && def.hp > 1 ? (abHook(def, 'endure_full') ? abName(def, 'endure_full') : heldHook(def, 'survive') ? ITEMS[def.item].name : null) : null;
     const sash = endure; if (sash) { dmg = def.hp - 1; if (!abHook(def, 'endure_full')) consumeHeld(def); }
     if (crit && dmg && screenUp(dSide, mv.category)) dmg = Math.floor(dmg * 2); // crits ignore GUARD / MIRROR WALL
     const extra = []; if (ef && ef.kind === 'multi' && eff !== 0) { const h = multiHits(ef); for (let i = 1; i < h; i++) extra.push(Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (Math.random() < CRIT_RATE[Math.min(3, B.st[aSide].crit)] ? 1.5 : 1))); }
     let hitsDone = 1;
+    if (veil) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)}'s ${abName(def, 'veil_entry')} softened the blow!`));
     if (eff !== 0) steps.push(moveFx(mv, aSide, dSide));
     steps.push(hpStep(() => { def.hp = Math.max(0, def.hp - dmg); if (dmg) { B.shake = { side: dSide, t: .4 }; sfx.hit(); } }));
     for (const x of extra) steps.push(n => def.hp > 0 && att.hp > 0 ? hpStep(() => { const d = Math.min(def.hp, x); def.hp -= d; dmg += d; hitsDone++; B.shake = { side: dSide, t: .4 }; sfx.hit(); })(n) : n());
@@ -842,7 +845,7 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
     steps.push(n => { const q = abHook(att, 'ko_heal'); if (q && dmg > 0 && def.hp <= 0 && att.hp > 0 && att.hp < maxHp(att)) hpStep(() => { att.hp = Math.min(maxHp(att), att.hp + Math.max(1, Math.floor(maxHp(att) * q.fraction))); sfx.heal(); }, [`${aName}'s ${q._n} restored its HP!`])(n); else n(); });
     steps.push(n => { const q = abHook(att, 'ko_raise'); if (q && dmg > 0 && def.hp <= 0 && att.hp > 0) stageStep(att, aSide, q.stat, 1, `${aName}'s ${q._n}`)(n); else n(); });
     steps.push(berryStep(def, dSide), berryStep(att, aSide));
-    if (ef && ef.kind === 'pivot') steps.push(pivotStep(att, aSide));
+    if (ef && (ef.kind === 'pivot' || (ef.kind === 'charge' && ef.pivot))) steps.push(pivotStep(att, aSide));
     seq(steps, next);
   }
 }
@@ -944,14 +947,20 @@ function battleTurn(action) {
 }
 // ---------- switching ----------
 const bench = side => side === 'me' ? team.map((m, i) => i).filter(i => i > 0 && team[i].hp > 0) : B.trainer ? B.trainer.team.map((m, i) => i).filter(i => i !== B.trainer.i && B.trainer.team[i].hp > 0) : [];
+function passMend(old, m) { // v0.45 SAFE PASSAGE: the incoming teammate is cured, or else heals 1/8
+  const q = abHook(old, 'pass_mend'); if (!q || !m || m.hp <= 0) return [];
+  if (m.status) { m.status = null; m.slp = 0; return [`${nameOf(old)}'s ${q._n} cured ${nameOf(m)}!`]; }
+  if (m.hp < maxHp(m)) { m.hp = Math.min(maxHp(m), m.hp + Math.max(1, Math.floor(maxHp(m) * q.fraction))); return [`${nameOf(old)}'s ${q._n} restored ${nameOf(m)}'s HP!`]; }
+  return [];
+}
 function switchMe(i, then, outMsg) {
-  switchHeal(team[0]); B.st.foe.trapped = false; B.st.foe.bind = null; const m = team.splice(i, 1)[0]; team.unshift(m); B.part.add(m); B.st.me = freshStages(); B.dispMe = m.hp; B.gone.me = false; B.bar.me = {};
-  say((outMsg ? [outMsg] : []).concat([`Go, ${nameOf(m)}!`]), () => entryStep('me', then));
+  const old = team[0]; switchHeal(team[0]); B.st.foe.trapped = false; B.st.foe.bind = null; const m = team.splice(i, 1)[0]; team.unshift(m); B.part.add(m); B.st.me = freshStages(); B.dispMe = m.hp; B.gone.me = false; B.bar.me = {};
+  say((outMsg ? [outMsg] : []).concat([`Go, ${nameOf(m)}!`], passMend(old, m)), () => { B.dispMe = m.hp; entryStep('me', then); });
 }
 function switchFoe(i, then, withdraw) {
   const tr = B.trainer, old = B.foe, nx = tr.team[i]; tr.i = i;
   switchHeal(old); B.st.me.trapped = false; B.st.me.bind = null; B.foe = nx; B.st.foe = freshStages(); B.st.foe.since = B.turn || 0; B.gone.foe = false; B.dispFoe = nx.hp; B.bar.foe = {}; B.part = new Set([lead()]);
-  say((withdraw && old.hp > 0 ? [`${trName(tr.def)} withdrew ${nameOf(old)}!`] : []).concat([`${trName(tr.def)} sent out ${nameOf(nx)}!`], B.practice ? [] : discover(nx.id)), () => entryStep('foe', then));
+  say((withdraw && old.hp > 0 ? [`${trName(tr.def)} withdrew ${nameOf(old)}!`] : []).concat([`${trName(tr.def)} sent out ${nameOf(nx)}!`], B.practice ? [] : discover(nx.id), passMend(old, nx)), () => { B.dispFoe = nx.hp; entryStep('foe', then); });
 }
 // forced pick from the team screen (after a faint or a pivot move); can't be cancelled
 function pickSwitch(title, onPick) { menu = null; teamView = { sel: Math.max(1, team.findIndex((m, i) => i > 0 && m.hp > 0)), inBattle: true, forced: true, title, onPick }; }
@@ -1283,7 +1292,7 @@ function moveNotes(mvId, att, def) {
     if (ef.kind === 'sleep') n.push(`${pc}sleep (1-3 turns)`);
     if (ef.kind === 'confuse') n.push(`${pc}confusion`);
     if (ef.kind === 'multi') n.push(ef.hits ? `Hits ${ef.hits} times` : 'Hits 2-5 times');
-    if (ef.kind === 'charge') n.push('Charges 1 turn, then hits');
+    if (ef.kind === 'charge') n.push(ef.vanish ? 'Vanishes 1 turn (out of reach), then hits' + (ef.pivot ? ' and swaps out' : '') : 'Charges 1 turn, then hits');
     if (ef.kind === 'recharge') n.push('Must rest next turn');
     if (ef.kind === 'bind') n.push('Binds 4-5 turns: 1/8 HP each, no escape');
     if (ef.kind === 'trap') n.push('Foe cannot switch or run');
@@ -1956,6 +1965,9 @@ function abilityMechanic(id) {
     case 'night_boost': return `All damage x${p.mult} at night (19:00-5:59, real clock).`;
     case 'regen': return `Restores 1/${Math.round(1 / p.fraction)} of max HP at the end of each turn.`;
     case 'escape': return 'Running from wild battles always works.';
+    case 'veil_entry': return 'Takes half damage from the first hit after it comes in.';
+    case 'free_switch': return 'Can always switch out or run, even when trapped or bound.';
+    case 'pass_mend': return `When it switches out, the teammate coming in is cured of status, or else heals 1/${Math.round(1 / p.fraction)} of its max HP.`;
     case 'contact_recoil': return `Attackers using contact moves lose 1/${Math.round(1 / p.fraction)} of their max HP.`;
     case 'contact_poison': return `${p.chance}% chance to poison attackers using contact moves.`;
     case 'damage_taken_mult': return `Takes x${p.mult} damage from ${p.category || 'physical'} moves.`;

@@ -22500,8 +22500,8 @@
    "xp": 57,
    "evolve": {
     "to": 160,
-    "level": 27,
-    "orig": 30
+    "level": 18,
+    "orig": 27
    },
    "home": "Spirit Camp (dead end off River Road) - not yet wild",
    "moves": [
@@ -22628,15 +22628,15 @@
     "Ghost"
    ],
    "base": {
-    "hp": 73,
-    "atk": 43,
-    "def": 58,
-    "spa": 112,
-    "spd": 77,
-    "spe": 87
+    "hp": 64,
+    "atk": 38,
+    "def": 51,
+    "spa": 98,
+    "spd": 68,
+    "spe": 76
    },
-   "catchRate": 45,
-   "xp": 173,
+   "catchRate": 90,
+   "xp": 142,
    "home": "Spirit Camp (dead end off River Road) - not yet wild",
    "moves": [
     [
@@ -22692,7 +22692,7 @@
      "astral_ray"
     ]
    ],
-   "desc": "The familiar of the camp's oldest medium. During a seance it sits very still, and the candles flicker.",
+   "desc": "The familiar of the camp's oldest medium. Its paws fade into mist, and during a seance its tail-flames flicker.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -22725,9 +22725,7 @@
     "echo_sense",
     "bright_mind",
     "haunting",
-    "grave_rally",
-    "cursed_touch",
-    "steady_mind"
+    "veil_entry"
    ],
    "evYield": {
     "spa": 2
@@ -22754,13 +22752,17 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "ghostly cat with candle-flame tail tips and a third-eye gem",
+   "look": "lithe young spirit cat, clearly the grown-up form of a kitten with a third-eye gem: the violet third-eye gem now larger on its brow, twin tails each tipped with a small candle flame, its paws and tail tips fading into pale wisps, faint glowing sigil markings on its flanks, sitting very still",
    "learnAdded": {
     "grave_toll": "0.41",
     "muddle_eye": "0.43",
     "dizzy_pulse": "0.43",
     "guard_wall": "0.43",
     "mirror_wall": "0.43"
+   },
+   "evolve": {
+    "to": 183,
+    "level": 34
    }
   },
   {
@@ -25975,6 +25977,159 @@
     "gear_grind": "0.41",
     "bellow": "0.43"
    }
+  },
+  {
+   "id": 183,
+   "name": "LIMINYX",
+   "line": "seankit",
+   "stage": 2,
+   "types": [
+    "Psychic",
+    "Ghost"
+   ],
+   "base": {
+    "hp": 80,
+    "atk": 55,
+    "def": 75,
+    "spa": 115,
+    "spd": 90,
+    "spe": 100
+   },
+   "catchRate": 45,
+   "xp": 210,
+   "home": "Spirit Camp (rest stop between Routes 12 and 13) (evolve; not in the wild yet)",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "mind_ping"
+    ],
+    [
+     3,
+     "stare_down"
+    ],
+    [
+     9,
+     "grave_mist"
+    ],
+    [
+     15,
+     "night_nip"
+    ],
+    [
+     21,
+     "echo_pulse"
+    ],
+    [
+     26,
+     "trance"
+    ],
+    [
+     30,
+     "soul_flare"
+    ],
+    [
+     32,
+     "spirit_sap"
+    ],
+    [
+     34,
+     "crossing_over"
+    ],
+    [
+     38,
+     "mind_surge"
+    ],
+    [
+     39,
+     "grave_toll"
+    ],
+    [
+     43,
+     "dizzy_pulse"
+    ],
+    [
+     44,
+     "astral_ray"
+    ]
+   ],
+   "desc": "It walks the line between this world and the next. Half of it is always somewhere else.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "A": "#4a3a5a",
+    "a": "#8a78a0",
+    "B": "#e8d060",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    ".kk.....",
+    "kAAk....",
+    "kAaAk.kk",
+    ".kAAAkAA",
+    "..kAAAAA",
+    "..kAwkAA",
+    ".kkAAAAA",
+    "kAAkaAkB",
+    "kAAAkaaA",
+    "kAAAkaaa",
+    "kAAAAkaa",
+    ".kAAAkAA",
+    ".kAAkkAA",
+    ".kBBk.kk",
+    "..kk...."
+   ],
+   "abilities": [
+    "spirit_sight",
+    "mind_rally",
+    "echo_sense",
+    "bright_mind",
+    "haunting",
+    "veil_entry",
+    "phase_step",
+    "safe_passage"
+   ],
+   "evYield": {
+    "spa": 2,
+    "spe": 1
+   },
+   "tutor": [],
+   "seed": [
+    "chomp",
+    "harden",
+    "muddle_eye",
+    "guard_wall",
+    "mirror_wall"
+   ],
+   "niche": "Safe pivot: soaks the first hit, cannot be trapped, vanishes then hits and swaps (CROSSING OVER), heals or cures the incoming teammate.",
+   "moveTheme": {
+    "can": [
+     "Dark",
+     "Ghost",
+     "Normal",
+     "Psychic"
+    ],
+    "why": "A medium's cat familiar: a sharp mind (Psychic), and it sees the spirits that visit the camp (Ghost)."
+   },
+   "eggGroups": [
+    "Mammalian"
+   ],
+   "female": 0.5,
+   "look": "long-bodied, elegant spirit cat caught mid-stride as if walking out of a portal; front half solid with sleek dark violet fur, back half dissolving into swirling mist and tiny stars (solid pale lavender and white shapes), a crystal-ball orb in its forehead with a swirl inside, one solid tail and one ghostly star-speckled tail, narrow glowing eyes",
+   "learnAdded": {
+    "grave_toll": "0.41",
+    "muddle_eye": "0.43",
+    "dizzy_pulse": "0.43",
+    "guard_wall": "0.43",
+    "mirror_wall": "0.43"
+   },
+   "sig": [
+    "veil_entry"
+   ]
   }
  ],
  "routes": {

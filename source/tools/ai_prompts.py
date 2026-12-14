@@ -199,6 +199,7 @@ GACCEPT = {
     'g09': {1: 171},
     'h02': {1: 112, 2: 145, 3: 146, 4: 163},  # Springwyrm not drawn; Porchglow drawn under Candlepine
 }
+CELLOPT = {('rd03', 22): {'holes': 110, 'nodefringe': True, 'outline': True}}  # per-cell slicer options (Rob 12-14: Paleclaw pink pockets, faded claw)
 REGION = {('rx08', 136): [.032, .033, .345, .342], ('rx05', 159): [.02, .36, .33, .66], ('rx05', 164): [.68, .35, .985, .66], ('h02', 112): [0, 0, .34, .462], ('h02', 163): [.05, .449, .29, .7]}
 DROPHUE = {('h02', 163): [55, 170]}  # tree stacked on lantern
 # Redesign redraw (build thread 12-14, Rob: no plain real animals; Steel = metal-plated creatures, not objects).
@@ -233,6 +234,10 @@ RDACCEPT = {  # sheet -> {cell as drawn: id} once checked by eye; default = all 
 GIVEUP = set()  # 12-14: build thread reworked the 10 twice-failed concepts (look field) -> redrawn in rx07+
 # Failed twice with props: concept rewritten so the prop idea is a body feature (overrides monsters.json `look`).
 LOOKX = {
+    # ra09 (coordinator's hand prompt, 12-14): Seancat redraw, top-left; Liminyx (Seankit final) top-middle once it has an id.
+    160: 'lithe young spirit cat, clearly the grown-up form of a kitten with a third-eye gem: the violet third-eye gem now larger on its brow, twin tails each tipped with a small candle flame, its paws and tail tips fading into pale wisps, faint glowing sigil markings on its flanks, sitting very still',
+    # Cascadon: match the reworked Riverlash (rx07, not an otter); no grin (Rob: no default smiles).
+    180: 'towering upright water brawler with a sleek blue-grey body, a wave-crest mane of falling white water, chest and forearms armoured in river-stone plates, fists wrapped in swirling water, a tail ending in a crashing wave, stern fierce eyes; NOT a realistic otter',
     # Gladewyrm line redo (Rob 12-14): ambush predator hidden in tea-dark swamp water (Dark) -> the glades' ancient dragon-king (Dragon).
     97: 'small dragon-gator hatchling lurking low, dark tea-brown scales like swamp water with drifting shadow stripes, glowing marsh-green eyes, a row of sawgrass-blade spines, stubby nub horns, ambush crouch, tiny bared fangs',
     98: 'young dragon-gator ambush predator: long low body of dark tea-brown scales fading into living shadow along its belly and tail like murky water, bark-ridged back with sawgrass spines, swept-back horns, narrowed glowing green eyes, jaws parted showing fangs',
@@ -365,7 +370,7 @@ for sid, ids in list({f'rd{n + 1:02d}': b for n, b in enumerate(_rb)}.items()) +
     sh = {'id': sid, 'kind': 'monsters', 'grid': [3, 3], 'defaults': {'size': [48, 48], 'colors': 16, 'outline': False, 'anchor': 'bottom'}, 'cells': []}
     for cell, mid in acc.items():
         r, c = divmod(cell - 1, 3); f = .9 if SP[mid].get('evolve') else 1; gl = mid in GLASS
-        rg = {'region': REGION[(sid, mid)]} if (sid, mid) in REGION else {}
+        rg = ({'region': REGION[(sid, mid)]} if (sid, mid) in REGION else {}) | CELLOPT.get((sid, mid), {})
         sh['cells'] += [{'row': r, 'col': c, 'name': f'mon{mid}F', 'group': f'mon{mid}', 'fill': f, 'glass': gl, **rg},
                         {'row': r, 'col': c, 'name': f'mon{mid}I', 'size': [16, 16], 'colors': 10, 'glass': gl, **rg}]
     lines = []
@@ -408,6 +413,19 @@ for sid, ids in sorted(_ra.items()):
     sheets.append(sh)
     prompts.append({'id': sid, 'ref': REF2, 'prompt': STYLE.replace('The image is an exact 4 x 4 grid of equal square cells; every', 'Every').replace(' no labels, no numbers, no grid lines,', '').replace('All designs are original creatures', 'All designs are original') + "\n\n" + lay + "\n\n" + "\n".join(lines)})
 _rb = _rb + list(_ra.values())
+# Hand-prompted sheets (coordinator/Rob wrote the prompt; free layout): sheet -> [(cell row, col, id, region)].
+HAND = {
+    'lx01': [(0, 0, 160, [.03, .02, .34, .33])],  # Seancat redraw
+    'lx03': [(1, 1, 183, [.33, .30, .70, .68])],  # Liminyx (Veil Walker): compact pose reads bigger than lx01's long stride  # Seancat redraw + Liminyx (Veil Walker); lx02/lx03 alternates in rejected/
+}
+for sid, cells in HAND.items():
+    if not _arr(sid): continue
+    sh = {'id': sid, 'kind': 'monsters', 'grid': [3, 3], 'defaults': {'size': [48, 48], 'colors': 16, 'outline': False, 'anchor': 'bottom'}, 'cells': []}
+    for r, c, mid, reg in cells:
+        f = .9 if (SP.get(mid) or {}).get('evolve') else 1
+        sh['cells'] += [{'row': r, 'col': c, 'name': f'mon{mid}F', 'group': f'mon{mid}', 'fill': f, 'glass': False, 'region': reg},
+                        {'row': r, 'col': c, 'name': f'mon{mid}I', 'size': [16, 16], 'colors': 10, 'glass': False, 'region': reg}]
+    sheets.append(sh)
 _all_bins += _rb
 _bins_all = _all_bins
 covered = DONE_IDS | {i for b in _bins_all for i in b}
