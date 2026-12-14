@@ -48,12 +48,13 @@ const ODDS = (() => {
 
   // ---- engine sandbox: swap the live globals out, run synchronously, put them back ----
   function sandbox(fn) {
-    const keep = { team, B, say, soundOn, wb: typeof waitBars === 'function' ? waitBars : null, ps: typeof pickSwitch === 'function' ? pickSwitch : null, dm: typeof discoverMove === 'function' ? discoverMove : null };
+    const keep = { team, B, say, soundOn, wb: typeof waitBars === 'function' ? waitBars : null, ps: typeof pickSwitch === 'function' ? pickSwitch : null, dm: typeof discoverMove === 'function' ? discoverMove : null, fx: typeof playFx === 'function' ? playFx : null };
     say = (m, done) => { if (done) done(); }; soundOn = false;
     if (keep.wb) waitBars = next => next(); // v0.9+: HP-bar animation waits are skipped headless
     if (keep.ps) pickSwitch = (title, onPick) => { const n = bestSwitch(team.slice(1), B.foe, 'me'); onPick(team.indexOf(n)); }; // v0.13 pivots: Smart pick
     if (keep.dm) discoverMove = () => { };
-    try { return fn(); } finally { team = keep.team; B = keep.B; say = keep.say; soundOn = keep.soundOn; if (keep.wb) waitBars = keep.wb; if (keep.ps) pickSwitch = keep.ps; if (keep.dm) discoverMove = keep.dm; }
+    if (keep.fx) playFx = (p, next) => next(); // v0.39 move FX skipped headless
+    try { return fn(); } finally { team = keep.team; B = keep.B; say = keep.say; soundOn = keep.soundOn; if (keep.wb) waitBars = keep.wb; if (keep.ps) pickSwitch = keep.ps; if (keep.dm) discoverMove = keep.dm; if (keep.fx) playFx = keep.fx; }
   }
   // state: {me:[mons], foe:[mons], meLead, foeLead, st:{me,foe}} — monsters are engine instances
   // One battle from st0. first = {side, type:'move'|'switch', i} forces that side's turn-1 action

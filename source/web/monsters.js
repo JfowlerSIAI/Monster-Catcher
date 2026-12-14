@@ -482,6 +482,30 @@ function animateBars(dt) {
 const barsSettled = () => B.dispMe === lead().hp && B.dispFoe === B.foe.hp;
 function waitBars(next) { if (barsSettled()) next(); else B.waitBars = next; }
 // step that changes HP, waits for the bar, then shows messages
+// ---- move FX (v0.39): AI frames fx_<type>_<hit|shot|aura|blast><0-3>, 32x32, from the atlas ----
+// physical = hit on target; special = shot flies user->target, then blast; status = aura on user (self moves) or target
+const FX_C = { me: [42, 76], foe: [118, 30] };
+function fxFrames(type, kind) { const a = []; for (let i = 0; i < 4; i++) { const im = IMG['fx_' + type.toLowerCase() + '_' + kind + i]; if (im) a.push(im); } return a; }
+function playFx(parts, next) { // parts: [{kind, from, to, dur}]; headless sandboxes replace this with (p, n) => n()
+  const ok = parts.filter(p => p.frames.length); if (!B || !ok.length) return next();
+  B.fx = { parts: ok, i: 0, t: 0, done: next };
+}
+function moveFx(mv, aSide, dSide) {
+  const t = mv.type, self = mv.effect && ['raise_self', 'heal', 'baton'].includes(mv.effect.kind);
+  if (mv.category === 'physical') return n => playFx([{ frames: fxFrames(t, 'hit'), at: dSide, dur: .36 }], n);
+  if (mv.category === 'special') return n => playFx([{ frames: fxFrames(t, 'shot'), from: aSide, at: dSide, dur: .34 }, { frames: fxFrames(t, 'blast'), at: dSide, dur: .36 }], n);
+  return n => playFx([{ frames: fxFrames(t, 'aura'), at: self ? aSide : dSide, dur: .5 }], n);
+}
+function updateFx(dt) {
+  const f = B.fx; if (!f) return; f.t += dt;
+  if (f.t >= f.parts[f.i].dur) { f.t = 0; f.i++; if (f.i >= f.parts.length) { const d = f.done; B.fx = null; d(); } }
+}
+function drawFx() {
+  const f = B.fx; if (!f) return; const p = f.parts[f.i], k = Math.min(1, f.t / p.dur);
+  const im = p.frames[Math.min(p.frames.length - 1, Math.floor(k * p.frames.length * (p.from ? 2 : 1)) % p.frames.length)];
+  let [x, y] = FX_C[p.at]; if (p.from) { const [x0, y0] = FX_C[p.from]; x = x0 + (x - x0) * k; y = y0 + (y - y0) * k; }
+  g.drawImage(im, Math.round(x - 16), Math.round(y - 16));
+}
 const hpStep = (fn, msgs) => n => { fn(); waitBars(() => msgs ? say(msgs, n) : n()); };
 const faintAnim = side => n => { sfx.faint(); B.faint = { side, t: 0, done: n }; };
 function drawMonFaint(img, x, y, side) { // sprite sinks out of view while fainting
@@ -550,6 +574,7 @@ function useMove(att, def0, aSide, mvId) {
     const ef = mv.effect;
     if (!selfMv && !abHook(att, 'sure_hit') && Math.random() < evadeChance(def, dSide, att, aSide)) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} dodged the attack!`)); return seq(steps, next); }
     if (mv.category === 'status') {
+      steps.push(moveFx(mv, aSide, dSide));
       if (ef.kind === 'lower_foe') {
         if (abHook(def, 'no_stat_drop')) steps.push(msg(`${dName}'s ${abName(def, 'no_stat_drop')} keeps its stats steady!`));
         else if (B.st[dSide][ef.stat] <= -6) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)}'s ${STAGE_NAME[ef.stat]} can't go any lower!`));
@@ -575,6 +600,7 @@ function useMove(att, def0, aSide, mvId) {
     let dmg = eff === 0 ? 0 : Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (crit ? 1.5 : 1)); // one of 16 rolls, 85%..100%; crit x1.5
     const endure = dmg >= def.hp && def.hp >= maxHp(def) && def.hp > 1 ? (abHook(def, 'endure_full') ? abName(def, 'endure_full') : heldHook(def, 'survive') ? ITEMS[def.item].name : null) : null;
     const sash = endure; if (sash) { dmg = def.hp - 1; if (!abHook(def, 'endure_full')) consumeHeld(def); }
+    if (eff !== 0) steps.push(moveFx(mv, aSide, dSide));
     steps.push(hpStep(() => { def.hp = Math.max(0, def.hp - dmg); if (dmg) { B.shake = { side: dSide, t: .4 }; sfx.hit(); } }));
     if (crit) steps.push(msg('A critical hit!'));
     if (sash) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} hung on using its ${sash}!`));
@@ -911,6 +937,7 @@ function updateBattle(dt) {
   B.t += dt;
   if (B.lvPop) { if (jp('a') || jp('b')) { const d = B.lvPop.done; B.lvPop = null; sfx.ok(); d(); } return; }
   if (B.shake) { B.shake.t -= dt; if (B.shake.t <= 0) B.shake = null; }
+  updateFx(dt);
   if (B.pod) B.pod.t += dt;
   if (B.mode === 'menu') {
     const s = B.sel;
@@ -952,6 +979,7 @@ function drawBattle() {
     drawPod(px, py, B.pod.col);
   } else if (foeVis && !B.gone.foe) drawMonFaint(MSPR[B.foe.id].front, 94 + sh('foe'), 6, 'foe');
   if (!B.gone.me) drawMonFaint(MSPR[lead().id].back, 18 + sh('me'), 52, 'me');
+  drawFx();
   // status boxes
   const f = B.foe, me = lead();
   box(4, 4, 80, 28); text(nameOf(f), 9, 15, C.uiB, 7); drawGender(Math.round(10 + measure(nameOf(f), 7)), 9, f.gender); text(`L${f.lv}`, 79, 15, C.uiB, 7, { right: true });

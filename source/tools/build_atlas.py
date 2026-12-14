@@ -84,6 +84,11 @@ if os.path.isdir(AIO):
     for f in sorted(os.listdir(AIO)):
         if f.endswith('.png'):
             n = f[:-4]; items[:] = [it for it in items if it[0] != n]; add(n, Image.open(os.path.join(AIO, f)).convert('RGBA'))
+# move FX frames (v0.39): art/ai/out-fx/fx_<type>_<kind><n>.png, 32x32
+FXO = os.path.join(SRC, 'art', 'ai', 'out-fx')
+if os.path.isdir(FXO):
+    for f in sorted(os.listdir(FXO)):
+        if f.endswith('.png'): add(f[:-4], Image.open(os.path.join(FXO, f)).convert('RGBA'))
 # shelf-pack
 W = 256; x = y = rowh = 0; rects = {}
 for n, im in sorted(items, key=lambda it: -it[1].height):
