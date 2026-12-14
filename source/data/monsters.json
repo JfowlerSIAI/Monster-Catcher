@@ -7399,18 +7399,19 @@
     "Flying"
    ],
    "base": {
-    "hp": 39,
-    "atk": 30,
-    "def": 33,
-    "spa": 59,
-    "spd": 41,
-    "spe": 63
+    "hp": 44,
+    "atk": 34,
+    "def": 37,
+    "spa": 67,
+    "spd": 46,
+    "spe": 71
    },
    "catchRate": 150,
    "xp": 58,
    "evolve": {
     "to": 61,
-    "level": 18
+    "level": 24,
+    "orig": 24
    },
    "home": "Beachline power lines (Route 8) - wild since v0.30",
    "moves": [
@@ -7526,16 +7527,16 @@
     "Flying"
    ],
    "base": {
-    "hp": 59,
-    "atk": 45,
-    "def": 49,
-    "spa": 89,
-    "spd": 62,
-    "spe": 95
+    "hp": 71,
+    "atk": 54,
+    "def": 59,
+    "spa": 107,
+    "spd": 75,
+    "spe": 114
    },
    "catchRate": 45,
-   "xp": 171,
-   "home": "Beachline power lines (Route 8) (evolve; not in the wild yet)",
+   "xp": 172,
+   "home": "Beachline power lines (Route 8); Launch Range",
    "moves": [
     [
      1,
@@ -7645,11 +7646,7 @@
    ],
    "female": 0.5,
    "look": "osprey-like raptor, wings edged in crackling yellow stripes, zigzag bolt tail feathers, sparking eyes",
-   "regroup": 1,
-   "evolve": {
-    "to": 152,
-    "level": 32
-   }
+   "regroup": 1
   },
   {
    "id": 62,
@@ -18902,23 +18899,23 @@
   {
    "id": 152,
    "name": "JUNKSAT",
-   "line": "perchspark",
-   "stage": 2,
+   "line": "junksat",
+   "stage": 0,
    "types": [
     "Steel",
     "Flying"
    ],
    "base": {
-    "hp": 64,
-    "atk": 110,
-    "def": 62,
-    "spa": 79,
-    "spd": 62,
-    "spe": 118
+    "hp": 43,
+    "atk": 73,
+    "def": 41,
+    "spa": 53,
+    "spd": 41,
+    "spe": 79
    },
-   "catchRate": 90,
-   "xp": 152,
-   "home": "Launch Range night sky (dead end off Cape Halcyon) - wild since v0.31 (after LIFTOFF BADGE)",
+   "catchRate": 120,
+   "xp": 64,
+   "home": "Launch Range night sky (dead end off Cape Halcyon) - wild since v0.40 (after LIFTOFF BADGE)",
    "moves": [
     [
      1,
@@ -18989,19 +18986,13 @@
     ".kkkk..."
    ],
    "abilities": [
-    "line_charge",
-    "volt_rally",
-    "static_cling",
-    "live_wire",
-    "charge_sink",
-    "bright_mind",
-    "gale_rally",
-    "swoop",
     "orbit_speed",
-    "steel_core"
+    "steel_core",
+    "plated",
+    "keen_eye"
    ],
    "evYield": {
-    "spe": 2
+    "spe": 1
    },
    "tutor": [],
    "seed": [
@@ -19024,7 +19015,12 @@
    ],
    "female": null,
    "look": "bird-like creature with metal wings plated like solar panels grown from its body, a dish-shaped crest, a blinking antenna. A creature, NOT a satellite",
-   "regroup": 1
+   "regroup": 1,
+   "evolve": {
+    "to": 182,
+    "level": 28,
+    "orig": 28
+   }
   },
   {
    "id": 153,
@@ -22710,6 +22706,135 @@
    "female": 0.5,
    "look": "large crested jay creature with a tall blue crest that flares like a flame, armour-like acorn-cap plates on its shoulders, bright banded wings, sharp watchful eyes, perched upright like a sentry",
    "regroup": 1
+  },
+  {
+   "id": 182,
+   "name": "ORBITERN",
+   "line": "junksat",
+   "stage": 1,
+   "types": [
+    "Steel",
+    "Flying"
+   ],
+   "base": {
+    "hp": 63,
+    "atk": 109,
+    "def": 61,
+    "spa": 78,
+    "spd": 61,
+    "spe": 117
+   },
+   "catchRate": 45,
+   "xp": 180,
+   "home": "Launch Range night sky (evolve; not in the wild yet)",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "rivet_jab"
+    ],
+    [
+     3,
+     "gust"
+    ],
+    [
+     9,
+     "beam_flash"
+    ],
+    [
+     15,
+     "scrap_fling"
+    ],
+    [
+     21,
+     "air_dart"
+    ],
+    [
+     26,
+     "rail_shot"
+    ],
+    [
+     32,
+     "reentry"
+    ],
+    [
+     38,
+     "gale_burst"
+    ],
+    [
+     44,
+     "jet_stream"
+    ],
+    [
+     50,
+     "girder_swing"
+    ]
+   ],
+   "desc": "It made it back up. At night it rides the winds over the launch towers, panel wings glinting like a star.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "A": "#80808c",
+    "a": "#b3b3c0",
+    "B": "#264c99",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    ".....kkk",
+    ".....kBk",
+    "...kkkkk",
+    "..kBBBBB",
+    "..kkkkkk",
+    "..kAaAAA",
+    ".kAaAAAA",
+    ".kAwkkAA",
+    ".kAkkkAA",
+    "kkAAAAAA",
+    "kBkkkkkk",
+    "kBkAkBBB",
+    ".kkAkBBB",
+    "..kAkkkk",
+    ".kAAk...",
+    ".kkkk..."
+   ],
+   "abilities": [
+    "orbit_speed",
+    "steel_core",
+    "plated",
+    "keen_eye",
+    "charge_sink",
+    "gale_rally",
+    "iron_rally",
+    "swoop"
+   ],
+   "evYield": {
+    "spe": 2,
+    "atk": 1
+   },
+   "tutor": [],
+   "seed": [
+    "chomp",
+    "dive_peck"
+   ],
+   "niche": "Fast mixed attacker with recoil finishers.",
+   "moveTheme": {
+    "can": [
+     "Electric",
+     "Fire",
+     "Flying",
+     "Normal",
+     "Steel"
+    ],
+    "why": "Space junk that fell back from orbit: steel panels and the high-speed wind of re-entry (Flying, Fire)."
+   },
+   "eggGroups": [
+    "Anomalous"
+   ],
+   "female": null,
+   "look": "sleek tern-like steel bird creature with long swept wings plated in dark-blue solar-cell scales that glint, twin antenna crest feathers with glowing tips, streaming jet-trail tail feathers, sharp bright eyes. A living creature, NOT a satellite or machine"
   }
  ],
  "routes": {
@@ -23221,7 +23346,7 @@
    "night": [
     [
      15,
-     30
+     25
     ],
     [
      19,
@@ -23229,7 +23354,7 @@
     ],
     [
      61,
-     20
+     10
     ],
     [
      150,
@@ -23242,6 +23367,10 @@
     [
      63,
      5
+    ],
+    [
+     152,
+     15
     ]
    ]
   },

@@ -1605,20 +1605,20 @@
      150
     ],
     "2": [
-     152,
+     182,
      131,
      79,
      150
     ],
     "4": [
      131,
-     152,
+     182,
      175,
      79,
      150
     ],
     "6": [
-     152,
+     182,
      131,
      175,
      79,
@@ -1678,6 +1678,14 @@
      "air_dart",
      "spray_burst",
      "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "182": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
      "gale_burst",
      "jet_stream"
     ]
@@ -1710,10 +1718,14 @@
      150,
      79
     ],
+    "2": [
+     150,
+     79
+    ],
     "4": [
      79,
      150,
-     152
+     182
     ]
    },
    "strategy": {
@@ -1768,6 +1780,14 @@
      "air_dart",
      "spray_burst",
      "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "182": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
      "gale_burst",
      "jet_stream"
     ]
@@ -1814,8 +1834,12 @@
      131,
      152
     ],
+    "2": [
+     131,
+     182
+    ],
     "4": [
-     152,
+     182,
      131,
      79
     ]
@@ -1869,6 +1893,14 @@
      "air_dart",
      "spray_burst",
      "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "182": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
      "gale_burst",
      "jet_stream"
     ]
@@ -2113,7 +2145,7 @@
      20
     ],
     [
-     61,
+     60,
      21
     ]
    ],

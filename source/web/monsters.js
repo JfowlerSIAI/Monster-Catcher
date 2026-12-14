@@ -870,7 +870,10 @@ function drawPod(px, py, col) { // seed-pod husk: pointed top with a stem and le
   g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(px + 7, py + 6, 2, 8);
 }
 // v0.26.1 (Rob): capture chance shown in the POD picker, battle menu and foe INFO > STATS. One throw = one roll at p.
-function catchChance(podId, f) { const M = maxHp(f), rate = SPECIES[f.id].catchRate * (f.status ? 1.5 : 1) * podBonus(podId, f); return Math.max(0, Math.min(1, (3 * M - 2 * f.hp) * rate / (3 * M) / 255)); }
+// v0.40 (Rob 12-14): catches felt too hard. Every species with catch rate 45+ gets +20 (rate-45 evolved forms: ~22% at 20% HP
+// with a basic pod, was ~15%); order kept; the legend (rate 5) is unchanged.
+const catchBase = id => { const r = SPECIES[id].catchRate; return r >= 45 ? r + 20 : r; };
+function catchChance(podId, f) { const M = maxHp(f), rate = catchBase(f.id) * (f.status ? 1.5 : 1) * podBonus(podId, f); return Math.max(0, Math.min(1, (3 * M - 2 * f.hp) * rate / (3 * M) / 255)); }
 const pctTxt = p => p >= 1 ? '100%' : p > 0 && p < .01 ? '<1%' : Math.round(p * 100) + '%';
 function battleCatch(podId) {
   if (B.trainer) { say([`${B.trainer.def.name} blocked the SEED POD!`, `You can't catch another trainer's monster!`], () => B.mode = 'menu'); return; }
