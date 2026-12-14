@@ -3,12 +3,12 @@
 // Loaded after the main game's data.js / assets.js / game.js / monsters.js (copied at build time),
 // so the battle code, damage calc and info screens are the main game's own. This file only
 // wraps a few hooks (intro, AI move choice, foe teams, faint handling, results).
-const SIM_V = '0.6';
+const SIM_V = '0.32';
 const SKEY = 'mcsim_v1';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ALL_IDS = DATA.species.map(s => s.id);
-const STAT_L = { hp: 'HP', atk: 'ATK', def: 'DEF', spa: 'SPA', spd: 'SPD', spe: 'SPE' };
+const STAT_L = { hp: 'HP', atk: 'ATK', def: 'DEF', spa: 'S. ATK', spd: 'S. DEF', spe: 'SPD' };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = n => Math.floor(Math.random() * n);
 const pick = a => a[rnd(a.length)];
@@ -280,7 +280,7 @@ const sel = (name, opts, cur) => `<select data-o="${name}">${opts.map(([v, l]) =
 function monRow(sp, i) {
   const st = specStats(sp);
   return `<div class="mon" data-i="${i}">${spr(sp.id)}<div class="mi"><b>${SPECIES[sp.id].name}</b> <small>Lv ${sp.lv}</small><div>${SPECIES[sp.id].types.map(typeChip).join('')}</div>
-    <small>${sp.moves.map(m => MOVES[m].name).join(' · ')}</small><small class="dim">${(sp.abils || []).map(a => ABIL[a].name).join(', ')} · ${natLabel(sp.nature)}${sp.item ? ' · ' + ITEMS[sp.item].name : ''} · HP ${st.hp} SPE ${st.spe}</small></div></div>`;
+    <small>${sp.moves.map(m => MOVES[m].name).join(' · ')}</small><small class="dim">${(sp.abils || []).map(a => ABIL[a].name).join(', ')} · ${natLabel(sp.nature)}${sp.item ? ' · ' + ITEMS[sp.item].name : ''} · HP ${st.hp} SPD ${st.spe}</small></div></div>`;
 }
 const VIEWS = {
   home() {

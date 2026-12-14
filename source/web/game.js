@@ -144,6 +144,11 @@ function makeGroveArt() {
     x.fillStyle = '#1f4a2a'; x.beginPath(); x.ellipse(8, 6, 7.5, 5.5, 0, 0, 7); x.fill(); x.fillStyle = '#3a7a3a'; x.beginPath(); x.ellipse(7, 5, 6, 4, 0, 0, 7); x.fill();
     x.fillStyle = '#6aa84a'; x.fillRect(4, 3, 2, 1); x.fillRect(9, 2, 3, 1); x.fillRect(6, 6, 2, 1);
   });
+  T.wall = canvasTile(x => { // v0.34: coquina block wall (K), Old Fort
+    x.fillStyle = '#cbb48a'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#8a7350'; x.fillRect(0, 7, 16, 1); x.fillRect(0, 15, 16, 1); x.fillRect(7, 0, 1, 7); x.fillRect(3, 8, 1, 7); x.fillRect(12, 8, 1, 7);
+    x.fillStyle = '#e8d6ae'; x.fillRect(0, 0, 16, 1); x.fillRect(0, 8, 16, 1);
+    x.fillStyle = '#a08a62'; for (const [a, b] of [[2, 2], [10, 3], [5, 5], [13, 1], [1, 11], [8, 10], [14, 12], [6, 13], [10, 5]]) x.fillRect(a, b, 1, 1);
+  });
   T.board = canvasTile(x => { x.fillStyle = '#3a6a9a'; x.fillRect(0, 0, 16, 16); for (let i = 0; i < 4; i++) { x.fillStyle = i % 2 ? '#a87a4a' : '#b8885a'; x.fillRect(0, i * 4, 16, 4); x.fillStyle = '#6a4828'; x.fillRect(0, i * 4 + 3, 16, 1); } x.fillStyle = '#5a3a20'; x.fillRect(2, 0, 1, 16); x.fillRect(13, 0, 1, 16); });
   const gym = document.createElement('canvas'); gym.width = 80; gym.height = 80; const y = gym.getContext('2d');
   y.drawImage(IMG.houseGreen || IMG.lab, 0, 0);
@@ -154,6 +159,16 @@ function makeGroveArt() {
   for (const [a, b] of [[40, 34], [36, 37], [44, 37], [38, 40], [42, 40]]) { y.fillStyle = '#ffffff'; y.fillRect(a - 1, b - 1, 3, 3); y.fillStyle = '#f8c8d8'; y.fillRect(a, b, 1, 1); }
   y.fillStyle = '#f0c030'; y.fillRect(39, 37, 3, 3); y.fillStyle = '#3a8a34'; y.fillRect(30, 34, 3, 2); y.fillRect(48, 38, 3, 2);
   IMG.gymGrove = gym;
+  // v0.29: Cape Halcyon gym: white walls, navy roof, rocket crest
+  const gl = document.createElement('canvas'); gl.width = 80; gl.height = 80; const z = gl.getContext('2d');
+  z.drawImage(IMG.houseGreen || IMG.lab, 0, 0);
+  const dl = z.getImageData(0, 0, 80, 80), ql = dl.data;
+  for (let i = 0; i < ql.length; i += 4) { if (!ql[i + 3]) continue; const py = Math.floor(i / 4 / 80), l = (ql[i] + ql[i + 1] + ql[i + 2]) / 3; if (py < 41) { ql[i] = l * .35 + 10; ql[i + 1] = l * .45 + 20; ql[i + 2] = l * .8 + 60; } else { ql[i] = Math.min(255, l * .5 + 130); ql[i + 1] = Math.min(255, l * .5 + 130); ql[i + 2] = Math.min(255, l * .5 + 140); } }
+  z.putImageData(dl, 0, 0);
+  z.fillStyle = '#283048'; z.fillRect(27, 31, 26, 12); z.fillStyle = '#1a2040'; z.fillRect(28, 32, 24, 10); // night-sky crest
+  z.fillStyle = '#f4f4f8'; z.fillRect(39, 33, 3, 6); z.fillRect(40, 32, 1, 1); z.fillStyle = '#e04028'; z.fillRect(38, 37, 1, 2); z.fillRect(42, 37, 1, 2);
+  z.fillStyle = '#f8c040'; z.fillRect(39, 39, 3, 2); z.fillStyle = '#fff'; for (const [a, b] of [[31, 34], [47, 33], [33, 39], [49, 39]]) z.fillRect(a, b, 1, 1); // rocket + stars
+  IMG.gymLaunch = gl;
 }
 // night at the lagoon: the water sparkles blue-green (strongest near you, as if your steps stir it)
 let lastCam = [0, 0, 0, 0];
@@ -248,12 +263,12 @@ function buildTown() {
   fill(11, 3, 2, 2, 'T'); fill(19, 22, 2, 2, 'T'); fill(2, 2, 1, 3, 'T'); fill(28, 9, 2, 2, 'T');
   for (const [a, b] of [[3, 8], [4, 9], [11, 13], [11, 14], [20, 10], [21, 11], [9, 15], [10, 16], [26, 19], [27, 18], [4, 16], [3, 24], [12, 20], [13, 19], [18, 6], [19, 7], [27, 11]]) m[b][a] = '*';
   return {
-    name: 'MOSSBROOK', MW: W, MH: H, map: m, route: null,
+    name: 'PALM HAVEN', MW: W, MH: H, map: m, route: null,
     signs: [
-      { x: 11, y: 10, text: ['MOSSBROOK', 'A quiet town where little things grow.'] },
+      { x: 11, y: 10, text: ['PALM HAVEN', 'A quiet town where little things grow.'] },
       { x: 17, y: 3, text: ['NORTH: Thornwild Trail', 'Wild monsters roam the tall grass. Bring a partner!'] },
       { x: 9, y: 8, text: ['SPROUT LAB', 'Research on creature growth and habitats.'] },
-      { x: 20, y: 7, text: ['MOSSBROOK POND', 'Please do not feed the Driplets.'] },
+      { x: 20, y: 7, text: ['PALM HAVEN POND', 'Please do not feed the Driplets.'] },
       { x: 27, y: 23, text: ['INN', 'Free healing for every monster. Ask about forgotten moves!'] },
       { x: 7, y: 13, text: ['ACORN MARKET', 'Seed Pods, medicine and Skill Seeds.'] },
     ],
@@ -343,7 +358,7 @@ function buildTrail() {
   return {
     name: 'THORNWILD TRAIL', MW: W, MH: H, map: m, route: 'thornwild', start: [19, 56],
     signs: [
-      { x: 21, y: 56, text: ['THORNWILD TRAIL', 'NORTH: Beacon Inlet Road.  SOUTH: Mossbrook.'] },
+      { x: 21, y: 56, text: ['THORNWILD TRAIL', 'NORTH: Beacon Inlet Road.  SOUTH: Palm Haven.'] },
       { x: 17, y: 47, text: ['WEST: Tall grass. Wild monsters everywhere!', "EAST: Ranger's Walk. Local trainers love a battle."] },
       { x: 33, y: 26, text: ['LEDGES AHEAD', 'Hop down for a quick way back south. No climbing up!'] },
       { x: 17, y: 11, text: ['SANDBAR COVE', 'Beachcombers welcome. Please leave the shells for others.'] },
@@ -555,7 +570,7 @@ function buildGrove() {
   fill(29, 2, 3, 24, '~'); fill(28, 2, 1, 24, ';'); fill(28, 9, 1, 3, '~');          // lagoon shore on the east
   fill(16, 0, 2, H, ':');                                                            // main N-S street
   fill(0, 13, 28, 2, ':');                                                           // Grove Street (west road closed)
-  fill(24, 13, 8, 2, 'B');                                                           // boat dock (closed for now)
+  fill(24, 13, 10, 2, 'B');                                                          // boat dock to Shipwreck Reef
   fill(21, 9, 1, 4, ':'); fill(26, 9, 1, 4, ':'); fill(11, 8, 1, 5, ':'); fill(21, 21, 1, 2, ':'); fill(26, 21, 1, 2, ':'); fill(18, 22, 9, 1, ':');
   for (let y = 17; y <= 23; y += 2) for (let x = 3; x <= 13; x += 2) m[y][x] = 'O';  // orange grove
   for (let y = 3; y <= 9; y += 2) for (let x = 3; x <= 7; x += 2) m[y][x] = 'O';
@@ -570,7 +585,7 @@ function buildGrove() {
       { x: 20, y: 10, text: ['INN', 'Free healing for every monster.'] },
       { x: 27, y: 10, text: ['GROVE MARKET', 'Fresh citrus, fine medicine and Skill Seeds.'] },
       { x: 2, y: 15, text: ['WEST: CITRUS RIDGE', 'Route 6. Orange groves on the old sand ridge.'] },
-      { x: 23, y: 15, text: ['BOAT DOCK', 'Trips to SHIPWRECK REEF start soon. (Coming soon!)'] },
+      { x: 23, y: 15, text: ['BOAT DOCK', 'Trips to SHIPWRECK REEF. BLOSSOM BADGE holders only.'] },
       { x: 18, y: 2, text: ['NORTH: GLOWWATER LAGOON', 'Come back after dark. Stir the water and see!'] },
     ],
     buildings: [
@@ -589,7 +604,8 @@ function buildGrove() {
       if (ny >= H && nx >= 16 && nx <= 17) return ['beach', nx - 7, 0];
       if (ny < 0 && nx >= 16 && nx <= 17) return ['lagoon', nx - 6, AREAS.lagoon.MH - 1];
       if (nx < 0 && ny >= 13 && ny <= 14) return ['ridge', AREAS.ridge.MW - 1, ny];
-      if (nx >= W) return 'No boats to SHIPWRECK REEF yet. (Coming soon!)';
+      if (nx >= W && ny >= 13 && ny <= 14) return badges.includes('blossom') ? ['reef', 0, ny] : 'The captain only takes BLOSSOM BADGE holders out to SHIPWRECK REEF.';
+      if (nx >= W) return 'No boats from here.';
     },
   };
 }
@@ -601,6 +617,16 @@ function buildGym2() {
     signs: [], buildings: [],
     npcs: [['boy', 2, 12, ['Gym guide here! CLEM uses BUG and GRASS types, and her team is FAST.', 'Talk to her pickers for tips. Then weave through the rows to reach her!']]],
     exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['grove', 11, 8]; },
+  };
+}
+// v0.29: Gym 3 (Cape Halcyon, Electric/Flying): a launch control room. Rows of consoles; crew stand at the row ends.
+function buildGym3() {
+  const m = ['WWWWWWWWWWWW', 'W....RR....W', 'W..........W', 'WCCCC..CCCCW', 'W..........W', 'WR..CCCCCCCW', 'W..........W', 'WCCCCCCC..RW', 'W..........W', 'W..CCCCCCCCW', 'W..........W', 'Wp........pW', 'W..........W', 'W....mm....W'].map(r => r.split(''));
+  return {
+    name: 'CAPE HALCYON GYM', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
+    signs: [], buildings: [],
+    npcs: [['boy', 2, 12, ['Gym guide here! VEGA uses ELECTRIC and FLYING types.', 'Her team hits hard and fast. Talk to the launch crew for tips, then weave through the consoles to reach her!']]],
+    exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['cape', 21, 7]; },
   };
 }
 function buildLagoon() {
@@ -708,8 +734,8 @@ function buildRidge() {
     'TT,,,,,,,,,,,,T,,,TT,,,,,,RR,,,,;;;;;;;;;;;;..TT',
     'TT,,,,,,,,,,,,,,,,TT,,,,,,,,,,,,;;;;;;;;;;;;..TT',
     'TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,;;;;;;;;;;;;..TT',
-    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   ];
   const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
   return {
@@ -718,6 +744,7 @@ function buildRidge() {
       { x: 44, y: 12, text: ['ROUTE 6: CITRUS RIDGE', 'WEST: Bigwater   EAST: Grovepoint'] },
       { x: 3, y: 15, text: ['WEST: BIGWATER', 'The road washed out in the last storm. (Coming soon!)'] },
       { x: 29, y: 4, text: ['RIDGE GROVE', 'Pickers only between the rows. Mind the bees!'] },
+      { x: 5, y: 27, text: ['SOUTH: BONE VALLEY PITS', 'Old phosphate diggings and fossil beds.'] },
     ],
     buildings: [],
     npcs: [
@@ -727,7 +754,498 @@ function buildRidge() {
     exit(nx, ny) {
       if (nx >= W && ny >= 13 && ny <= 14) return ['grove', 0, ny];
       if (nx < 0) return 'The BIGWATER road washed out in the last storm. (Coming soon!)';
+      if (ny >= H && nx >= 6 && nx <= 7) return ['bone', nx, 0];
     },
+  };
+}
+// v0.30 BEACHLINE (Route 8, real anchor: SR 528 scrub and pastures west of the Space Coast). South: Cape Halcyon.
+// North (Starlight City) closed for now. Two fenced pastures, a power-line scrub with a one-way ledge onto the
+// tortoise sandhill, a palmetto maze with a hidden pocket, and a pond loop with a ledge back to the road.
+function buildBeachline() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    '::..............::.,,,,,,,,,,,,,TT',
+    'TTFFFFFFFFFFFF..::.,,,,,,,,,,Y,,TT',
+    'TTF,,,,,,,,,,F..::.,,,,,,,,,,,,,TT',
+    'TTF,R,,,,,,,,F..::.,R,,,R,,,R,,RTT',
+    'TTF,,,,,,~~~,F..::....,,,,,,,,,,TT',
+    'TTF,,,,,,~~~,...::.,,,,,,,,,,,..TT',
+    'TTF,,,,,,,,,,...::.,,,YY,,,,,,..TT',
+    'TTF,,,,,,,,,,F..::.,,,,,,,Y,,,,,TT',
+    'TTF,,,,,,,,,,F..::.,,,,,,,,,,,,,TT',
+    'TTFFFFFFFFFFFF..::..............TT',
+    'TT...:::::::::::::......,,......TT',
+    'TT...:::::::::::::......,,...YY.TT',
+    'TT,,,::,,,,,,,,YYYLLLLLLLLLLLLLLTT',
+    'TT,,,::,,,,,,,,YYY;;;;;;;;;;;;;;TT',
+    'TT,,,::YYYYYYYYYYY;;;;;;;;;;;R;;TT',
+    'TTYYY::,,,,,,,,YYY;;R;;;;;;;;;;;TT',
+    'TT,,,::,,,,,,,,YYY;;;;;;;R;;;;;;TT',
+    'TT,,,::YYY,,YYYYYY;;;,,,;;;;;;;;TT',
+    'TT,,,::,,,,,,,,...;;;,,,;;,,,;;;TT',
+    'TT,,,::,,,,,,,,...;;;;;;;;,,,;R;TT',
+    'TT,,,::YYYYYYYYYYY;;;;R;;;,,,;;;TT',
+    'TTY,Y::,,,,,,,,YYY;;;;;;;;;;;;;;TT',
+    'TT,,,::,,,,,,,,YYY;;;;;;;;;R;;;;TT',
+    'TT,,,::YYYYY,YYYYY;,,;;;;;;;;;;;TT',
+    'TT.,,::,,,,,,,,YYY;,,;;;;;;;;;;;TT',
+    'TT,,,::,,,,,,,,YYY;;;;;;;;;;;;;;TT',
+    'TT...:::::::::::::..............TT',
+    'TT...:::::::::::::TTTT..TTTTTTTTTT',
+    'TT..............::..............TT',
+    'TTFFFFFFFFFFF.YY::.,,,,,,,,,,,,,TT',
+    'TTF,,,,,,,,,F.YY::.,,,~~~~~~~,,,TT',
+    'TTF,,,,,,,,,F.YY::.,,,~~~~~~~,,,TT',
+    'TTF,,,RR,,,,F.YY::.,,,~~~~~~~,,,TT',
+    'TTF,,,RR,,,,....::.,,,~~~~~~~,,,TT',
+    'TTF,,,,,,,,,....::.,,,~~~~~~~,,,TT',
+    'TTF,,,,,,,,,F...::.,,,,,,,,,,,,,TT',
+    'TTF,,,,,,,,,F...::.,,,,,,,,,,,,,TT',
+    'TTFFFFFFFFFFF...::.,,,,,,,,,,,,,TT',
+    'TT,,,,,,,,,,,,,,::LLLLLLLLLLLLLLTT',
+    'TT,,,,,,,,,,,,,,::::::::::::::::::',
+    'TTTTTTTTTTTTTTTT::::::::::::::::::',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'BEACHLINE', MW: W, MH: H, map: m, route: 'beachline', start: [32, 41],
+    signs: [
+      { x: 30, y: 40, text: ['ROUTE 8: BEACHLINE', 'WEST: Starlight City   EAST: Cape Halcyon'] },
+      { x: 18, y: 2, text: ['WEST: STARLIGHT CITY', 'Highway work ahead. Road closed. (Coming soon!)'] },
+      { x: 14, y: 6, text: ['PALMETTO RANCH', 'Please close the gate behind you. The cattle wander.'] },
+      { x: 18, y: 28, text: ['GOPHER TORTOISE SANDHILL', 'Protected burrows. Look, but do not dig!'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['ranger', 16, 2, ['Sorry, the road to STARLIGHT CITY is closed.', 'Highway crews are still at work. Check back later!']],
+      ['elder', 8, 29, ['One tortoise burrow can house hundreds of other creatures.', 'Snakes, frogs, owls... the tortoise lets them all in.']],
+      ['girl', 24, 41, ['No beach out here, huh? Everyone asks.', 'It\'s called BEACHLINE because it\'s the line from STARLIGHT CITY out to the beaches.', 'Folks drive it every weekend. The scrub is just what you pass on the way!']],
+      ['boy', 31, 12, ['The ospreys here nest on top of the power poles!', 'When a storm rolls in, their feathers stand straight up.']],
+    ],
+    exit(nx, ny) {
+      if (nx >= W && ny >= 41 && ny <= 42) return ['cape', 0, ny - 29];   // v0.42 (Rob): Cape's WEST road (Starlight is due west)
+      if (nx < 0) return 'The road to STARLIGHT CITY is closed. (Coming soon!)';
+    },
+  };
+}
+// v0.31 LAUNCH RANGE (dead end east of Cape Halcyon; real anchor: Cape Canaveral pads + Mosquito Lagoon). Opens with the
+// LIFTOFF BADGE (so gym 3's far-away species stay uncatchable until you beat Vega). Two fenced pads, crawlerway,
+// scrub fields with ledges, lagoon beach with a sandbar pocket; the lagoon glows at night.
+function buildLaunch() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TT..FFFFFFFFFFFF,,,.~~~~~~~~~~~~~~TT',
+    'TT..F::::::::::F,,,.~~~~~~~~~~~~~~TT',
+    'TT..F::::RR::R:F,,,.~~~~~~~~~~~~~~TT',
+    'TT..F::::RR::::F,,,;;;;;;;;;~~~~~~TT',
+    'TT..F::::::::::F,,,,,,,,,;;;~~~~~~TT',
+    'TT..F::::::::::F,,,,,,,,,;;;~~~~~~TT',
+    'TT..F::::::::::FLL,,YY,,,;~~~~~~~~TT',
+    'TT..FFFFF::FFFFF..,,,,,,,;~~~~~~~~TT',
+    'TT,,,,,,.::.......,,,,,,,;~~~~~~~~TT',
+    'TT,,,,,,.::.......LLLL,,,;;;~~~~~~TT',
+    '::::::::::::::::::....,,,;;;;;;~~~TT',
+    '::::::::::::::::::....,,,;;;~;;~~~TT',
+    'TT..............::....,,,;;;~~~~~~TT',
+    'TT,,,,,,,,,,....::.......;;;~~~~~~TT',
+    'TT,,,,,,,,,,...FFFFFFFFFF;;;~~~~~~TT',
+    'TT,,RR,,,,,,...F::::::::F;;;~~~~~~TT',
+    'TT,,RR,,,,,,...F:::RR:::F;;;~~~~~~TT',
+    'TT,,,,,,,,,,:::::::RR:::F;;;~~~~~~TT',
+    'TT,,,,,,,,,,::::::::::::F;;;~~~~~~TT',
+    'TT,,,,,,YY,,...F::::::::F;;;~~~~~~TT',
+    'TT,,,,,,,,,,...F::::::::F;;;~~~~~~TT',
+    'TT,,,,,,,,,,...FFFFFFFFFF;;;~~~~~~TT',
+    'TT,,,,,,,,,,.,,,,,,,,,,,,;;;~~~~~~TT',
+    'TT,,,,,,,,,,.,,,,,,,,,,,,;;;~~~~~~TT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'LAUNCH RANGE', MW: W, MH: H, map: m, route: 'launch_range', start: [1, 12], glow: true,
+    signs: [
+      { x: 3, y: 11, text: ['LAUNCH RANGE', 'Authorized crews only. Watch for falling debris!'] },
+      { x: 11, y: 10, text: ['PAD A', 'Gantry live. Keep clear of the tower.'] },
+      { x: 14, y: 21, text: ['PAD B', 'Scrubbed launch. The tower hums at night.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['elder', 24, 14, ['The lagoon here glows at night, just like Glowwater.', 'Rockets go up, and the water lights up green below them.']],
+      ['ranger', 6, 13, ['Badge checked. Welcome to the range, crew!', 'Some of the gear out here wanders off on its own...']],
+    ],
+    exit(nx, ny) { if (nx < 0 && ny >= 12 && ny <= 13) return ['cape', AREAS.cape.MW - 1, ny]; },
+  };
+}
+// v0.44 (Rob 12-14): Route 12 split in two around SPIRIT CAMP. RIVER ROAD SOUTH (Route 12, real anchor: the north-flowing
+// St. Johns). South: Cape Halcyon (x20-21). North: Spirit Camp (x12-13). South x34-35: Old Fort, across the bridge.
+// West bank: road bends round a tall-grass maze with ledge drops; east bank walk is reached by the bridge and loops back
+// over the sandbar ford (ledge strip = one-way drop south). Draft: design/maps/river_s.py.
+function buildRiver() {
+  const ROWS = [
+    'TTTTTTTTTTTT::TTTTTTTTTTTT~~~~~~TTTTTTTT',
+    'TTTTTTTTTTTT::TTTTTTTTTTTT~~~~~~TTTTTTTT',
+    'TT,,,,,,,,,.::...........;~~~~~~;,,,,,TT',
+    'TT,TTT,,,,,.::..,,,,.....;~~~~~~;,,,,,TT',
+    'TT,TTT,,,,,.::..,,,,.....;~~~~~~;,,,,,TT',
+    'TT,,,,,,,,,.::..,,,,..YY.;~~~~~~;,,,,,TT',
+    'TT,,,,,,,,,.::...........;~~~~~~;.....TT',
+    'TT,,,,,,,,,.::...........;~~~~~~;.....TT',
+    'TT,,,,,~~,,.::...........;~~~~~~;..RR.TT',
+    'TT,,,,,~~,,.::...........;~MM~~~;..RR.TT',
+    'TT,,,,,,,,,.::,,,,,,,,...;~MM~~~;.....TT',
+    'TTTTT,,,,,,.::,,,,,,,,...;~MM~~~;.....TT',
+    'TTTTT,,,,,,.::::::::::...;~~~~~~;,,,,,TT',
+    'TTTT.,,,,,,.::::::::::...;~~~~~~;,,,,,TT',
+    'TT..................::,,,;~~~~~~;,,,,,TT',
+    'TTLLLLLLL..LLLLLLLL.::,,,;~~~~~~;,,,,,TT',
+    'TT,,,,,,,,,,,,,,,,,.::,,,;~~~~~~;,,,,,TT',
+    'TT,,,,,,,,,,,,,,,,,.::,,,;~~~~~~;,,,,,TT',
+    'TT,,,TTT,,,,,,,,,,,.::,,,;~~~~~~;,,,,,TT',
+    'TT,,,TTT,,,,,,,,,,,.::,,,;~~~~~~;,,,,,TT',
+    'TT,,,TTT,,,,~~~~,,,.::,,,;~~~~~~;.....TT',
+    'TT,,,,,,,,,,~~~~,,,.::...;;;;~~~;.....TT',
+    'TT,,,,,,,,,,~~~~,,,.::...;~~;;;;;.....TT',
+    'TT,,,,,,,,,,,,,YY,,.::...;~~~~~~;.....TT',
+    'TT,,,,,,,,,,,,,,,,,.::...;~~~~~~;,,,,,TT',
+    'TT,,,,,,,,,,,,,,,,,.::...;~~~~~~;,,,,,TT',
+    'TT....::::::::::::::::...;~~~~~~;,,,,,TT',
+    'TT....::::::::::::::::...;~~~~~~;,,,,,TT',
+    'TT....::.................;~~~~~~;,,,,,TT',
+    'TT....::.................;~~~~~~;,,,,,TT',
+    'TT,,,,::.,,,,,,,,,,,..,,,;~~~~~~;LLLLLTT',
+    'TT,,,,::.,,,,,,,,,,,..,,,;~~~~~~;.....TT',
+    'TT,,,,::.,,,TT,,,,,,..,,,;~~~~~~;.....TT',
+    'TT,,,,::.,,,TT,,,,,,..,,,;~~~~~~;.....TT',
+    'TT,,,,::.,,,,,,,~~,,..,,,;~~~~~~;.....TT',
+    'TT,,,,::.,,,,,,,~~,,..,,,;~~~~~~;,,,,,TT',
+    'TT,,,,::.,TTT,,,,,,,..,,,;~~~~~~;,,,,,TT',
+    'TT,,,,::.,,,,,,,,,,,..,,,;~~~~~~;,,,,,TT',
+    'TT....::..............,,,;~~~~~~;,,,,,TT',
+    'TT....::::::::::::::::...;~~~~~~;,,,,,TT',
+    'TT....::::::::::::::::...;~~~MM~;,,,,,TT',
+    'TT,,,,,,,,,,,,,,,,,,::...;~~~MM~;,,,,,TT',
+    'TT,,,,,,,,,,,,~~~,,,::...;~~~MM~;,,,,,TT',
+    'TT,,TT,,,,,,,,~~~,,,::...;~~~~~~;.....TT',
+    'TT,,TT,,,,,,,,,,,,,,::...;~~~~~~;...YYTT',
+    'TT,,,,,,,,,,,,,,,,,,::...;~~~~~~;...YYTT',
+    'TTLLLLLLLL..LLLLLLLL::...;~~~~~~;...YYTT',
+    'TT..................::...;~~~~~~;.....TT',
+    'TT..................:::::BBBBBBBB:::..TT',
+    'TT..................:::::BBBBBBBB:::..TT',
+    'TT.,,,,,,,,,,,,,,,..::...;~~~~~~;.::..TT',
+    'TT.,,,,,,,,,,,,,,,..::,,,;~~~~~~;.::..TT',
+    'TT.,,,~~~,,,,,,,,,..::,,,;~~~~~~;,::,,TT',
+    'TT.,,,~~~,,,,,,,,,..::,,,;~~~~~~;,::,,TT',
+    'TT.,,,,,,,,,,YY,,,..::,,,;~~~~~~;,::,,TT',
+    'TT.,,,,,,,,,,,,,,,..::,,,;~~~~~~;,::,,TT',
+    'TT.,,,,,,,,,,,,,,,..::,,,;~~~~~~;,::,,TT',
+    'TT..................::...;~~~~~~;.::TTTT',
+    'TTTTTTTTTTTTTTTTTTTT::TTTT~~~~~~TT::TTTT',
+    'TTTTTTTTTTTTTTTTTTTT::TTTT~~~~~~TT::TTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'RIVER ROAD SOUTH', MW: W, MH: H, map: m, route: 'river_road', start: [20, 57],
+    signs: [
+      { x: 19, y: 57, text: ['ROUTE 12: RIVER ROAD SOUTH', 'NORTH: Spirit Camp   SOUTH: Cape Halcyon'] },
+      { x: 14, y: 2, text: ['NORTH: SPIRIT CAMP', 'A quiet camp with an INN. Readings daily.'] },
+      { x: 33, y: 50, text: ['SOUTH: OLD FORT', 'The coquina fort. Open dawn to dusk, they say.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['elder', 24, 8, ['This river flows NORTH. One of the few that does.', 'Old-timers say that is why the river spirits are so restless.']],
+      ['girl', 23, 24, ['At low water you can cross on the sandbar.', 'Watch your step, the gators like it too!']],
+      ['ranger', 35, 46, ['The old fort is just south of the bridge.', 'The east bank path loops back north over the sandbar.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 20 && nx <= 21) return ['cape', nx - 5, 0];   // Cape's NORTH road
+      if (ny < 0 && nx >= 12 && nx <= 13) return ['spirit', nx, AREAS.spirit.MH - 1];
+      if (ny >= H && nx >= 34 && nx <= 35) return ['fort', nx, 0];
+    },
+  };
+}
+// v0.44 RIVER ROAD NORTH (Route 13): Spirit Camp (east rows 36-37) to Prairieton (north x6-7, closed for now).
+// A creek cuts the route (two bridges); the sink marsh has a boardwalk cross as a shortcut, or go round by the
+// east loop / west sandhill road. North woods ledge down onto the Prairieton road. Draft: design/maps/river_n.py.
+function buildRiverN() {
+  const ROWS = [
+    'TTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TT,,,,::............YYY.........RR....,,,,,,,,..TT',
+    'TT,,,,::.,,,,,,,,...YYY.........RR....,,,,,,,,..TT',
+    'TT,,,,::.,,,,,,,,.......,,,,,,........,,,TTT,,,,TT',
+    'TT,,,,::.,,,,,,,,.......,,,,,,........,,,TTT,,,,TT',
+    'TT~~,,::................,,,,,,........,,,,,,,,,,TT',
+    'TT~~,,::..............................,,,,,,,,,,TT',
+    'TT,,,,::LLLLLLLLLLLLLL..LLLLLLLLLLLLLL,,,,,,,,,,TT',
+    'TT,,,,::..............................,,,,,,,,,,TT',
+    'TT....::::::::::::::::::::::::::::::::..........TT',
+    'TT....::::::::::::::::::::::::::::::::LLLLLL.LLLTT',
+    'TT,,,,,,,,::,,,,,,,,,,,,,BB,,,,,,,,,::,,,,,,,,,,TT',
+    'TT,,,,,,,,::,,,R,,,,,,,,,BB,,,,,,,,,::,,,,,,,,,,TT',
+    'TT,,YY,,,,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,,,,,,,TT',
+    'TT,,YY,,,,::,,,,~~MMM~~~~BB~~~~~~~~~::,,,,TTT,,,TT',
+    'TT,,,,,,,,::,,,,~~MMM~~~~BB~~~~~~~~~::,,,,TTT,,,TT',
+    'TT,,,,,,,,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,TTT,,,TT',
+    'TT,,,,,,,,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,,,,,,,TT',
+    'TT,,,,,,,,::,,,,BBBBBBBBBBBBBBBBBBBB::,,,,,,,,,,TT',
+    'TT,,,,,RR,::,,,,BBBBBBBBBBBBBBBBBBBB::,,,,,,,,,,TT',
+    'TT,,,,,RR,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,,,,,,,TT',
+    'TT,,,,,,,,::,,,,~~~~~~~~~BB~~~~MMM~~::,,YY,,,,,,TT',
+    'TT,,,,,,,,::,,,,~~~~~~~~~BB~~~~MMM~~::,,YY,,,,,,TT',
+    'TT,YYY,,,,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,,,,,,,TT',
+    'TT,YYY,,,,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,,,~~,,TT',
+    'TT,,,,,,,,::,,,,,,,,,,,,,BB,,,,,,,,,::,,,,,,~~,,TT',
+    'TT,,,,,,,,::,,,,,,,,,,,,,BB,,,,,,,,,::,,,,,,,,,,TT',
+    'TT........::.............BB.........::,,,,,,,,,,TT',
+    'TT;;;;;;;;BB;;;;;;;;;;;;;BB;;;;;;;;;BB;;;;;;;;;;TT',
+    'TT~~~~~~~~BB~~~~~~~~~~~~~~~~~~~~~~~~BB~~~~~~~~~~TT',
+    'TT~~~~~~~~BB~~~~~~~~~~~~~~~~~~~~~~~~BB~~~~~~~~~~TT',
+    'TT~~~~~~~~BB~~~~~~~~~~~~~~~~~~~~~~~~BB~~~~~~~~~~TT',
+    'TT;;;;;;;;BB;;;;;;;;;;;;;;;;;;;;;;;;BB;;;;;;;;;;TT',
+    'TT,,,,,,,,::,,......................::,,,,,,,,,,TT',
+    'TT,,,,,,,,::,,......................::,,,,,,,,,,TT',
+    'TT,,~~,,,,::::::::::::::::::::::::::::::::::::::::',
+    'TT,,~~,,,,::::::::::::::::::::::::::::::::::::::::',
+    'TT,,,,,,,,,,,,..,,,,,,,,,,,,,,~~,,,,,,,,,,,,,,..TT',
+    'TTTTT,,,,,,,,,..,,,,TTT,,,,,,,~~,,,,,,,,,,YY,,..TT',
+    'TTTTT,,,,,,,,,..,,,,,,,,,,,,,,,,,,,,,,,,,,YY,,..TT',
+    'TT..............................................TT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'RIVER ROAD NORTH', MW: W, MH: H, map: m, route: 'river_north', start: [47, 36],
+    signs: [
+      { x: 47, y: 38, text: ['ROUTE 13: RIVER ROAD NORTH', 'NORTH: Prairieton   EAST: Spirit Camp'] },
+      { x: 8, y: 2, text: ['NORTH: PRAIRIETON', 'The road is closed for repairs. (Coming soon!)'] },
+      { x: 24, y: 12, text: ['SINK MARSH BOARDWALK', 'Stay on the boards. The marsh floor is deeper than it looks.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['elder', 27, 28, ['This boardwalk was built for birders.', 'Now the KEENLING use it more than people do.']],
+      ['ranger', 34, 10, ['PRAIRIETON is just up the road, but it is closed for repairs.', 'Come back once the crews are done!']],
+    ],
+    exit(nx, ny) {
+      if (nx >= W && ny >= 36 && ny <= 37) return ['spirit', 0, ny - 17];
+      if (ny < 0) return 'The road to PRAIRIETON is closed for repairs. (Coming soon!)';
+    },
+  };
+}
+// v0.34 dead ends (Rob 12-14 "do the first 5"; Launch Range was already built).
+// SHIPWRECK REEF (real anchor: 1715 treasure fleet wrecks off the Treasure Coast). Boat from Grovepoint's dock (BLOSSOM BADGE).
+// Sand cays joined by wreck timbers: landing cay -> north bar -> NE cay (ledge down) -> the wreck -> south reef bar, SW spit pocket.
+function buildReef() {
+  const ROWS = [
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+    '~~~~R;;;;;;;;;,,,,,,;R~~~~~~;;;;;Y~~',
+    '~~~~;,,,,,,,,R,,,,,,;;BBBBBB;,,,,;~~',
+    '~~~~;,,,,,,,,;,,,,,,;;~~~~~~;,,,,;~~',
+    '~~~~;;;;;;;;;;;;;;;;;;~~~~~~;,,,,;~~',
+    '~~~~~~~~~BB~~~~~~~~~~~~~~~~~;,,,,;~~',
+    '~~~~~~~~~BB~~~~~~~~~~~~~~~~~Y;;;;;~~',
+    '~~~~~~~~~BB~~~~~~~~~~~~~~~~~;;;;;;~~',
+    '~~~~~~~~~BB~~~~~~~~~~~~~~~~~;;;;;;~~',
+    '~~~~~~;;;;;;Y;~~~~~~~~~~~~~~LLLLLL~~',
+    '~~~~~~;,,,,,;;~~~~~;;;;;;;;;;;;;;;~~',
+    '~~~~~~;,,,,,;;~~~~~;,,,;;;;;;;;;;;~~',
+    '~~~~~~;,,,,,;;~~~~~;,,,RRR;;;;;;;;~~',
+    'BBBBBB;;;;;;;;BBBBB;,,,;;;;;~~~~~~~~',
+    'BBBBBB;;;;;;;;BBBBB;;;;;;;;;~~~~~~~~',
+    '~~~~~~;;;;;;;Y~~~~~;;;;;,,,;~~~~~~~~',
+    '~~~~~~;;,,,,,;~~~~~;;;R;,,,;~~~~~~~~',
+    '~~~~~~;;,,,,,;~~~~~;;R;;,,,;~~~~~~~~',
+    '~~~~~~;;,,,,,;~~~~~;;;;;;;;;~~~~~~~~',
+    '~~~~~~Y;;;;;;;~~~~~~~~~~BB~~~~~~~~~~',
+    '~~~~~~~~~~~~~~~~~~~~~~~~BB~~~~~~~~~~',
+    '~~~~~~~~~~~~~~~~~~~~~~~~BB~~~~~~~~~~',
+    '~~~~~~~~;;;;;;;;;Y;;;;;;;;;,,,,;~~;~',
+    '~~;;;~~~;;,,,,,,;;;;;;;;;;;,,,,;~~;~',
+    '~~,,;;;;;;,,,,,,RR;,,,,,,;;,,,,BBB;~',
+    '~~,,;~~~;;,,,,,,;;;,,,,,,;;,,,,;~~;~',
+    '~~;;;~~~;;;;;;;;;;;,,,,,,;Y;;;;;~~;~',
+    '~~~~~~~~;Y;;;;;;;;;;;;;;;;;;;;;;~~~~',
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'SHIPWRECK REEF', MW: W, MH: H, map: m, route: 'shipwreck_reef', start: [1, 13],
+    signs: [
+      { x: 6, y: 12, text: ['SHIPWRECK REEF', 'A treasure fleet sank here in a hurricane, three hundred years ago.'] },
+      { x: 19, y: 10, text: ['THE WRECK', 'Divers: mind the coin crabs. They do not share.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['sailor', 7, 15, ['Boat back to GROVEPOINT leaves whenever you like.', 'Just walk back down the dock.']],
+      ['elder', 9, 22, ['On foggy nights you can hear singing from the wreck.', 'BILGEWISP rise out of the old timbers and hum along.']],
+    ],
+    exit(nx, ny) { if (nx < 0 && ny >= 13 && ny <= 14) return ['grove', AREAS.grove.MW - 1, ny]; },
+  };
+}
+// BONE VALLEY PITS (real anchor: Polk County phosphate mines and fossil beds). South of Citrus Ridge.
+// Haul-road loop around flooded pit lakes and spoil mounds; NE spoil bench drops by ledge; SW ledge into a fossil pocket.
+function buildBone() {
+  const ROWS = [
+    'TTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TT,,,,::;,,,,,,,,,,;~~~~~~~;,,,,,,,,,,TT',
+    'TT,,,,::;,,,,,,RR,,;~~~~~~~;,,,,,,,,,,TT',
+    'TT,,,,::;,~~~,,,,,,;~~~~~~~;,,,,,,,,,,TT',
+    'TT,,,,::;,~~~,,,,,,;~~~~~~~;,,,,,,,,,,TT',
+    'TT,,,,::;,,,,,,,,,,;~~~~~~~;,,,,,,,,,,TT',
+    'TT,,,,::;RRRRR;RRR;;~~~~~~~;,,,,,,,,,,TT',
+    'TT,,,,::;,,,,,,,,,;;~~~~~~~;LLLLL;;LLLTT',
+    'TT,,,,::;,,RR,,,,,;;~~~~~~~;;;;;;;;;;;TT',
+    'TT,,,,::;,,RR,,,,,;;~~~~~~~;;;;;;;RRR;TT',
+    'TT,,,,::;,,,,,,,,,;;;;;;;;;;;;;;;;;;;;TT',
+    'TT;;;;::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;TT',
+    'TT;;;;::::::::::::::::::::::::::;;;;;;TT',
+    'TT;;;;::::::::::::::::::::::::::;;;;;;TT',
+    'TT,,,,,,,,,,,;;;;;;;;;;;;;;;;;::;,,,,,TT',
+    'TT,,,,,,,,,,,;~~~~~~~~~~~~~~;;::;,,,,,TT',
+    'TT,,~~~,,,,,,;~~~~~~~~~~~~~~;;::;,,,,,TT',
+    'TT,,~~~,,,,,,;BB,,,~~~~~~~~~;;::;,,RR,TT',
+    'TT,,~~~,,,,,,;~~,,,~~~~~~~~~;;::;,,RR,TT',
+    'TT,,,,,,,,,,,;~~~~~~~~~~~~~~;;::;,,,,,TT',
+    'TT,,,,,,,,,,,;~~~~~~~~~~~~~~;;::;,,,,,TT',
+    'TTLLLL;RRRRR;;;;;;;;;;;;;;;;;;::;,,,,,TT',
+    'TT;;;;RR;;;;::::::::::::::::::::;,,,,,TT',
+    'TT;,,,;R;;;;::::::::::::::::::::;,,,,,TT',
+    'TT;,,,;R;;;;,,,,,,,,,,,,,,,,,,;;;,,,,,TT',
+    'TT;,,,;;;;;;,,,,,,,,RR,,,,,,,,;;RRRRRRTT',
+    'TTR;;;;R;;;;,,,,,,,,,,,,,,,,,,;;;;;;;;TT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'BONE VALLEY PITS', MW: W, MH: H, map: m, route: 'bone_valley', start: [6, 1],
+    signs: [
+      { x: 8, y: 2, text: ['BONE VALLEY PITS', 'Old phosphate diggings. Fossil hunters welcome. Keep out of the pit lakes!'] },
+      { x: 12, y: 12, text: ['FOSSIL BED', 'Shark teeth older than Sabalia itself. Some of them still bite.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['elder', 9, 12, ['The pits dug up teeth the size of your hand.', 'TOOTHSHARD float right out of the spoil piles at night.']],
+      ['ranger', 31, 12, ['That white stack drips something nasty.', 'GYPSOOZE ooze out of it. Grass never grows back where they crawl.']],
+    ],
+    exit(nx, ny) { if (ny < 0 && nx >= 6 && nx <= 7) return ['ridge', nx, AREAS.ridge.MH - 1]; },
+  };
+}
+// SPIRIT CAMP (real anchor: Cassadaga spiritualist camp). North of River Road.
+// A lane loop round Spirit Pond; seance circle in the west hammock; ledges off the north woods; SE pocket behind trees.
+function buildSpirit() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TT,,,,,,,,,.***...................TT',
+    'TT,TT,,,,,,.***...................TT',
+    'TT,TT,,,,,,.......................TT',
+    'TT,,,,,,,,,.......................TT',
+    'TTLLL..........................LLLTT',
+    'TT,,,::::::::::::::::::::::::::,,,TT',
+    'TT,,,::::::::::::::::::::::::::,,,TT',
+    'TT,,,::........;~~~~~~~~;....::,,,TT',
+    'TT,,,::.,,,,,,.;~~~~~~~~;,,,,::,,,TT',
+    'TT,,,::.,,,,,,.;~~~~~~~~;,,,,::,,,TT',
+    'TT,,,::.,,**,,.;~~MMMM~~;,,,,::,,,TT',
+    'TT,,,::.,,**,,.;~~MMMM~~;,Y,,::,,,TT',
+    'TT,,,::.,,,,,,.;~~MMMM~~;,,,,::,,,TT',
+    'TT,,,::.,,,,,,.;~~~~~~~~;,,Y,::,,,TT',
+    'TT,,,::.,,,,,,.;~~~~~~~~;,,,,::,,,TT',
+    'TT,,,::.,,,,,,.;~~~~~~~~;,,,,::,,,TT',
+    'TT,,,::......................::,,,TT',
+    ':::::::::::::::::::::::::::::::,,,TT',
+    ':::::::::::::::::::::::::::::::...TT',
+    'TT.,,,,,,,,.::................T...TT',
+    'TT,,,,,,,,,.::.,,,,,,,,,,,,,,,TTTTTT',
+    'TT,~~,,,,,,.::.,,,,,TTT,,,,,,,T...TT',
+    'TT,~~,,,,,,.::.,,,,,TTT,,,,,,,..,,TT',
+    'TT,,,,,,,,,.::.,,,,,,,,,,,,,,,T.,,TT',
+    'TTTT,,,,,,,.::.,,,,,,,,,,,,,,,T.,,TT',
+    'TT..........::....................TT',
+    'TTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'SPIRIT CAMP', MW: W, MH: H, map: m, route: 'spirit_camp', start: [12, 28], glow: true,
+    signs: [
+      { x: 11, y: 21, text: ['SPIRIT CAMP', 'Readings daily. Please keep your voice down near the pond.'] },
+      { x: 14, y: 18, text: ['SPIRIT POND', 'Lights are often seen over the water. Do not follow them.'] },
+      { x: 24, y: 6, text: ['SPIRIT CAMP INN', 'Rest for travelers and their monsters.'] },
+      { x: 3, y: 18, text: ['WEST: RIVER ROAD NORTH', 'Route 13 to Prairieton.   SOUTH: Route 12'] },
+    ],
+    buildings: [
+      { x: 12, y: 2, w: 5, h: 5, art: 'houseRed', door: [14, 6], text: ['A sign on the door: "READINGS BY APPOINTMENT."', 'Somewhere inside, a cat is purring.'] },
+      { x: 19, y: 2, w: 5, h: 5, art: 'houseGreen', door: [21, 6], text: ['The porch light flickers on as you knock...', '...and off again. Nobody answers.'] },
+      { x: 25, y: 2, w: 5, h: 5, art: 'healHall', door: [27, 6], enter: ['center_s', 5, 7] },
+    ],
+    npcs: [
+      ['girl', 10, 9, ['A WISPLET bobbed over the pond last night.', 'I followed it, and somehow I ended up right back here.']],
+      ['elder', 27, 18, ['SEANKIT stare at empty corners.', 'When they grow up, they stare back at whatever is there.']],
+      ['ranger', 4, 21, ['Halfway between the Cape and PRAIRIETON, this camp is where river folk rest.', 'The INN keeps a light on all night.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 12 && nx <= 13) return ['river', nx, 0];
+      if (nx < 0 && ny >= 19 && ny <= 20) return ['river_n', AREAS.river_n.MW - 1, ny + 17];   // v0.44: west = Route 13
+    },
+  };
+}
+// OLD FORT (real anchor: St. Augustine's coquina fort). South of River Road.
+// A moated coquina fort: north drawbridge and south sally port make a loop; east dune shore with a ledge.
+function buildFort() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT::TTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT::TTTT',
+    'TT,,,,,,,,,,,,,,,,,,..............::YYTT',
+    'TT,,,YY,,,,,,,,,,,,,..............::YYTT',
+    'TT,,,YY,,,,,,,R:::::::::::::::::::::..TT',
+    'TT,,,,,,,,,,,,,:::::::::::::::::::::..TT',
+    'TT,,,,,,,,,,,,,::,,,......,,,,,,,,,,,,TT',
+    'TT.............::.........,,,,,,,,,,,,TT',
+    'TT,,~~~~~~~~~~~BB~~~~~~~~~~~;;;;;;;;;;TT',
+    'TT,,~KK~~~~~~~~BB~~~~~~~~KK~;;;;;;;;;;TT',
+    'TT,,~KKKKKKKKKK..KKKKKKKKKK~;;;,,,,,,;TT',
+    'TT,,~~KKKKKKKKK..KKKKKKKKK~~;;;,,,,,,;TT',
+    'TT,,~~KK................KK~~;;;,,,,,,;TT',
+    'TT,,~~KK.,,,,,,.....R...KK~~;;;,,,,,,;TT',
+    'TT,,~~KK.,,,,,,.........KK~~;;;,,,,,,;TT',
+    'TT,,~~KK.,,,,,,.........KK~~LLLLL;;LLLTT',
+    'TT,,~~KK.........,,,,,..KK~~;;;;;RR;;;TT',
+    'TT,,~~KK.........,,,,,..KK~~;;;;;;;;;;TT',
+    'TT,,~~KK....R....,,,,,..KK~~;;;,,,,,,;TT',
+    'TT,,~~KK.........,,,,,..KK~~;;;,,,,,,;TT',
+    'TT,,~~KK................KK~~;;;,,,,,,;TT',
+    'TT,,~~KKKKKKKKKKKKKKKK..KK~~;;;,,,,,,;TT',
+    'TT,,~KKKKKKKKKKKKKKKKKBBKKK~;;;,,,,,,;TT',
+    'TT,,~KK~~~~~~~~~~~~~~~BB~KK~;;;;;;;;;;TT',
+    'TT,,~~~~~~~~~~~~~~~~~~BB~~~~;;;;;;;;;;TT',
+    'TT,,;;;;;;;;;;;;;;;;;;;;;;;;.;;;;;;;;;TT',
+    'TT,,,,,,,,YY,,,,,,,,,,RR,,,,..........TT',
+    'TT,,,,,,,,,,,,,,,,,,,,,,,,,,..........TT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'OLD FORT', MW: W, MH: H, map: m, route: 'old_fort', start: [34, 1],
+    signs: [
+      { x: 33, y: 2, text: ['OLD FORT', 'Built of coquina shell stone. Cannonballs sank into the walls instead of breaking them.'] },
+      { x: 14, y: 7, text: ['NORTH GATE', 'Drawbridge open dawn to dusk. The garrison left long ago. Mostly.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['ranger', 18, 13, ['I lock up at dusk, but the night watch never leaves.', 'DRILLSHADE still march the walls, calling the old drills.']],
+      ['boy', 30, 24, ['The coquina here is the same shell stone COQUILL are made of!', 'They love these walls.']],
+    ],
+    exit(nx, ny) { if (ny < 0 && nx >= 34 && nx <= 35) return ['river', nx, AREAS.river.MH - 1]; },
   };
 }
 // v0.27 CAPE HALCYON (Space Coast town, real anchor: Titusville/Cape Canaveral). South: Glowwater Lagoon bridge.
@@ -737,11 +1255,10 @@ function buildCape() {
   fill(0, 0, W, 2, 'T'); fill(0, H - 2, W, 2, 'T'); fill(0, 0, 2, H, 'T'); fill(W - 2, 0, 2, H, 'T');
   fill(15, 10, 2, 16, ':');                                 // bridge road from the lagoon
   fill(2, 12, 28, 2, ':'); fill(0, 12, 2, 2, ':'); fill(30, 12, 2, 2, ':'); // Launch Avenue (west/east closed)
-  fill(15, 0, 2, 12, ':');                                  // north road (Beachline, closed)
+  fill(15, 0, 2, 12, ':');                                  // north road (River Road; v0.42 swap with the west road)
   fill(7, 9, 1, 3, ':'); fill(12, 9, 1, 3, ':'); fill(22, 8, 1, 4, ':');
   fill(20, 15, 9, 8, ';'); fill(26, 2, 4, 10, '~'); fill(24, 15, 6, 9, '~'); // river shore + Banana River
-  fill(19, 2, 6, 6, 'F'); fill(20, 3, 4, 4, '.'); fill(21, 7, 2, 1, ':'); // gym lot (fenced, under construction)
-  for (const [a, b] of [[21, 4], [22, 5]]) m[b][a] = 'R';
+  fill(21, 7, 2, 1, ':');                                   // v0.29: gym path
   fill(20, 16, 3, 1, 'F'); fill(20, 20, 3, 1, 'F');         // launch viewing park rails
   for (const [a, b] of [[4, 21], [14, 22], [3, 10], [18, 18], [21, 18], [9, 15]]) m[b][a] = '*';
   for (const [a, b] of [[3, 20], [13, 15], [18, 22]]) m[b][a] = 'Y';
@@ -750,35 +1267,36 @@ function buildCape() {
     name: 'CAPE HALCYON', MW: W, MH: H, map: m, route: null, start: [15, 23],
     signs: [
       { x: 14, y: 14, text: ['CAPE HALCYON', 'Gateway to the stars.'] },
-      { x: 18, y: 7, text: ['CAPE HALCYON GYM', 'Under construction. The leader is away for launch season. (Coming soon!)'] },
+      { x: 18, y: 7, text: ['CAPE HALCYON GYM', 'Leader: VEGA, the flight director. Type: ELECTRIC and FLYING'] },
       { x: 6, y: 9, text: ['INN', 'Free healing for every monster.'] },
       { x: 11, y: 9, text: ['ORBIT MARKET', 'Launch-day supplies, medicine and Skill Seeds.'] },
       { x: 19, y: 17, text: ['LAUNCH VIEW PARK', 'On launch days the whole town stops to watch.'] },
-      { x: 3, y: 11, text: ['WEST: RIVER ROAD', 'Closed: the river is in flood. (Coming soon!)'] },
-      { x: 29, y: 11, text: ['EAST: LAUNCH RANGE', 'Restricted area. Authorized crews only. (Coming soon!)'] },
-      { x: 17, y: 2, text: ['NORTH: BEACHLINE', 'Road work ahead. (Coming soon!)'] },
+      { x: 3, y: 11, text: ['WEST: BEACHLINE', 'Route 8 to Starlight City.'] },
+      { x: 29, y: 11, text: ['EAST: LAUNCH RANGE', 'Restricted area. Crews with the LIFTOFF BADGE only.'] },
+      { x: 17, y: 2, text: ['NORTH: RIVER ROAD', 'Route 12 to Prairieton.'] },
     ],
     buildings: [
       { x: 5, y: 4, w: 5, h: 5, art: 'healHall', door: [7, 8], enter: ['center_c', 5, 7] },
       { x: 10, y: 3, w: 5, h: 6, art: 'stall', door: [12, 8], shop: 'cape_market' },
+      { x: 19, y: 2, w: 5, h: 5, art: 'gymLaunch', door: [21, 6], enter: ['gym3', 5, 12] },
       { x: 4, y: 15, w: 5, h: 5, art: 'lab', door: [6, 19], text: ['LAUNCH CONTROL ANNEX. The door is badge-locked.', 'Through the glass: screens full of countdown clocks.'] },
       { x: 9, y: 17, w: 5, h: 5, art: 'houseGreen', door: [11, 21], text: ['It\'s locked. A note: "At the causeway for the launch!"'] },
     ],
     npcs: [
       ['elder', 9, 13, ['I watched the first rockets go up from this very street.', 'Monsters still gather on the shore every launch night.']],
-      ['girl', 18, 12, ['The gym leader here trains ELECTRIC and FLYING types.', 'Gone until launch season ends, they say.']],
+      ['girl', 18, 12, ['The gym leader here trains ELECTRIC and FLYING types.', 'VEGA is back from launch season. Good luck!']],
       ['boy', 22, 19, ['Sometimes a glowing rock falls near the launch range.', 'Grown-ups say it\'s just space junk. I don\'t think so.']],
-      ['ranger', 28, 13, ['Sorry, LAUNCH RANGE is restricted.', 'Come back when the range opens.']],
+      ['ranger', 28, 13, ['LAUNCH RANGE is restricted.', 'Win the LIFTOFF BADGE from VEGA and you count as crew.']],
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 15 && nx <= 16) return ['lagoon', nx - 5, 0];
-      if (ny < 0) return 'Road work on the BEACHLINE. (Coming soon!)';
-      if (nx < 0) return 'The RIVER ROAD is flooded. (Coming soon!)';
-      if (nx >= W) return 'LAUNCH RANGE is restricted for now. (Coming soon!)';
+      if (ny < 0 && nx >= 15 && nx <= 16) return ['river', nx + 5, AREAS.river.MH - 1];   // v0.42: north = River Road (Prairieton); v0.44 split map
+      if (nx < 0 && ny >= 12 && ny <= 13) return ['beachline', AREAS.beachline.MW - 1, ny + 29]; // west = Beachline (Starlight)
+      if (nx >= W && ny >= 12 && ny <= 13) return badges.includes('liftoff') ? ['launch', 0, ny] : 'LAUNCH RANGE is restricted. Crews only: show a LIFTOFF BADGE.';
     },
   };
 }
-// ---------- healing center interiors (one per town; Mossbrook's Inn) ----------
+// ---------- healing center interiors (one per town; Palm Haven's Inn) ----------
 // Legend (indoor maps): . floor, W wall, C counter, Q storage PC, V battle-sim terminal, U stairs,
 // p potted plant, t table, m door mat. Stairs are warp tiles; the mat row exits to the town door.
 function buildCenter(up = 'center2', out = ['town', 24, 24]) {
@@ -807,7 +1325,8 @@ function buildCenter2(down = 'center') {
 const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
-  ridge: buildRidge(), cape: buildCape(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
+  ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
+  center_s: buildCenter('center2_s', ['spirit', 27, 7]), center2_s: buildCenter2('center_s') };
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -828,7 +1347,7 @@ function setArea(name) {
   for (const [id, t] of Object.entries(DATA.trainers)) if (t.area === name) npcs.push(Object.assign(ent(t.x, t.y, SPR[t.sprite], t.dir), { home: [t.x, t.y], r: 0, trainer: id, text: [t.after], wait: 1e9 }));
   trainerEv = null;
 }
-const SOLID = { O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
+const SOLID = { K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
 
 // ---------- entities ----------
 const SPR = { moss: makeMoss() }; // humans are added by initArt()
@@ -845,7 +1364,6 @@ function resetWorld(save) {
   player = ent(px, py, SPR.player, save ? save.dir : 'down');
   buddy = ent(bx, by, SPR.moss, player.dir); // art set by loadMonsters -> buddyArt()
   loadMonsters(save);
-  if (save) { const ev = evoReady(); if (ev.length) runEvos(ev); } // v0.27: catch up evolutions missed by older builds
 }
 function warp(name, x, y, dirOverride) {
   const d = dirOverride || player.dir;
@@ -962,12 +1480,13 @@ function box(x, y, w, h) {
 
 // ---------- dialog ----------
 let dialog = null; // {pages:[[lines]], i, shown, done}
-function say(msgs, done) {
+function say(msgs, done, cancel) { // cancel (v0.27.2): B at any point closes the dialog and calls cancel instead of done
   const pages = [];
   for (const m of msgs) { const lines = wrap(m, 144); for (let i = 0; i < lines.length; i += 2) pages.push(lines.slice(i, i + 2)); }
-  dialog = { pages, i: 0, shown: 0, done };
+  dialog = { pages, i: 0, shown: 0, done, cancel };
 }
 function updateDialog(dt) {
+  if (dialog.cancel && jp('b')) { const c = dialog.cancel; dialog = null; sfx.back(); c(); return; }
   const pg = dialog.pages[dialog.i], total = pg.join('').length;
   if (dialog.shown < total) {
     const before = Math.floor(dialog.shown);
@@ -1029,7 +1548,7 @@ function saveGame() { localStorage.setItem('mc_save', JSON.stringify(Object.assi
 function titleMenu() {
   openMenu({
     x: 44, y: 88, w: 72, i: hasSave() ? 1 : 0, items: [ // v0.26.11 (Rob): cursor starts on CONTINUE when a save exists
-      { label: 'START', fn: () => { menu = null; goScene('world', () => { resetWorld(null); say(['Welcome to MOSSBROOK!', 'Your partner MOSSLING is right behind you.', 'Mom packed 10 SEED PODS and $300 for the ACORN MARKET. Thornwild Trail is north of town!']); }); } },
+      { label: 'START', fn: () => { menu = null; goScene('world', () => { resetWorld(null); say(['Welcome to PALM HAVEN!', 'Your partner MOSSLING is right behind you.', 'Mom packed 10 SEED PODS and $300 for the ACORN MARKET. Thornwild Trail is north of town!']); }); } },
       { label: 'CONTINUE', disabled: !hasSave(), fn: () => { menu = null; goScene('world', () => { resetWorld(JSON.parse(localStorage.getItem('mc_save'))); }); } },
       { label: 'ABOUT', fn: () => { say(['MONSTER CATCHER v0.11 prototype.', 'D-pad: walk. A: talk / check. B: hold to run. START: menu. Day and night follow your real clock.', 'MOSSLING, monsters and places are original. Tile and character art: CC0 by ArMM1998 (see CREDITS).'], () => { }); } },
     ]
@@ -1165,6 +1684,7 @@ function drawWorld() {
     else if (t === 'B') g.drawImage(T.board, dx, dy);
     else if (t === 'M') { g.drawImage(T.water[(af + x + y) & 1], dx, dy); g.drawImage(T.mangrove, dx, dy); }
     else if (t === 'O') g.drawImage(T.orange, dx, dy);
+    else if (t === 'K') g.drawImage(T.wall, dx, dy);
     else { // grass-based tiles: grass, edge lips, then any overlay (flowers, sign, fence)
       g.drawImage(T.grass, dx, dy);
       lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
@@ -1221,7 +1741,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.27.1', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.45', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------
@@ -1240,9 +1760,9 @@ function loop() {
     else if (card) updateCard(dt);
     else if (indexView) updateIndex(dt);
     else if (scopeView) updateScope(dt);
-    else if (pcView) updatePC(dt);
     else if (tcView) updateTC(dt);
     else if (menu) updateMenu(dt);
+    else if (pcView) updatePC(dt);
     else if (teamView) updateTeam(dt);
     else if (scene === 'battle') updateBattle(dt);
     else if (scene === 'world') { updateWorld(dt); updateFlash(dt); }
@@ -1254,14 +1774,14 @@ function loop() {
   g.clearRect(0, 0, VW, VH);
   if (scene === 'title') { drawTitle(); flushLayer(); if (menu) drawMenu(menu); }
   else {
-    if (scene === 'battle') drawBattle(); else { drawWorld(); if (!AREA.indoor) drawTint(); if (AREA.glow && isNight()) drawLagoonGlow(...lastCam); drawFlash(); drawAreaBanner(); }
+    if (scene === 'battle') drawBattle(); else { drawWorld(); if (!AREA.indoor) { drawTint(); drawWeather(curWeather()); } if (AREA.glow && isNight()) drawLagoonGlow(...lastCam); drawFlash(); drawAreaBanner(); }
     flushLayer();
     if (teamView && !card) { drawTeam(); flushLayer(); }
+    if (pcView && !card) { drawPC(); flushLayer(); }
     if (menu) { drawMenu(menu); flushLayer(); }
     if (card) { drawCard(card); flushLayer(); }
     if (indexView) { drawIndex(); flushLayer(); }
     if (scopeView) { drawScope(); flushLayer(); }
-    if (pcView) { drawPC(); flushLayer(); }
     if (tcView) { drawTC(); flushLayer(); }
   }
   if (dialog) drawDialog();

@@ -15,7 +15,7 @@ cell border so pink/purple inside the outline survives), trim to the subject, sc
 import sys, os, json, colorsys
 import numpy as np
 from collections import deque
-from PIL import Image
+from PIL import Image, ImageFilter
 
 SRC = sys.argv[1]
 ONLY = set(sys.argv[2:])
@@ -30,7 +30,7 @@ def is_bg(p):
     """magenta-family: R and B high and similar, G low. Matches #FF00FF, JPEG drift and darker magenta shadows."""
     r, g, b = p[:3]
     lo = min(r, b)
-    return lo > 70 and abs(r - b) < 60 and g < 0.4 * lo
+    return lo > 70 and r >= b * 0.85 and r - b < 110 and g < 0.45 * lo  # incl. pinkish #EC2AAE-style backgrounds
 
 
 def key_out(cell):
@@ -50,6 +50,51 @@ def key_out(cell):
             elif is_bg(px[x, y]) and px[x, y][1] < 40 and px[x, y][0] > 200:  # pure-magenta hole between legs etc.
                 px[x, y] = (0, 0, 0, 0)
     return cell
+
+
+def is_fringe(p):
+    """magenta/pink tint candidates (cheap prefilter)."""
+    r, g, b = p[:3]; lo, hi = min(r, b), max(r, b)
+    return lo > 45 and g < 0.75 * lo and lo > 0.4 * hi
+
+
+def sheet_bg(raw):
+    """the sheet's actual key colour (pure magenta or the pinkish variants Nano Banana sometimes paints)."""
+    sm = raw.convert('RGB').resize((64, 64), Image.NEAREST)
+    px = [p for p in sm.getdata() if is_bg(p)]
+    if not px: return (255, 0, 255)
+    return tuple(sorted(c[i] for c in px)[len(px) // 2] for i in range(3))
+
+
+def defringe(img, B, iters=3):
+    """peel anti-aliased key-colour blends off the silhouette (Rob 12-14: pink pixels on shipped sprites).
+    An edge pixel p counts as fringe when it lies on the line between the key colour B and the least key-like colour Q
+    nearby (usually the dark outline), at least 20% of the way toward B. Pixels that are simply the sprite's own
+    pink/purple (p close to Q) stay."""
+    w, h = img.size; px = img.load()
+    for _ in range(iters):
+        kill = []
+        for y in range(h):
+            for x in range(w):
+                p = px[x, y]
+                if not p[3] or not is_fringe(p): continue
+                if all(0 <= nx < w and 0 <= ny < h and px[nx, ny][3] for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))): continue
+                best = None
+                for yy in range(max(0, y - 3), min(h, y + 4)):
+                    for xx in range(max(0, x - 3), min(w, x + 4)):
+                        q = px[xx, yy]
+                        if not q[3]: continue
+                        d = [B[i] - q[i] for i in range(3)]; dd = sum(v * v for v in d) or 1
+                        t = sum((p[i] - q[i]) * d[i] for i in range(3)) / dd
+                        if best is None or t > best[0]: best = (t, q, d, dd)
+                if not best: continue
+                t, q, d, dd = best
+                if t < 0.2: continue
+                perp = sum((p[i] - q[i] - t * d[i]) ** 2 for i in range(3)) ** .5
+                if perp < 45: kill.append((x, y))
+        if not kill: break
+        for x, y in kill: px[x, y] = (0, 0, 0, 0)
+    return img
 
 
 def trim_edges(cell, frac):
@@ -163,20 +208,92 @@ def load_raw(sid):
     return None
 
 
+def segment(raw, cols, rows):
+    """Key the whole sheet, group sprite parts (dilated) into blobs and give each blob to the cell holding its centre.
+    Models don't keep to the grid exactly; this stops neighbours' tails/flowers bleeding into a cell."""
+    keyed = key_out(raw.copy()); W, H = keyed.size; f = 4
+    # erase drawn grid lines: rows/columns where dark opaque pixels span most of the sheet
+    a_ = np.asarray(keyed).astype(int); dark = (a_[..., 3] > 0) & (a_[..., :3].sum(-1) < 300)
+    def thin(m):  # thin full-span lines only: the line is dark across, 7 px either side is not
+        return [i for i in np.where(m > .6)[0] if m[max(0, i - 7)] < .3 and m[min(len(m) - 1, i + 7)] < .3]
+    ys, xs = thin(dark.mean(1)), thin(dark.mean(0))
+    # per-cell box frames: straight dark runs longer than 55% of a cell, at most 6 px thick
+    def runs(mask, minlen):
+        out = []
+        for i, row in enumerate(mask):
+            d = np.diff(np.concatenate(([0], row.astype(int), [0]))); st, en = np.where(d == 1)[0], np.where(d == -1)[0]
+            out += [(i, a, b) for a, b in zip(st, en) if b - a >= minlen]
+        return out
+    hr = [(y, a, b) for y, a, b in runs(dark, .55 * W / cols) if not dark[max(0, y - 7), a:b].mean() > .5 or not dark[min(H - 1, y + 7), a:b].mean() > .5]
+    vr = [(x, a, b) for x, a, b in runs(dark.T, .55 * H / rows) if not dark.T[max(0, x - 7), a:b].mean() > .5 or not dark.T[min(W - 1, x + 7), a:b].mean() > .5]
+    if len(ys) or len(xs) or hr or vr:  # paint lines magenta, then key again so the boxed-in cell backgrounds connect to the border
+        r_ = np.asarray(raw).copy()
+        for y in ys: r_[max(0, y - 2):y + 3, :, :3] = (255, 0, 255)
+        for x in xs: r_[:, max(0, x - 2):x + 3, :3] = (255, 0, 255)
+        for y, a, b in hr: r_[max(0, y - 2):y + 3, a:b, :3] = (255, 0, 255)
+        for x, a, b in vr: r_[a:b, max(0, x - 2):x + 3, :3] = (255, 0, 255)
+        keyed = key_out(Image.fromarray(r_, 'RGBA').copy())
+    out_all = keyed
+    m = keyed.getchannel('A').resize((W // f, H // f), Image.BOX).point(lambda v: 255 if v > 20 else 0).filter(ImageFilter.MaxFilter(3))
+    w, h = m.size; mp = m.load(); lab = [[0] * w for _ in range(h)]; n = 0; owner = {}
+    for y in range(h):
+        for x in range(w):
+            if mp[x, y] and not lab[y][x]:
+                n += 1; q = deque([(x, y)]); lab[y][x] = n; sx = sy = cnt = 0
+                x0 = x1 = x; y0 = y1 = y
+                while q:
+                    cx, cy = q.popleft(); sx += cx; sy += cy; cnt += 1
+                    x0, x1, y0, y1 = min(x0, cx), max(x1, cx), min(y0, cy), max(y1, cy)
+                    for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                        if 0 <= nx < w and 0 <= ny < h and mp[nx, ny] and not lab[ny][nx]: lab[ny][nx] = n; q.append((nx, ny))
+                cwf, chf = w / cols, h / rows; bw, bh = x1 - x0 + 1, y1 - y0 + 1
+                col, row = min(cols - 1, int(sx / cnt / cwf)), min(rows - 1, int(sy / cnt / chf))
+                if bw > .8 * cwf and bh > .8 * chf and cnt / (bw * bh) < .25: owner[n] = None; continue  # drawn frame / grid lines
+                if bh < .13 * chf and bw > .22 * cwf and (sy / cnt - row * chf) > .72 * chf: owner[n] = None; continue  # name label under a sprite
+                owner[n] = (col, row)
+    masks = {}
+    for y in range(h):
+        for x in range(w):
+            if lab[y][x] and owner[lab[y][x]]: masks.setdefault(owner[lab[y][x]], Image.new('L', (w, h))).putpixel((x, y), 255)
+    out = {}
+    for cell, mk in masks.items():
+        im = Image.new('RGBA', (W, H)); im.paste(keyed, (0, 0), mk.resize((W, H), Image.NEAREST)); out[cell] = im
+    out['all'] = out_all
+    return out
+
+
 def run_sheet(sh):
     raw = load_raw(sh['id'])
     if raw is None: print('skip', sh['id'], '(no raw image)'); return []
     cols, rows = sh['grid']; W, H = raw.size; cw, ch = W / cols, H / rows
+    global SB; SB = sheet_bg(raw)
     d = sh.get('defaults', {})
-    cells = {}
+    cells = {}; seg = None
     for c in sh['cells']:
         if not c.get('name'): continue
         o = {**d, **c}
         x0, y0 = round(c['col'] * cw), round(c['row'] * ch)
         cell = raw.crop((x0, y0, round(x0 + cw), round(y0 + ch)))
-        if o.get('key', True):
+        if o.get('key', True) and sh.get('segment', sh.get('kind') == 'monsters'):
+            if seg is None: seg = segment(raw, cols, rows)
+            cell = seg.get((c['col'], c['row']), Image.new('RGBA', raw.size))
+            if o.get('region'):  # explicit box (fractions of the sheet) for sprites the model drew touching each other
+                x0f, y0f, x1f, y1f = o['region']; box = (round(x0f * raw.width), round(y0f * raw.height), round(x1f * raw.width), round(y1f * raw.height))
+                cell = Image.new('RGBA', raw.size); cell.paste(seg['all'].crop(box), box[:2])
+            if o.get('drop_hue'):  # remove a neighbour's colour (e.g. tree branches over a lantern)
+                lo_, hi_ = o['drop_hue']; px_ = cell.load()
+                for yy in range(cell.height):
+                    for xx in range(cell.width):
+                        r_, g_, b_, a_ = px_[xx, yy]
+                        if a_:
+                            hh, ll, ss = colorsys.rgb_to_hls(r_ / 255, g_ / 255, b_ / 255)
+                            if ss > .2 and lo_ <= hh * 360 <= hi_: px_[xx, yy] = (0, 0, 0, 0)
+                cell = drop_specks(cell, .05)
+            cell = drop_specks(defringe(cell, SB), o.get('speck', 0.02))
+            if o.get('glass'): cell = glass(cell)
+        elif o.get('key', True):
             cell = trim_edges(key_out(cell), o.get('trim', 0.01))
-            cell = drop_specks(cell, o.get('speck', 0.02))
+            cell = drop_specks(defringe(cell, SB), o.get('speck', 0.02))
             if o.get('glass'): cell = glass(cell)
         cells[c['name']] = (cell, o)
     # shared scale per group (e.g. a species' front+back+icon) so poses line up
@@ -200,7 +317,8 @@ def run_sheet(sh):
         img = quantize(img, o.get('colors', 16))
         if o.get('key', True): img = cleanup(img)
         if o.get('outline'): img = outline(img, OUTLINE)
-        img.save(os.path.join(OUT, n + '.png')); done.append((n, img))
+        dst = OUT if sh.get('kind') == 'monsters' else os.path.join(AI, 'out-' + sh.get('kind', 'misc'))  # only monsters go into the game atlas for now
+        os.makedirs(dst, exist_ok=True); img.save(os.path.join(dst, n + '.png')); done.append((n, img))
     # preview: 4x zoom, checker background
     if done:
         z = 4; cw2 = max(i.width for _, i in done) * z + 8; chh = max(i.height for _, i in done) * z + 8

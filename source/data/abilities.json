@@ -257,7 +257,7 @@
   },
   "bright_mind": {
    "name": "BRIGHT MIND",
-   "desc": "A clever mind: SP.ATK x1.2 in battle.",
+   "desc": "A clever mind: S. ATK x1.2 in battle.",
    "hook": "stat_mult",
    "params": {
     "stat": "spa",
@@ -414,7 +414,7 @@
   },
   "grove_spirit": {
    "name": "GROVE SPIRIT",
-   "desc": "The old grove's magic shields it. SP.DEF x1.2 in battle.",
+   "desc": "The old grove's magic shields it. S. DEF x1.2 in battle.",
    "hook": "stat_mult",
    "params": {
     "stat": "spd",
@@ -455,7 +455,7 @@
   },
   "bloom_burst": {
    "name": "BLOOM BURST",
-   "desc": "Knocking out a foe raises its SP. ATK.",
+   "desc": "Knocking out a foe raises its S. ATK.",
    "hook": "ko_raise",
    "params": {
     "stat": "spa"
@@ -555,7 +555,7 @@
   },
   "sand_binder": {
    "name": "SAND BINDER",
-   "desc": "Binds the dune together: SP. DEF rises when hit by a special move.",
+   "desc": "Binds the dune together: S. DEF rises when hit by a special move.",
    "hook": "hit_raise",
    "params": {
     "stat": "spd",
@@ -628,7 +628,7 @@
   },
   "thick_rind": {
    "name": "THICK RIND",
-   "desc": "A tough peel: SP. DEF rises when hit by a special move.",
+   "desc": "A tough peel: S. DEF rises when hit by a special move.",
    "hook": "hit_raise",
    "params": {
     "stat": "spd",
@@ -642,6 +642,956 @@
    "params": {
     "stat": "atk",
     "mult": 1.5
+   }
+  },
+  "steel_core": {
+   "name": "STEEL CORE",
+   "desc": "Powers up Steel moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Steel",
+    "mult": 1.2
+   }
+  },
+  "iron_rally": {
+   "name": "IRON RALLY",
+   "desc": "Powers up Steel moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Steel",
+    "mult": 1.5
+   }
+  },
+  "plated": {
+   "name": "PLATED",
+   "desc": "Metal plating softens special hits.",
+   "hook": "damage_taken_mult",
+   "params": {
+    "mult": 0.8,
+    "category": "special"
+   }
+  },
+  "brawler": {
+   "name": "BRAWLER",
+   "desc": "Powers up Fighting moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Fighting",
+    "mult": 1.2
+   }
+  },
+  "fight_rally": {
+   "name": "FIGHT RALLY",
+   "desc": "Powers up Fighting moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Fighting",
+    "mult": 1.5
+   }
+  },
+  "haunting": {
+   "name": "HAUNTING",
+   "desc": "Powers up Ghost moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Ghost",
+    "mult": 1.2
+   }
+  },
+  "grave_rally": {
+   "name": "GRAVE RALLY",
+   "desc": "Powers up Ghost moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Ghost",
+    "mult": 1.5
+   }
+  },
+  "cursed_touch": {
+   "name": "CURSED TOUCH",
+   "desc": "A cold touch may lower the ATTACK of foes that make contact.",
+   "hook": "contact_lower",
+   "params": {
+    "stat": "atk",
+    "chance": 30
+   }
+  },
+  "dragon_heart": {
+   "name": "DRAGON HEART",
+   "desc": "Powers up Dragon moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Dragon",
+    "mult": 1.2
+   }
+  },
+  "wyrm_rally": {
+   "name": "WYRM RALLY",
+   "desc": "Powers up Dragon moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Dragon",
+    "mult": 1.5
+   }
+  },
+  "frost_edge": {
+   "name": "FROST EDGE",
+   "desc": "Powers up Ice moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Ice",
+    "mult": 1.2
+   }
+  },
+  "frost_rally": {
+   "name": "FROST RALLY",
+   "desc": "Powers up Ice moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Ice",
+    "mult": 1.5
+   }
+  },
+  "kindling": {
+   "name": "KINDLING",
+   "desc": "Powers up Fire moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Fire",
+    "mult": 1.2
+   }
+  },
+  "night_edge": {
+   "name": "NIGHT EDGE",
+   "desc": "Powers up Dark moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Dark",
+    "mult": 1.2
+   }
+  },
+  "dusk_rally": {
+   "name": "DUSK RALLY",
+   "desc": "Powers up Dark moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Dark",
+    "mult": 1.5
+   }
+  },
+  "volt_rally": {
+   "name": "VOLT RALLY",
+   "desc": "Powers up Electric moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Electric",
+    "mult": 1.5
+   }
+  },
+  "static_cling": {
+   "name": "STATIC CLING",
+   "desc": "Static may lower the SPEED of foes that make contact.",
+   "hook": "contact_lower",
+   "params": {
+    "stat": "spe",
+    "chance": 30
+   }
+  },
+  "gale_rally": {
+   "name": "GALE RALLY",
+   "desc": "Powers up Flying moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Flying",
+    "mult": 1.5
+   }
+  },
+  "venom_rally": {
+   "name": "VENOM RALLY",
+   "desc": "Powers up Poison moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Poison",
+    "mult": 1.5
+   }
+  },
+  "mind_rally": {
+   "name": "MIND RALLY",
+   "desc": "Powers up Psychic moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Psychic",
+    "mult": 1.5
+   }
+  },
+  "pixie_rally": {
+   "name": "PIXIE RALLY",
+   "desc": "Powers up Fairy moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Fairy",
+    "mult": 1.5
+   }
+  },
+  "dirt_rally": {
+   "name": "DIRT RALLY",
+   "desc": "Powers up Ground moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Ground",
+    "mult": 1.5
+   }
+  },
+  "last_stand": {
+   "name": "LAST STAND",
+   "desc": "Powers up Normal moves when HP is low.",
+   "hook": "low_hp_boost",
+   "params": {
+    "type": "Normal",
+    "mult": 1.5
+   }
+  },
+  "tough_hide": {
+   "name": "TOUGH HIDE",
+   "desc": "A tough hide softens physical hits.",
+   "hook": "damage_taken_mult",
+   "params": {
+    "mult": 0.8
+   }
+  },
+  "steady_mind": {
+   "name": "STEADY MIND",
+   "desc": "Calm and steady: S. DEF x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "spd",
+    "mult": 1.2
+   }
+  },
+  "grit": {
+   "name": "GRIT",
+   "desc": "Fights harder when hurt: ATTACK x1.5 while it has a status problem.",
+   "hook": "guts",
+   "params": {
+    "stat": "atk",
+    "mult": 1.5
+   }
+  },
+  "calm_waters": {
+   "name": "CALM WATERS",
+   "desc": "Rests in the water: restores a little HP each turn.",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "adrenaline": {
+   "name": "ADRENALINE",
+   "desc": "A rush when cornered: SPEED x1.5 at low HP.",
+   "hook": "pinch_stat",
+   "params": {
+    "stat": "spe",
+    "mult": 1.5
+   }
+  },
+  "brace": {
+   "name": "BRACE",
+   "desc": "Braces after a blow: DEFENSE rises when hit by a physical move.",
+   "hook": "hit_raise",
+   "params": {
+    "stat": "def",
+    "category": "physical"
+   }
+  },
+  "first_strike": {
+   "name": "FIRST STRIKE",
+   "desc": "Opens hard: 1.3x damage against foes at full HP.",
+   "hook": "full_hp_boost",
+   "params": {
+    "mult": 1.3
+   }
+  },
+  "photosynth": {
+   "name": "PHOTOSYNTH",
+   "desc": "Soaks up light: restores a little HP each turn.",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "canal_kick": {
+   "name": "CANAL KICK",
+   "desc": "Kicks for the water when cornered: SPEED x1.5 at low HP.",
+   "hook": "pinch_stat",
+   "params": {
+    "stat": "spe",
+    "mult": 1.5
+   }
+  },
+  "cane_mimic": {
+   "name": "CANE MIMIC",
+   "desc": "Strikes from disguise: 1.3x damage against foes at full HP.",
+   "hook": "full_hp_boost",
+   "params": {
+    "mult": 1.3
+   }
+  },
+  "pink_clutch": {
+   "name": "PINK CLUTCH",
+   "desc": "Toxic egg slime may badly poison foes that make contact.",
+   "hook": "contact_poison",
+   "params": {
+    "chance": 30
+   }
+  },
+  "harvest_smoke": {
+   "name": "HARVEST SMOKE",
+   "desc": "Billowing smoke lowers the foe's ACCURACY when it enters.",
+   "hook": "entry_lower",
+   "params": {
+    "stat": "acc"
+   }
+  },
+  "shell_pry": {
+   "name": "SHELL PRY",
+   "desc": "Its hooked bill pries open anything: not-very-effective moves hit 2x as hard.",
+   "hook": "nve_boost",
+   "params": {
+    "mult": 2
+   }
+  },
+  "river_play": {
+   "name": "RIVER PLAY",
+   "desc": "Gets more playful when hit: SPEED rises when hit by a physical move.",
+   "hook": "hit_raise",
+   "params": {
+    "stat": "spe",
+    "category": "physical"
+   }
+  },
+  "sun_bask": {
+   "name": "SUN BASK",
+   "desc": "Basks in the sun to restore a little HP each turn.",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "hover_dart": {
+   "name": "HOVER DART",
+   "desc": "Strikes at the perfect angle: critical-hit stage +1.",
+   "hook": "crit_up",
+   "params": {
+    "stages": 1
+   }
+  },
+  "knee_roots": {
+   "name": "KNEE ROOTS",
+   "desc": "Sinks its knees into the mud: heals 1/3 HP when it switches out.",
+   "hook": "switch_heal",
+   "params": {
+    "fraction": 0.3333
+   }
+  },
+  "ancient_scales": {
+   "name": "ANCIENT SCALES",
+   "desc": "Ganoid scales blunt the worst hits: super-effective damage x0.75.",
+   "hook": "se_reduce",
+   "params": {
+    "mult": 0.75
+   }
+  },
+  "sand_swim": {
+   "name": "SAND SWIM",
+   "desc": "Glides through sand: SPEED x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "spe",
+    "mult": 1.2
+   }
+  },
+  "acorn_cache": {
+   "name": "ACORN CACHE",
+   "desc": "Snacks from its cache: knocking out a foe restores 1/4 of its max HP.",
+   "hook": "ko_heal",
+   "params": {
+    "fraction": 0.25
+   }
+  },
+  "line_charge": {
+   "name": "LINE CHARGE",
+   "desc": "Soaks up current from the lines: immune to Electric moves and heals 1/4 HP.",
+   "hook": "absorb_type",
+   "params": {
+    "type": "Electric"
+   }
+  },
+  "armor_bands": {
+   "name": "ARMOR BANDS",
+   "desc": "Banded plates soften physical hits.",
+   "hook": "damage_taken_mult",
+   "params": {
+    "mult": 0.8
+   }
+  },
+  "burrow_host": {
+   "name": "BURROW HOST",
+   "desc": "Rests in its burrow: heals 1/3 HP when it switches out.",
+   "hook": "switch_heal",
+   "params": {
+    "fraction": 0.3333
+   }
+  },
+  "paired_flight": {
+   "name": "PAIRED FLIGHT",
+   "desc": "Two bugs never give up: not-very-effective moves hit 2x as hard.",
+   "hook": "nve_boost",
+   "params": {
+    "mult": 2
+   }
+  },
+  "wrong_way": {
+   "name": "WRONG WAY",
+   "desc": "Points the foe the wrong way: lowers its SPEED when it enters.",
+   "hook": "entry_lower",
+   "params": {
+    "stat": "spe"
+   }
+  },
+  "stampede": {
+   "name": "STAMPEDE",
+   "desc": "Keeps charging: knocking out a foe raises its ATTACK.",
+   "hook": "ko_raise",
+   "params": {
+    "stat": "atk"
+   }
+  },
+  "crane_dance": {
+   "name": "CRANE DANCE",
+   "desc": "Dances through it: ATTACK rises when hit by a special move.",
+   "hook": "hit_raise",
+   "params": {
+    "stat": "atk",
+    "category": "special"
+   }
+  },
+  "owl_eyes": {
+   "name": "OWL EYES",
+   "desc": "Never loses sight of its prey: its moves never miss.",
+   "hook": "sure_hit",
+   "params": {}
+  },
+  "burn_renewal": {
+   "name": "BURN RENEWAL",
+   "desc": "Regrows after the burn: knocking out a foe raises its S. ATK.",
+   "hook": "ko_raise",
+   "params": {
+    "stat": "spa"
+   }
+  },
+  "lightning_rod": {
+   "name": "LIGHTNING ROD",
+   "desc": "Draws lightning in: immune to Electric moves and heals 1/4 HP.",
+   "hook": "absorb_type",
+   "params": {
+    "type": "Electric"
+   }
+  },
+  "pit_trap": {
+   "name": "PIT TRAP",
+   "desc": "Sliding sand may lower the SPEED of foes that make contact.",
+   "hook": "contact_lower",
+   "params": {
+    "stat": "spe",
+    "chance": 30
+   }
+  },
+  "honey_fury": {
+   "name": "HONEY FURY",
+   "desc": "Stings only make it angrier: ATTACK x1.5 while it has a status problem.",
+   "hook": "guts",
+   "params": {
+    "stat": "atk",
+    "mult": 1.5
+   }
+  },
+  "trapdoor": {
+   "name": "TRAPDOOR",
+   "desc": "Bursts from its trapdoor: 1.3x damage against foes at full HP.",
+   "hook": "full_hp_boost",
+   "params": {
+    "mult": 1.3
+   }
+  },
+  "night_song": {
+   "name": "NIGHT SONG",
+   "desc": "Sings louder in the dark: hits harder after dark.",
+   "hook": "night_boost",
+   "params": {
+    "mult": 1.2
+   }
+  },
+  "spring_boil": {
+   "name": "SPRING BOIL",
+   "desc": "Fresh spring water may cure its status at the end of each turn (30%).",
+   "hook": "status_cure",
+   "params": {
+    "chance": 30
+   }
+  },
+  "troop_call": {
+   "name": "TROOP CALL",
+   "desc": "Screams for its troop when in trouble: ATTACK x1.5 at low HP.",
+   "hook": "pinch_stat",
+   "params": {
+    "stat": "atk",
+    "mult": 1.5
+   }
+  },
+  "cold_spring": {
+   "name": "COLD SPRING",
+   "desc": "Pure spring chill: same-type moves get 1.8x instead of 1.5x.",
+   "hook": "stab_boost",
+   "params": {
+    "mult": 1.8
+   }
+  },
+  "current_comb": {
+   "name": "CURRENT COMB",
+   "desc": "Bends with the flow: S. DEF rises when hit by a special move.",
+   "hook": "hit_raise",
+   "params": {
+    "stat": "spd",
+    "category": "special"
+   }
+  },
+  "lunker_gulp": {
+   "name": "LUNKER GULP",
+   "desc": "Gulps its catch: knocking out a foe restores 1/4 of its max HP.",
+   "hook": "ko_heal",
+   "params": {
+    "fraction": 0.25
+   }
+  },
+  "log_float": {
+   "name": "LOG FLOAT",
+   "desc": "Waits like a floating log: 1.3x damage against foes at full HP.",
+   "hook": "full_hp_boost",
+   "params": {
+    "mult": 1.3
+   }
+  },
+  "choke_mat": {
+   "name": "CHOKE MAT",
+   "desc": "Tangling leaves may lower the SPEED of foes that make contact.",
+   "hook": "contact_lower",
+   "params": {
+    "stat": "spe",
+    "chance": 30
+   }
+  },
+  "night_wail": {
+   "name": "NIGHT WAIL",
+   "desc": "Its eerie scream lowers the foe's SPEED when it enters.",
+   "hook": "entry_lower",
+   "params": {
+    "stat": "spe"
+   }
+  },
+  "whirl_eyes": {
+   "name": "WHIRL EYES",
+   "desc": "Split eyes see above and below the water: critical-hit stage +1.",
+   "hook": "crit_up",
+   "params": {
+    "stages": 1
+   }
+  },
+  "sweet_lure": {
+   "name": "SWEET LURE",
+   "desc": "Its sweet scent dazes foes: lowers ACCURACY when it enters.",
+   "hook": "entry_lower",
+   "params": {
+    "stat": "acc"
+   }
+  },
+  "sap_well": {
+   "name": "SAP WELL",
+   "desc": "Sticky sap may lower the SPEED of foes that make contact.",
+   "hook": "contact_lower",
+   "params": {
+    "stat": "spe",
+    "chance": 30
+   }
+  },
+  "spine_fins": {
+   "name": "SPINE FINS",
+   "desc": "Sharp fin spines hurt foes that make contact.",
+   "hook": "contact_recoil",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "fire_renewal": {
+   "name": "FIRE RENEWAL",
+   "desc": "Fire only helps it grow: immune to Fire moves and heals 1/4 HP.",
+   "hook": "absorb_type",
+   "params": {
+    "type": "Fire"
+   }
+  },
+  "worm_lure": {
+   "name": "WORM LURE",
+   "desc": "Its tongue lure catches the unwary: 1.3x damage against foes at full HP.",
+   "hook": "full_hp_boost",
+   "params": {
+    "mult": 1.3
+   }
+  },
+  "invasive": {
+   "name": "INVASIVE",
+   "desc": "Takes over the territory: knocking out a foe raises its DEFENSE.",
+   "hook": "ko_raise",
+   "params": {
+    "stat": "def"
+   }
+  },
+  "saw_edge": {
+   "name": "SAW EDGE",
+   "desc": "Serrated blades: critical-hit stage +1.",
+   "hook": "crit_up",
+   "params": {
+    "stages": 1
+   }
+  },
+  "shrimp_sweep": {
+   "name": "SHRIMP SWEEP",
+   "desc": "A practiced sweep: powers up Water moves.",
+   "hook": "type_boost",
+   "params": {
+    "type": "Water",
+    "mult": 1.2
+   }
+  },
+  "silent_stalk": {
+   "name": "SILENT STALK",
+   "desc": "Moves without a sound: SPEED x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "spe",
+    "mult": 1.2
+   }
+  },
+  "rust_proof": {
+   "name": "RUST PROOF",
+   "desc": "Marine coating: halves damage from Water and Fire moves.",
+   "hook": "resist_type",
+   "params": {
+    "types": [
+     "Water",
+     "Fire"
+    ],
+    "mult": 0.5
+   }
+  },
+  "copycat": {
+   "name": "COPYCAT",
+   "desc": "Perfect mimicry of its own calls: same-type moves get 1.8x instead of 1.5x.",
+   "hook": "stab_boost",
+   "params": {
+    "mult": 1.8
+   }
+  },
+  "wave_dig": {
+   "name": "WAVE DIG",
+   "desc": "Digs in as the wave pulls back: heals 1/3 HP when it switches out.",
+   "hook": "switch_heal",
+   "params": {
+    "fraction": 0.3333
+   }
+  },
+  "storm_drift": {
+   "name": "STORM DRIFT",
+   "desc": "Rides the storm away: SPEED x1.5 at low HP.",
+   "hook": "pinch_stat",
+   "params": {
+    "stat": "spe",
+    "mult": 1.5
+   }
+  },
+  "snake_neck": {
+   "name": "SNAKE NECK",
+   "desc": "A lightning neck strike: critical-hit stage +1.",
+   "hook": "crit_up",
+   "params": {
+    "stages": 1
+   }
+  },
+  "forked_tail": {
+   "name": "FORKED TAIL",
+   "desc": "Perfect control on the wind: S. ATK x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "spa",
+    "mult": 1.2
+   }
+  },
+  "gape_threat": {
+   "name": "GAPE THREAT",
+   "desc": "Its white gape scares the foe: lowers ATTACK when it enters.",
+   "hook": "entry_lower",
+   "params": {
+    "stat": "atk"
+   }
+  },
+  "nimble_paws": {
+   "name": "NIMBLE PAWS",
+   "desc": "Grabs at the foe: contact may lower its ATTACK.",
+   "hook": "contact_lower",
+   "params": {
+    "stat": "atk",
+    "chance": 30
+   }
+  },
+  "island_calm": {
+   "name": "ISLAND CALM",
+   "desc": "Its gentle calm lowers the foe's ATTACK when it enters.",
+   "hook": "entry_lower",
+   "params": {
+    "stat": "atk"
+   }
+  },
+  "rooster_crow": {
+   "name": "ROOSTER CROW",
+   "desc": "Crows after a win: knocking out a foe raises its SPEED.",
+   "hook": "ko_raise",
+   "params": {
+    "stat": "spe"
+   }
+  },
+  "conch_call": {
+   "name": "CONCH CALL",
+   "desc": "Its horn call rings true: its moves never miss.",
+   "hook": "sure_hit",
+   "params": {}
+  },
+  "sky_pirate": {
+   "name": "SKY PIRATE",
+   "desc": "Picks on the weak: hits 1.25x harder against foes with a status problem.",
+   "hook": "status_hit_boost",
+   "params": {
+    "mult": 1.25
+   }
+  },
+  "silver_leap": {
+   "name": "SILVER LEAP",
+   "desc": "Leaps for joy: knocking out a foe raises its SPEED.",
+   "hook": "ko_raise",
+   "params": {
+    "stat": "spe"
+   }
+  },
+  "drowned_grip": {
+   "name": "DROWNED GRIP",
+   "desc": "Cold, wet hands may lower the SPEED of foes that make contact.",
+   "hook": "contact_lower",
+   "params": {
+    "stat": "spe",
+    "chance": 30
+   }
+  },
+  "treasure_pile": {
+   "name": "TREASURE PILE",
+   "desc": "A shell of gold: DEFENSE x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "def",
+    "mult": 1.2
+   }
+  },
+  "sand_maker": {
+   "name": "SAND MAKER",
+   "desc": "Grinding coral calms it: restores a little HP each turn.",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "countdown": {
+   "name": "COUNTDOWN",
+   "desc": "Final countdown: S. ATK x1.5 at low HP.",
+   "hook": "pinch_stat",
+   "params": {
+    "stat": "spa",
+    "mult": 1.5
+   }
+  },
+  "orbit_speed": {
+   "name": "ORBIT SPEED",
+   "desc": "Still moving at orbital speed: SPEED x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "spe",
+    "mult": 1.2
+   }
+  },
+  "cryo_shell": {
+   "name": "CRYO SHELL",
+   "desc": "Frost-crusted steel plates soften special hits.",
+   "hook": "damage_taken_mult",
+   "params": {
+    "mult": 0.8,
+    "category": "special"
+   }
+  },
+  "heavy_bucket": {
+   "name": "HEAVY BUCKET",
+   "desc": "Massive scoop claws and jaws: ATTACK x1.2 in battle.",
+   "hook": "stat_mult",
+   "params": {
+    "stat": "atk",
+    "mult": 1.2
+   }
+  },
+  "ancient_bite": {
+   "name": "ANCIENT BITE",
+   "desc": "Old hunger returns: knocking out a foe raises its ATTACK.",
+   "hook": "ko_raise",
+   "params": {
+    "stat": "atk"
+   }
+  },
+  "toxic_runoff": {
+   "name": "TOXIC RUNOFF",
+   "desc": "Toxic ooze may badly poison foes that make contact.",
+   "hook": "contact_poison",
+   "params": {
+    "chance": 30
+   }
+  },
+  "spirit_sight": {
+   "name": "SPIRIT SIGHT",
+   "desc": "Sees what others cannot: its moves never miss.",
+   "hook": "sure_hit",
+   "params": {}
+  },
+  "lost_light": {
+   "name": "LOST LIGHT",
+   "desc": "Its drifting glow confuses: lowers the foe's ACCURACY when it enters.",
+   "hook": "entry_lower",
+   "params": {
+    "stat": "acc"
+   }
+  },
+  "midnight_lamp": {
+   "name": "MIDNIGHT LAMP",
+   "desc": "Lights itself at midnight: hits harder after dark.",
+   "hook": "night_boost",
+   "params": {
+    "mult": 1.2
+   }
+  },
+  "powder_keg": {
+   "name": "POWDER KEG",
+   "desc": "An opening salvo: 1.3x damage against foes at full HP.",
+   "hook": "full_hp_boost",
+   "params": {
+    "mult": 1.3
+   }
+  },
+  "on_guard": {
+   "name": "ON GUARD",
+   "desc": "Holds the line: DEFENSE rises when hit by a physical move.",
+   "hook": "hit_raise",
+   "params": {
+    "stat": "def",
+    "category": "physical"
+   }
+  },
+  "upstream": {
+   "name": "UPSTREAM",
+   "desc": "Never pushed back: foes can't lower its stats.",
+   "hook": "no_stat_drop",
+   "params": {}
+  },
+  "crumbling_rim": {
+   "name": "CRUMBLING RIM",
+   "desc": "Gives way underfoot: contact may lower the foe's DEFENSE.",
+   "hook": "contact_lower",
+   "params": {
+    "stat": "def",
+    "chance": 30
+   }
+  },
+  "phantom_bloom": {
+   "name": "PHANTOM BLOOM",
+   "desc": "Feeds on the swamp air: restores a little HP each turn.",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "swamp_fever": {
+   "name": "SWAMP FEVER",
+   "desc": "Its bite may badly poison foes it touches.",
+   "hook": "contact_poison",
+   "params": {
+    "chance": 30
+   }
+  },
+  "aquifer": {
+   "name": "AQUIFER",
+   "desc": "The whole aquifer feeds it: restores a little HP each turn.",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "blind_sense": {
+   "name": "BLIND SENSE",
+   "desc": "Feels every ripple: its moves never miss.",
+   "hook": "sure_hit",
+   "params": {}
+  },
+  "night_watch": {
+   "name": "NIGHT WATCH",
+   "desc": "Stands its watch: foes can't lower its stats.",
+   "hook": "no_stat_drop",
+   "params": {}
+  },
+  "never_land": {
+   "name": "NEVER LAND",
+   "desc": "Rests on the wind: restores a little HP each turn.",
+   "hook": "regen",
+   "params": {
+    "fraction": 0.0625
+   }
+  },
+  "murk_lurk": {
+   "name": "MURK LURK",
+   "desc": "Hidden in tea-dark water: hits harder after dark.",
+   "hook": "night_boost",
+   "params": {
+    "mult": 1.2
+   }
+  },
+  "veil_entry": {
+   "name": "VEIL ENTRY",
+   "desc": "Takes half damage from the first hit after it comes in.",
+   "hook": "veil_entry",
+   "params": {}
+  },
+  "phase_step": {
+   "name": "PHASE STEP",
+   "desc": "Can always switch out or run, even when trapped or bound.",
+   "hook": "free_switch",
+   "params": {}
+  },
+  "safe_passage": {
+   "name": "SAFE PASSAGE",
+   "desc": "When it switches out, the incoming teammate is cured of status, or heals 1/8 HP.",
+   "hook": "pass_mend",
+   "params": {
+    "fraction": 0.125
    }
   }
  }

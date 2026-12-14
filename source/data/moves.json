@@ -119,7 +119,7 @@
     "stages": 1,
     "chance": 100
    },
-   "desc": "Erupts a huge thicket of thorns. The effort lowers its SP. ATK."
+   "desc": "Erupts a huge thicket of thorns. The effort lowers its S. ATK."
   },
   "gust": {
    "name": "GUST",
@@ -351,7 +351,7 @@
     "stages": 1,
     "chance": 20
    },
-   "desc": "A blast of stinging sea spray. May lower the foe's SP. DEF."
+   "desc": "A blast of stinging spray. May lower the foe's S. DEF."
   },
   "beam_flash": {
    "name": "BEAM FLASH",
@@ -501,7 +501,7 @@
     "stat": "spa",
     "stages": 1
    },
-   "desc": "Opens fresh blossoms to gather sun. Raises its SP. ATK."
+   "desc": "Opens fresh blossoms to gather sun. Raises its S. ATK."
   },
   "seed_pelt": {
    "name": "SEED PELT",
@@ -581,7 +581,7 @@
     "stages": 1,
     "chance": 30
    },
-   "desc": "Drips burning acid. May lower the foe's SP. DEF."
+   "desc": "Drips burning acid. May lower the foe's S. DEF."
   },
   "perch_rest": {
    "name": "PERCH REST",
@@ -647,7 +647,7 @@
    "desc": "A crashing wall of surf. Very strong but may miss."
   },
   "brine_soak": {
-   "name": "BRINE SOAK",
+   "name": "COOL SOAK",
    "type": "Water",
    "category": "status",
    "power": 0,
@@ -657,7 +657,7 @@
     "kind": "heal",
     "fraction": 0.5
    },
-   "desc": "Soaks in cool sea water to mend. Restores half its max HP."
+   "desc": "Soaks in cool water to mend. Restores half its max HP."
   },
   "stone_roll": {
    "name": "STONE ROLL",
@@ -701,7 +701,7 @@
     "stat": "spd",
     "stages": 2
    },
-   "desc": "Coats itself in packed sand and grit. Sharply raises its SP. DEF."
+   "desc": "Coats itself in packed sand and grit. Sharply raises its S. DEF."
   },
   "static_snap": {
    "name": "STATIC SNAP",
@@ -713,7 +713,7 @@
    "effect": {
     "kind": "high_crit"
    },
-   "desc": "A sharp snap of fur static. Lands critical hits more often."
+   "desc": "A sharp snap of built-up static. Lands critical hits more often."
   },
   "arc_flare": {
    "name": "ARC FLARE",
@@ -737,7 +737,7 @@
     "stat": "spa",
     "stages": 2
    },
-   "desc": "Builds up its inner glow. Sharply raises its SP. ATK."
+   "desc": "Builds up its inner glow. Sharply raises its S. ATK."
   },
   "rime_spray": {
    "name": "RIME SPRAY",
@@ -806,7 +806,7 @@
     "stages": 1,
     "chance": 30
    },
-   "desc": "Flings wet marl at the foe. May lower its accuracy."
+   "desc": "Flings wet mud at the foe. May lower its accuracy."
   },
   "quake_stomp": {
    "name": "QUAKE STOMP",
@@ -868,7 +868,7 @@
    "desc": "Stokes its inner heat. Sharply raises its ATK."
   },
   "reentry": {
-   "name": "REENTRY",
+   "name": "FLAME CRASH",
    "type": "Fire",
    "category": "physical",
    "power": 100,
@@ -878,7 +878,7 @@
     "kind": "recoil",
     "fraction": 0.33
    },
-   "desc": "Plunges like a burning star. The user takes heavy recoil."
+   "desc": "Crashes in wreathed in flame. The user takes heavy recoil."
   },
   "twinkle": {
    "name": "TWINKLE",
@@ -917,7 +917,7 @@
    "power": 95,
    "accuracy": 100,
    "pp": 10,
-   "desc": "A blinding flare of light. Lowers your own SP.ATK.",
+   "desc": "A blinding flare of light. Lowers your own S. ATK.",
    "effect": {
     "kind": "lower_self",
     "stat": "spa",
@@ -957,7 +957,7 @@
    "power": 75,
    "accuracy": 100,
    "pp": 15,
-   "desc": "A burst of sonar clicks. 20% chance to lower accuracy.",
+   "desc": "A disorienting pulse of mental echoes. 20% chance to lower accuracy.",
    "effect": {
     "kind": "lower_foe",
     "stat": "acc",
@@ -972,7 +972,7 @@
    "power": 0,
    "accuracy": 100,
    "pp": 15,
-   "desc": "Calms its thoughts. Sharply raises SP.DEF.",
+   "desc": "Calms its thoughts. Sharply raises S. DEF.",
    "effect": {
     "kind": "raise_self",
     "stat": "spd",
@@ -999,7 +999,7 @@
    "power": 40,
    "accuracy": 100,
    "pp": 30,
-   "desc": "Scuttles in low and fast. Always strikes first.",
+   "desc": "Kicks up sand and darts in low. Always strikes first.",
    "effect": {
     "kind": "priority"
    }
@@ -1011,7 +1011,7 @@
    "power": 75,
    "accuracy": 95,
    "pp": 15,
-   "desc": "Bursts out of the sand. 20% chance to lower DEF.",
+   "desc": "Bursts up out of the ground. 20% chance to lower DEF.",
    "effect": {
     "kind": "lower_foe",
     "stat": "def",
@@ -1026,20 +1026,20 @@
    "power": 60,
    "accuracy": 100,
    "pp": 20,
-   "desc": "Trailing tendrils sting from afar. 30% chance to poison.",
+   "desc": "A stinging strike from out of reach. 30% chance to poison.",
    "effect": {
     "kind": "poison",
     "chance": 30
    }
   },
   "flipper_beat": {
-   "name": "FLIPPER BEAT",
+   "name": "SURGE SLAM",
    "type": "Water",
    "category": "physical",
    "power": 75,
    "accuracy": 100,
    "pp": 15,
-   "desc": "A heavy flipper swat. Lowers your own SPEED.",
+   "desc": "A heavy, water-laden blow. Lowers your own SPEED.",
    "effect": {
     "kind": "lower_self",
     "stat": "spe",
@@ -1078,13 +1078,13 @@
    }
   },
   "pulp_crunch": {
-   "name": "PULP CRUNCH",
+   "name": "GRIND BITE",
    "type": "Bug",
    "category": "physical",
    "power": 85,
    "accuracy": 100,
    "pp": 10,
-   "desc": "Crunches down hard. Lowers your own DEF.",
+   "desc": "Grinds down hard with tough jaws. Lowers your own DEF.",
    "effect": {
     "kind": "lower_self",
     "stat": "def",
@@ -1093,13 +1093,13 @@
    }
   },
   "scoop_dive": {
-   "name": "SCOOP DIVE",
+   "name": "STOOP DIVE",
    "type": "Flying",
    "category": "physical",
    "power": 80,
    "accuracy": 95,
    "pp": 15,
-   "desc": "Plunges bill-first. High critical-hit ratio.",
+   "desc": "Plunges from on high at a weak spot. High critical-hit ratio.",
    "effect": {
     "kind": "high_crit"
    }
@@ -1118,7 +1118,7 @@
    }
   },
   "dune_stomp": {
-   "name": "DUNE STOMP",
+   "name": "SAND STOMP",
    "type": "Ground",
    "category": "physical",
    "power": 65,
@@ -1159,6 +1159,1938 @@
     "stages": 1,
     "chance": 30
    }
+  },
+  "rivet_jab": {
+   "name": "IRON JAB",
+   "type": "Steel",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 30,
+   "effect": {
+    "kind": "priority"
+   },
+   "desc": "A fast, metal-plated jab that always strikes first."
+  },
+  "scrap_fling": {
+   "name": "PLATE SHARDS",
+   "type": "Steel",
+   "category": "physical",
+   "power": 55,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "def",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "Sheds jagged metal flakes at the foe. May lower its DEFENSE."
+  },
+  "girder_swing": {
+   "name": "IRON SWING",
+   "type": "Steel",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": null,
+   "desc": "Swings a heavy, metal-plated limb. Hard to aim."
+  },
+  "anvil_drop": {
+   "name": "IRONFALL",
+   "type": "Steel",
+   "category": "physical",
+   "power": 110,
+   "accuracy": 100,
+   "pp": 5,
+   "effect": {
+    "kind": "lower_self",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "Drops its full metal-plated weight on the foe. Lowers its own SPEED."
+  },
+  "rail_shot": {
+   "name": "MAGNET SHOT",
+   "type": "Steel",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "Fires a magnetized metal shard. High critical-hit rate."
+  },
+  "plate_brace": {
+   "name": "PLATE BRACE",
+   "type": "Steel",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "def",
+    "stages": 2
+   },
+   "desc": "Locks its plates together. Sharply raises DEFENSE."
+  },
+  "quick_jab": {
+   "name": "QUICK JAB",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 30,
+   "effect": {
+    "kind": "priority"
+   },
+   "desc": "A lightning-fast jab that always strikes first."
+  },
+  "grapple": {
+   "name": "GRAPPLE",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "Wrestles the foe into a hold. Lowers its SPEED."
+  },
+  "flurry": {
+   "name": "FLURRY",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "flinch",
+    "chance": 20
+   },
+   "desc": "A burst of blows. May make the foe flinch."
+  },
+  "spur_kick": {
+   "name": "SPUR KICK",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "A slashing kick aimed at weak points. High critical-hit rate."
+  },
+  "piledriver": {
+   "name": "PILEDRIVER",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 110,
+   "accuracy": 100,
+   "pp": 5,
+   "effect": {
+    "kind": "lower_self",
+    "stat": "def",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "A huge slam that leaves it open. Lowers its own DEFENSE."
+  },
+  "gut_check": {
+   "name": "GUT CHECK",
+   "type": "Fighting",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "atk",
+    "stages": 2
+   },
+   "desc": "Steels itself for a brawl. Sharply raises ATTACK."
+  },
+  "counter_throw": {
+   "name": "COUNTER THROW",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "atk",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "Turns the foe's momentum against it. Lowers its ATTACK."
+  },
+  "spirit_palm": {
+   "name": "SPIRIT PALM",
+   "type": "Fighting",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "def",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "A focused palm strike of pure will. May lower DEFENSE."
+  },
+  "lurk_strike": {
+   "name": "LURK STRIKE",
+   "type": "Ghost",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 30,
+   "effect": {
+    "kind": "priority"
+   },
+   "desc": "Strikes from the shadows before the foe can move."
+  },
+  "shade_claw": {
+   "name": "SHADE CLAW",
+   "type": "Ghost",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "A claw of shadow. High critical-hit rate."
+  },
+  "grave_mist": {
+   "name": "GRAVE MIST",
+   "type": "Ghost",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "acc",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "A chill mist from old graves. May lower ACCURACY."
+  },
+  "spirit_sap": {
+   "name": "SPIRIT SAP",
+   "type": "Ghost",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "drain",
+    "fraction": 0.5
+   },
+   "desc": "Drinks the foe's life force. Heals half the damage dealt."
+  },
+  "soul_flare": {
+   "name": "SOUL FLARE",
+   "type": "Ghost",
+   "category": "special",
+   "power": 95,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": null,
+   "desc": "A blast of ghostly fire. Hard to aim."
+  },
+  "wail": {
+   "name": "WAIL",
+   "type": "Ghost",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 2,
+    "chance": 100
+   },
+   "desc": "A chilling wail. Sharply lowers the foe's SPEED."
+  },
+  "haunt_grip": {
+   "name": "HAUNT GRIP",
+   "type": "Ghost",
+   "category": "physical",
+   "power": 85,
+   "accuracy": 95,
+   "pp": 10,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "Cold hands seize the foe. May lower its SPEED."
+  },
+  "scale_rake": {
+   "name": "SCALE RAKE",
+   "type": "Dragon",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "Rakes with armored scales. High critical-hit rate."
+  },
+  "primal_bite": {
+   "name": "PRIMAL BITE",
+   "type": "Dragon",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 95,
+   "pp": 10,
+   "effect": {
+    "kind": "flinch",
+    "chance": 20
+   },
+   "desc": "An ancient, crushing bite. May make the foe flinch."
+  },
+  "wyrm_pulse": {
+   "name": "WYRM PULSE",
+   "type": "Dragon",
+   "category": "special",
+   "power": 85,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spd",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "A wave of draconic power. May lower S. DEF."
+  },
+  "elder_wrath": {
+   "name": "ELDER WRATH",
+   "type": "Dragon",
+   "category": "special",
+   "power": 120,
+   "accuracy": 90,
+   "pp": 5,
+   "effect": {
+    "kind": "lower_self",
+    "stat": "spa",
+    "stages": 2,
+    "chance": 100
+   },
+   "desc": "Unleashes old fury. Sharply lowers its own S. ATK."
+  },
+  "chill_bite": {
+   "name": "CHILL BITE",
+   "type": "Ice",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "frostbite",
+    "chance": 20
+   },
+   "desc": "A freezing bite. May give the foe frostbite."
+  },
+  "frost_lance": {
+   "name": "FROST LANCE",
+   "type": "Ice",
+   "category": "special",
+   "power": 90,
+   "accuracy": 95,
+   "pp": 10,
+   "effect": {
+    "kind": "frostbite",
+    "chance": 10
+   },
+   "desc": "A spear of ice. May give the foe frostbite."
+  },
+  "cryo_burst": {
+   "name": "CRYO BURST",
+   "type": "Ice",
+   "category": "special",
+   "power": 115,
+   "accuracy": 80,
+   "pp": 5,
+   "effect": {
+    "kind": "frostbite",
+    "chance": 30
+   },
+   "desc": "Vents supercold gas. Hard to aim; may give frostbite."
+  },
+  "ice_pellet": {
+   "name": "ICE PELLET",
+   "type": "Ice",
+   "category": "physical",
+   "power": 30,
+   "accuracy": 100,
+   "pp": 30,
+   "effect": {
+    "kind": "priority"
+   },
+   "desc": "Flicks a hard pellet of ice first."
+  },
+  "scorch": {
+   "name": "SCORCH",
+   "type": "Fire",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "atk",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "Searing heat. May lower the foe's ATTACK."
+  },
+  "flame_lash": {
+   "name": "FLAME LASH",
+   "type": "Fire",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "A whip of flame. High critical-hit rate."
+  },
+  "backburn": {
+   "name": "BACKBURN",
+   "type": "Fire",
+   "category": "special",
+   "power": 90,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "lower_self",
+    "stat": "spa",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "A controlled burn that spends its fuel. Lowers its own S. ATK."
+  },
+  "ash_cloud": {
+   "name": "ASH CLOUD",
+   "type": "Fire",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 2,
+    "chance": 100
+   },
+   "desc": "Choking smoke and ash. Sharply lowers the foe's SPEED."
+  },
+  "wildfire": {
+   "name": "WILDFIRE",
+   "type": "Fire",
+   "category": "special",
+   "power": 110,
+   "accuracy": 85,
+   "pp": 5,
+   "effect": null,
+   "desc": "A raging blaze. Hard to aim."
+  },
+  "blaze_dash": {
+   "name": "BLAZE DASH",
+   "type": "Fire",
+   "category": "physical",
+   "power": 45,
+   "accuracy": 100,
+   "pp": 25,
+   "effect": {
+    "kind": "priority"
+   },
+   "desc": "A burning dash that strikes first."
+  },
+  "sly_jab": {
+   "name": "SLY JAB",
+   "type": "Dark",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 30,
+   "effect": {
+    "kind": "priority"
+   },
+   "desc": "A sneaky poke before the foe is ready."
+  },
+  "gnash": {
+   "name": "GNASH",
+   "type": "Dark",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 95,
+   "pp": 10,
+   "effect": {
+    "kind": "lower_self",
+    "stat": "def",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "A savage bite that leaves it open. Lowers its own DEFENSE."
+  },
+  "dusk_pulse": {
+   "name": "DUSK PULSE",
+   "type": "Dark",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spd",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "A wave of gloom. May lower S. DEF."
+  },
+  "jeer": {
+   "name": "JEER",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spa",
+    "stages": 2,
+    "chance": 100
+   },
+   "desc": "Mocks the foe. Sharply lowers its S. ATK."
+  },
+  "death_roll": {
+   "name": "SAVAGE TWIST",
+   "type": "Dark",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 90,
+   "pp": 5,
+   "effect": {
+    "kind": "flinch",
+    "chance": 30
+   },
+   "desc": "Clamps on and wrenches hard. Hard to aim; may make the foe flinch."
+  },
+  "pilfer": {
+   "name": "PILFER",
+   "type": "Dark",
+   "category": "physical",
+   "power": 55,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "atk",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "Snatches at the foe. May lower its ATTACK."
+  },
+  "sludge_lob": {
+   "name": "SLUDGE LOB",
+   "type": "Poison",
+   "category": "special",
+   "power": 85,
+   "accuracy": 95,
+   "pp": 10,
+   "effect": {
+    "kind": "poison",
+    "chance": 30
+   },
+   "desc": "Lobs toxic sludge. May badly poison."
+  },
+  "venom_fang": {
+   "name": "VENOM FANG",
+   "type": "Poison",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "poison",
+    "chance": 30
+   },
+   "desc": "A venomous bite. May badly poison."
+  },
+  "miasma": {
+   "name": "MIASMA",
+   "type": "Poison",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spd",
+    "stages": 2,
+    "chance": 100
+   },
+   "desc": "A sickly fog. Sharply lowers the foe's S. DEF."
+  },
+  "coil_crush": {
+   "name": "TOXIC SQUEEZE",
+   "type": "Poison",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "Seizes the foe in a toxic grip. Lowers its SPEED."
+  },
+  "trance": {
+   "name": "TRANCE",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "spa",
+    "stages": 2
+   },
+   "desc": "Sinks into a trance. Sharply raises S. ATK."
+  },
+  "astral_ray": {
+   "name": "ASTRAL RAY",
+   "type": "Psychic",
+   "category": "special",
+   "power": 110,
+   "accuracy": 85,
+   "pp": 5,
+   "effect": null,
+   "desc": "A beam from beyond. Hard to aim."
+  },
+  "mind_crush": {
+   "name": "MIND CRUSH",
+   "type": "Psychic",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "def",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "A blow guided by thought. May lower DEFENSE."
+  },
+  "sprite_jab": {
+   "name": "SPRITE JAB",
+   "type": "Fairy",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "atk",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "A sparkling jab. May lower the foe's ATTACK."
+  },
+  "wonder_beam": {
+   "name": "WONDER BEAM",
+   "type": "Fairy",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spa",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "A dazzling beam. May lower S. ATK."
+  },
+  "starlight": {
+   "name": "STARLIGHT",
+   "type": "Fairy",
+   "category": "special",
+   "power": 110,
+   "accuracy": 85,
+   "pp": 5,
+   "effect": null,
+   "desc": "Calls down starlight. Hard to aim."
+  },
+  "storm_lance": {
+   "name": "STORM LANCE",
+   "type": "Electric",
+   "category": "special",
+   "power": 120,
+   "accuracy": 70,
+   "pp": 5,
+   "effect": null,
+   "desc": "A huge bolt of lightning. Very hard to aim."
+  },
+  "wire_lash": {
+   "name": "WIRE LASH",
+   "type": "Electric",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "A whip of live wire. May lower SPEED."
+  },
+  "jet_stream": {
+   "name": "JET STREAM",
+   "type": "Flying",
+   "category": "special",
+   "power": 110,
+   "accuracy": 75,
+   "pp": 5,
+   "effect": null,
+   "desc": "A screaming high-altitude wind. Very hard to aim."
+  },
+  "air_dart": {
+   "name": "AIR DART",
+   "type": "Flying",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 30,
+   "effect": {
+    "kind": "priority"
+   },
+   "desc": "Darts in on the wind before the foe moves."
+  },
+  "jet_squirt": {
+   "name": "JET SQUIRT",
+   "type": "Water",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 30,
+   "effect": {
+    "kind": "priority"
+   },
+   "desc": "A quick jet of water that strikes first."
+  },
+  "eddy_turn": {
+   "name": "EDDY TURN",
+   "type": "Water",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "pivot"
+   },
+   "desc": "Hits with a swirl of water, then swaps out."
+  },
+  "blood_draw": {
+   "name": "BLOOD DRAW",
+   "type": "Bug",
+   "category": "physical",
+   "power": 55,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "drain",
+    "fraction": 0.5
+   },
+   "desc": "Pierces and drinks. Heals half the damage dealt."
+  },
+  "geode_beam": {
+   "name": "GEODE BEAM",
+   "type": "Rock",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spd",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "Light split through crystal. May lower S. DEF."
+  },
+  "roll_up": {
+   "name": "ROLL UP",
+   "type": "Normal",
+   "category": "physical",
+   "power": 30,
+   "accuracy": 100,
+   "pp": 30,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "def",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "Rolls into a ball and bumps the foe. Raises DEFENSE."
+  },
+  "trample": {
+   "name": "TRAMPLE",
+   "type": "Normal",
+   "category": "physical",
+   "power": 85,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "def",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "Stomps the foe flat. May lower DEFENSE."
+  },
+  "marsh_lunge": {
+   "name": "SURGE LUNGE",
+   "type": "Water",
+   "category": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 30,
+   "effect": {
+    "kind": "priority"
+   },
+   "desc": "Lunges in on a rush of water before the foe can react. Strikes first."
+  },
+  "lie_low": {
+   "name": "LIE LOW",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "atk",
+    "stages": 2
+   },
+   "desc": "Goes perfectly still and waits for an opening. Sharply raises ATK."
+  },
+  "aeon_jaws": {
+   "name": "AEON JAWS",
+   "type": "Dragon",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 90,
+   "pp": 5,
+   "effect": {
+    "kind": "lower_self",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "Ancient jaws close with crushing force. Lowers its own SPEED."
+  },
+  "mend": {
+   "name": "MEND",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "heal",
+    "fraction": 0.5
+   },
+   "desc": "Rests a moment to restore half its max HP.",
+   "added_in": "0.41"
+  },
+  "stoke": {
+   "name": "STOKE",
+   "type": "Fire",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "spa",
+    "stages": 2
+   },
+   "desc": "Builds inner heat. Sharply raises SPA.",
+   "added_in": "0.41"
+  },
+  "searing_arc": {
+   "name": "SEARING ARC",
+   "type": "Fire",
+   "category": "special",
+   "power": 85,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": null,
+   "desc": "A sweeping arc of flame. Can miss.",
+   "added_in": "0.41"
+  },
+  "cinder_ram": {
+   "name": "CINDER RAM",
+   "type": "Fire",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "recoil",
+    "fraction": 0.25
+   },
+   "desc": "A burning charge. The user takes some recoil.",
+   "added_in": "0.41"
+  },
+  "forge_hammer": {
+   "name": "FORGE HAMMER",
+   "type": "Fire",
+   "category": "physical",
+   "power": 95,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": {
+    "kind": "lower_self",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "A white-hot blow. Lowers the user's SPE.",
+   "added_in": "0.41"
+  },
+  "mist_coat": {
+   "name": "MIST COAT",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "spd",
+    "stages": 2
+   },
+   "desc": "Wraps itself in mist. Sharply raises SPD.",
+   "added_in": "0.41"
+  },
+  "tide_flow": {
+   "name": "TIDE FLOW",
+   "type": "Water",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": null,
+   "desc": "A steady, reliable rush of water.",
+   "added_in": "0.41"
+  },
+  "steam_vent": {
+   "name": "STEAM VENT",
+   "type": "Water",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "acc",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "A hot jet of steam. May lower the foe's accuracy.",
+   "added_in": "0.41"
+  },
+  "tide_turn": {
+   "name": "TIDE TURN",
+   "type": "Water",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "pivot"
+   },
+   "desc": "Crashes into the foe, then switches out.",
+   "added_in": "0.41"
+  },
+  "root_clasp": {
+   "name": "ROOT CLASP",
+   "type": "Grass",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 95,
+   "pp": 15,
+   "effect": {
+    "kind": "drain",
+    "fraction": 0.5
+   },
+   "desc": "Roots grip the foe and drink half the damage.",
+   "added_in": "0.41"
+  },
+  "sap_churn": {
+   "name": "SAP CHURN",
+   "type": "Grass",
+   "category": "special",
+   "power": 80,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": {
+    "kind": "drain",
+    "fraction": 0.5
+   },
+   "desc": "A churning sap blast. Heals half the damage.",
+   "added_in": "0.41"
+  },
+  "slow_spores": {
+   "name": "SLOW SPORES",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 2,
+    "chance": 100
+   },
+   "desc": "Heavy spores. Sharply lowers the foe's SPE.",
+   "added_in": "0.41"
+  },
+  "volt_ram": {
+   "name": "VOLT RAM",
+   "type": "Electric",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "recoil",
+    "fraction": 0.33
+   },
+   "desc": "A charged tackle. The user takes recoil.",
+   "added_in": "0.41"
+  },
+  "wire_spool": {
+   "name": "WIRE SPOOL",
+   "type": "Electric",
+   "category": "special",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "A coiling current. May lower the foe's SPE.",
+   "added_in": "0.41"
+  },
+  "shock_net": {
+   "name": "SHOCK NET",
+   "type": "Electric",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 2,
+    "chance": 100
+   },
+   "desc": "A crackling net. Sharply lowers the foe's SPE.",
+   "added_in": "0.41"
+  },
+  "ice_toll": {
+   "name": "ICE TOLL",
+   "type": "Ice",
+   "category": "special",
+   "power": 75,
+   "accuracy": 95,
+   "pp": 10,
+   "effect": {
+    "kind": "frostbite",
+    "chance": 20
+   },
+   "desc": "A ringing cold wave. May cause frostbite.",
+   "added_in": "0.41"
+  },
+  "deep_chill": {
+   "name": "DEEP CHILL",
+   "type": "Ice",
+   "category": "status",
+   "power": 0,
+   "accuracy": 85,
+   "pp": 10,
+   "effect": {
+    "kind": "frostbite",
+    "chance": 100
+   },
+   "desc": "A numbing cold. Gives the foe frostbite.",
+   "added_in": "0.41"
+  },
+  "frost_anchor": {
+   "name": "FROST ANCHOR",
+   "type": "Ice",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 95,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "An icy strike that pins the foe. Lowers its SPE.",
+   "added_in": "0.41"
+  },
+  "sand_cloak": {
+   "name": "SAND CLOAK",
+   "type": "Ground",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "eva",
+    "stages": 1
+   },
+   "desc": "Kicks up a sand veil. Raises evasion.",
+   "added_in": "0.41"
+  },
+  "shale_chip": {
+   "name": "SHALE CHIP",
+   "type": "Rock",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "def",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "A flaking shard. May lower the foe's DEF.",
+   "added_in": "0.41"
+  },
+  "grit_blast": {
+   "name": "GRIT BLAST",
+   "type": "Rock",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "acc",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "Hurls stinging grit. May lower accuracy.",
+   "added_in": "0.41"
+  },
+  "hard_edge": {
+   "name": "HARD EDGE",
+   "type": "Steel",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "A honed metal slash. High critical-hit ratio.",
+   "added_in": "0.41"
+  },
+  "filing_spray": {
+   "name": "FILING SPRAY",
+   "type": "Steel",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spd",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "A spray of metal filings. May lower SPD.",
+   "added_in": "0.41"
+  },
+  "gear_grind": {
+   "name": "GEAR GRIND",
+   "type": "Steel",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 95,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "Grinding plates. May lower the foe's SPE.",
+   "added_in": "0.41"
+  },
+  "break_guard": {
+   "name": "BREAK GUARD",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "def",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "Smashes through a guard. May lower DEF.",
+   "added_in": "0.41"
+  },
+  "shove_off": {
+   "name": "SHOVE OFF",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "pivot"
+   },
+   "desc": "Shoves the foe away, then switches out.",
+   "added_in": "0.41"
+  },
+  "slip_away": {
+   "name": "SLIP AWAY",
+   "type": "Dark",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "pivot"
+   },
+   "desc": "A cheap shot, then it slips out of battle.",
+   "added_in": "0.41"
+  },
+  "grave_toll": {
+   "name": "GRAVE TOLL",
+   "type": "Ghost",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spa",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "An eerie knell. May lower the foe's SPA.",
+   "added_in": "0.41"
+  },
+  "scale_breaker": {
+   "name": "SCALE BREAKER",
+   "type": "Dragon",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 85,
+   "pp": 10,
+   "effect": {
+    "kind": "recoil",
+    "fraction": 0.33
+   },
+   "desc": "A reckless scaled charge. Heavy recoil.",
+   "added_in": "0.41"
+  },
+  "moon_glint": {
+   "name": "MOON GLINT",
+   "type": "Fairy",
+   "category": "special",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "spd",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "A cool glint of light. Raises the user's SPD.",
+   "added_in": "0.41"
+  },
+  "glitter_shot": {
+   "name": "GLITTER SHOT",
+   "type": "Fairy",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "acc",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "Dazzling glitter. May lower the foe's accuracy.",
+   "added_in": "0.41"
+  },
+  "mind_blade": {
+   "name": "MIND BLADE",
+   "type": "Psychic",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "A blade of focused will. High critical-hit ratio.",
+   "added_in": "0.41"
+  },
+  "husk_burst": {
+   "name": "HUSK BURST",
+   "type": "Bug",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": {
+    "kind": "recoil",
+    "fraction": 0.33
+   },
+   "desc": "A shell-cracking charge. The user takes recoil.",
+   "added_in": "0.41"
+  },
+  "snipe_cut": {
+   "name": "SNIPE CUT",
+   "type": "Bug",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "A precise cross-cut. High critical-hit ratio.",
+   "added_in": "0.41"
+  },
+  "fly_by": {
+   "name": "FLY BY",
+   "type": "Flying",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "pivot"
+   },
+   "desc": "Swoops past the foe, then switches out.",
+   "added_in": "0.41"
+  },
+  "hot_breath": {
+   "name": "HOT BREATH",
+   "type": "Fire",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "burn",
+    "chance": 30
+   },
+   "desc": "A blast of scorching air. 30% chance to burn.",
+   "added_in": "0.43"
+  },
+  "sear_mark": {
+   "name": "SEAR MARK",
+   "type": "Fire",
+   "category": "status",
+   "power": 0,
+   "accuracy": 85,
+   "pp": 15,
+   "effect": {
+    "kind": "burn",
+    "chance": 100
+   },
+   "desc": "Marks the foe with heat. Burns it.",
+   "added_in": "0.43"
+  },
+  "numb_spark": {
+   "name": "NUMB SPARK",
+   "type": "Electric",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "paralyze",
+    "chance": 30
+   },
+   "desc": "A numbing jolt. 30% chance to paralyze.",
+   "added_in": "0.43"
+  },
+  "jolt_wave": {
+   "name": "JOLT WAVE",
+   "type": "Electric",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "pp": 20,
+   "effect": {
+    "kind": "paralyze",
+    "chance": 100
+   },
+   "desc": "A weak current that paralyzes the foe.",
+   "added_in": "0.43"
+  },
+  "stun_pollen": {
+   "name": "STUN POLLEN",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 75,
+   "pp": 30,
+   "effect": {
+    "kind": "paralyze",
+    "chance": 100
+   },
+   "desc": "Tingling pollen that paralyzes the foe.",
+   "added_in": "0.43"
+  },
+  "spore_drift": {
+   "name": "SPORE DRIFT",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 75,
+   "pp": 15,
+   "effect": {
+    "kind": "sleep",
+    "chance": 100
+   },
+   "desc": "Drowsy spores that put the foe to sleep.",
+   "added_in": "0.43"
+  },
+  "hush_song": {
+   "name": "HUSH SONG",
+   "type": "Fairy",
+   "category": "status",
+   "power": 0,
+   "accuracy": 60,
+   "pp": 15,
+   "effect": {
+    "kind": "sleep",
+    "chance": 100
+   },
+   "desc": "A soft lullaby that puts the foe to sleep.",
+   "added_in": "0.43"
+  },
+  "muddle_eye": {
+   "name": "MUDDLE EYE",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "confuse",
+    "chance": 100
+   },
+   "desc": "A swirling stare that confuses the foe.",
+   "added_in": "0.43"
+  },
+  "dizzy_pulse": {
+   "name": "DIZZY PULSE",
+   "type": "Psychic",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "confuse",
+    "chance": 20
+   },
+   "desc": "A warping wave. 20% chance to confuse.",
+   "added_in": "0.43"
+  },
+  "pelt_barrage": {
+   "name": "PELT BARRAGE",
+   "type": "Normal",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "multi"
+   },
+   "desc": "A flurry of blows that hits 2-5 times.",
+   "added_in": "0.43"
+  },
+  "needle_rain": {
+   "name": "NEEDLE RAIN",
+   "type": "Bug",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 95,
+   "pp": 20,
+   "effect": {
+    "kind": "multi"
+   },
+   "desc": "Sharp needles that hit 2-5 times.",
+   "added_in": "0.43"
+  },
+  "double_step": {
+   "name": "DOUBLE STEP",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 35,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "multi",
+    "hits": 2
+   },
+   "desc": "Two quick kicks. Always hits twice.",
+   "added_in": "0.43"
+  },
+  "shard_spiral": {
+   "name": "SHARD SPIRAL",
+   "type": "Rock",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 90,
+   "pp": 15,
+   "effect": {
+    "kind": "multi"
+   },
+   "desc": "Spinning rock shards that hit 2-5 times.",
+   "added_in": "0.43"
+  },
+  "flake_shower": {
+   "name": "FLAKE SHOWER",
+   "type": "Ice",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "multi"
+   },
+   "desc": "Hard ice flakes that hit 2-5 times.",
+   "added_in": "0.43"
+  },
+  "peck_burst": {
+   "name": "PECK BURST",
+   "type": "Flying",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "multi"
+   },
+   "desc": "Rapid pecks that hit 2-5 times.",
+   "added_in": "0.43"
+  },
+  "ward_off": {
+   "name": "WARD OFF",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "protect"
+   },
+   "desc": "Blocks every move this turn. Repeats may fail.",
+   "added_in": "0.43"
+  },
+  "guard_wall": {
+   "name": "GUARD WALL",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "screen",
+    "screen": "phys"
+   },
+   "desc": "Halves physical damage to your side for 5 turns.",
+   "added_in": "0.43"
+  },
+  "mirror_wall": {
+   "name": "MIRROR WALL",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "screen",
+    "screen": "spec"
+   },
+   "desc": "Halves special damage to your side for 5 turns.",
+   "added_in": "0.43"
+  },
+  "mist_veil": {
+   "name": "MIST VEIL",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "mist"
+   },
+   "desc": "Foes can't lower your side's stats for 5 turns.",
+   "added_in": "0.43"
+  },
+  "clear_slate": {
+   "name": "CLEAR SLATE",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "haze"
+   },
+   "desc": "Wipes away every stat change on both sides.",
+   "added_in": "0.43"
+  },
+  "tack_strip": {
+   "name": "TACK STRIP",
+   "type": "Ground",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "hazard",
+    "hazard": "spikes"
+   },
+   "desc": "Scatters spikes. Grounded foes are hurt on entry.",
+   "added_in": "0.43"
+  },
+  "shard_field": {
+   "name": "SHARD FIELD",
+   "type": "Rock",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "hazard",
+    "hazard": "rocks"
+   },
+   "desc": "Floats sharp rocks that hurt foes on entry.",
+   "added_in": "0.43"
+  },
+  "toxic_barbs": {
+   "name": "TOXIC BARBS",
+   "type": "Poison",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "hazard",
+    "hazard": "toxic"
+   },
+   "desc": "Scatters barbs that poison grounded foes on entry.",
+   "added_in": "0.43"
+  },
+  "snare_web": {
+   "name": "SNARE WEB",
+   "type": "Bug",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "hazard",
+    "hazard": "web"
+   },
+   "desc": "A sticky web that slows grounded foes on entry.",
+   "added_in": "0.43"
+  },
+  "clear_wind": {
+   "name": "CLEAR WIND",
+   "type": "Flying",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "defog"
+   },
+   "desc": "Blows away all hazards and foe walls. Foe EVA -1.",
+   "added_in": "0.43"
+  },
+  "spin_out": {
+   "name": "SPIN OUT",
+   "type": "Normal",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 40,
+   "effect": {
+    "kind": "spin"
+   },
+   "desc": "A fast spin that clears hazards and binds on your side.",
+   "added_in": "0.43"
+  },
+  "blow_away": {
+   "name": "BLOW AWAY",
+   "type": "Flying",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "phaze"
+   },
+   "desc": "Blasts the foe out. Moves last.",
+   "added_in": "0.43"
+  },
+  "bellow": {
+   "name": "BELLOW",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "phaze"
+   },
+   "desc": "A huge roar that drives the foe out. Moves last.",
+   "added_in": "0.43"
+  },
+  "pin_down": {
+   "name": "PIN DOWN",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 5,
+   "effect": {
+    "kind": "trap"
+   },
+   "desc": "A menacing glare. The foe can't switch or run.",
+   "added_in": "0.43"
+  },
+  "wrap_up": {
+   "name": "WRAP UP",
+   "type": "Normal",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 90,
+   "pp": 20,
+   "effect": {
+    "kind": "bind"
+   },
+   "desc": "Binds the foe for 4-5 turns, 1/8 HP each turn.",
+   "added_in": "0.43"
+  },
+  "whirl_trap": {
+   "name": "WHIRL TRAP",
+   "type": "Water",
+   "category": "special",
+   "power": 35,
+   "accuracy": 85,
+   "pp": 15,
+   "effect": {
+    "kind": "bind"
+   },
+   "desc": "A whirlpool that binds the foe for 4-5 turns.",
+   "added_in": "0.43"
+  },
+  "ember_cage": {
+   "name": "EMBER CAGE",
+   "type": "Fire",
+   "category": "special",
+   "power": 35,
+   "accuracy": 85,
+   "pp": 15,
+   "effect": {
+    "kind": "bind"
+   },
+   "desc": "A ring of fire that binds the foe for 4-5 turns.",
+   "added_in": "0.43"
+  },
+  "sun_lance": {
+   "name": "SUN LANCE",
+   "type": "Grass",
+   "category": "special",
+   "power": 120,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "charge",
+    "sun": true
+   },
+   "desc": "Gathers light, then fires. No charge in harsh sun.",
+   "added_in": "0.43"
+  },
+  "resolve_blow": {
+   "name": "RESOLVE BLOW",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 130,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": {
+    "kind": "charge"
+   },
+   "desc": "Steadies itself for a turn, then strikes.",
+   "added_in": "0.43"
+  },
+  "deep_dig": {
+   "name": "DEEP DIG",
+   "type": "Ground",
+   "category": "physical",
+   "power": 110,
+   "accuracy": 95,
+   "pp": 10,
+   "effect": {
+    "kind": "charge"
+   },
+   "desc": "Tunnels down a turn, then erupts under the foe.",
+   "added_in": "0.43"
+  },
+  "kiln_blast": {
+   "name": "KILN BLAST",
+   "type": "Fire",
+   "category": "special",
+   "power": 150,
+   "accuracy": 90,
+   "pp": 5,
+   "effect": {
+    "kind": "recharge"
+   },
+   "desc": "An enormous blast. The user must rest next turn.",
+   "added_in": "0.43"
+  },
+  "overdrive": {
+   "name": "OVERDRIVE",
+   "type": "Normal",
+   "category": "special",
+   "power": 150,
+   "accuracy": 90,
+   "pp": 5,
+   "effect": {
+    "kind": "recharge"
+   },
+   "desc": "An all-out beam. The user must rest next turn.",
+   "added_in": "0.43"
+  },
+  "call_rain": {
+   "name": "CALL RAIN",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 5,
+   "effect": {
+    "kind": "weather",
+    "weather": "rain"
+   },
+   "desc": "Summons rain for 5 turns.",
+   "added_in": "0.43"
+  },
+  "call_sun": {
+   "name": "CALL SUN",
+   "type": "Fire",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 5,
+   "effect": {
+    "kind": "weather",
+    "weather": "sun"
+   },
+   "desc": "Summons harsh sunlight for 5 turns.",
+   "added_in": "0.43"
+  },
+  "call_sand": {
+   "name": "CALL SAND",
+   "type": "Rock",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "weather",
+    "weather": "sand"
+   },
+   "desc": "Whips up a sandstorm for 5 turns.",
+   "added_in": "0.43"
+  },
+  "call_snow": {
+   "name": "CALL SNOW",
+   "type": "Ice",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "weather",
+    "weather": "snow"
+   },
+   "desc": "Brings a snowstorm for 5 turns.",
+   "added_in": "0.43"
+  },
+  "crossing_over": {
+   "name": "CROSSING OVER",
+   "type": "Ghost",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "charge",
+    "vanish": true,
+    "pivot": true
+   },
+   "desc": "The user slips out of reach for a turn, strikes from beyond, then swaps out with a teammate."
   }
  }
 }

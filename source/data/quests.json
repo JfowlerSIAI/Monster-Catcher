@@ -343,6 +343,80 @@
     "item": "skill_chomp",
     "n": 1
    }
+  },
+  "show_seancat": {
+   "type": "show",
+   "species": 160,
+   "title": "A familiar face",
+   "npc": {
+    "area": "spirit",
+    "x": 26,
+    "y": 18,
+    "sprite": "keeper2",
+    "name": "Odette",
+    "dir": "left"
+   },
+   "ask": [
+    "My old SEANCAT crossed over last winter.",
+    "They say a SEANKIT grows into one. Could you show me a SEANCAT, just once?"
+   ],
+   "remind": [
+    "Raise a SEANKIT and it becomes a SEANCAT. I'll be right here."
+   ],
+   "thanks": [
+    "Oh... the same calm eyes. Thank you, dear.",
+    "Please, take these. I won't be needing them."
+   ],
+   "after": [
+    "I sometimes still hear purring by the window."
+   ],
+   "reward": {
+    "money": 3000,
+    "item": "herb_elixir",
+    "n": 2
+   }
+  },
+  "letters_fort": {
+   "type": "deliver",
+   "title": "Letters from the fort",
+   "npc": {
+    "area": "fort",
+    "x": 30,
+    "y": 6,
+    "sprite": "elder",
+    "name": "Ruiz",
+    "dir": "down"
+   },
+   "to": {
+    "area": "spirit",
+    "x": 8,
+    "y": 18,
+    "sprite": "keeper",
+    "name": "Madame Sol",
+    "dir": "down"
+   },
+   "ask": [
+    "We found a bundle of old garrison letters in the north wall.",
+    "MADAME SOL at SPIRIT CAMP says she can find who they belong to. Would you take them?"
+   ],
+   "remind": [
+    "SPIRIT CAMP is north of RIVER ROAD. MADAME SOL keeps to the west hammock."
+   ],
+   "deliverLines": [
+    "Letters from the fort... yes. I can feel them waiting to be read.",
+    "Thank you. Take this for the long walk."
+   ],
+   "thanks": [
+    "MADAME SOL has them? Good. Some letters deserve to arrive, even late."
+   ],
+   "after": [
+    "The drills on the wall stopped for a night after that. Funny."
+   ],
+   "reward": {
+    "money": 2500,
+    "item": "full_bloom",
+    "n": 1
+   }
   }
  }
 }

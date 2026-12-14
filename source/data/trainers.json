@@ -505,7 +505,7 @@
      11
     ],
     [
-     11,
+     10,
      12
     ]
    ],
@@ -603,7 +603,7 @@
     3,
     "mend_berry"
    ],
-   "_doc_strategy": "Fortress: raise DEF/SP.DEF, heal under half HP, grind down with heavy rock hits.",
+   "_doc_strategy": "Fortress: raise DEF/S. DEF, heal under half HP, grind down with heavy rock hits.",
    "poolTiers": {
     "0": [
      10,
@@ -729,7 +729,7 @@
     "Cracked clean through!"
    ],
    "after": [
-    "When Bea's team gets worn down, they soak in BRINE to heal.",
+    "When Bea's team gets worn down, they use COOL SOAK to heal.",
     "Poison and frostbite keep chipping away while they stall."
    ],
    "poolTiers": {
@@ -833,7 +833,7 @@
     "The tide wins this time."
    ],
    "after": [
-    "It's not just DEF. GRIT WALL raises their SP. DEF too.",
+    "It's not just DEF. GRIT WALL raises their S. DEF too.",
     "Stat drops, status and big hits before the setup are how you crack the fortress."
    ],
    "poolTiers": {
@@ -1549,6 +1549,1212 @@
    ],
    "after": [
     "The ledges here only go one way. Plan your path before you jump!"
+   ]
+  },
+  "vega": {
+   "class": "LEADER",
+   "name": "Vega",
+   "area": "gym3",
+   "x": 5,
+   "y": 2,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "keeper2",
+   "pay": 60,
+   "leader": true,
+   "badge": "liftoff",
+   "gift": "skill_glow_charge",
+   "team": [
+    [
+     131,
+     13
+    ],
+    [
+     79,
+     13
+    ],
+    [
+     150,
+     14
+    ]
+   ],
+   "before": [
+    "I'm Vega, flight director of CAPE HALCYON.",
+    "Every launch is one perfect moment of power. Miss it, and you scrub.",
+    "Countdown starting. Ready?"
+   ],
+   "lose": [
+    "Mission scrubbed... by you!",
+    "The LIFTOFF BADGE is yours."
+   ],
+   "after": [
+    "That SKILL SEED teaches GLOW CHARGE. Build power, then let it all go at once.",
+    "Come back with more badges and my team will fly higher.",
+    "South is GLOWWATER LAGOON. The other roads are still closed."
+   ],
+   "gym": true,
+   "pool": [
+    131,
+    79,
+    150
+   ],
+   "poolTiers": {
+    "0": [
+     131,
+     79,
+     150
+    ],
+    "2": [
+     182,
+     131,
+     79,
+     150
+    ],
+    "4": [
+     131,
+     182,
+     175,
+     79,
+     150
+    ],
+    "6": [
+     182,
+     131,
+     175,
+     79,
+     150,
+     150
+    ]
+   },
+   "strategy": {
+    "name": "launch",
+    "setup": {
+     "spa": 2
+    }
+   },
+   "sets": {
+    "150": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "plate_brace"
+    ],
+    "151": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "girder_swing"
+    ],
+    "79": [
+     "glow_charge",
+     "spark_jolt",
+     "leaf_flick",
+     "arc_flare",
+     "bramble_burst",
+     "storm_lance"
+    ],
+    "131": [
+     "gust",
+     "swoop",
+     "air_dart",
+     "gale_burst",
+     "jet_stream",
+     "perch_rest"
+    ],
+    "152": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "175": [
+     "gust",
+     "air_dart",
+     "spray_burst",
+     "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "182": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ]
+   },
+   "aceItem": "static_coil",
+   "teamItem": [
+    2,
+    "star_lens"
+   ],
+   "_doc_strategy": "LAUNCH: setup members Glow Charge to SpA+2, then fire high-power low-accuracy nukes (Storm Lance, Jet Stream, Arc Flare). From 2 badges the non-ace team holds STAR LENS (special Choice, never sets up, locks into one nuke). Ace holds STATIC COIL.",
+   "underLevelOk": true
+  },
+  "juno": {
+   "class": "LAUNCH TECH",
+   "name": "Juno",
+   "area": "gym3",
+   "x": 10,
+   "y": 4,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "ranger",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    150,
+    79
+   ],
+   "poolTiers": {
+    "0": [
+     150,
+     79
+    ],
+    "2": [
+     150,
+     79
+    ],
+    "4": [
+     79,
+     150,
+     182
+    ]
+   },
+   "strategy": {
+    "name": "launch",
+    "setup": {
+     "spa": 2
+    }
+   },
+   "sets": {
+    "150": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "plate_brace"
+    ],
+    "151": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "girder_swing"
+    ],
+    "79": [
+     "glow_charge",
+     "spark_jolt",
+     "leaf_flick",
+     "arc_flare",
+     "bramble_burst",
+     "storm_lance"
+    ],
+    "131": [
+     "gust",
+     "swoop",
+     "air_dart",
+     "gale_burst",
+     "jet_stream",
+     "perch_rest"
+    ],
+    "152": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "175": [
+     "gust",
+     "air_dart",
+     "spray_burst",
+     "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "182": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ]
+   },
+   "team": [
+    [
+     150,
+     10
+    ],
+    [
+     79,
+     11
+    ]
+   ],
+   "before": [
+    "T-minus ten! Want to see a test fire?"
+   ],
+   "lose": [
+    "Engine cutoff..."
+   ],
+   "after": [
+    "VEGA's team charges up before it fires. GLOW CHARGE sharply raises S. ATK.",
+    "Hit them hard while they're still charging."
+   ],
+   "underLevelOk": true
+  },
+  "rigel": {
+   "class": "PILOT",
+   "name": "Rigel",
+   "area": "gym3",
+   "x": 1,
+   "y": 6,
+   "dir": "right",
+   "sight": 0,
+   "sprite": "birder",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    131,
+    152
+   ],
+   "poolTiers": {
+    "0": [
+     131,
+     152
+    ],
+    "2": [
+     131,
+     182
+    ],
+    "4": [
+     182,
+     131,
+     79
+    ]
+   },
+   "strategy": {
+    "name": "launch"
+   },
+   "sets": {
+    "150": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "plate_brace"
+    ],
+    "151": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "girder_swing"
+    ],
+    "79": [
+     "glow_charge",
+     "spark_jolt",
+     "leaf_flick",
+     "arc_flare",
+     "bramble_burst",
+     "storm_lance"
+    ],
+    "131": [
+     "gust",
+     "swoop",
+     "air_dart",
+     "gale_burst",
+     "jet_stream",
+     "perch_rest"
+    ],
+    "152": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "175": [
+     "gust",
+     "air_dart",
+     "spray_burst",
+     "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "182": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ]
+   },
+   "teamItem": [
+    2,
+    "star_lens"
+   ],
+   "team": [
+    [
+     131,
+     10
+    ],
+    [
+     152,
+     11
+    ]
+   ],
+   "before": [
+    "Cleared for takeoff! Battle?"
+   ],
+   "lose": [
+    "Hard landing..."
+   ],
+   "after": [
+    "Some of VEGA's team hold a STAR LENS. They hit harder but get stuck on one move.",
+    "Switch to something that takes that move well, and they're grounded."
+   ],
+   "underLevelOk": true
+  },
+  "lyra": {
+   "class": "MISSION CREW",
+   "name": "Lyra",
+   "area": "gym3",
+   "x": 10,
+   "y": 8,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "girl",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    79,
+    131
+   ],
+   "poolTiers": {
+    "0": [
+     79,
+     131
+    ],
+    "4": [
+     79,
+     131,
+     150
+    ]
+   },
+   "strategy": {
+    "name": "launch",
+    "setup": {
+     "spa": 1
+    }
+   },
+   "sets": {
+    "150": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "plate_brace"
+    ],
+    "151": [
+     "glow_charge",
+     "spark_jolt",
+     "rail_shot",
+     "arc_flare",
+     "storm_lance",
+     "girder_swing"
+    ],
+    "79": [
+     "glow_charge",
+     "spark_jolt",
+     "leaf_flick",
+     "arc_flare",
+     "bramble_burst",
+     "storm_lance"
+    ],
+    "131": [
+     "gust",
+     "swoop",
+     "air_dart",
+     "gale_burst",
+     "jet_stream",
+     "perch_rest"
+    ],
+    "152": [
+     "rivet_jab",
+     "gust",
+     "rail_shot",
+     "air_dart",
+     "gale_burst",
+     "jet_stream"
+    ],
+    "175": [
+     "gust",
+     "air_dart",
+     "spray_burst",
+     "eddy_turn",
+     "gale_burst",
+     "jet_stream"
+    ]
+   },
+   "team": [
+    [
+     79,
+     10
+    ],
+    [
+     131,
+     11
+    ]
+   ],
+   "before": [
+    "Mission control to challenger: battle stations!"
+   ],
+   "lose": [
+    "Abort, abort!"
+   ],
+   "after": [
+    "Their biggest moves are strong but miss a lot.",
+    "A bulky monster can ride out the barrage."
+   ],
+   "underLevelOk": true
+  },
+  "wade": {
+   "class": "LINE WORKER",
+   "name": "Wade",
+   "area": "beachline",
+   "x": 19,
+   "y": 6,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "ranger",
+   "pay": 26,
+   "team": [
+    [
+     60,
+     18
+    ],
+    [
+     69,
+     19
+    ]
+   ],
+   "before": [
+    "Careful! These lines are live!"
+   ],
+   "lose": [
+    "Zapped... by a kid."
+   ],
+   "after": [
+    "Ospreys love these poles. Best perch on the whole coast."
+   ]
+  },
+  "dot": {
+   "class": "BIRDER",
+   "name": "Dot",
+   "area": "beachline",
+   "x": 22,
+   "y": 12,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "birder",
+   "pay": 24,
+   "team": [
+    [
+     60,
+     18
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     62,
+     19
+    ]
+   ],
+   "before": [
+    "Shh! You'll scare the ospreys!"
+   ],
+   "lose": [
+    "Oh, never mind. They flew off anyway."
+   ],
+   "after": [
+    "PERCHSPARK chicks hatch right on top of the power poles."
+   ]
+  },
+  "clint": {
+   "class": "RANCHER",
+   "name": "Clint",
+   "area": "beachline",
+   "x": 13,
+   "y": 35,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 28,
+   "team": [
+    [
+     62,
+     19
+    ],
+    [
+     64,
+     20
+    ]
+   ],
+   "before": [
+    "Hold it! You left the gate open, didn't you?"
+   ],
+   "lose": [
+    "Well, shut my gate."
+   ],
+   "after": [
+    "The armadillos dig up my pasture every night. PLATEPUP, they call 'em."
+   ]
+  },
+  "tess": {
+   "class": "ENGINEER",
+   "name": "Tess",
+   "area": "launch",
+   "x": 12,
+   "y": 14,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "ranger",
+   "pay": 28,
+   "team": [
+    [
+     150,
+     20
+    ],
+    [
+     60,
+     21
+    ]
+   ],
+   "before": [
+    "Hey! Hard hats past this point!"
+   ],
+   "lose": [
+    "Guess my calculations were off."
+   ],
+   "after": [
+    "RIGLET roll along the tracks toward anything that looks like a rocket."
+   ]
+  },
+  "ike": {
+   "class": "SPACE CADET",
+   "name": "Ike",
+   "area": "launch",
+   "x": 22,
+   "y": 24,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "boy",
+   "pay": 24,
+   "team": [
+    [
+     60,
+     20
+    ],
+    [
+     19,
+     21
+    ]
+   ],
+   "before": [
+    "I'm going to be an astronaut! Battle me first!"
+   ],
+   "lose": [
+    "Mission failed... for now!"
+   ],
+   "after": [
+    "I found an EMBERITE right where a meteor hit. It was still warm!"
+   ]
+  },
+  "earl": {
+   "class": "ANGLER",
+   "name": "Earl",
+   "area": "river",
+   "x": 24,
+   "y": 37,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "sailor",
+   "pay": 26,
+   "team": [
+    [
+     95,
+     26
+    ],
+    [
+     13,
+     27
+    ]
+   ],
+   "before": [
+    "You're scaring the bass!"
+   ],
+   "lose": [
+    "The big one got away... again."
+   ],
+   "after": [
+    "LUNKERLING grow huge in this river. I've seen one swallow a duck!"
+   ]
+  },
+  "marsha": {
+   "class": "BIRDER",
+   "name": "Marsha",
+   "area": "river",
+   "x": 8,
+   "y": 33,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "birder",
+   "pay": 24,
+   "team": [
+    [
+     102,
+     26
+    ],
+    [
+     100,
+     27
+    ]
+   ],
+   "before": [
+    "Did you hear that scream? Don't worry, it's just a bird. Probably."
+   ],
+   "lose": [
+    "Oh my. You're braver than I am."
+   ],
+   "after": [
+    "KEENLING scream at night. Folks thought this marsh was haunted for years."
+   ]
+  },
+  "rhett": {
+   "class": "AIRBOAT PILOT",
+   "name": "Rhett",
+   "area": "river",
+   "x": 35,
+   "y": 40,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "beach",
+   "pay": 28,
+   "team": [
+    [
+     97,
+     27
+    ],
+    [
+     104,
+     27
+    ],
+    [
+     95,
+     28
+    ]
+   ],
+   "before": [
+    "Hold on to your hat! Airboat battle!"
+   ],
+   "lose": [
+    "Ran aground!"
+   ],
+   "after": [
+    "Gators float like logs. If a log blinks, back away slow."
+   ]
+  },
+  "marina": {
+   "class": "SCUBA DIVER",
+   "name": "Marina",
+   "area": "reef",
+   "x": 21,
+   "y": 14,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "beach",
+   "pay": 22,
+   "team": [
+    [
+     147,
+     22
+    ],
+    [
+     143,
+     22
+    ],
+    [
+     24,
+     23
+    ]
+   ],
+   "before": [
+    "Bubbles! That means a challenger."
+   ],
+   "lose": [
+    "Out of air... figuratively."
+   ],
+   "after": [
+    "COINCLAW live in the old coin chests. They pinch if you reach in."
+   ]
+  },
+  "hank": {
+   "class": "TREASURE HUNTER",
+   "name": "Hank",
+   "area": "reef",
+   "x": 12,
+   "y": 3,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "sailor",
+   "pay": 24,
+   "team": [
+    [
+     145,
+     22
+    ],
+    [
+     13,
+     23
+    ]
+   ],
+   "before": [
+    "Every doubloon on this bar is MINE!"
+   ],
+   "lose": [
+    "Fine. Keep your doubloons."
+   ],
+   "after": [
+    "The ghosts down there hum a sea shanty. I've almost got the words."
+   ]
+  },
+  "shelly": {
+   "class": "SWIMMER",
+   "name": "Shelly",
+   "area": "reef",
+   "x": 20,
+   "y": 25,
+   "dir": "up",
+   "sight": 3,
+   "sprite": "beach",
+   "pay": 22,
+   "team": [
+    [
+     149,
+     24
+    ],
+    [
+     147,
+     23
+    ]
+   ],
+   "before": [
+    "Race you to the reef!"
+   ],
+   "lose": [
+    "You win. I'll take the long way back."
+   ],
+   "after": [
+    "BEAKFIN chew coral and spit out sand. This whole beach came out of them!"
+   ]
+  },
+  "rex": {
+   "class": "FOSSIL HUNTER",
+   "name": "Rex",
+   "area": "bone",
+   "x": 14,
+   "y": 10,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 20,
+   "team": [
+    [
+     156,
+     18
+    ],
+    [
+     64,
+     17
+    ]
+   ],
+   "before": [
+    "Careful! You're standing on ten million years."
+   ],
+   "lose": [
+    "Back to digging, I suppose."
+   ],
+   "after": [
+    "TOOTHSHARD are fossil teeth that never stopped biting."
+   ]
+  },
+  "gil": {
+   "class": "MINER",
+   "name": "Gil",
+   "area": "bone",
+   "x": 34,
+   "y": 21,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 21,
+   "team": [
+    [
+     154,
+     19
+    ],
+    [
+     158,
+     19
+    ]
+   ],
+   "before": [
+    "Hard hat area! Prove you belong here."
+   ],
+   "lose": [
+    "You dig deeper than I do."
+   ],
+   "after": [
+    "BUCKETLING dig holes all day and fill them back in. Just like my old job."
+   ]
+  },
+  "iris": {
+   "class": "MEDIUM",
+   "name": "Iris",
+   "area": "spirit",
+   "x": 8,
+   "y": 15,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "keeper",
+   "pay": 30,
+   "team": [
+    [
+     160,
+     32
+    ],
+    [
+     163,
+     31
+    ]
+   ],
+   "before": [
+    "The spirits told me you would come. They did not say you would win."
+   ],
+   "lose": [
+    "...They did not mention this part."
+   ],
+   "after": [
+    "My SEANCAT sees what I only feel."
+   ]
+  },
+  "faye": {
+   "class": "CAMPER",
+   "name": "Faye",
+   "area": "spirit",
+   "x": 27,
+   "y": 11,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "girl",
+   "pay": 26,
+   "team": [
+    [
+     161,
+     30
+    ],
+    [
+     159,
+     30
+    ],
+    [
+     9,
+     31
+    ]
+   ],
+   "before": [
+    "Don't follow the lights! ...Unless you battle me first."
+   ],
+   "lose": [
+    "The lights must have led you here."
+   ],
+   "after": [
+    "WISPLET only lead you home if they like you. Be nice to them."
+   ]
+  },
+  "cole": {
+   "class": "REENACTOR",
+   "name": "Cole",
+   "area": "fort",
+   "x": 12,
+   "y": 16,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "ranger",
+   "pay": 28,
+   "team": [
+    [
+     165,
+     31
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     164,
+     32
+    ]
+   ],
+   "before": [
+    "Halt! Who goes there? ...I've always wanted to say that."
+   ],
+   "lose": [
+    "Fall back! Fall back!"
+   ],
+   "after": [
+    "Some nights the cannon beast on the east wall fires by itself. Nobody ever finds the ball."
+   ]
+  },
+  "ana": {
+   "class": "PARK GUIDE",
+   "name": "Ana",
+   "area": "fort",
+   "x": 32,
+   "y": 20,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "girl",
+   "pay": 26,
+   "team": [
+    [
+     11,
+     31
+    ],
+    [
+     13,
+     30
+    ]
+   ],
+   "before": [
+    "Welcome to the OLD FORT! Tour starts with a battle."
+   ],
+   "lose": [
+    "And that concludes the tour."
+   ],
+   "after": [
+    "The walls are coquina, shell stone. Cannonballs just sank into it."
+   ]
+  },
+  "hollis": {
+   "class": "HIKER",
+   "name": "Hollis",
+   "area": "river",
+   "x": 18,
+   "y": 28,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "hiker",
+   "pay": 26,
+   "team": [
+    [
+     14,
+     28
+    ],
+    [
+     100,
+     27
+    ]
+   ],
+   "before": [
+    "I walk this road every week. Never the same way twice!"
+   ],
+   "lose": [
+    "Turned around again..."
+   ],
+   "after": [
+    "Try the east bank sometime. The sandbar takes you right back here."
+   ]
+  },
+  "lena": {
+   "class": "CAMPER",
+   "name": "Lena",
+   "area": "river_n",
+   "x": 28,
+   "y": 35,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "girl",
+   "pay": 28,
+   "team": [
+    [
+     104,
+     30
+    ],
+    [
+     96,
+     31
+    ]
+   ],
+   "before": [
+    "The camp told me I'd meet a rival today!"
+   ],
+   "lose": [
+    "They didn't say I'd lose."
+   ],
+   "after": [
+    "SPIRIT CAMP's INN is the only bed between the Cape and PRAIRIETON."
+   ]
+  },
+  "otis": {
+   "class": "BIRDER",
+   "name": "Otis",
+   "area": "river_n",
+   "x": 26,
+   "y": 24,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "birder",
+   "pay": 28,
+   "team": [
+    [
+     102,
+     30
+    ],
+    [
+     14,
+     31
+    ],
+    [
+     103,
+     32
+    ]
+   ],
+   "before": [
+    "Shh! You'll scare off the marsh birds. Fine, battle me quietly."
+   ],
+   "lose": [
+    "My notes are ruined!"
+   ],
+   "after": [
+    "WAILSTILT only call at night. People swear the marsh is haunted."
+   ]
+  },
+  "boone": {
+   "class": "HIKER",
+   "name": "Boone",
+   "area": "river_n",
+   "x": 38,
+   "y": 22,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 30,
+   "team": [
+    [
+     98,
+     32
+    ],
+    [
+     96,
+     31
+    ]
+   ],
+   "before": [
+    "Going round the marsh is the long way. Good for the legs!"
+   ],
+   "lose": [
+    "My legs are fine. My team isn't."
+   ],
+   "after": [
+    "The boardwalk's quicker, but where's the fun in that?"
+   ]
+  },
+  "tad": {
+   "class": "BUG CATCHER",
+   "name": "Tad",
+   "area": "river_n",
+   "x": 12,
+   "y": 18,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "bugkid",
+   "pay": 26,
+   "team": [
+    [
+     104,
+     30
+    ],
+    [
+     9,
+     30
+    ],
+    [
+     163,
+     31
+    ]
+   ],
+   "before": [
+    "The sandhill bugs here are huge!"
+   ],
+   "lose": [
+    "Squashed..."
+   ],
+   "after": [
+    "Bugs love the creek banks. Check the tall grass by the water."
+   ]
+  },
+  "mae": {
+   "class": "RANCHER",
+   "name": "Mae",
+   "area": "river_n",
+   "x": 16,
+   "y": 9,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "hiker",
+   "pay": 32,
+   "team": [
+    [
+     101,
+     32
+    ],
+    [
+     100,
+     30
+    ],
+    [
+     98,
+     33
+    ]
+   ],
+   "before": [
+    "Prairie folk don't back down from a challenge!"
+   ],
+   "lose": [
+    "Well, I'll be."
+   ],
+   "after": [
+    "The road north's closed, but PRAIRIETON's worth the wait."
    ]
   }
  }

@@ -23,7 +23,7 @@ function staticCheck() {
   const out = { errors: [], warns: [], info: [], conns: [], spawns: [] };
   const E = m => out.errors.push(m), W = m => out.warns.push(m), I = m => out.info.push(m);
   const D4 = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }, OPPD = { up: 'down', down: 'up', left: 'right', right: 'left' };
-  picked = []; beaten = []; beatenAt = {};
+  picked = []; beaten = []; beatenAt = {}; badges = Object.keys(BADGES); // v0.31: badge-gated exits are intentional; test the fully opened world
   const names = Object.keys(AREAS), M = {};
   const key = (x, y) => x + ',' + y;
   for (const a of names) {
@@ -155,7 +155,7 @@ function staticCheck() {
 async function engineSetup(page) {
   await page.evaluate(() => {
     window.tryEncounter = () => false; window.scopeStep = () => false; // no wild battles mid-test
-    resetWorld(null); beaten = Object.keys(DATA.trainers); beatenAt = Object.fromEntries(beaten.map(k => [k, Date.now()])); // no trainer interruptions
+    resetWorld(null); badges = Object.keys(BADGES); beaten = Object.keys(DATA.trainers); beatenAt = Object.fromEntries(beaten.map(k => [k, Date.now()])); // no trainer interruptions
     scene = 'world'; dialog = null; menu = null; fadeTo = null; fade = 0;
   });
 }
