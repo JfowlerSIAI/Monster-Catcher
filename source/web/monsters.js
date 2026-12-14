@@ -476,7 +476,7 @@ const msg = (...m) => next => say(m, next);
 // v0.26.12 (Rob): species ability list = POOL; each monster rolls abilN(id) of it (2 if it can still evolve, else 4), all active
 const abilN = id => SPECIES[id].evolve ? 2 : 4;
 function rollAbils(id, keep, wish) {
-  const pool = SPECIES[id].abilities, n = abilN(id), out = [];
+  const pool = SPECIES[id].abilities, n = Math.min(4, Math.max(abilN(id), (keep || []).filter(a => pool.includes(a)).length)), out = []; // v0.37: never drop abilities a saved monster already has (a final that gained an evolution)
   for (const a of [wish].concat(keep || [])) if (a && pool.includes(a) && !out.includes(a) && out.length < n) out.push(a);
   const rest = pool.filter(a => !out.includes(a));
   while (out.length < n && rest.length) out.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);

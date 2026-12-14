@@ -249,7 +249,7 @@
    "xp": 50,
    "evolve": {
     "to": 4,
-    "level": 22,
+    "level": 12,
     "orig": 12
    },
    "moves": [
@@ -487,7 +487,11 @@
     "Mammalian",
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "evolve": {
+    "to": 177,
+    "level": 21
+   }
   },
   {
    "id": 5,
@@ -510,7 +514,7 @@
    "xp": 50,
    "evolve": {
     "to": 6,
-    "level": 23,
+    "level": 12,
     "orig": 14
    },
    "moves": [
@@ -739,7 +743,11 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "slim bird with three long ribbon tail streamers curling like wind currents, swirl markings on its wings, a weathervane-shaped plume crest"
+   "look": "slim bird with three long ribbon tail streamers curling like wind currents, swirl markings on its wings, a weathervane-shaped plume crest",
+   "evolve": {
+    "to": 176,
+    "level": 21
+   }
   },
   {
    "id": 7,
@@ -1221,7 +1229,7 @@
    ],
    "evolve": {
     "to": 11,
-    "level": 22,
+    "level": 12,
     "orig": 11
    },
    "niche": "Physical wall; future entry-hazard setter (rock shards).",
@@ -1365,7 +1373,11 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "evolve": {
+    "to": 178,
+    "level": 21
+   }
   },
   {
    "id": 12,
@@ -3138,12 +3150,12 @@
     "Psychic"
    ],
    "base": {
-    "hp": 59,
-    "atk": 59,
-    "def": 49,
-    "spa": 76,
-    "spd": 59,
-    "spe": 81
+    "hp": 63,
+    "atk": 63,
+    "def": 52,
+    "spa": 81,
+    "spd": 63,
+    "spe": 86
    },
    "catchRate": 90,
    "xp": 80,
@@ -3244,7 +3256,7 @@
    ],
    "female": 0.5,
    "look": "small floating creature shaped like a teardrop, its body made of swirling solid violet-blue water, two fin-like ear flaps, a glowing third eye on its forehead, a forked comet tail; NOT a realistic dolphin",
-   "bloomer": true
+   "bloomer": 1.15
   },
   {
    "id": 27,
@@ -3256,12 +3268,12 @@
     "Psychic"
    ],
    "base": {
-    "hp": 72,
-    "atk": 75,
-    "def": 65,
-    "spa": 85,
-    "spd": 75,
-    "spe": 100
+    "hp": 76,
+    "atk": 79,
+    "def": 68,
+    "spa": 89,
+    "spd": 79,
+    "spe": 105
    },
    "catchRate": 45,
    "xp": 180,
@@ -11935,12 +11947,12 @@
     "Dark"
    ],
    "base": {
-    "hp": 56,
-    "atk": 59,
-    "def": 54,
-    "spa": 27,
-    "spd": 46,
-    "spe": 38
+    "hp": 60,
+    "atk": 63,
+    "def": 57,
+    "spa": 29,
+    "spd": 49,
+    "spe": 40
    },
    "catchRate": 190,
    "xp": 57,
@@ -12055,7 +12067,7 @@
    ],
    "female": 0.5,
    "look": "small dragon-gator hatchling lurking low, dark tea-brown scales like swamp water with drifting shadow stripes, glowing marsh-green eyes, a row of sawgrass-blade spines, stubby nub horns, ambush crouch, tiny bared fangs. Small but hostile: crouched, glaring narrowed eyes, tiny bared teeth, NO smile.",
-   "bloomer": true
+   "bloomer": 1.15
   },
   {
    "id": 98,
@@ -14080,12 +14092,12 @@
     "Dark"
    ],
    "base": {
-    "hp": 62,
-    "atk": 73,
-    "def": 49,
-    "spa": 28,
-    "spd": 44,
-    "spe": 30
+    "hp": 66,
+    "atk": 78,
+    "def": 52,
+    "spa": 30,
+    "spd": 47,
+    "spe": 32
    },
    "catchRate": 150,
    "xp": 58,
@@ -14191,7 +14203,7 @@
    ],
    "female": 0.5,
    "look": "young python with knot-shaped shadow patterns, glowing eyes, coiled in a loose knot",
-   "bloomer": true
+   "bloomer": 1.15
   },
   {
    "id": 115,
@@ -14203,12 +14215,12 @@
     "Poison"
    ],
    "base": {
-    "hp": 97,
-    "atk": 118,
-    "def": 78,
-    "spa": 44,
-    "spd": 70,
-    "spe": 48
+    "hp": 102,
+    "atk": 124,
+    "def": 82,
+    "spa": 46,
+    "spd": 74,
+    "spe": 50
    },
    "catchRate": 45,
    "xp": 175,
@@ -17678,12 +17690,12 @@
     "Water"
    ],
    "base": {
-    "hp": 39,
-    "atk": 66,
-    "def": 33,
-    "spa": 25,
-    "spd": 35,
-    "spe": 72
+    "hp": 42,
+    "atk": 70,
+    "def": 35,
+    "spa": 27,
+    "spd": 37,
+    "spe": 77
    },
    "catchRate": 190,
    "xp": 54,
@@ -17788,7 +17800,7 @@
    ],
    "female": 0.5,
    "look": "silvery fry with mirror scales and bubble gills",
-   "bloomer": true
+   "bloomer": 1.15
   },
   {
    "id": 144,
@@ -17799,12 +17811,12 @@
     "Water"
    ],
    "base": {
-    "hp": 66,
-    "atk": 112,
-    "def": 57,
-    "spa": 42,
-    "spd": 59,
-    "spe": 124
+    "hp": 69,
+    "atk": 118,
+    "def": 60,
+    "spa": 44,
+    "spd": 62,
+    "spe": 130
    },
    "catchRate": 45,
    "xp": 177,
@@ -17924,12 +17936,12 @@
     "Ghost"
    ],
    "base": {
-    "hp": 54,
-    "atk": 26,
-    "def": 48,
-    "spa": 66,
-    "spd": 57,
-    "spe": 36
+    "hp": 57,
+    "atk": 28,
+    "def": 51,
+    "spa": 70,
+    "spd": 61,
+    "spe": 38
    },
    "catchRate": 150,
    "xp": 58,
@@ -18035,7 +18047,7 @@
    ],
    "female": null,
    "look": "small sea-foam spirit shaped like a ghostly seahorse, white bubbly body with a curled tail, hollow glowing eyes, little fin arms; NOT a cloud",
-   "bloomer": true
+   "bloomer": 1.15
   },
   {
    "id": 146,
@@ -18047,12 +18059,12 @@
     "Ghost"
    ],
    "base": {
-    "hp": 87,
-    "atk": 42,
-    "def": 76,
-    "spa": 107,
-    "spd": 92,
-    "spe": 56
+    "hp": 91,
+    "atk": 44,
+    "def": 80,
+    "spa": 112,
+    "spd": 97,
+    "spe": 59
    },
    "catchRate": 45,
    "xp": 177,
@@ -19035,12 +19047,12 @@
     "Ground"
    ],
    "base": {
-    "hp": 60,
-    "atk": 66,
-    "def": 60,
-    "spa": 29,
-    "spd": 42,
-    "spe": 33
+    "hp": 64,
+    "atk": 70,
+    "def": 64,
+    "spa": 31,
+    "spd": 45,
+    "spe": 35
    },
    "catchRate": 150,
    "xp": 59,
@@ -19146,7 +19158,7 @@
    ],
    "female": null,
    "look": "small mole with scoop-shaped steel claws and a plated snout. A creature, NOT a bucket",
-   "bloomer": true
+   "bloomer": 1.15
   },
   {
    "id": 155,
@@ -19158,12 +19170,12 @@
     "Ground"
    ],
    "base": {
-    "hp": 97,
-    "atk": 103,
-    "def": 97,
-    "spa": 47,
-    "spd": 68,
-    "spe": 53
+    "hp": 102,
+    "atk": 108,
+    "def": 102,
+    "spa": 49,
+    "spd": 71,
+    "spe": 56
    },
    "catchRate": 45,
    "xp": 179,
@@ -19284,12 +19296,12 @@
     "Ghost"
    ],
    "base": {
-    "hp": 42,
-    "atk": 69,
-    "def": 41,
-    "spa": 28,
-    "spd": 40,
-    "spe": 66
+    "hp": 45,
+    "atk": 73,
+    "def": 44,
+    "spa": 30,
+    "spd": 43,
+    "spe": 70
    },
    "catchRate": 150,
    "xp": 58,
@@ -19396,7 +19408,7 @@
    ],
    "female": null,
    "look": "small ghostly shark fry whose body is a black fossil tooth with ghostly fins and tail, hollow eyes",
-   "bloomer": true
+   "bloomer": 1.15
   },
   {
    "id": 157,
@@ -19408,12 +19420,12 @@
     "Ghost"
    ],
    "base": {
-    "hp": 69,
-    "atk": 111,
-    "def": 68,
-    "spa": 47,
-    "spd": 66,
-    "spe": 109
+    "hp": 72,
+    "atk": 117,
+    "def": 71,
+    "spa": 49,
+    "spd": 69,
+    "spe": 114
    },
    "catchRate": 45,
    "xp": 181,
@@ -21256,11 +21268,11 @@
     "Dragon"
    ],
    "base": {
-    "hp": 90,
+    "hp": 85,
     "atk": 50,
-    "def": 84,
-    "spa": 124,
-    "spd": 100,
+    "def": 82,
+    "spa": 105,
+    "spd": 90,
     "spe": 70
    },
    "catchRate": 5,
@@ -21340,7 +21352,7 @@
     "dragon_heart",
     "wyrm_rally",
     "feeding_frenzy",
-    "bright_mind",
+    "unshaken",
     "steady_mind"
    ],
    "evYield": {
@@ -21722,6 +21734,442 @@
    ],
    "female": 0.5,
    "look": "tern with soot-black wave-tipped wings, smoke-trail tail streamers, sea-foam rings around its eyes"
+  },
+  {
+   "id": 176,
+   "name": "STORMCREST",
+   "line": "fluffinch",
+   "stage": 2,
+   "types": [
+    "Normal",
+    "Flying"
+   ],
+   "base": {
+    "hp": 70,
+    "atk": 78,
+    "def": 62,
+    "spa": 72,
+    "spd": 64,
+    "spe": 104
+   },
+   "catchRate": 45,
+   "xp": 210,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "bristle"
+    ],
+    [
+     1,
+     "gust"
+    ],
+    [
+     1,
+     "swoop"
+    ],
+    [
+     1,
+     "air_dart"
+    ],
+    [
+     11,
+     "quick_hop"
+    ],
+    [
+     14,
+     "flit_strike"
+    ],
+    [
+     16,
+     "shrill_cry"
+    ],
+    [
+     18,
+     "wing_cut"
+    ],
+    [
+     21,
+     "air_dart"
+    ],
+    [
+     24,
+     "perch_rest"
+    ],
+    [
+     27,
+     "hand_off"
+    ],
+    [
+     30,
+     "limber_up"
+    ],
+    [
+     36,
+     "gale_burst"
+    ],
+    [
+     42,
+     "dive_peck"
+    ],
+    [
+     46,
+     "jet_stream"
+    ]
+   ],
+   "desc": "It rides the leading edge of summer storms. Its crest of cloud feathers swells before the first gust.",
+   "mirror": true,
+   "palette": {
+    "k": "#1f2433",
+    "w": "#ffffff",
+    "c": "#6f9ab6",
+    "C": "#31638f",
+    "o": "#bb7825",
+    "y": "#c6a331"
+   },
+   "sprite": [
+    ".....kyy",
+    "....kyyk",
+    "....kccc",
+    "...kcccc",
+    "..kccccc",
+    "k.kckkcc",
+    "Ckccwkcc",
+    "kCkcccco",
+    "kCCcccko",
+    ".kCCwwww",
+    "..kCwwww",
+    "..kCwwww",
+    "...kkCCC",
+    "....kCkk",
+    "...kCk..",
+    "...kk..."
+   ],
+   "abilities": [
+    "soft_down",
+    "skittish",
+    "breezy",
+    "quick_feet",
+    "swoop",
+    "keen_eye",
+    "dive_bomb",
+    "scavenger",
+    "storm_drift",
+    "feeding_frenzy"
+   ],
+   "evYield": {
+    "spe": 3
+   },
+   "tutor": [
+    "headlong"
+   ],
+   "seed": [],
+   "niche": "Early bird with priority; future hazard removal (Defog-style).",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Flying",
+     "Normal"
+    ],
+    "why": "A fluffy scrub bird: wing and beak attacks, wind, and darting strikes learned from snapping up insects. No Ice or Electric: down keeps it warm, it holds no charge."
+   },
+   "eggGroups": [
+    "Avian"
+   ],
+   "female": 0.5,
+   "look": "sleek swift-like bird with a crest of swirling grey storm-cloud feathers, long scythe wings edged with wind-curl markings, three long ribbon tail streamers, piercing gold eyes, a fierce forward-leaning posture"
+  },
+  {
+   "id": 177,
+   "name": "THORNBUCK",
+   "line": "burrbit",
+   "stage": 2,
+   "types": [
+    "Normal",
+    "Grass"
+   ],
+   "base": {
+    "hp": 75,
+    "atk": 98,
+    "def": 66,
+    "spa": 52,
+    "spd": 62,
+    "spe": 97
+   },
+   "catchRate": 45,
+   "xp": 210,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "stare_down"
+    ],
+    [
+     1,
+     "burr_toss"
+    ],
+    [
+     1,
+     "static_snap"
+    ],
+    [
+     1,
+     "trample"
+    ],
+    [
+     10,
+     "quick_hop"
+    ],
+    [
+     12,
+     "seed_pelt"
+    ],
+    [
+     15,
+     "limber_up"
+    ],
+    [
+     18,
+     "bramble_burst"
+    ],
+    [
+     21,
+     "trample"
+    ],
+    [
+     22,
+     "hind_kick"
+    ],
+    [
+     27,
+     "timber_slam"
+    ],
+    [
+     32,
+     "war_cry"
+    ],
+    [
+     38,
+     "headlong"
+    ]
+   ],
+   "desc": "Its antlers are thistle stems in full bloom. One drum of its hind feet sends the whole warren bolting.",
+   "mirror": true,
+   "palette": {
+    "k": "#2a1c14",
+    "w": "#ffffff",
+    "b": "#835d39",
+    "B": "#5a3820",
+    "p": "#8946a2",
+    "P": "#ae78bb",
+    "g": "#3d7b24"
+   },
+   "sprite": [
+    "..kk..kP",
+    ".kbk.kPp",
+    ".kbk.kpg",
+    ".kbkkkgk",
+    ".kbbbbbb",
+    "kbbbbbbb",
+    "kbkkbbbb",
+    "kbwkbbbb",
+    "kbbbbbbb",
+    "kbbbbbBk",
+    ".kbbbbbb",
+    ".kBbbbbb",
+    "kBBbbbbb",
+    "kBkBBBBB",
+    "kk.kbk.k",
+    "...kk..."
+   ],
+   "abilities": [
+    "burr_coat",
+    "skittish",
+    "quick_feet",
+    "keen_eye",
+    "thistle_dash",
+    "unshaken",
+    "green_rally",
+    "pincer",
+    "stampede",
+    "adrenaline"
+   ],
+   "evYield": {
+    "atk": 1,
+    "spe": 2
+   },
+   "tutor": [
+    "sun_soak",
+    "hand_off"
+   ],
+   "seed": [
+    "pebble_shot",
+    "spark_jolt",
+    "spark_relay",
+    "tangle_root"
+   ],
+   "niche": "Fast revenge-killer with priority.",
+   "moveTheme": {
+    "can": [
+     "Electric",
+     "Grass",
+     "Normal",
+     "Rock"
+    ],
+    "why": "A burr-covered scrub hare: fast kicks and charges, thrown burrs, static built up in its fur as it bolts through dry scrub, and pebbles flicked by its hind legs. No Water, Ice, Fire or Flying."
+   },
+   "eggGroups": [
+    "Mammalian",
+    "Botanical"
+   ],
+   "female": 0.5,
+   "look": "tall jackalope-like hare-stag with branching antlers made of thistle stems tipped with purple blooms, a burr-studded mane, long ears, powerful hind legs, alert amber eyes, proud stance"
+  },
+  {
+   "id": 178,
+   "name": "COQUALITH",
+   "line": "coquill",
+   "stage": 2,
+   "types": [
+    "Rock",
+    "Water"
+   ],
+   "base": {
+    "hp": 80,
+    "atk": 92,
+    "def": 120,
+    "spa": 55,
+    "spd": 75,
+    "spe": 33
+   },
+   "catchRate": 45,
+   "xp": 210,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "harden"
+    ],
+    [
+     1,
+     "pebble_shot"
+    ],
+    [
+     1,
+     "dew_splash"
+    ],
+    [
+     1,
+     "stone_roll"
+    ],
+    [
+     11,
+     "undertow"
+    ],
+    [
+     14,
+     "rock_slam"
+    ],
+    [
+     18,
+     "grit_wall"
+    ],
+    [
+     20,
+     "tide_ram"
+    ],
+    [
+     21,
+     "stone_roll"
+    ],
+    [
+     24,
+     "brine_soak"
+    ],
+    [
+     30,
+     "shell_crush"
+    ],
+    [
+     36,
+     "riptide"
+    ],
+    [
+     42,
+     "body_check"
+    ]
+   ],
+   "desc": "Its shell has grown into a fortress of coquina arches. Tide pools form in the walls, and small creatures move in.",
+   "mirror": true,
+   "palette": {
+    "k": "#30201a",
+    "o": "#bc8c6b",
+    "O": "#9c5746",
+    "g": "#78736b",
+    "w": "#fff4e0"
+   },
+   "sprite": [
+    "........",
+    ".....kkk",
+    "...kkgoo",
+    "..kgggoo",
+    ".kggoOoo",
+    ".kgoOoOo",
+    "kgoOoOoO",
+    "kgOoOoOo",
+    "kgoOoOoO",
+    "kkkkkkkk",
+    "kwwwkwww",
+    "kwwkkwww",
+    "kwwwwwww",
+    ".kwwwwww",
+    ".kgk.kgk",
+    ".kk..kk."
+   ],
+   "abilities": [
+    "coquina_coat",
+    "bedrock",
+    "tide_rally",
+    "stone_body",
+    "tide_tempered",
+    "rock_rally",
+    "hard_shell",
+    "pincer",
+    "brace",
+    "treasure_pile"
+   ],
+   "evYield": {
+    "def": 3
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "spray_burst"
+   ],
+   "niche": "Physical wall; future entry-hazard setter (rock shards).",
+   "moveTheme": {
+    "can": [
+     "Normal",
+     "Rock",
+     "Water"
+    ],
+    "why": "A coquina-shell clam: stone shell slams, tide and spray, and bracing its shell. No Flying, Grass or Electric, and no reckless charges."
+   },
+   "eggGroups": [
+    "Mineral"
+   ],
+   "female": 0.5,
+   "look": "massive clam-turtle creature whose coquina shell has grown into a small fortress of stacked shell-stone arches, stubby stone legs, a broad face with calm heavy-lidded eyes peering from the central arch, a barnacle crown, tiny tide pools in its walls"
   }
  ],
  "routes": {
