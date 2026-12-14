@@ -2015,6 +2015,514 @@
     "chance": 100
    },
    "desc": "Ancient jaws close with crushing force. Lowers its own SPEED."
+  },
+  "mend": {
+   "name": "MEND",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "heal",
+    "fraction": 0.5
+   },
+   "desc": "Rests a moment to restore half its max HP.",
+   "added_in": "0.41"
+  },
+  "stoke": {
+   "name": "STOKE",
+   "type": "Fire",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "spa",
+    "stages": 2
+   },
+   "desc": "Builds inner heat. Sharply raises SPA.",
+   "added_in": "0.41"
+  },
+  "searing_arc": {
+   "name": "SEARING ARC",
+   "type": "Fire",
+   "category": "special",
+   "power": 85,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": null,
+   "desc": "A sweeping arc of flame. Can miss.",
+   "added_in": "0.41"
+  },
+  "cinder_ram": {
+   "name": "CINDER RAM",
+   "type": "Fire",
+   "category": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "recoil",
+    "fraction": 0.25
+   },
+   "desc": "A burning charge. The user takes some recoil.",
+   "added_in": "0.41"
+  },
+  "forge_hammer": {
+   "name": "FORGE HAMMER",
+   "type": "Fire",
+   "category": "physical",
+   "power": 95,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": {
+    "kind": "lower_self",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "A white-hot blow. Lowers the user's SPE.",
+   "added_in": "0.41"
+  },
+  "mist_coat": {
+   "name": "MIST COAT",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "spd",
+    "stages": 2
+   },
+   "desc": "Wraps itself in mist. Sharply raises SPD.",
+   "added_in": "0.41"
+  },
+  "tide_flow": {
+   "name": "TIDE FLOW",
+   "type": "Water",
+   "category": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": null,
+   "desc": "A steady, reliable rush of water.",
+   "added_in": "0.41"
+  },
+  "steam_vent": {
+   "name": "STEAM VENT",
+   "type": "Water",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "acc",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "A hot jet of steam. May lower the foe's accuracy.",
+   "added_in": "0.41"
+  },
+  "tide_turn": {
+   "name": "TIDE TURN",
+   "type": "Water",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "pivot"
+   },
+   "desc": "Crashes into the foe, then switches out.",
+   "added_in": "0.41"
+  },
+  "root_clasp": {
+   "name": "ROOT CLASP",
+   "type": "Grass",
+   "category": "physical",
+   "power": 70,
+   "accuracy": 95,
+   "pp": 15,
+   "effect": {
+    "kind": "drain",
+    "fraction": 0.5
+   },
+   "desc": "Roots grip the foe and drink half the damage.",
+   "added_in": "0.41"
+  },
+  "sap_churn": {
+   "name": "SAP CHURN",
+   "type": "Grass",
+   "category": "special",
+   "power": 80,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": {
+    "kind": "drain",
+    "fraction": 0.5
+   },
+   "desc": "A churning sap blast. Heals half the damage.",
+   "added_in": "0.41"
+  },
+  "slow_spores": {
+   "name": "SLOW SPORES",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 2,
+    "chance": 100
+   },
+   "desc": "Heavy spores. Sharply lowers the foe's SPE.",
+   "added_in": "0.41"
+  },
+  "volt_ram": {
+   "name": "VOLT RAM",
+   "type": "Electric",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "recoil",
+    "fraction": 0.33
+   },
+   "desc": "A charged tackle. The user takes recoil.",
+   "added_in": "0.41"
+  },
+  "wire_spool": {
+   "name": "WIRE SPOOL",
+   "type": "Electric",
+   "category": "special",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "A coiling current. May lower the foe's SPE.",
+   "added_in": "0.41"
+  },
+  "shock_net": {
+   "name": "SHOCK NET",
+   "type": "Electric",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 2,
+    "chance": 100
+   },
+   "desc": "A crackling net. Sharply lowers the foe's SPE.",
+   "added_in": "0.41"
+  },
+  "ice_toll": {
+   "name": "ICE TOLL",
+   "type": "Ice",
+   "category": "special",
+   "power": 75,
+   "accuracy": 95,
+   "pp": 10,
+   "effect": {
+    "kind": "frostbite",
+    "chance": 20
+   },
+   "desc": "A ringing cold wave. May cause frostbite.",
+   "added_in": "0.41"
+  },
+  "deep_chill": {
+   "name": "DEEP CHILL",
+   "type": "Ice",
+   "category": "status",
+   "power": 0,
+   "accuracy": 85,
+   "pp": 10,
+   "effect": {
+    "kind": "frostbite",
+    "chance": 100
+   },
+   "desc": "A numbing cold. Gives the foe frostbite.",
+   "added_in": "0.41"
+  },
+  "frost_anchor": {
+   "name": "FROST ANCHOR",
+   "type": "Ice",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 95,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "An icy strike that pins the foe. Lowers its SPE.",
+   "added_in": "0.41"
+  },
+  "sand_cloak": {
+   "name": "SAND CLOAK",
+   "type": "Ground",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "eva",
+    "stages": 1
+   },
+   "desc": "Kicks up a sand veil. Raises evasion.",
+   "added_in": "0.41"
+  },
+  "shale_chip": {
+   "name": "SHALE CHIP",
+   "type": "Rock",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "def",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "A flaking shard. May lower the foe's DEF.",
+   "added_in": "0.41"
+  },
+  "grit_blast": {
+   "name": "GRIT BLAST",
+   "type": "Rock",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "acc",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "Hurls stinging grit. May lower accuracy.",
+   "added_in": "0.41"
+  },
+  "hard_edge": {
+   "name": "HARD EDGE",
+   "type": "Steel",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "A honed metal slash. High critical-hit ratio.",
+   "added_in": "0.41"
+  },
+  "filing_spray": {
+   "name": "FILING SPRAY",
+   "type": "Steel",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spd",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "A spray of metal filings. May lower SPD.",
+   "added_in": "0.41"
+  },
+  "gear_grind": {
+   "name": "GEAR GRIND",
+   "type": "Steel",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 95,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spe",
+    "stages": 1,
+    "chance": 20
+   },
+   "desc": "Grinding plates. May lower the foe's SPE.",
+   "added_in": "0.41"
+  },
+  "break_guard": {
+   "name": "BREAK GUARD",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "def",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "Smashes through a guard. May lower DEF.",
+   "added_in": "0.41"
+  },
+  "shove_off": {
+   "name": "SHOVE OFF",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "pivot"
+   },
+   "desc": "Shoves the foe away, then switches out.",
+   "added_in": "0.41"
+  },
+  "slip_away": {
+   "name": "SLIP AWAY",
+   "type": "Dark",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "pivot"
+   },
+   "desc": "A cheap shot, then it slips out of battle.",
+   "added_in": "0.41"
+  },
+  "grave_toll": {
+   "name": "GRAVE TOLL",
+   "type": "Ghost",
+   "category": "special",
+   "power": 70,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "spa",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "An eerie knell. May lower the foe's SPA.",
+   "added_in": "0.41"
+  },
+  "scale_breaker": {
+   "name": "SCALE BREAKER",
+   "type": "Dragon",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 85,
+   "pp": 10,
+   "effect": {
+    "kind": "recoil",
+    "fraction": 0.33
+   },
+   "desc": "A reckless scaled charge. Heavy recoil.",
+   "added_in": "0.41"
+  },
+  "moon_glint": {
+   "name": "MOON GLINT",
+   "type": "Fairy",
+   "category": "special",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "raise_self",
+    "stat": "spd",
+    "stages": 1,
+    "chance": 100
+   },
+   "desc": "A cool glint of light. Raises the user's SPD.",
+   "added_in": "0.41"
+  },
+  "glitter_shot": {
+   "name": "GLITTER SHOT",
+   "type": "Fairy",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "acc",
+    "stages": 1,
+    "chance": 30
+   },
+   "desc": "Dazzling glitter. May lower the foe's accuracy.",
+   "added_in": "0.41"
+  },
+  "mind_blade": {
+   "name": "MIND BLADE",
+   "type": "Psychic",
+   "category": "physical",
+   "power": 75,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "A blade of focused will. High critical-hit ratio.",
+   "added_in": "0.41"
+  },
+  "husk_burst": {
+   "name": "HUSK BURST",
+   "type": "Bug",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": {
+    "kind": "recoil",
+    "fraction": 0.33
+   },
+   "desc": "A shell-cracking charge. The user takes recoil.",
+   "added_in": "0.41"
+  },
+  "snipe_cut": {
+   "name": "SNIPE CUT",
+   "type": "Bug",
+   "category": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "high_crit"
+   },
+   "desc": "A precise cross-cut. High critical-hit ratio.",
+   "added_in": "0.41"
+  },
+  "fly_by": {
+   "name": "FLY BY",
+   "type": "Flying",
+   "category": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "pivot"
+   },
+   "desc": "Swoops past the foe, then switches out.",
+   "added_in": "0.41"
   }
  }
 }

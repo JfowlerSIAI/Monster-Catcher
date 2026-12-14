@@ -54,6 +54,10 @@
      "bloom"
     ],
     [
+     19,
+     "slow_spores"
+    ],
+    [
      23,
      "body_check"
     ],
@@ -68,6 +72,10 @@
     [
      40,
      "bramble_burst"
+    ],
+    [
+     46,
+     "sap_churn"
     ]
    ],
    "desc": "A shy sprout creature. The leaf on its head perks up when it feels safe beside a friend.",
@@ -100,7 +108,11 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "learnAdded": {
+    "sap_churn": "0.41",
+    "slow_spores": "0.41"
+   }
   },
   {
    "id": 2,
@@ -150,6 +162,10 @@
      "deep_sap"
     ],
     [
+     19,
+     "slow_spores"
+    ],
+    [
      20,
      "bloom"
     ],
@@ -164,6 +180,10 @@
     [
      38,
      "bramble_burst"
+    ],
+    [
+     46,
+     "sap_churn"
     ]
    ],
    "desc": "Its sprout has grown into a curling vine it uses to swing between low branches.",
@@ -231,6 +251,10 @@
    "evolve": {
     "to": 179,
     "level": 34
+   },
+   "learnAdded": {
+    "sap_churn": "0.41",
+    "slow_spores": "0.41"
    }
   },
   {
@@ -290,6 +314,10 @@
      "hind_kick"
     ],
     [
+     24,
+     "mend"
+    ],
+    [
      27,
      "body_check"
     ],
@@ -338,7 +366,10 @@
    "tutor": [],
    "seed": [
     "spark_jolt",
-    "spark_relay"
+    "spark_relay",
+    "shale_chip",
+    "volt_ram",
+    "root_clasp"
    ],
    "niche": "Fast revenge-killer with priority.",
    "moveTheme": {
@@ -354,7 +385,13 @@
     "Mammalian",
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "learnAdded": {
+    "mend": "0.41",
+    "shale_chip": "0.41",
+    "volt_ram": "0.41",
+    "root_clasp": "0.41"
+   }
   },
   {
    "id": 4,
@@ -413,12 +450,20 @@
      "hind_kick"
     ],
     [
+     24,
+     "mend"
+    ],
+    [
      27,
      "timber_slam"
     ],
     [
      32,
      "war_cry"
+    ],
+    [
+     37,
+     "root_clasp"
     ],
     [
      38,
@@ -475,7 +520,10 @@
     "pebble_shot",
     "spark_jolt",
     "spark_relay",
-    "tangle_root"
+    "tangle_root",
+    "shale_chip",
+    "volt_ram",
+    "slow_spores"
    ],
    "niche": "Fast revenge-killer with priority.",
    "moveTheme": {
@@ -495,6 +543,13 @@
    "evolve": {
     "to": 177,
     "level": 21
+   },
+   "learnAdded": {
+    "mend": "0.41",
+    "root_clasp": "0.41",
+    "shale_chip": "0.41",
+    "volt_ram": "0.41",
+    "slow_spores": "0.41"
    }
   },
   {
@@ -551,12 +606,20 @@
      "wing_cut"
     ],
     [
+     23,
+     "mend"
+    ],
+    [
      24,
      "perch_rest"
     ],
     [
      29,
      "dive_peck"
+    ],
+    [
+     32,
+     "fly_by"
     ]
    ],
    "desc": "A ball of down with a beak. On windy days whole flocks bounce along the grass like dandelion seeds.",
@@ -600,7 +663,10 @@
     "headlong",
     "flit_strike"
    ],
-   "seed": [],
+   "seed": [
+    "husk_burst",
+    "snipe_cut"
+   ],
    "niche": "Early bird with priority; future hazard removal (Defog-style).",
    "moveTheme": {
     "can": [
@@ -614,7 +680,13 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "round puff of cream down with no visible legs, two oversized leaf-shaped wing tufts, a crest of white dandelion-seed filaments, tiny beak"
+   "look": "round puff of cream down with no visible legs, two oversized leaf-shaped wing tufts, a crest of white dandelion-seed filaments, tiny beak",
+   "learnAdded": {
+    "mend": "0.41",
+    "fly_by": "0.41",
+    "husk_burst": "0.41",
+    "snipe_cut": "0.41"
+   }
   },
   {
    "id": 6,
@@ -669,6 +741,10 @@
      "wing_cut"
     ],
     [
+     23,
+     "mend"
+    ],
+    [
      24,
      "perch_rest"
     ],
@@ -679,6 +755,10 @@
     [
      30,
      "limber_up"
+    ],
+    [
+     32,
+     "fly_by"
     ],
     [
      36,
@@ -733,7 +813,10 @@
    "tutor": [
     "headlong"
    ],
-   "seed": [],
+   "seed": [
+    "husk_burst",
+    "snipe_cut"
+   ],
    "niche": "Early bird with priority; future hazard removal (Defog-style).",
    "moveTheme": {
     "can": [
@@ -751,6 +834,12 @@
    "evolve": {
     "to": 176,
     "level": 21
+   },
+   "learnAdded": {
+    "mend": "0.41",
+    "fly_by": "0.41",
+    "husk_burst": "0.41",
+    "snipe_cut": "0.41"
    }
   },
   {
@@ -816,6 +905,14 @@
     [
      36,
      "shrill_cry"
+    ],
+    [
+     38,
+     "snipe_cut"
+    ],
+    [
+     45,
+     "husk_burst"
     ]
    ],
    "desc": "Hides among thorny bushes. Brush past one and it buzzes out, stinger first.",
@@ -863,7 +960,8 @@
    ],
    "seed": [
     "headlong",
-    "zip_buzz"
+    "zip_buzz",
+    "fly_by"
    ],
    "niche": "Poison spreader; future hazard setter.",
    "moveTheme": {
@@ -878,7 +976,12 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.75
+   "female": 0.75,
+   "learnAdded": {
+    "husk_burst": "0.41",
+    "snipe_cut": "0.41",
+    "fly_by": "0.41"
+   }
   },
   {
    "id": 8,
@@ -929,6 +1032,10 @@
      "rime_spray"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      25,
      "brine_soak"
     ],
@@ -939,6 +1046,10 @@
     [
      36,
      "riptide"
+    ],
+    [
+     42,
+     "tide_flow"
     ]
    ],
    "desc": "Gathers morning dew into the bubble on its back. At dawn the grass glitters with them.",
@@ -986,7 +1097,9 @@
    "seed": [
     "headlong",
     "flit_strike",
-    "zip_buzz"
+    "zip_buzz",
+    "ice_toll",
+    "steam_vent"
    ],
    "niche": "Defensive wall; future Haze user.",
    "moveTheme": {
@@ -1007,6 +1120,12 @@
     "to": 104,
     "level": 26,
     "orig": 25
+   },
+   "learnAdded": {
+    "tide_flow": "0.41",
+    "mist_coat": "0.41",
+    "ice_toll": "0.41",
+    "steam_vent": "0.41"
    }
   },
   {
@@ -1134,7 +1253,8 @@
     "to": 163,
     "level": 26,
     "orig": 25
-   }
+   },
+   "learnAdded": {}
   },
   {
    "id": 10,
@@ -1193,6 +1313,14 @@
      "shell_crush"
     ],
     [
+     30,
+     "tide_turn"
+    ],
+    [
+     30,
+     "shale_chip"
+    ],
+    [
      34,
      "riptide"
     ]
@@ -1237,7 +1365,8 @@
    ],
    "seed": [
     "tide_ram",
-    "spray_burst"
+    "spray_burst",
+    "mist_coat"
    ],
    "evolve": {
     "to": 11,
@@ -1256,7 +1385,12 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "shale_chip": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 11,
@@ -1319,6 +1453,14 @@
      "shell_crush"
     ],
     [
+     30,
+     "tide_turn"
+    ],
+    [
+     30,
+     "shale_chip"
+    ],
+    [
      36,
      "riptide"
     ],
@@ -1371,7 +1513,8 @@
     "stare_down"
    ],
    "seed": [
-    "spray_burst"
+    "spray_burst",
+    "mist_coat"
    ],
    "niche": "Physical wall; future entry-hazard setter (rock shards).",
    "moveTheme": {
@@ -1389,6 +1532,11 @@
    "evolve": {
     "to": 178,
     "level": 21
+   },
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "shale_chip": "0.41",
+    "mist_coat": "0.41"
    }
   },
   {
@@ -1444,6 +1592,10 @@
      "body_check"
     ],
     [
+     30,
+     "grit_blast"
+    ],
+    [
      31,
      "riptide"
     ],
@@ -1454,6 +1606,10 @@
     [
      42,
      "headlong"
+    ],
+    [
+     44,
+     "tide_flow"
     ]
    ],
    "desc": "A grumpy boulder with a hole on top. When waves crash beneath it, it puffs sea spray high into the air.",
@@ -1498,7 +1654,11 @@
     "stare_down"
    ],
    "seed": [
-    "tide_ram"
+    "tide_ram",
+    "tide_turn",
+    "shale_chip",
+    "steam_vent",
+    "mist_coat"
    ],
    "niche": "Sturdy lead that always gets a move off; future weather setter (sea spray).",
    "moveTheme": {
@@ -1512,7 +1672,15 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": null
+   "female": null,
+   "learnAdded": {
+    "grit_blast": "0.41",
+    "tide_flow": "0.41",
+    "tide_turn": "0.41",
+    "shale_chip": "0.41",
+    "steam_vent": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 13,
@@ -1573,6 +1741,14 @@
     [
      30,
      "undertow"
+    ],
+    [
+     30,
+     "tide_turn"
+    ],
+    [
+     40,
+     "tide_flow"
     ]
    ],
    "desc": "A scrappy chick with a shell cap and a finned tail. It follows fishing boats through the inlet, begging loudly.",
@@ -1612,7 +1788,10 @@
    },
    "tutor": [],
    "seed": [
-    "spray_burst"
+    "spray_burst",
+    "mist_coat",
+    "fly_by",
+    "steam_vent"
    ],
    "evolve": {
     "to": 14,
@@ -1632,7 +1811,14 @@
    ],
    "female": 0.5,
    "look": "stocky seabird chick wearing a cap of white shell scutes, a fish-fin tail instead of tail feathers, wave-curl crest, webbed fin-wings",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "tide_flow": "0.41",
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "fly_by": "0.41",
+    "steam_vent": "0.41"
+   }
   },
   {
    "id": 14,
@@ -1691,8 +1877,16 @@
      "wing_cut"
     ],
     [
+     24,
+     "mist_coat"
+    ],
+    [
      28,
      "spray_burst"
+    ],
+    [
+     30,
+     "tide_turn"
     ],
     [
      32,
@@ -1748,7 +1942,9 @@
     "spe": 2
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "fly_by"
+   ],
    "niche": "Fast pivot and scout; future Defog-style hazard clearer.",
    "moveTheme": {
     "can": [
@@ -1767,6 +1963,11 @@
    "evolve": {
     "to": 175,
     "level": 34
+   },
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "fly_by": "0.41"
    }
   },
   {
@@ -1828,6 +2029,14 @@
     [
      36,
      "riptide"
+    ],
+    [
+     39,
+     "wire_spool"
+    ],
+    [
+     40,
+     "steam_vent"
     ]
    ],
    "desc": "Swarms gather under the lighthouse at night. Sailors once mistook their glow for the beacon itself.",
@@ -1859,7 +2068,7 @@
    ],
    "abilities": [
     "beamglow",
-    "live_wire",
+    "lost_light",
     "charge_sink",
     "tide_rally"
    ],
@@ -1869,7 +2078,11 @@
    "tutor": [],
    "seed": [
     "spark_relay",
-    "frost_puff"
+    "frost_puff",
+    "ice_toll",
+    "tide_flow",
+    "shock_net",
+    "mist_coat"
    ],
    "niche": "Night special attacker that lowers accuracy.",
    "moveTheme": {
@@ -1889,6 +2102,14 @@
    "evolve": {
     "to": 31,
     "level": 12
+   },
+   "learnAdded": {
+    "wire_spool": "0.41",
+    "steam_vent": "0.41",
+    "ice_toll": "0.41",
+    "tide_flow": "0.41",
+    "shock_net": "0.41",
+    "mist_coat": "0.41"
    }
   },
   {
@@ -1946,8 +2167,16 @@
      "rock_slam"
     ],
     [
+     22,
+     "sand_cloak"
+    ],
+    [
      27,
      "brine_soak"
+    ],
+    [
+     29,
+     "shale_chip"
     ],
     [
      34,
@@ -1996,7 +2225,8 @@
    "seed": [
     "rock_slam",
     "dune_stomp",
-    "sand_blast"
+    "sand_blast",
+    "tide_turn"
    ],
    "niche": "Slow regen wall that slows foes; future hazard setter (sinkholes).",
    "moveTheme": {
@@ -2011,7 +2241,12 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": null
+   "female": null,
+   "learnAdded": {
+    "sand_cloak": "0.41",
+    "shale_chip": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 17,
@@ -2063,8 +2298,16 @@
      "rock_slam"
     ],
     [
+     22,
+     "sand_cloak"
+    ],
+    [
      27,
      "brine_soak"
+    ],
+    [
+     29,
+     "shale_chip"
     ],
     [
      32,
@@ -2127,7 +2370,8 @@
     "rock_slam",
     "dune_stomp",
     "sand_blast",
-    "silt_surge"
+    "silt_surge",
+    "tide_turn"
    ],
    "niche": "Bulky physical wall-breaker; slows foes with tremors.",
    "moveTheme": {
@@ -2143,7 +2387,12 @@
     "Mineral"
    ],
    "female": null,
-   "look": "hulking limestone beast with a huge cavern mouth full of stalactite teeth, pale pitted rock hide with water seeping from its pores, heavy legs, small fierce eyes; a creature, NOT a rock"
+   "look": "hulking limestone beast with a huge cavern mouth full of stalactite teeth, pale pitted rock hide with water seeping from its pores, heavy legs, small fierce eyes; a creature, NOT a rock",
+   "learnAdded": {
+    "sand_cloak": "0.41",
+    "shale_chip": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 18,
@@ -2207,8 +2456,16 @@
      "brine_soak"
     ],
     [
+     35,
+     "girder_swing"
+    ],
+    [
      36,
      "rock_slam"
+    ],
+    [
+     36,
+     "grit_blast"
     ],
     [
      42,
@@ -2217,6 +2474,10 @@
     [
      48,
      "riptide"
+    ],
+    [
+     49,
+     "husk_burst"
     ]
    ],
    "desc": "A colony of tiny reef animals living inside a branching stone shell. Its stinging polyps poison anything that brushes the reef.",
@@ -2265,7 +2526,13 @@
     "stare_down"
    ],
    "seed": [
-    "spray_burst"
+    "spray_burst",
+    "steam_vent",
+    "tide_turn",
+    "gear_grind",
+    "hard_edge",
+    "shale_chip",
+    "snipe_cut"
    ],
    "niche": "Status-spreading regenerating wall.",
    "moveTheme": {
@@ -2274,9 +2541,10 @@
      "Normal",
      "Poison",
      "Rock",
+     "Steel",
      "Water"
     ],
-    "why": "A living coral colony: stone skeleton, stinging venomous polyps, tiny-creature swarming, and the sea around the reef. No Fire, Grass, Flying or Electric."
+    "why": "A living coral colony: stone skeleton, stinging venomous polyps, tiny-creature swarming, and the sea around the reef. No Fire, Grass, Flying or Electric. It keeps the hoard of coins and scrap it grew as a Hoardclaw, swung like a club (Steel)."
    },
    "eggGroups": [
     "Mineral",
@@ -2284,7 +2552,17 @@
    ],
    "female": null,
    "look": "crab-like creature whose shell is a branching coral colony with tiny polyps, segmented legs, stinging tendril arms, two eyes on stalks; NOT a coral lump",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "grit_blast": "0.41",
+    "husk_burst": "0.41",
+    "steam_vent": "0.41",
+    "tide_turn": "0.41",
+    "gear_grind": "0.41",
+    "hard_edge": "0.41",
+    "shale_chip": "0.41",
+    "snipe_cut": "0.41"
+   }
   },
   {
    "id": 19,
@@ -2340,12 +2618,20 @@
      "body_check"
     ],
     [
+     31,
+     "shale_chip"
+    ],
+    [
      35,
      "reentry"
     ],
     [
      42,
      "shell_crush"
+    ],
+    [
+     47,
+     "forge_hammer"
     ],
     [
      48,
@@ -2395,7 +2681,9 @@
     "stare_down"
    ],
    "seed": [
-    "rock_slam"
+    "rock_slam",
+    "cinder_ram",
+    "stoke"
    ],
    "niche": "Setup sweeper (Kindle) with recoil nukes.",
    "moveTheme": {
@@ -2410,7 +2698,13 @@
     "Mineral",
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "learnAdded": {
+    "forge_hammer": "0.41",
+    "shale_chip": "0.41",
+    "cinder_ram": "0.41",
+    "stoke": "0.41"
+   }
   },
   {
    "id": 20,
@@ -2465,6 +2759,10 @@
      "bubble_shell"
     ],
     [
+     21,
+     "mist_coat"
+    ],
+    [
      23,
      "sand_blast"
     ],
@@ -2479,6 +2777,10 @@
     [
      33,
      "brine_soak"
+    ],
+    [
+     34,
+     "tide_turn"
     ]
    ],
    "desc": "Hatchlings dig out of dune nests on moonlit nights and race for the waves by starlight.",
@@ -2521,7 +2823,10 @@
     "body_check"
    ],
    "seed": [
-    "spray_burst"
+    "spray_burst",
+    "steam_vent",
+    "tide_flow",
+    "sand_cloak"
    ],
    "evolve": {
     "to": 21,
@@ -2541,7 +2846,14 @@
    ],
    "female": 0.5,
    "look": "hatchling whose shell is packed sand studded with tiny shells, moon-pale glowing spots, spade-shaped flippers, face clearly visible",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "steam_vent": "0.41",
+    "tide_flow": "0.41",
+    "sand_cloak": "0.41"
+   }
   },
   {
    "id": 21,
@@ -2596,6 +2908,10 @@
      "bubble_shell"
     ],
     [
+     21,
+     "mist_coat"
+    ],
+    [
      23,
      "sand_blast"
     ],
@@ -2610,6 +2926,10 @@
     [
      34,
      "burrow_strike"
+    ],
+    [
+     34,
+     "tide_turn"
     ],
     [
      40,
@@ -2672,7 +2992,10 @@
     "body_check"
    ],
    "seed": [
-    "spray_burst"
+    "spray_burst",
+    "steam_vent",
+    "tide_flow",
+    "sand_cloak"
    ],
    "niche": "Slow bulky pivot that grinds with Ground and Water chip.",
    "moveTheme": {
@@ -2692,6 +3015,13 @@
    "evolve": {
     "to": 113,
     "level": 33
+   },
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "steam_vent": "0.41",
+    "tide_flow": "0.41",
+    "sand_cloak": "0.41"
    }
   },
   {
@@ -2747,6 +3077,10 @@
      "burrow_strike"
     ],
     [
+     23,
+     "sand_cloak"
+    ],
+    [
      28,
      "ambush"
     ],
@@ -2799,7 +3133,8 @@
    ],
    "seed": [
     "chomp",
-    "dune_stomp"
+    "dune_stomp",
+    "slip_away"
    ],
    "niche": "Fast night revenge-killer with priority.",
    "moveTheme": {
@@ -2820,6 +3155,10 @@
     "to": 126,
     "level": 26,
     "orig": 25
+   },
+   "learnAdded": {
+    "sand_cloak": "0.41",
+    "slip_away": "0.41"
    }
   },
   {
@@ -2866,6 +3205,10 @@
      "seed_pelt"
     ],
     [
+     21,
+     "slow_spores"
+    ],
+    [
      22,
      "deep_sap"
     ],
@@ -2880,6 +3223,10 @@
     [
      38,
      "bramble_burst"
+    ],
+    [
+     44,
+     "sap_churn"
     ]
    ],
    "desc": "Its deep roots hold the dunes together. When the wind blows, its seed heads hiss like the surf.",
@@ -2937,7 +3284,11 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "small sand-coloured fox-like creature whose fur is long dune-grass blades that hiss in the wind, seed-head tail, two eyes, four paws, alert crouch; NOT a grass tuft"
+   "look": "small sand-coloured fox-like creature whose fur is long dune-grass blades that hiss in the wind, seed-head tail, two eyes, four paws, alert crouch; NOT a grass tuft",
+   "learnAdded": {
+    "slow_spores": "0.41",
+    "sap_churn": "0.41"
+   }
   },
   {
    "id": 24,
@@ -2983,6 +3334,10 @@
      "long_sting"
     ],
     [
+     22,
+     "mist_coat"
+    ],
+    [
      26,
      "undertow"
     ],
@@ -2997,6 +3352,10 @@
     [
      42,
      "riptide"
+    ],
+    [
+     45,
+     "tide_flow"
     ]
    ],
    "desc": "Drifts wherever the wind pushes its blue sail. Washed-up ones can still sting days later.",
@@ -3032,13 +3391,15 @@
     "poison_proof",
     "trailing_tendrils",
     "tide_rally",
-    "breezy"
+    "calm_waters"
    ],
    "evYield": {
     "spd": 1
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "steam_vent"
+   ],
    "niche": "Poison spreader with good S. DEF.",
    "moveTheme": {
     "can": [
@@ -3051,7 +3412,12 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "learnAdded": {
+    "tide_flow": "0.41",
+    "mist_coat": "0.41",
+    "steam_vent": "0.41"
+   }
   },
   {
    "id": 25,
@@ -3102,8 +3468,16 @@
      "body_check"
     ],
     [
+     27,
+     "moon_glint"
+    ],
+    [
      31,
      "brine_soak"
+    ],
+    [
+     34,
+     "glitter_shot"
     ],
     [
      37,
@@ -3157,7 +3531,12 @@
     "hp": 2
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "sap_churn",
+    "mist_coat",
+    "steam_vent",
+    "tide_flow"
+   ],
    "niche": "Bulky healer that softens physical attackers.",
    "moveTheme": {
     "can": [
@@ -3172,7 +3551,15 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "big gentle grey-blue sea cow, paddle fins shaped like flower petals, a soft pink blossom mark on its back, a halo of floating seagrass ribbons, whiskered snout"
+   "look": "big gentle grey-blue sea cow, paddle fins shaped like flower petals, a soft pink blossom mark on its back, a halo of floating seagrass ribbons, whiskered snout",
+   "learnAdded": {
+    "moon_glint": "0.41",
+    "glitter_shot": "0.41",
+    "sap_churn": "0.41",
+    "mist_coat": "0.41",
+    "steam_vent": "0.41",
+    "tide_flow": "0.41"
+   }
   },
   {
    "id": 26,
@@ -3219,6 +3606,10 @@
      "undertow"
     ],
     [
+     20,
+     "mist_coat"
+    ],
+    [
      24,
      "still_mind"
     ],
@@ -3229,6 +3620,10 @@
     [
      35,
      "mind_surge"
+    ],
+    [
+     36,
+     "steam_vent"
     ],
     [
      42,
@@ -3271,7 +3666,9 @@
     "spe": 1
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "tide_flow"
+   ],
    "evolve": {
     "to": 27,
     "level": 36
@@ -3290,7 +3687,12 @@
    ],
    "female": 0.5,
    "look": "small floating creature shaped like a teardrop, its body made of swirling solid violet-blue water, two fin-like ear flaps, a glowing third eye on its forehead, a forked comet tail; NOT a realistic dolphin",
-   "bloomer": 1.15
+   "bloomer": 1.15,
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "steam_vent": "0.41",
+    "tide_flow": "0.41"
+   }
   },
   {
    "id": 27,
@@ -3337,6 +3739,10 @@
      "undertow"
     ],
     [
+     20,
+     "mist_coat"
+    ],
+    [
      24,
      "still_mind"
     ],
@@ -3347,6 +3753,10 @@
     [
      35,
      "mind_surge"
+    ],
+    [
+     36,
+     "steam_vent"
     ],
     [
      42,
@@ -3398,7 +3808,9 @@
     "spa": 2
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "tide_flow"
+   ],
    "niche": "Fast special sweeper.",
    "moveTheme": {
     "can": [
@@ -3412,7 +3824,12 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "larger dolphin-like sage, a fin crest that drapes like a hood, two long glowing whisker feelers, a third-eye gem on its brow"
+   "look": "larger dolphin-like sage, a fin crest that drapes like a hood, two long glowing whisker feelers, a third-eye gem on its brow",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "steam_vent": "0.41",
+    "tide_flow": "0.41"
+   }
   },
   {
    "id": 28,
@@ -3463,12 +3880,20 @@
      "tangle_root"
     ],
     [
+     22,
+     "slow_spores"
+    ],
+    [
      27,
      "bubble_shell"
     ],
     [
      32,
      "timber_slam"
+    ],
+    [
+     36,
+     "tide_turn"
     ],
     [
      38,
@@ -3522,7 +3947,9 @@
    },
    "tutor": [],
    "seed": [
-    "tangle_root"
+    "tangle_root",
+    "root_clasp",
+    "mist_coat"
    ],
    "niche": "Physical wall that slows foes.",
    "moveTheme": {
@@ -3537,7 +3964,13 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "a walking mangrove creature, NOT a tree: a squat round trunk-body with a clear face in the bark (two big glowing amber eyes, a wide mouth), a leafy crown like a mop of hair, it stands on six arching prop-root legs mid-stride, little fish and a crab peeking out from between its root legs as part of its body, wary pose"
+   "look": "a walking mangrove creature, NOT a tree: a squat round trunk-body with a clear face in the bark (two big glowing amber eyes, a wide mouth), a leafy crown like a mop of hair, it stands on six arching prop-root legs mid-stride, little fish and a crab peeking out from between its root legs as part of its body, wary pose",
+   "learnAdded": {
+    "slow_spores": "0.41",
+    "tide_turn": "0.41",
+    "root_clasp": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 29,
@@ -3580,6 +4013,10 @@
      "undertow"
     ],
     [
+     20,
+     "mist_coat"
+    ],
+    [
      21,
      "wing_cut"
     ],
@@ -3590,6 +4027,10 @@
     [
      31,
      "perch_rest"
+    ],
+    [
+     31,
+     "fly_by"
     ],
     [
      36,
@@ -3640,7 +4081,8 @@
    },
    "tutor": [],
    "seed": [
-    "chomp"
+    "chomp",
+    "tide_turn"
    ],
    "niche": "Physical attacker with crit-fishing dives.",
    "moveTheme": {
@@ -3655,7 +4097,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "pelican-like bird whose throat pouch glows with a swirl of water inside, wave-patterned wings, a crest of three feather spikes"
+   "look": "pelican-like bird whose throat pouch glows with a swirl of water inside, wave-patterned wings, a crest of three feather spikes",
+   "learnAdded": {
+    "fly_by": "0.41",
+    "mist_coat": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 30,
@@ -3702,6 +4149,10 @@
      "spray_burst"
     ],
     [
+     16,
+     "echo_pulse"
+    ],
+    [
      21,
      "brine_soak"
     ],
@@ -3710,12 +4161,20 @@
      "rime_spray"
     ],
     [
+     26,
+     "moon_glint"
+    ],
+    [
      32,
      "lumen_burst"
     ],
     [
      38,
      "riptide"
+    ],
+    [
+     40,
+     "steam_vent"
     ]
    ],
    "desc": "On winter nights its comb rows ripple with rainbow light. Scoop one up and it fades to clear glass.",
@@ -3749,7 +4208,7 @@
    ],
    "abilities": [
     "beamglow",
-    "live_wire",
+    "lost_light",
     "charge_sink",
     "tide_rally",
     "skittish",
@@ -3763,22 +4222,36 @@
     "spa": 1
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "ice_toll",
+    "tide_flow",
+    "glitter_shot",
+    "mist_coat"
+   ],
    "niche": "Night special attacker that weakens physical foes.",
    "moveTheme": {
     "can": [
      "Fairy",
      "Ice",
      "Normal",
+     "Psychic",
      "Water"
     ],
-    "why": "A comb jelly: shimmering rainbow cilia (Fairy, not electric light), sea water, and the cold winter water it blooms in (Ice)."
+    "why": "A comb jelly: shimmering rainbow cilia (Fairy, not electric light), sea water, and the cold winter water it blooms in (Ice). The shared swarm mind it had as a Glowmote stays with it (Psychic)."
    },
    "eggGroups": [
     "Anomalous"
    ],
    "female": null,
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "moon_glint": "0.41",
+    "steam_vent": "0.41",
+    "ice_toll": "0.41",
+    "tide_flow": "0.41",
+    "glitter_shot": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 31,
@@ -3839,6 +4312,14 @@
     [
      39,
      "riptide"
+    ],
+    [
+     40,
+     "steam_vent"
+    ],
+    [
+     44,
+     "tide_flow"
     ]
    ],
    "desc": "A swarm of tiny plankton that thinks as one. On summer nights every wave it touches flashes blue.",
@@ -3868,7 +4349,7 @@
    ],
    "abilities": [
     "beamglow",
-    "live_wire",
+    "lost_light",
     "charge_sink",
     "tide_rally",
     "skittish",
@@ -3880,7 +4361,9 @@
     "spe": 1
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "mist_coat"
+   ],
    "niche": "Frail, fast special glass cannon.",
    "moveTheme": {
     "can": [
@@ -3899,6 +4382,11 @@
    "evolve": {
     "to": 30,
     "level": 21
+   },
+   "learnAdded": {
+    "steam_vent": "0.41",
+    "tide_flow": "0.41",
+    "mist_coat": "0.41"
    }
   },
   {
@@ -3955,8 +4443,16 @@
      "hand_off"
     ],
     [
+     31,
+     "moon_glint"
+    ],
+    [
      34,
      "drone_hum"
+    ],
+    [
+     38,
+     "snipe_cut"
     ],
     [
      40,
@@ -4005,7 +4501,10 @@
     "spe": 1
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "glitter_shot",
+    "husk_burst"
+   ],
    "niche": "Fast support that hands off speed boosts.",
    "moveTheme": {
     "can": [
@@ -4019,7 +4518,13 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.875
+   "female": 0.875,
+   "learnAdded": {
+    "snipe_cut": "0.41",
+    "moon_glint": "0.41",
+    "glitter_shot": "0.41",
+    "husk_burst": "0.41"
+   }
   },
   {
    "id": 33,
@@ -4066,12 +4571,20 @@
      "burr_toss"
     ],
     [
+     21,
+     "slow_spores"
+    ],
+    [
      23,
      "sun_soak"
     ],
     [
      27,
      "deep_sap"
+    ],
+    [
+     42,
+     "sap_churn"
     ]
    ],
    "desc": "Falls from the orange trees before it is ripe and rolls off to see the world.",
@@ -4133,7 +4646,11 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "small round citrus creature with a leaf sprout on its head, a face, little arms and legs, rolling pose; looks like a creature, the fruit is its body shape only"
+   "look": "small round citrus creature with a leaf sprout on its head, a face, little arms and legs, rolling pose; looks like a creature, the fruit is its body shape only",
+   "learnAdded": {
+    "slow_spores": "0.41",
+    "sap_churn": "0.41"
+   }
   },
   {
    "id": 34,
@@ -4173,12 +4690,20 @@
      "acid_drip"
     ],
     [
+     1,
+     "twinkle"
+    ],
+    [
      13,
      "limber_up"
     ],
     [
      18,
      "burr_toss"
+    ],
+    [
+     21,
+     "slow_spores"
     ],
     [
      23,
@@ -4195,6 +4720,14 @@
     [
      34,
      "tangle_root"
+    ],
+    [
+     37,
+     "lumen_burst"
+    ],
+    [
+     38,
+     "glitter_shot"
     ],
     [
      40,
@@ -4249,22 +4782,31 @@
    },
    "tutor": [],
    "seed": [
-    "tangle_root"
+    "tangle_root",
+    "sap_churn",
+    "moon_glint"
    ],
    "niche": "Fast special Grass sweeper.",
    "moveTheme": {
     "can": [
+     "Fairy",
      "Grass",
      "Normal",
      "Poison"
     ],
-    "why": "A citrus sprite: leaves, seeds and sap, plus the sour acid of its fruit (Poison)."
+    "why": "A citrus sprite: leaves, seeds and sap, plus the sour acid of its fruit (Poison). A citrus sprite: grove magic (Fairy)."
    },
    "eggGroups": [
     "Botanical"
    ],
    "female": 0.5,
-   "look": "graceful deer-like grove spirit with a small citrus-tree crown of leaves, oranges and white blossoms growing from its antlers, bark-textured legs, gentle half-lidded eyes, standing pose; NOT a tree"
+   "look": "graceful deer-like grove spirit with a small citrus-tree crown of leaves, oranges and white blossoms growing from its antlers, bark-textured legs, gentle half-lidded eyes, standing pose; NOT a tree",
+   "learnAdded": {
+    "slow_spores": "0.41",
+    "glitter_shot": "0.41",
+    "sap_churn": "0.41",
+    "moon_glint": "0.41"
+   }
   },
   {
    "id": 35,
@@ -4311,6 +4853,10 @@
      "mandible_snap"
     ],
     [
+     18,
+     "seed_pelt"
+    ],
+    [
      20,
      "swoop"
     ],
@@ -4323,12 +4869,20 @@
      "pulp_crunch"
     ],
     [
+     33,
+     "snipe_cut"
+    ],
+    [
      36,
      "flit_strike"
     ],
     [
      42,
      "headlong"
+    ],
+    [
+     51,
+     "husk_burst"
     ]
    ],
    "desc": "A shiny green beetle that chews into fallen oranges. It buzzes like a tiny engine when it flies.",
@@ -4369,21 +4923,31 @@
     "atk": 2
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "fly_by",
+    "root_clasp"
+   ],
    "niche": "Fast physical attacker with priority.",
    "moveTheme": {
     "can": [
      "Bug",
      "Flying",
+     "Grass",
      "Normal"
     ],
-    "why": "A fruit beetle: biting jaws and buzzing flight (Flying swoops)."
+    "why": "A fruit beetle: biting jaws and buzzing flight (Flying swoops). It spits hard citrus pips (Grass)."
    },
    "eggGroups": [
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "beetle whose shell is a glossy orange-rind dome with fruit-segment lines, mandibles curled like peeled zest, green leaf wings"
+   "look": "beetle whose shell is a glossy orange-rind dome with fruit-segment lines, mandibles curled like peeled zest, green leaf wings",
+   "learnAdded": {
+    "husk_burst": "0.41",
+    "snipe_cut": "0.41",
+    "fly_by": "0.41",
+    "root_clasp": "0.41"
+   }
   },
   {
    "id": 36,
@@ -4439,6 +5003,10 @@
      "limber_up"
     ],
     [
+     23,
+     "mend"
+    ],
+    [
      28,
      "body_check"
     ],
@@ -4490,7 +5058,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "tide_turn"
    ],
    "niche": "Fast pivot scout: priority and a Water pivot to keep momentum.",
    "moveTheme": {
@@ -4504,7 +5073,11 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "small rabbit with long ears shaped like sugarcane leaves, body striped with cane-stalk joint rings, a cane-tassel tail"
+   "look": "small rabbit with long ears shaped like sugarcane leaves, body striped with cane-stalk joint rings, a cane-tassel tail",
+   "learnAdded": {
+    "mend": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 37,
@@ -4560,12 +5133,20 @@
      "limber_up"
     ],
     [
+     23,
+     "mend"
+    ],
+    [
      28,
      "body_check"
     ],
     [
      33,
      "eddy_turn"
+    ],
+    [
+     35,
+     "tide_turn"
     ],
     [
      38,
@@ -4615,7 +5196,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "mist_coat"
    ],
    "niche": "Fast pivot scout: priority and a Water pivot to keep momentum.",
    "moveTheme": {
@@ -4629,7 +5211,12 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "hare with ears that fold back into fins, webbed feet, a rippling blue water pattern on its fur, a frond-like tail rudder"
+   "look": "hare with ears that fold back into fins, webbed feet, a rippling blue water pattern on its fur, a frond-like tail rudder",
+   "learnAdded": {
+    "mend": "0.41",
+    "tide_turn": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 38,
@@ -4681,12 +5268,20 @@
      "night_nip"
     ],
     [
+     21,
+     "slow_spores"
+    ],
+    [
      26,
      "tangle_root"
     ],
     [
      32,
      "ambush"
+    ],
+    [
+     37,
+     "root_clasp"
     ],
     [
      38,
@@ -4736,7 +5331,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "slip_away"
    ],
    "niche": "Ambush attacker: priority Dark and Grass hits, high crits.",
    "moveTheme": {
@@ -4751,7 +5347,12 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "thin stick-insect-like creature with a body of jointed green sugarcane segments, long leaf arms held still, big watchful eyes on a narrow head, upright frozen pose; NOT a plant"
+   "look": "thin stick-insect-like creature with a body of jointed green sugarcane segments, long leaf arms held still, big watchful eyes on a narrow head, upright frozen pose; NOT a plant",
+   "learnAdded": {
+    "root_clasp": "0.41",
+    "slow_spores": "0.41",
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 39,
@@ -4811,6 +5412,14 @@
      "ambush"
     ],
     [
+     33,
+     "slip_away"
+    ],
+    [
+     37,
+     "root_clasp"
+    ],
+    [
      38,
      "timber_slam"
     ],
@@ -4862,7 +5471,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "slow_spores"
    ],
    "niche": "Ambush attacker: priority Dark and Grass hits, high crits.",
    "moveTheme": {
@@ -4877,7 +5487,12 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "tall lean mantis-like stalker cloaked in dark cane leaves sharp as blades, shadowy body, narrow glowing eyes, leaf-blade forearms raised; NOT a plant"
+   "look": "tall lean mantis-like stalker cloaked in dark cane leaves sharp as blades, shadowy body, narrow glowing eyes, leaf-blade forearms raised; NOT a plant",
+   "learnAdded": {
+    "root_clasp": "0.41",
+    "slip_away": "0.41",
+    "slow_spores": "0.41"
+   }
   },
   {
    "id": 40,
@@ -4929,12 +5544,20 @@
      "spray_burst"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      24,
      "brine_soak"
     ],
     [
      29,
      "venom_spray"
+    ],
+    [
+     34,
+     "tide_turn"
     ],
     [
      35,
@@ -4999,7 +5622,11 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "snail whose shell is a spiralling whirlpool of water, eyes on tall stalks, translucent-looking but solid blue body"
+   "look": "snail whose shell is a spiralling whirlpool of water, eyes on tall stalks, translucent-looking but solid blue body",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 41,
@@ -5047,6 +5674,10 @@
      "spray_burst"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      24,
      "brine_soak"
     ],
@@ -5057,6 +5688,10 @@
     [
      29,
      "venom_spray"
+    ],
+    [
+     34,
+     "tide_turn"
     ],
     [
      35,
@@ -5125,7 +5760,11 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "snail whose whirlpool shell is studded with bright pink egg-like orbs, toxic violet drips on its foot"
+   "look": "snail whose whirlpool shell is studded with bright pink egg-like orbs, toxic violet drips on its foot",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 42,
@@ -5178,6 +5817,10 @@
      "ash_cloud"
     ],
     [
+     21,
+     "stoke"
+    ],
+    [
      23,
      "drone_hum"
     ],
@@ -5192,6 +5835,10 @@
     [
      38,
      "wildfire"
+    ],
+    [
+     45,
+     "searing_arc"
     ]
    ],
    "desc": "A fuzzy caterpillar that lives in cane-field ash. It feeds on the warm stubble after a burn.",
@@ -5248,7 +5895,11 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "learnAdded": {
+    "searing_arc": "0.41",
+    "stoke": "0.41"
+   }
   },
   {
    "id": 43,
@@ -5296,6 +5947,10 @@
      "ash_cloud"
     ],
     [
+     21,
+     "stoke"
+    ],
+    [
      23,
      "drone_hum"
     ],
@@ -5314,6 +5969,10 @@
     [
      38,
      "wildfire"
+    ],
+    [
+     45,
+     "searing_arc"
     ]
    ],
    "desc": "Its wings shed glowing embers. Farmers say a swarm means the harvest burn has started.",
@@ -5374,7 +6033,11 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "learnAdded": {
+    "searing_arc": "0.41",
+    "stoke": "0.41"
+   }
   },
   {
    "id": 44,
@@ -5426,6 +6089,10 @@
      "chomp"
     ],
     [
+     19,
+     "mend"
+    ],
+    [
      24,
      "scoop_dive"
     ],
@@ -5436,6 +6103,10 @@
     [
      34,
      "perch_rest"
+    ],
+    [
+     35,
+     "fly_by"
     ],
     [
      39,
@@ -5481,7 +6152,8 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "tide_turn"
    ],
    "niche": "Physical anti-shell breaker: ignores walls with crits and Def drops.",
    "moveTheme": {
@@ -5497,7 +6169,12 @@
    ],
    "female": 0.5,
    "look": "fluffy raptor chick with an oversized sickle-shaped hook beak, spiral-shell markings in its eyes",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "mend": "0.41",
+    "fly_by": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 45,
@@ -5545,6 +6222,10 @@
      "chomp"
     ],
     [
+     19,
+     "mist_coat"
+    ],
+    [
      24,
      "scoop_dive"
     ],
@@ -5555,6 +6236,10 @@
     [
      29,
      "jet_squirt"
+    ],
+    [
+     30,
+     "tide_turn"
     ],
     [
      34,
@@ -5608,7 +6293,8 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "fly_by"
    ],
    "niche": "Physical anti-shell breaker: ignores walls with crits and Def drops.",
    "moveTheme": {
@@ -5628,6 +6314,11 @@
    "evolve": {
     "to": 131,
     "level": 35
+   },
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "fly_by": "0.41"
    }
   },
   {
@@ -5676,6 +6367,10 @@
      "undertow"
     ],
     [
+     18,
+     "mist_coat"
+    ],
+    [
      21,
      "grapple"
     ],
@@ -5686,6 +6381,10 @@
     [
      32,
      "flurry"
+    ],
+    [
+     36,
+     "tide_turn"
     ],
     [
      38,
@@ -5735,7 +6434,9 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "shove_off",
+    "break_guard"
    ],
    "niche": "Technical brawler: combos, priority and grapples.",
    "moveTheme": {
@@ -5750,7 +6451,13 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "small round water-droplet-shaped creature with a whiskered otter-like face and tiny paws, a smooth river pebble set in its forehead, a bubble collar, its tail a flowing ribbon of water; NOT a realistic otter"
+   "look": "small round water-droplet-shaped creature with a whiskered otter-like face and tiny paws, a smooth river pebble set in its forehead, a bubble collar, its tail a flowing ribbon of water; NOT a realistic otter",
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "shove_off": "0.41",
+    "break_guard": "0.41"
+   }
   },
   {
    "id": 47,
@@ -5810,6 +6517,14 @@
      "flurry"
     ],
     [
+     33,
+     "shove_off"
+    ],
+    [
+     36,
+     "tide_turn"
+    ],
+    [
      38,
      "flipper_beat"
     ],
@@ -5861,7 +6576,9 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "mist_coat",
+    "break_guard"
    ],
    "niche": "Technical brawler: combos, priority and grapples.",
    "moveTheme": {
@@ -5880,6 +6597,12 @@
    "evolve": {
     "to": 180,
     "level": 34
+   },
+   "learnAdded": {
+    "shove_off": "0.41",
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "break_guard": "0.41"
    }
   },
   {
@@ -5940,6 +6663,14 @@
      "rock_slam"
     ],
     [
+     31,
+     "shale_chip"
+    ],
+    [
+     32,
+     "tide_turn"
+    ],
+    [
      36,
      "shell_crush"
     ],
@@ -5987,7 +6718,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "mist_coat"
    ],
    "niche": "Physical wall that heals by basking and grinds with Rock.",
    "moveTheme": {
@@ -6003,7 +6735,12 @@
    ],
    "female": 0.5,
    "look": "small turtle whose shell is a stack of smooth river stones, a sun-disc marking on its head",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "shale_chip": "0.41",
+    "tide_turn": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 49,
@@ -6063,6 +6800,14 @@
      "rock_slam"
     ],
     [
+     31,
+     "shale_chip"
+    ],
+    [
+     32,
+     "tide_turn"
+    ],
+    [
      36,
      "shell_crush"
     ],
@@ -6114,7 +6859,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "mist_coat"
    ],
    "niche": "Physical wall that heals by basking and grinds with Rock.",
    "moveTheme": {
@@ -6134,6 +6880,11 @@
    "evolve": {
     "to": 168,
     "level": 35
+   },
+   "learnAdded": {
+    "shale_chip": "0.41",
+    "tide_turn": "0.41",
+    "mist_coat": "0.41"
    }
   },
   {
@@ -6191,6 +6942,10 @@
      "flit_strike"
     ],
     [
+     24,
+     "mist_coat"
+    ],
+    [
      28,
      "scoop_dive"
     ],
@@ -6201,6 +6956,10 @@
     [
      38,
      "gale_burst"
+    ],
+    [
+     42,
+     "tide_flow"
     ]
    ],
    "desc": "A dragonfly nymph that lurks on the river bottom, snapping up tadpoles with its hinged jaw.",
@@ -6242,7 +7001,12 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "tide_turn",
+    "steam_vent",
+    "snipe_cut",
+    "husk_burst",
+    "fly_by"
    ],
    "niche": "Fast priority revenge killer.",
    "moveTheme": {
@@ -6258,7 +7022,16 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "dragonfly nymph with an oversized hinged scoop jaw folded under its face, water-droplet gems along its back"
+   "look": "dragonfly nymph with an oversized hinged scoop jaw folded under its face, water-droplet gems along its back",
+   "learnAdded": {
+    "tide_flow": "0.41",
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "steam_vent": "0.41",
+    "snipe_cut": "0.41",
+    "husk_burst": "0.41",
+    "fly_by": "0.41"
+   }
   },
   {
    "id": 51,
@@ -6322,8 +7095,16 @@
      "drone_hum"
     ],
     [
+     34,
+     "snipe_cut"
+    ],
+    [
      38,
      "gale_burst"
+    ],
+    [
+     47,
+     "husk_burst"
     ]
    ],
    "desc": "A dazzling dragonfly that hovers, then darts sideways faster than the eye can follow.",
@@ -6369,7 +7150,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "tide_turn",
+    "fly_by"
    ],
    "niche": "Fast priority revenge killer.",
    "moveTheme": {
@@ -6385,7 +7168,13 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "dragonfly with four stained-glass wings, tail ending in a dart point, big ringed compound eyes, speed-streak markings"
+   "look": "dragonfly with four stained-glass wings, tail ending in a dart point, big ringed compound eyes, speed-streak markings",
+   "learnAdded": {
+    "snipe_cut": "0.41",
+    "husk_burst": "0.41",
+    "tide_turn": "0.41",
+    "fly_by": "0.41"
+   }
   },
   {
    "id": 52,
@@ -6433,6 +7222,10 @@
      "tangle_root"
     ],
     [
+     18,
+     "slow_spores"
+    ],
+    [
      22,
      "dew_splash"
     ],
@@ -6443,6 +7236,10 @@
     [
      35,
      "sun_soak"
+    ],
+    [
+     37,
+     "root_clasp"
     ],
     [
      42,
@@ -6492,7 +7289,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "tide_turn"
    ],
    "niche": "Bulky regenerating wall that wears foes down with drain.",
    "moveTheme": {
@@ -6507,7 +7305,12 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "small waddling creature shaped like a cypress knee: round knobby bark body with a face (two eyes, small mouth), stubby root feet mid-step, two little twig arms; NOT a stump"
+   "look": "small waddling creature shaped like a cypress knee: round knobby bark body with a face (two eyes, small mouth), stubby root feet mid-step, two little twig arms; NOT a stump",
+   "learnAdded": {
+    "root_clasp": "0.41",
+    "slow_spores": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 53,
@@ -6555,6 +7358,10 @@
      "dew_splash"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      29,
      "deep_sap"
     ],
@@ -6565,6 +7372,10 @@
     [
      35,
      "sun_soak"
+    ],
+    [
+     37,
+     "root_clasp"
     ],
     [
      42,
@@ -6618,7 +7429,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "slow_spores",
+    "tide_turn"
    ],
    "niche": "Bulky regenerating wall that wears foes down with drain.",
    "moveTheme": {
@@ -6633,7 +7446,13 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "ancient tall cypress elder creature: long bearded face of bark with glowing green eyes, hunched body draped in hanging moss, long root-legs wading, arms like knotted branches; NOT a tree"
+   "look": "ancient tall cypress elder creature: long bearded face of bark with glowing green eyes, hunched body draped in hanging moss, long root-legs wading, arms like knotted branches; NOT a tree",
+   "learnAdded": {
+    "root_clasp": "0.41",
+    "mist_coat": "0.41",
+    "slow_spores": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 54,
@@ -6682,6 +7501,10 @@
      "undertow"
     ],
     [
+     19,
+     "mist_coat"
+    ],
+    [
      21,
      "chomp"
     ],
@@ -6692,6 +7515,10 @@
     [
      32,
      "tide_ram"
+    ],
+    [
+     36,
+     "tide_turn"
     ],
     [
      38,
@@ -6741,7 +7568,8 @@
    "tutor": [],
    "seed": [
     "headlong",
-    "spray_burst"
+    "spray_burst",
+    "slip_away"
    ],
    "niche": "Armored night bruiser: hits back harder the longer it lasts.",
    "moveTheme": {
@@ -6757,7 +7585,12 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "thin needle-snouted fish with fins of drifting shadow smoke and one glowing red eye"
+   "look": "thin needle-snouted fish with fins of drifting shadow smoke and one glowing red eye",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 55,
@@ -6801,6 +7634,10 @@
      "undertow"
     ],
     [
+     19,
+     "mist_coat"
+    ],
+    [
      21,
      "chomp"
     ],
@@ -6815,6 +7652,10 @@
     [
      32,
      "tide_ram"
+    ],
+    [
+     36,
+     "tide_turn"
     ],
     [
      38,
@@ -6868,7 +7709,8 @@
    "tutor": [],
    "seed": [
     "headlong",
-    "spray_burst"
+    "spray_burst",
+    "slip_away"
    ],
    "niche": "Armored night bruiser: hits back harder the longer it lasts.",
    "moveTheme": {
@@ -6884,7 +7726,12 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "armoured fish plated in obsidian-black diamond scales, a needle jaw lined with teeth, fins of dark shadow"
+   "look": "armoured fish plated in obsidian-black diamond scales, a needle jaw lined with teeth, fins of dark shadow",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 56,
@@ -6934,6 +7781,10 @@
     [
      19,
      "mandible_snap"
+    ],
+    [
+     23,
+     "sand_cloak"
     ],
     [
      24,
@@ -7006,7 +7857,10 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "tiny lizard with stubby limbs, sand-coloured, a shimmering blue tail ending in a shovel tip, goggle-like eye scales"
+   "look": "tiny lizard with stubby limbs, sand-coloured, a shimmering blue tail ending in a shovel tip, goggle-like eye scales",
+   "learnAdded": {
+    "sand_cloak": "0.41"
+   }
   },
   {
    "id": 57,
@@ -7052,6 +7906,10 @@
     [
      19,
      "mandible_snap"
+    ],
+    [
+     23,
+     "sand_cloak"
     ],
     [
      24,
@@ -7132,7 +7990,10 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "legless sand-swimmer with beetle-shell plates on its back, feeler antennae, a long flicking tongue"
+   "look": "legless sand-swimmer with beetle-shell plates on its back, feeler antennae, a long flicking tongue",
+   "learnAdded": {
+    "sand_cloak": "0.41"
+   }
   },
   {
    "id": 58,
@@ -7189,8 +8050,16 @@
      "pilfer"
     ],
     [
+     23,
+     "mend"
+    ],
+    [
      28,
      "flit_strike"
+    ],
+    [
+     30,
+     "fly_by"
     ],
     [
      33,
@@ -7240,7 +8109,10 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "slip_away",
+    "husk_burst",
+    "snipe_cut"
    ],
    "niche": "Utility pivot that heals and passes boosts.",
    "moveTheme": {
@@ -7256,7 +8128,14 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "bold blue bird with an oversized shield-shaped crest, barred wings with white star tips"
+   "look": "bold blue bird with an oversized shield-shaped crest, barred wings with white star tips",
+   "learnAdded": {
+    "fly_by": "0.41",
+    "mend": "0.41",
+    "slip_away": "0.41",
+    "husk_burst": "0.41",
+    "snipe_cut": "0.41"
+   }
   },
   {
    "id": 59,
@@ -7306,6 +8185,10 @@
     [
      23,
      "pilfer"
+    ],
+    [
+     23,
+     "mend"
     ],
     [
      24,
@@ -7387,6 +8270,9 @@
    "evolve": {
     "to": 181,
     "level": 36
+   },
+   "learnAdded": {
+    "mend": "0.41"
    }
   },
   {
@@ -7440,6 +8326,10 @@
      "wing_cut"
     ],
     [
+     20,
+     "shock_net"
+    ],
+    [
      24,
      "spark_relay"
     ],
@@ -7454,6 +8344,10 @@
     [
      39,
      "gale_burst"
+    ],
+    [
+     41,
+     "wire_spool"
     ],
     [
      44,
@@ -7515,7 +8409,11 @@
    ],
    "female": 0.5,
    "look": "fluffy chick whose static-charged down stands on end, a lightning-bolt crest, feet like ceramic insulator cups",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "wire_spool": "0.41",
+    "shock_net": "0.41"
+   }
   },
   {
    "id": 61,
@@ -7563,6 +8461,10 @@
      "wing_cut"
     ],
     [
+     20,
+     "shock_net"
+    ],
+    [
      24,
      "spark_relay"
     ],
@@ -7581,6 +8483,10 @@
     [
      39,
      "gale_burst"
+    ],
+    [
+     41,
+     "wire_spool"
     ],
     [
      44,
@@ -7646,7 +8552,11 @@
    ],
    "female": 0.5,
    "look": "osprey-like raptor, wings edged in crackling yellow stripes, zigzag bolt tail feathers, sparking eyes",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "wire_spool": "0.41",
+    "shock_net": "0.41"
+   }
   },
   {
    "id": 62,
@@ -7695,6 +8605,10 @@
     [
      20,
      "stone_roll"
+    ],
+    [
+     23,
+     "mend"
     ],
     [
      25,
@@ -7752,7 +8666,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "shale_chip"
    ],
    "niche": "Physical wall that rolls up, hardens and grinds.",
    "moveTheme": {
@@ -7768,7 +8683,11 @@
    ],
    "female": 0.5,
    "look": "armadillo pup with banded shell plates studded with rivet-like knobs, oversized dish-shaped ears, springy hind legs",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "mend": "0.41",
+    "shale_chip": "0.41"
+   }
   },
   {
    "id": 63,
@@ -7816,12 +8735,20 @@
      "stone_roll"
     ],
     [
+     23,
+     "mend"
+    ],
+    [
      25,
      "body_check"
     ],
     [
      28,
      "grit_wall"
+    ],
+    [
+     30,
+     "shale_chip"
     ],
     [
      31,
@@ -7899,6 +8826,10 @@
    "evolve": {
     "to": 153,
     "level": 32
+   },
+   "learnAdded": {
+    "shale_chip": "0.41",
+    "mend": "0.41"
    }
   },
   {
@@ -7944,6 +8875,10 @@
     [
      15,
      "quake_stomp"
+    ],
+    [
+     20,
+     "sand_cloak"
     ],
     [
      21,
@@ -8009,7 +8944,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "root_clasp"
    ],
    "niche": "Keystone support: shelters the team with switch heals and slow pivots.",
    "moveTheme": {
@@ -8024,7 +8960,11 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "cookie-sized tortoise with shovel-shaped front claws and a shell like a little dome of earth with a sprout on top"
+   "look": "cookie-sized tortoise with shovel-shaped front claws and a shell like a little dome of earth with a sprout on top",
+   "learnAdded": {
+    "sand_cloak": "0.41",
+    "root_clasp": "0.41"
+   }
   },
   {
    "id": 65,
@@ -8069,6 +9009,10 @@
     [
      15,
      "quake_stomp"
+    ],
+    [
+     20,
+     "sand_cloak"
     ],
     [
      21,
@@ -8136,7 +9080,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "root_clasp"
    ],
    "niche": "Keystone support: shelters the team with switch heals and slow pivots.",
    "moveTheme": {
@@ -8151,7 +9096,11 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "tortoise with tunnel openings in the sides of its earthen shell and shovel claws"
+   "look": "tortoise with tunnel openings in the sides of its earthen shell and shovel claws",
+   "learnAdded": {
+    "sand_cloak": "0.41",
+    "root_clasp": "0.41"
+   }
   },
   {
    "id": 66,
@@ -8193,6 +9142,14 @@
     [
      15,
      "quake_stomp"
+    ],
+    [
+     19,
+     "slow_spores"
+    ],
+    [
+     20,
+     "sand_cloak"
     ],
     [
      21,
@@ -8269,7 +9226,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "root_clasp"
    ],
    "niche": "Keystone support: shelters the team with switch heals and slow pivots.",
    "moveTheme": {
@@ -8284,7 +9242,12 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "huge ancient tortoise with head and legs, its shell a mossy grassy mound with wildflowers growing in it, a long moss beard; the shell is one smooth unbroken mound"
+   "look": "huge ancient tortoise with head and legs, its shell a mossy grassy mound with wildflowers growing in it, a long moss beard; the shell is one smooth unbroken mound",
+   "learnAdded": {
+    "slow_spores": "0.41",
+    "sand_cloak": "0.41",
+    "root_clasp": "0.41"
+   }
   },
   {
    "id": 67,
@@ -8406,7 +9369,8 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "two tiny black bugs joined at the tail, heart-shaped red wing markings, a glowing red joint"
+   "look": "two tiny black bugs joined at the tail, heart-shaped red wing markings, a glowing red joint",
+   "learnAdded": {}
   },
   {
    "id": 68,
@@ -8532,7 +9496,8 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "large beetle-like bug with a rounded red-and-black shell, glowing red joints, acid-green drips from its mandibles"
+   "look": "large beetle-like bug with a rounded red-and-black shell, glowing red joints, acid-green drips from its mandibles",
+   "learnAdded": {}
   },
   {
    "id": 69,
@@ -8592,6 +9557,14 @@
      "rail_shot"
     ],
     [
+     35,
+     "filing_spray"
+    ],
+    [
+     37,
+     "gear_grind"
+    ],
+    [
      40,
      "dusk_pulse"
     ],
@@ -8639,7 +9612,11 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "slip_away",
+    "hard_edge",
+    "wire_spool",
+    "volt_ram"
    ],
    "niche": "Trickster: lowers foes' stats and steals momentum with pivots.",
    "moveTheme": {
@@ -8655,7 +9632,15 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "small living lizard-like creature with reflective orange-and-white metal plates grown into its hide, a flat plated crest it raises like a warning, an arrow-shaped tail. NOT a sign or object"
+   "look": "small living lizard-like creature with reflective orange-and-white metal plates grown into its hide, a flat plated crest it raises like a warning, an arrow-shaped tail. NOT a sign or object",
+   "learnAdded": {
+    "gear_grind": "0.41",
+    "filing_spray": "0.41",
+    "slip_away": "0.41",
+    "hard_edge": "0.41",
+    "wire_spool": "0.41",
+    "volt_ram": "0.41"
+   }
   },
   {
    "id": 70,
@@ -8715,6 +9700,14 @@
      "rail_shot"
     ],
     [
+     35,
+     "slip_away"
+    ],
+    [
+     37,
+     "gear_grind"
+    ],
+    [
      40,
      "dusk_pulse"
     ],
@@ -8766,7 +9759,11 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "filing_spray",
+    "hard_edge",
+    "wire_spool",
+    "volt_ram"
    ],
    "niche": "Trickster: lowers foes' stats and steals momentum with pivots.",
    "moveTheme": {
@@ -8782,7 +9779,15 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "larger plated reptile with three arrow-shaped metal crest plates fanning in different directions, dark shadow markings, sly face. NOT a signpost or object"
+   "look": "larger plated reptile with three arrow-shaped metal crest plates fanning in different directions, dark shadow markings, sly face. NOT a signpost or object",
+   "learnAdded": {
+    "slip_away": "0.41",
+    "gear_grind": "0.41",
+    "filing_spray": "0.41",
+    "hard_edge": "0.41",
+    "wire_spool": "0.41",
+    "volt_ram": "0.41"
+   }
   },
   {
    "id": 71,
@@ -8828,6 +9833,10 @@
     [
      15,
      "body_check"
+    ],
+    [
+     20,
+     "mend"
     ],
     [
      21,
@@ -8903,7 +9912,10 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "small calf-like beast with hide of dusty brown stone plates, oversized lasso-curled horns glowing orange at the tips, glowing brand-like sigils on its flanks, a whip tail with a flame-shaped tuft; NOT a realistic calf"
+   "look": "small calf-like beast with hide of dusty brown stone plates, oversized lasso-curled horns glowing orange at the tips, glowing brand-like sigils on its flanks, a whip tail with a flame-shaped tuft; NOT a realistic calf",
+   "learnAdded": {
+    "mend": "0.41"
+   }
   },
   {
    "id": 72,
@@ -8947,8 +9959,16 @@
      "body_check"
     ],
     [
+     20,
+     "mend"
+    ],
+    [
      21,
      "dune_stomp"
+    ],
+    [
+     21,
+     "sand_cloak"
     ],
     [
      26,
@@ -9028,7 +10048,11 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "bull with horns as wide as a gate, boulder-like hooves, plates of packed earth on its shoulders"
+   "look": "bull with horns as wide as a gate, boulder-like hooves, plates of packed earth on its shoulders",
+   "learnAdded": {
+    "mend": "0.41",
+    "sand_cloak": "0.41"
+   }
   },
   {
    "id": 73,
@@ -9088,6 +10112,10 @@
      "limber_up"
     ],
     [
+     31,
+     "fly_by"
+    ],
+    [
      35,
      "scoop_dive"
     ],
@@ -9139,7 +10167,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "break_guard",
+    "shove_off"
    ],
    "niche": "Technical brawler with crits and Speed setup.",
    "moveTheme": {
@@ -9154,7 +10184,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "leggy rust-brown chick on very long stilt legs with jointed rings, a flame-shaped crown patch"
+   "look": "leggy rust-brown chick on very long stilt legs with jointed rings, a flame-shaped crown patch",
+   "learnAdded": {
+    "fly_by": "0.41",
+    "break_guard": "0.41",
+    "shove_off": "0.41"
+   }
   },
   {
    "id": 74,
@@ -9214,8 +10249,16 @@
      "dive_peck"
     ],
     [
+     34,
+     "shove_off"
+    ],
+    [
      35,
      "scoop_dive"
+    ],
+    [
+     38,
+     "break_guard"
     ],
     [
      41,
@@ -9269,7 +10312,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "fly_by"
    ],
    "niche": "Technical brawler with crits and Speed setup.",
    "moveTheme": {
@@ -9284,7 +10328,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "crane with feathered wingtips bunched like fists, a red crown shaped like a headband, kicking pose"
+   "look": "crane with feathered wingtips bunched like fists, a red crown shaped like a headband, kicking pose",
+   "learnAdded": {
+    "break_guard": "0.41",
+    "shove_off": "0.41",
+    "fly_by": "0.41"
+   }
   },
   {
    "id": 75,
@@ -9335,6 +10384,10 @@
     [
      18,
      "night_nip"
+    ],
+    [
+     22,
+     "sand_cloak"
     ],
     [
      23,
@@ -9408,7 +10461,10 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "tiny owl on long legs with goggle-like eye rings and shovel-shaped ear tufts"
+   "look": "tiny owl on long legs with goggle-like eye rings and shovel-shaped ear tufts",
+   "learnAdded": {
+    "sand_cloak": "0.41"
+   }
   },
   {
    "id": 76,
@@ -9454,6 +10510,10 @@
     [
      18,
      "night_nip"
+    ],
+    [
+     22,
+     "sand_cloak"
     ],
     [
      23,
@@ -9535,7 +10595,10 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "owl with stone-plated wings, lantern-glowing eyes, earth-brown with tunnel-stripe markings (no fire)"
+   "look": "owl with stone-plated wings, lantern-glowing eyes, earth-brown with tunnel-stripe markings (no fire)",
+   "learnAdded": {
+    "sand_cloak": "0.41"
+   }
   },
   {
    "id": 77,
@@ -9587,6 +10650,10 @@
      "scorch"
     ],
     [
+     21,
+     "stoke"
+    ],
+    [
      26,
      "ash_cloud"
     ],
@@ -9601,6 +10668,10 @@
     [
      44,
      "wildfire"
+    ],
+    [
+     46,
+     "searing_arc"
     ]
    ],
    "desc": "A grass tuft with a glowing tip. Ranchers find them in fresh burn scars, smoldering happily.",
@@ -9642,7 +10713,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "sap_churn"
    ],
    "niche": "Fast special Fire attacker that thrives on knockouts.",
    "moveTheme": {
@@ -9657,7 +10729,12 @@
     "Botanical"
    ],
    "female": null,
-   "look": "small creature with a body of dry grass bundled like fur, a glowing ember at its tail tip, two bright eyes, four tiny legs, happy smouldering pose; NOT a stump"
+   "look": "small creature with a body of dry grass bundled like fur, a glowing ember at its tail tip, two bright eyes, four tiny legs, happy smouldering pose; NOT a stump",
+   "learnAdded": {
+    "stoke": "0.41",
+    "searing_arc": "0.41",
+    "sap_churn": "0.41"
+   }
   },
   {
    "id": 78,
@@ -9704,6 +10781,10 @@
      "scorch"
     ],
     [
+     21,
+     "stoke"
+    ],
+    [
      26,
      "ash_cloud"
     ],
@@ -9722,6 +10803,10 @@
     [
      44,
      "wildfire"
+    ],
+    [
+     46,
+     "searing_arc"
     ]
    ],
    "desc": "It races across the prairie in a line of flame. The grass grows back greener behind it.",
@@ -9767,7 +10852,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "sap_churn"
    ],
    "niche": "Fast special Fire attacker that thrives on knockouts.",
    "moveTheme": {
@@ -9782,7 +10868,12 @@
     "Botanical"
    ],
    "female": null,
-   "look": "swift weasel-like creature whose mane and back are a running line of flame over grass-blade fur, ember eyes, long low body mid-dash; NOT a stump"
+   "look": "swift weasel-like creature whose mane and back are a running line of flame over grass-blade fur, ember eyes, long low body mid-dash; NOT a stump",
+   "learnAdded": {
+    "stoke": "0.41",
+    "searing_arc": "0.41",
+    "sap_churn": "0.41"
+   }
   },
   {
    "id": 79,
@@ -9830,6 +10921,10 @@
      "deep_sap"
     ],
     [
+     24,
+     "slow_spores"
+    ],
+    [
      26,
      "arc_flare"
     ],
@@ -9838,12 +10933,20 @@
      "bramble_burst"
     ],
     [
+     34,
+     "scorch"
+    ],
+    [
      38,
      "sun_soak"
     ],
     [
      44,
      "storm_lance"
+    ],
+    [
+     46,
+     "sap_churn"
     ]
    ],
    "desc": "A lone prairie pine with a lightning scar down its trunk. It hums before every storm.",
@@ -9891,23 +10994,34 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "searing_arc",
+    "wire_spool",
+    "shock_net"
    ],
    "niche": "Slow special cannon that sets up SpA and fires big bolts.",
    "moveTheme": {
     "can": [
      "Electric",
+     "Fire",
      "Grass",
      "Normal"
     ],
-    "why": "A pine scarred by lightning: needles, sap and resin, and the stored charge of the strike (Electric)."
+    "why": "A pine scarred by lightning: needles, sap and resin, and the stored charge of the strike (Electric). Its resin still smoulders from the strike, as it did as a Candlepine (Fire)."
    },
    "eggGroups": [
     "Botanical"
    ],
    "female": null,
    "look": "tall pine-tree creature that walks on root legs, a face in its trunk with sparking yellow eyes, a jagged glowing lightning scar down its chest, branch arms crackling with static; NOT a plain tree",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "sap_churn": "0.41",
+    "slow_spores": "0.41",
+    "searing_arc": "0.41",
+    "wire_spool": "0.41",
+    "shock_net": "0.41"
+   }
   },
   {
    "id": 80,
@@ -9956,6 +11070,10 @@
      "sand_dash"
     ],
     [
+     19,
+     "sand_cloak"
+    ],
+    [
      21,
      "burrow_strike"
     ],
@@ -9966,6 +11084,10 @@
     [
      32,
      "flit_strike"
+    ],
+    [
+     33,
+     "snipe_cut"
     ],
     [
      38,
@@ -10015,7 +11137,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "fly_by",
+    "husk_burst"
    ],
    "niche": "Trapper: Speed drops, then strong physical hits.",
    "moveTheme": {
@@ -10031,7 +11155,13 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "antlion larva with funnel-shaped sand jaws, a cone-shaped sandy body"
+   "look": "antlion larva with funnel-shaped sand jaws, a cone-shaped sandy body",
+   "learnAdded": {
+    "snipe_cut": "0.41",
+    "sand_cloak": "0.41",
+    "fly_by": "0.41",
+    "husk_burst": "0.41"
+   }
   },
   {
    "id": 81,
@@ -10087,8 +11217,16 @@
      "scoop_dive"
     ],
     [
+     31,
+     "fly_by"
+    ],
+    [
      32,
      "flit_strike"
+    ],
+    [
+     33,
+     "snipe_cut"
     ],
     [
      38,
@@ -10142,7 +11280,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "husk_burst"
    ],
    "niche": "Trapper: Speed drops, then strong physical hits.",
    "moveTheme": {
@@ -10158,7 +11297,12 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "lacewing with lace wings patterned like sand drifts and glowing amber eyes"
+   "look": "lacewing with lace wings patterned like sand drifts and glowing amber eyes",
+   "learnAdded": {
+    "snipe_cut": "0.41",
+    "fly_by": "0.41",
+    "husk_burst": "0.41"
+   }
   },
   {
    "id": 82,
@@ -10208,6 +11352,10 @@
     [
      21,
      "grapple"
+    ],
+    [
+     22,
+     "mend"
     ],
     [
      28,
@@ -10265,7 +11413,11 @@
    "tutor": [],
    "seed": [
     "flit_strike",
-    "harden"
+    "harden",
+    "husk_burst",
+    "shove_off",
+    "break_guard",
+    "snipe_cut"
    ],
    "niche": "Bulky physical attacker that gets stronger when statused.",
    "moveTheme": {
@@ -10280,7 +11432,14 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "bear cub with honeycomb-patterned fur patches, sticky honey-gold paw pads, antenna-like ear tufts"
+   "look": "bear cub with honeycomb-patterned fur patches, sticky honey-gold paw pads, antenna-like ear tufts",
+   "learnAdded": {
+    "mend": "0.41",
+    "husk_burst": "0.41",
+    "shove_off": "0.41",
+    "break_guard": "0.41",
+    "snipe_cut": "0.41"
+   }
   },
   {
    "id": 83,
@@ -10325,6 +11484,10 @@
     [
      21,
      "grapple"
+    ],
+    [
+     22,
+     "mend"
     ],
     [
      28,
@@ -10390,7 +11553,11 @@
    "tutor": [],
    "seed": [
     "flit_strike",
-    "harden"
+    "harden",
+    "husk_burst",
+    "shove_off",
+    "break_guard",
+    "snipe_cut"
    ],
    "niche": "Bulky physical attacker that gets stronger when statused.",
    "moveTheme": {
@@ -10405,7 +11572,14 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "huge bear with bark-like plates in its fur, claws like sand-pine branches, honey-amber eyes"
+   "look": "huge bear with bark-like plates in its fur, claws like sand-pine branches, honey-amber eyes",
+   "learnAdded": {
+    "mend": "0.41",
+    "husk_burst": "0.41",
+    "shove_off": "0.41",
+    "break_guard": "0.41",
+    "snipe_cut": "0.41"
+   }
   },
   {
    "id": 84,
@@ -10527,7 +11701,8 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "spider with a round body shaped like a trapdoor lid, many glowing violet eyes, silk threads like hair"
+   "look": "spider with a round body shaped like a trapdoor lid, many glowing violet eyes, silk threads like hair",
+   "learnAdded": {}
   },
   {
    "id": 85,
@@ -10653,7 +11828,8 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "spider with a glowing red hourglass, thorny-spiked legs, a cape-like web shroud"
+   "look": "spider with a glowing red hourglass, thorny-spiked legs, a cape-like web shroud",
+   "learnAdded": {}
   },
   {
    "id": 86,
@@ -10717,8 +11893,16 @@
      "ambush"
     ],
     [
+     33,
+     "snipe_cut"
+    ],
+    [
      38,
      "dusk_pulse"
+    ],
+    [
+     50,
+     "husk_burst"
     ]
    ],
    "desc": "A pale cricket that chirps in time with the others. The whole scrub sings at dusk.",
@@ -10760,7 +11944,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "flit_strike"
+    "flit_strike",
+    "slip_away"
    ],
    "niche": "Fast night attacker with priority and accuracy drops.",
    "moveTheme": {
@@ -10776,7 +11961,12 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "pale cricket with long curved bow-shaped hind legs and two thin antennae with tiny forked tips"
+   "look": "pale cricket with long curved bow-shaped hind legs and two thin antennae with tiny forked tips",
+   "learnAdded": {
+    "snipe_cut": "0.41",
+    "husk_burst": "0.41",
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 87,
@@ -10840,8 +12030,16 @@
      "ambush"
     ],
     [
+     33,
+     "snipe_cut"
+    ],
+    [
      38,
      "dusk_pulse"
+    ],
+    [
+     50,
+     "husk_burst"
     ]
    ],
    "desc": "At night its song drives foes dizzy. Nobody ever sees one, only hears it.",
@@ -10887,7 +12085,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "flit_strike"
+    "flit_strike",
+    "slip_away"
    ],
    "niche": "Fast night attacker with priority and accuracy drops.",
    "moveTheme": {
@@ -10903,7 +12102,12 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "cricket with shadow-dark body, wings rippled with sound-wave patterns, moon-white eyes"
+   "look": "cricket with shadow-dark body, wings rippled with sound-wave patterns, moon-white eyes",
+   "learnAdded": {
+    "snipe_cut": "0.41",
+    "husk_burst": "0.41",
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 88,
@@ -10956,12 +12160,20 @@
      "spray_burst"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      29,
      "nectar_sip"
     ],
     [
      35,
      "wonder_beam"
+    ],
+    [
+     40,
+     "tide_flow"
     ],
     [
      42,
@@ -11011,7 +12223,10 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "moon_glint",
+    "glitter_shot",
+    "steam_vent"
    ],
    "niche": "Special tank that heals and lowers foes' attack.",
    "moveTheme": {
@@ -11025,7 +12240,14 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_flow": "0.41",
+    "moon_glint": "0.41",
+    "glitter_shot": "0.41",
+    "steam_vent": "0.41"
+   }
   },
   {
    "id": 89,
@@ -11073,6 +12295,10 @@
      "spray_burst"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      29,
      "nectar_sip"
     ],
@@ -11083,6 +12309,10 @@
     [
      35,
      "wonder_beam"
+    ],
+    [
+     40,
+     "tide_flow"
     ],
     [
      42,
@@ -11136,7 +12366,10 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "moon_glint",
+    "glitter_shot",
+    "steam_vent"
    ],
    "niche": "Special tank that heals and lowers foes' attack.",
    "moveTheme": {
@@ -11150,7 +12383,14 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_flow": "0.41",
+    "moon_glint": "0.41",
+    "glitter_shot": "0.41",
+    "steam_vent": "0.41"
+   }
   },
   {
    "id": 90,
@@ -11200,6 +12440,10 @@
     [
      20,
      "grapple"
+    ],
+    [
+     21,
+     "mend"
     ],
     [
      25,
@@ -11257,7 +12501,9 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "shove_off",
+    "break_guard"
    ],
    "niche": "Technical brawler: priority, combos, flinch.",
    "moveTheme": {
@@ -11271,7 +12517,12 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "impish round creature that bounces on a coiled spring-shaped tail, oversized hands for feet, a banana-yellow fringe mane, huge round ears with swirl markings; NOT a realistic monkey"
+   "look": "impish round creature that bounces on a coiled spring-shaped tail, oversized hands for feet, a banana-yellow fringe mane, huge round ears with swirl markings; NOT a realistic monkey",
+   "learnAdded": {
+    "mend": "0.41",
+    "shove_off": "0.41",
+    "break_guard": "0.41"
+   }
   },
   {
    "id": 91,
@@ -11319,6 +12570,10 @@
      "grapple"
     ],
     [
+     21,
+     "mend"
+    ],
+    [
      25,
      "hind_kick"
     ],
@@ -11333,6 +12588,10 @@
     [
      36,
      "spur_kick"
+    ],
+    [
+     36,
+     "shove_off"
     ],
     [
      42,
@@ -11382,7 +12641,8 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "break_guard"
    ],
    "niche": "Technical brawler: priority, combos, flinch.",
    "moveTheme": {
@@ -11396,7 +12656,12 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "upright imp brawler with oversized fur-wrapped fists like boxing mitts grown from its arms, a coiled spring tail, a tall yellow mohawk mane, stern face; NOT a realistic monkey"
+   "look": "upright imp brawler with oversized fur-wrapped fists like boxing mitts grown from its arms, a coiled spring tail, a tall yellow mohawk mane, stern face; NOT a realistic monkey",
+   "learnAdded": {
+    "mend": "0.41",
+    "shove_off": "0.41",
+    "break_guard": "0.41"
+   }
   },
   {
    "id": 92,
@@ -11440,6 +12705,10 @@
      "spray_burst"
     ],
     [
+     18,
+     "deep_chill"
+    ],
+    [
      21,
      "rime_spray"
     ],
@@ -11450,6 +12719,10 @@
     [
      32,
      "frost_lance"
+    ],
+    [
+     37,
+     "ice_toll"
     ],
     [
      38,
@@ -11501,7 +12774,10 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "steam_vent",
+    "tide_flow",
+    "mist_coat"
    ],
    "niche": "Rare Ice special attacker with frostbite chip.",
    "moveTheme": {
@@ -11516,7 +12792,14 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "pale fish with fins of ice crystal and frosty vapour trailing from its gills"
+   "look": "pale fish with fins of ice crystal and frosty vapour trailing from its gills",
+   "learnAdded": {
+    "deep_chill": "0.41",
+    "ice_toll": "0.41",
+    "steam_vent": "0.41",
+    "tide_flow": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 93,
@@ -11568,6 +12851,10 @@
      "deep_sap"
     ],
     [
+     21,
+     "slow_spores"
+    ],
+    [
      24,
      "undertow"
     ],
@@ -11582,6 +12869,10 @@
     [
      40,
      "bramble_burst"
+    ],
+    [
+     45,
+     "sap_churn"
     ]
    ],
    "desc": "A ribbon of eelgrass that wiggles loose and swims upstream. Fish hide in its leaves.",
@@ -11623,7 +12914,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "tide_flow",
+    "steam_vent"
    ],
    "niche": "Special wall that drains and slows attackers.",
    "moveTheme": {
@@ -11638,7 +12931,13 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "eel-like creature whose body is a long ribbon of green eelgrass, a small fish-like face with two eyes at the front, leaf fins, wiggling swim pose; NOT seaweed"
+   "look": "eel-like creature whose body is a long ribbon of green eelgrass, a small fish-like face with two eyes at the front, leaf fins, wiggling swim pose; NOT seaweed",
+   "learnAdded": {
+    "slow_spores": "0.41",
+    "sap_churn": "0.41",
+    "tide_flow": "0.41",
+    "steam_vent": "0.41"
+   }
   },
   {
    "id": 94,
@@ -11684,6 +12983,14 @@
     [
      19,
      "deep_sap"
+    ],
+    [
+     19,
+     "mist_coat"
+    ],
+    [
+     21,
+     "slow_spores"
     ],
     [
      24,
@@ -11749,7 +13056,10 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "tide_flow",
+    "sap_churn",
+    "steam_vent"
    ],
    "niche": "Special wall that drains and slows attackers.",
    "moveTheme": {
@@ -11764,7 +13074,14 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "graceful otter-like river creature with long flowing grass-ribbon tresses as a mane and tail, a full body with four webbed paws, calm eyes, swimming pose; NOT a head"
+   "look": "graceful otter-like river creature with long flowing grass-ribbon tresses as a mane and tail, a full body with four webbed paws, calm eyes, swimming pose; NOT a head",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "slow_spores": "0.41",
+    "tide_flow": "0.41",
+    "sap_churn": "0.41",
+    "steam_vent": "0.41"
+   }
   },
   {
    "id": 95,
@@ -11816,6 +13133,10 @@
      "pilfer"
     ],
     [
+     18,
+     "mist_coat"
+    ],
+    [
      24,
      "tide_ram"
     ],
@@ -11826,6 +13147,10 @@
     [
      34,
      "gnash"
+    ],
+    [
+     34,
+     "tide_turn"
     ],
     [
      39,
@@ -11871,7 +13196,8 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "slip_away"
    ],
    "niche": "Bulky physical attacker that heals on knockouts.",
    "moveTheme": {
@@ -11886,7 +13212,12 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "young bass with a glowing lure dangling from its brow, green scales with gold rings, oversized jaw"
+   "look": "young bass with a glowing lure dangling from its brow, green scales with gold rings, oversized jaw",
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 96,
@@ -11933,6 +13264,10 @@
      "pilfer"
     ],
     [
+     18,
+     "mist_coat"
+    ],
+    [
      24,
      "tide_ram"
     ],
@@ -11947,6 +13282,10 @@
     [
      34,
      "gnash"
+    ],
+    [
+     34,
+     "tide_turn"
     ],
     [
      39,
@@ -11996,7 +13335,8 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "slip_away"
    ],
    "niche": "Bulky physical attacker that heals on knockouts.",
    "moveTheme": {
@@ -12011,7 +13351,12 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "huge bass with a cavernous maw, a glowing lure, a spiny dorsal fin like a crown"
+   "look": "huge bass with a cavernous maw, a glowing lure, a spiny dorsal fin like a crown",
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 97,
@@ -12067,12 +13412,20 @@
      "ambush"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      28,
      "scale_rake"
     ],
     [
      34,
      "tide_ram"
+    ],
+    [
+     34,
+     "tide_turn"
     ],
     [
      40,
@@ -12126,7 +13479,9 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "slip_away",
+    "scale_breaker"
    ],
    "niche": "Late pseudo-apex: bulky physical wall-breaker.",
    "moveTheme": {
@@ -12143,7 +13498,13 @@
    ],
    "female": 0.5,
    "look": "small dragon-gator hatchling lurking low, dark tea-brown scales like swamp water with drifting shadow stripes, glowing marsh-green eyes, a row of sawgrass-blade spines, stubby nub horns, ambush crouch, tiny bared fangs. Small but hostile: crouched, glaring narrowed eyes, tiny bared teeth, NO smile.",
-   "bloomer": 1.15
+   "bloomer": 1.15,
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "slip_away": "0.41",
+    "scale_breaker": "0.41"
+   }
   },
   {
    "id": 98,
@@ -12199,12 +13560,20 @@
      "ambush"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      28,
      "scale_rake"
     ],
     [
      34,
      "tide_ram"
+    ],
+    [
+     34,
+     "tide_turn"
     ],
     [
      40,
@@ -12260,7 +13629,9 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "slip_away",
+    "scale_breaker"
    ],
    "niche": "Late pseudo-apex: bulky physical wall-breaker.",
    "moveTheme": {
@@ -12276,7 +13647,13 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "young dragon-gator ambush predator: long low body of dark tea-brown scales fading into living shadow along its belly and tail like murky water, bark-ridged back with sawgrass spines, swept-back horns, narrowed glowing green eyes, jaws parted showing fangs. Menacing ambush predator: low predatory stance, narrowed glowing eyes, bared teeth, NO smile, dangerous not cute."
+   "look": "young dragon-gator ambush predator: long low body of dark tea-brown scales fading into living shadow along its belly and tail like murky water, bark-ridged back with sawgrass spines, swept-back horns, narrowed glowing green eyes, jaws parted showing fangs. Menacing ambush predator: low predatory stance, narrowed glowing eyes, bared teeth, NO smile, dangerous not cute.",
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "slip_away": "0.41",
+    "scale_breaker": "0.41"
+   }
   },
   {
    "id": 99,
@@ -12336,6 +13713,10 @@
      "tide_ram"
     ],
     [
+     35,
+     "slip_away"
+    ],
+    [
      40,
      "gnash"
     ],
@@ -12350,6 +13731,10 @@
     [
      52,
      "death_roll"
+    ],
+    [
+     55,
+     "scale_breaker"
     ]
    ],
    "desc": "The ancient dragon-king of the River of Grass, older than the swamp itself. Its sawgrass mane bristles when it bellows.",
@@ -12398,7 +13783,8 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "tide_turn"
    ],
    "niche": "Late pseudo-apex: bulky physical wall-breaker.",
    "moveTheme": {
@@ -12414,7 +13800,12 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "ancient dragon-king of the glades: massive crocodilian dragon with a crown of curved horns, leathery wings folded along its back, a mane of sawgrass blades, dark scales split by glowing green rune-like seams, shadow pouring from its jaws, rearing on powerful legs, rows of fangs; regal and terrifying. Terrifying apex dragon: low predatory stance, narrowed glowing eyes, jaws open showing rows of bared fangs, NO smile, dangerous not cute, much bigger and more draconic than the previous cell."
+   "look": "ancient dragon-king of the glades: massive crocodilian dragon with a crown of curved horns, leathery wings folded along its back, a mane of sawgrass blades, dark scales split by glowing green rune-like seams, shadow pouring from its jaws, rearing on powerful legs, rows of fangs; regal and terrifying. Terrifying apex dragon: low predatory stance, narrowed glowing eyes, jaws open showing rows of bared fangs, NO smile, dangerous not cute, much bigger and more draconic than the previous cell.",
+   "learnAdded": {
+    "slip_away": "0.41",
+    "scale_breaker": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 100,
@@ -12479,8 +13870,16 @@
      "wonder_beam"
     ],
     [
+     36,
+     "steam_vent"
+    ],
+    [
      40,
      "lumen_burst"
+    ],
+    [
+     43,
+     "sap_churn"
     ]
    ],
    "desc": "A floating hyacinth with puffy leaf floats. It drifts wherever the river wants.",
@@ -12522,7 +13921,12 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "glitter_shot",
+    "slow_spores",
+    "tide_flow",
+    "mist_coat",
+    "moon_glint"
    ],
    "niche": "Defensive pivot that spreads Speed drops and heals.",
    "moveTheme": {
@@ -12537,7 +13941,16 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "learnAdded": {
+    "steam_vent": "0.41",
+    "sap_churn": "0.41",
+    "glitter_shot": "0.41",
+    "slow_spores": "0.41",
+    "tide_flow": "0.41",
+    "mist_coat": "0.41",
+    "moon_glint": "0.41"
+   }
   },
   {
    "id": 101,
@@ -12601,8 +14014,16 @@
      "wonder_beam"
     ],
     [
+     35,
+     "glitter_shot"
+    ],
+    [
      40,
      "lumen_burst"
+    ],
+    [
+     43,
+     "sap_churn"
     ]
    ],
    "desc": "Its lavender blooms are beautiful, but it chokes whole rivers. Rangers try to pull it out every year.",
@@ -12648,7 +14069,11 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "steam_vent",
+    "slow_spores",
+    "tide_flow",
+    "moon_glint"
    ],
    "niche": "Defensive pivot that spreads Speed drops and heals.",
    "moveTheme": {
@@ -12663,7 +14088,15 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "learnAdded": {
+    "glitter_shot": "0.41",
+    "sap_churn": "0.41",
+    "steam_vent": "0.41",
+    "slow_spores": "0.41",
+    "tide_flow": "0.41",
+    "moon_glint": "0.41"
+   }
   },
   {
    "id": 102,
@@ -12716,6 +14149,10 @@
      "wing_cut"
     ],
     [
+     21,
+     "mist_coat"
+    ],
+    [
      25,
      "grave_mist"
     ],
@@ -12730,6 +14167,10 @@
     [
      42,
      "soul_flare"
+    ],
+    [
+     45,
+     "tide_flow"
     ]
    ],
    "desc": "A brown wading chick speckled with white. It probes the mud for snails.",
@@ -12771,7 +14212,11 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "grave_toll",
+    "fly_by",
+    "tide_turn",
+    "steam_vent"
    ],
    "niche": "Spooky pivot with Speed control.",
    "moveTheme": {
@@ -12788,7 +14233,15 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "brown wading chick speckled with glowing white star spots, a long curved probing bill"
+   "look": "brown wading chick speckled with glowing white star spots, a long curved probing bill",
+   "learnAdded": {
+    "tide_flow": "0.41",
+    "mist_coat": "0.41",
+    "grave_toll": "0.41",
+    "fly_by": "0.41",
+    "tide_turn": "0.41",
+    "steam_vent": "0.41"
+   }
   },
   {
    "id": 103,
@@ -12848,8 +14301,16 @@
      "wail"
     ],
     [
+     35,
+     "fly_by"
+    ],
+    [
      36,
      "scoop_dive"
+    ],
+    [
+     37,
+     "grave_toll"
     ],
     [
      42,
@@ -12899,7 +14360,10 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "tide_flow",
+    "tide_turn",
+    "steam_vent"
    ],
    "niche": "Spooky pivot with Speed control.",
    "moveTheme": {
@@ -12916,7 +14380,14 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "ghostly wading bird with ragged smoky wings, a wisp tail, hollow glowing eyes, long curved bill"
+   "look": "ghostly wading bird with ragged smoky wings, a wisp tail, hollow glowing eyes, long curved bill",
+   "learnAdded": {
+    "grave_toll": "0.41",
+    "fly_by": "0.41",
+    "tide_flow": "0.41",
+    "tide_turn": "0.41",
+    "steam_vent": "0.41"
+   }
   },
   {
    "id": 104,
@@ -12964,6 +14435,10 @@
      "jet_squirt"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      26,
      "eddy_turn"
     ],
@@ -12978,6 +14453,10 @@
     [
      44,
      "drone_hum"
+    ],
+    [
+     51,
+     "husk_burst"
     ]
    ],
    "desc": "A shiny beetle that whirls in circles on the water. It sees above and below at once.",
@@ -13023,7 +14502,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "tide_turn",
+    "snipe_cut"
    ],
    "niche": "Fast pivot that spins in and out.",
    "moveTheme": {
@@ -13039,7 +14520,13 @@
    ],
    "female": 0.5,
    "look": "whirligig beetle with split eyes (one pair on top, one below), a spiral-patterned shell, ripple rings around it drawn as solid blue",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "husk_burst": "0.41",
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "snipe_cut": "0.41"
+   }
   },
   {
    "id": 105,
@@ -13092,6 +14579,10 @@
      "deep_sap"
     ],
     [
+     21,
+     "slow_spores"
+    ],
+    [
      26,
      "long_sting"
     ],
@@ -13106,6 +14597,10 @@
     [
      44,
      "bramble_burst"
+    ],
+    [
+     46,
+     "sap_churn"
     ]
    ],
    "desc": "A little pitcher leaf with a sweet rim. Bugs that land on it slide right in.",
@@ -13162,7 +14657,11 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "small pitcher-plant creature with a face on its pitcher (two sly eyes under the lid, a mouth at the rim), two leaf arms, short root legs; sweet nectar drip"
+   "look": "small pitcher-plant creature with a face on its pitcher (two sly eyes under the lid, a mouth at the rim), two leaf arms, short root legs; sweet nectar drip",
+   "learnAdded": {
+    "slow_spores": "0.41",
+    "sap_churn": "0.41"
+   }
   },
   {
    "id": 106,
@@ -13210,6 +14709,10 @@
      "deep_sap"
     ],
     [
+     21,
+     "slow_spores"
+    ],
+    [
      26,
      "long_sting"
     ],
@@ -13228,6 +14731,10 @@
     [
      44,
      "bramble_burst"
+    ],
+    [
+     46,
+     "sap_churn"
     ]
    ],
    "desc": "A towering pitcher with a lid like a hood. The bog smells sweet, and very quiet.",
@@ -13287,7 +14794,11 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "learnAdded": {
+    "slow_spores": "0.41",
+    "sap_churn": "0.41"
+   }
   },
   {
    "id": 107,
@@ -13336,6 +14847,10 @@
      "leaf_flick"
     ],
     [
+     18,
+     "mend"
+    ],
+    [
      20,
      "wing_cut"
     ],
@@ -13346,6 +14861,10 @@
     [
      31,
      "scoop_dive"
+    ],
+    [
+     35,
+     "fly_by"
     ],
     [
      36,
@@ -13395,7 +14914,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "root_clasp"
    ],
    "niche": "Fast physical breaker with crits and drains.",
    "moveTheme": {
@@ -13410,7 +14930,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "black-and-white chick with a tiny red streak and a beak shaped like a drill bit"
+   "look": "black-and-white chick with a tiny red streak and a beak shaped like a drill bit",
+   "learnAdded": {
+    "fly_by": "0.41",
+    "mend": "0.41",
+    "root_clasp": "0.41"
+   }
   },
   {
    "id": 108,
@@ -13470,8 +14995,16 @@
      "scoop_dive"
     ],
     [
+     35,
+     "fly_by"
+    ],
+    [
      36,
      "timber_slam"
+    ],
+    [
+     38,
+     "root_clasp"
     ],
     [
      42,
@@ -13521,7 +15054,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "slow_spores"
    ],
    "niche": "Fast physical breaker with crits and drains.",
    "moveTheme": {
@@ -13536,7 +15070,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "woodpecker bird (not a bug) with a spiral drill beak, leaf-green wing patch, amber sap gems in its red crest"
+   "look": "woodpecker bird (not a bug) with a spiral drill beak, leaf-green wing patch, amber sap gems in its red crest",
+   "learnAdded": {
+    "root_clasp": "0.41",
+    "fly_by": "0.41",
+    "slow_spores": "0.41"
+   }
   },
   {
    "id": 109,
@@ -13589,8 +15128,16 @@
      "undertow"
     ],
     [
+     22,
+     "mist_coat"
+    ],
+    [
      26,
      "harden"
+    ],
+    [
+     30,
+     "slip_away"
     ],
     [
      32,
@@ -13644,7 +15191,10 @@
    "tutor": [],
    "seed": [
     "flit_strike",
-    "headlong"
+    "headlong",
+    "husk_burst",
+    "snipe_cut",
+    "tide_turn"
    ],
    "niche": "Bulky night wall that punishes contact.",
    "moveTheme": {
@@ -13662,7 +15212,14 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "whiskered fish with long faintly glowing barbels, eyes hidden under a brow ridge, tea-brown smoky fins"
+   "look": "whiskered fish with long faintly glowing barbels, eyes hidden under a brow ridge, tea-brown smoky fins",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "slip_away": "0.41",
+    "husk_burst": "0.41",
+    "snipe_cut": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 110,
@@ -13710,12 +15267,20 @@
      "undertow"
     ],
     [
+     22,
+     "mist_coat"
+    ],
+    [
      26,
      "harden"
     ],
     [
      30,
      "toxic_sting"
+    ],
+    [
+     30,
+     "slip_away"
     ],
     [
      32,
@@ -13773,7 +15338,10 @@
    "tutor": [],
    "seed": [
     "flit_strike",
-    "headlong"
+    "headlong",
+    "husk_burst",
+    "snipe_cut",
+    "tide_turn"
    ],
    "niche": "Bulky night wall that punishes contact.",
    "moveTheme": {
@@ -13791,7 +15359,14 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "black catfish with fin spines like wasp stingers and glowing whisker tips"
+   "look": "black catfish with fin spines like wasp stingers and glowing whisker tips",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "slip_away": "0.41",
+    "husk_burst": "0.41",
+    "snipe_cut": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 111,
@@ -13842,6 +15417,10 @@
      "cinder_spit"
     ],
     [
+     24,
+     "slow_spores"
+    ],
+    [
      28,
      "sun_soak"
     ],
@@ -13856,6 +15435,10 @@
     [
      46,
      "backburn"
+    ],
+    [
+     46,
+     "sap_churn"
     ]
    ],
    "desc": "A seedling that looks like a tuft of grass. Fire sweeps over it and it does not care.",
@@ -13897,7 +15480,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "searing_arc"
    ],
    "niche": "Special tank that thrives in a long fight.",
    "moveTheme": {
@@ -13913,7 +15497,12 @@
    ],
    "female": 0.5,
    "look": "tiny round seedling creature with a tuft of grass hair, a scorched-black protective shell body, two big eyes, stubby legs; NOT a grass tuft",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "sap_churn": "0.41",
+    "slow_spores": "0.41",
+    "searing_arc": "0.41"
+   }
   },
   {
    "id": 112,
@@ -13961,6 +15550,10 @@
      "cinder_spit"
     ],
     [
+     24,
+     "slow_spores"
+    ],
+    [
      28,
      "sun_soak"
     ],
@@ -13979,6 +15572,10 @@
     [
      46,
      "backburn"
+    ],
+    [
+     46,
+     "sap_churn"
     ]
    ],
    "desc": "A tall longleaf pine whose needles glow after a burn. It needs fire to clear room for its seeds.",
@@ -14024,7 +15621,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "searing_arc",
+    "stoke"
    ],
    "niche": "Special tank that thrives in a long fight.",
    "moveTheme": {
@@ -14044,6 +15643,12 @@
    "evolve": {
     "to": 79,
     "level": 34
+   },
+   "learnAdded": {
+    "sap_churn": "0.41",
+    "slow_spores": "0.41",
+    "searing_arc": "0.41",
+    "stoke": "0.41"
    }
   },
   {
@@ -14092,12 +15697,20 @@
      "burrow_strike"
     ],
     [
+     21,
+     "mist_coat"
+    ],
+    [
      26,
      "tide_ram"
     ],
     [
      32,
      "dune_stomp"
+    ],
+    [
+     34,
+     "tide_turn"
     ],
     [
      38,
@@ -14153,7 +15766,9 @@
    "tutor": [],
    "seed": [
     "headlong",
-    "pebble_shot"
+    "pebble_shot",
+    "shale_chip",
+    "sand_cloak"
    ],
    "niche": "Slow physical wall-breaker that lures with its tongue.",
    "moveTheme": {
@@ -14170,7 +15785,13 @@
    ],
    "female": 0.5,
    "look": "huge turtle with a jagged rock-ridge shell, beaked jaws open, a glowing pink worm-lure tongue",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "shale_chip": "0.41",
+    "sand_cloak": "0.41"
+   }
   },
   {
    "id": 114,
@@ -14223,6 +15844,10 @@
     [
      30,
      "coil_crush"
+    ],
+    [
+     36,
+     "slip_away"
     ],
     [
      37,
@@ -14292,7 +15917,10 @@
    ],
    "female": 0.5,
    "look": "young python with knot-shaped shadow patterns, glowing eyes, coiled in a loose knot",
-   "bloomer": 1.15
+   "bloomer": 1.15,
+   "learnAdded": {
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 115,
@@ -14346,6 +15974,10 @@
     [
      36,
      "miasma"
+    ],
+    [
+     36,
+     "slip_away"
     ],
     [
      37,
@@ -14418,7 +16050,10 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "giant constrictor with a hood-like frill and toxic violet diamond patterns"
+   "look": "giant constrictor with a hood-like frill and toxic violet diamond patterns",
+   "learnAdded": {
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 116,
@@ -14470,6 +16105,10 @@
      "undertow"
     ],
     [
+     23,
+     "slow_spores"
+    ],
+    [
      26,
      "tangle_root"
     ],
@@ -14480,6 +16119,10 @@
     [
      38,
      "timber_slam"
+    ],
+    [
+     38,
+     "root_clasp"
     ],
     [
      44,
@@ -14525,7 +16168,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "tide_turn"
    ],
    "niche": "Fast physical Grass attacker with crits.",
    "moveTheme": {
@@ -14540,7 +16184,12 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "small spiky hedgehog-like creature whose quills are jagged sawgrass blades, two eyes, a pointed snout, short legs; NOT a grass tuft"
+   "look": "small spiky hedgehog-like creature whose quills are jagged sawgrass blades, two eyes, a pointed snout, short legs; NOT a grass tuft",
+   "learnAdded": {
+    "root_clasp": "0.41",
+    "slow_spores": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 117,
@@ -14600,8 +16249,16 @@
      "jet_squirt"
     ],
     [
+     36,
+     "tide_turn"
+    ],
+    [
      38,
      "timber_slam"
+    ],
+    [
+     38,
+     "root_clasp"
     ],
     [
      44,
@@ -14651,7 +16308,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "slow_spores",
+    "mist_coat"
    ],
    "niche": "Fast physical Grass attacker with crits.",
    "moveTheme": {
@@ -14666,7 +16325,13 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "large wading beast covered in a mane of tall serrated sawgrass blades that ripple like a sea, long legs, a heavy head with fierce eyes; NOT grass"
+   "look": "large wading beast covered in a mane of tall serrated sawgrass blades that ripple like a sea, long legs, a heavy head with fierce eyes; NOT grass",
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "root_clasp": "0.41",
+    "slow_spores": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 118,
@@ -14731,6 +16396,14 @@
      "scoop_dive"
     ],
     [
+     39,
+     "steam_vent"
+    ],
+    [
+     40,
+     "tide_flow"
+    ],
+    [
      44,
      "gale_burst"
     ]
@@ -14774,7 +16447,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "mist_coat"
    ],
    "niche": "Mixed attacker that pivots through Water hits.",
    "moveTheme": {
@@ -14789,7 +16463,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "pale pink puffball creature on two thin stilt legs with a big flat spoon-shaped bill, a crest of curled shrimp-tail feathers, tiny stub wings; NOT a realistic bird chick"
+   "look": "pale pink puffball creature on two thin stilt legs with a big flat spoon-shaped bill, a crest of curled shrimp-tail feathers, tiny stub wings; NOT a realistic bird chick",
+   "learnAdded": {
+    "tide_flow": "0.41",
+    "steam_vent": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 119,
@@ -14853,6 +16532,14 @@
      "scoop_dive"
     ],
     [
+     39,
+     "steam_vent"
+    ],
+    [
+     40,
+     "tide_flow"
+    ],
+    [
      44,
      "gale_burst"
     ]
@@ -14900,7 +16587,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "mist_coat"
    ],
    "niche": "Mixed attacker that pivots through Water hits.",
    "moveTheme": {
@@ -14915,7 +16603,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "elegant pink wading creature with a branching coral antler crest, wings of fanned coral plates, a glowing flat spoon bill, long stilt legs; NOT a realistic spoonbill"
+   "look": "elegant pink wading creature with a branching coral antler crest, wings of fanned coral plates, a glowing flat spoon bill, long stilt legs; NOT a realistic spoonbill",
+   "learnAdded": {
+    "tide_flow": "0.41",
+    "steam_vent": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 120,
@@ -14969,6 +16662,10 @@
     [
      29,
      "ambush"
+    ],
+    [
+     34,
+     "slip_away"
     ],
     [
      35,
@@ -15037,7 +16734,10 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "spotted kitten with palmetto-frond-shaped ears and shadow spots that drift off its fur"
+   "look": "spotted kitten with palmetto-frond-shaped ears and shadow spots that drift off its fur",
+   "learnAdded": {
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 121,
@@ -15090,6 +16790,10 @@
     [
      34,
      "shade_veil"
+    ],
+    [
+     34,
+     "slip_away"
     ],
     [
      35,
@@ -15162,7 +16866,10 @@
    ],
    "female": 0.5,
    "night": true,
-   "look": "panther with a mane of shadow, glowing rosette spots, a smoke-wisp tail tip"
+   "look": "panther with a mane of shadow, glowing rosette spots, a smoke-wisp tail tip",
+   "learnAdded": {
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 122,
@@ -15223,8 +16930,16 @@
      "brine_soak"
     ],
     [
+     32,
+     "tide_turn"
+    ],
+    [
      38,
      "girder_swing"
+    ],
+    [
+     38,
+     "hard_edge"
     ],
     [
      44,
@@ -15270,7 +16985,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "gear_grind",
+    "mist_coat"
    ],
    "niche": "Steel/Water wall that sets up Def and grinds.",
    "moveTheme": {
@@ -15285,7 +17002,13 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "small crab whose grown steel shell has two horn-like prongs like a dock cleat, rope-like tendrils on its legs, barnacles. NOT an object"
+   "look": "small crab whose grown steel shell has two horn-like prongs like a dock cleat, rope-like tendrils on its legs, barnacles. NOT an object",
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "hard_edge": "0.41",
+    "gear_grind": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 123,
@@ -15345,8 +17068,16 @@
      "brine_soak"
     ],
     [
+     32,
+     "tide_turn"
+    ],
+    [
      38,
      "girder_swing"
+    ],
+    [
+     38,
+     "hard_edge"
     ],
     [
      44,
@@ -15396,7 +17127,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "gear_grind",
+    "mist_coat"
    ],
    "niche": "Steel/Water wall that sets up Def and grinds.",
    "moveTheme": {
@@ -15411,7 +17144,13 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "big plated lurker whose back is a row of plank-shaped steel plates like a dock, a hidden wide mouth with steel teeth, stubby legs. A creature, NOT a dock"
+   "look": "big plated lurker whose back is a row of plank-shaped steel plates like a dock, a hidden wide mouth with steel teeth, stubby legs. A creature, NOT a dock",
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "hard_edge": "0.41",
+    "gear_grind": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 124,
@@ -15462,6 +17201,10 @@
     [
      19,
      "wing_cut"
+    ],
+    [
+     19,
+     "mend"
     ],
     [
      24,
@@ -15534,7 +17277,10 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "bright green parrot chick with a big puffed-out throat sac that glows soft cream, short ruffled crest feathers, curious eyes"
+   "look": "bright green parrot chick with a big puffed-out throat sac that glows soft cream, short ruffled crest feathers, curious eyes",
+   "learnAdded": {
+    "mend": "0.41"
+   }
   },
   {
    "id": 125,
@@ -15580,6 +17326,10 @@
     [
      19,
      "wing_cut"
+    ],
+    [
+     19,
+     "mend"
     ],
     [
      24,
@@ -15660,7 +17410,10 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "large parrot with a huge flared ruff of feathers around its head like a frilled lizard, mirror-sheen wing feathers, multicolour crest"
+   "look": "large parrot with a huge flared ruff of feathers around its head like a frilled lizard, mirror-sheen wing feathers, multicolour crest",
+   "learnAdded": {
+    "mend": "0.41"
+   }
   },
   {
    "id": 126,
@@ -15708,12 +17461,20 @@
      "bubble_shell"
     ],
     [
+     22,
+     "mist_coat"
+    ],
+    [
      26,
      "burrow_strike"
     ],
     [
      32,
      "eddy_turn"
+    ],
+    [
+     32,
+     "tide_turn"
     ],
     [
      38,
@@ -15767,7 +17528,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "sand_cloak"
    ],
    "niche": "Defensive pivot that burrows away.",
    "moveTheme": {
@@ -15783,7 +17545,12 @@
    ],
    "female": 0.5,
    "look": "small mole-crab with a smooth flat oval shell with one fin ridge down its middle, digging claws, feathery antennae",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "sand_cloak": "0.41"
+   }
   },
   {
    "id": 127,
@@ -15893,7 +17660,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "sap_churn"
    ],
    "niche": "Fast-growing special sweeper with Speed and SpA setup.",
    "moveTheme": {
@@ -15910,7 +17678,10 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "striped caterpillar with spiky passionflower-tendril horns"
+   "look": "striped caterpillar with spiky passionflower-tendril horns",
+   "learnAdded": {
+    "sap_churn": "0.41"
+   }
   },
   {
    "id": 128,
@@ -16022,7 +17793,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "sap_churn"
    ],
    "niche": "Fast-growing special sweeper with Speed and SpA setup.",
    "moveTheme": {
@@ -16039,7 +17811,10 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "hanging chrysalis with gold rivet spots arranged like clockwork and a sleepy face"
+   "look": "hanging chrysalis with gold rivet spots arranged like clockwork and a sleepy face",
+   "learnAdded": {
+    "sap_churn": "0.41"
+   }
   },
   {
    "id": 129,
@@ -16157,7 +17932,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "sap_churn"
    ],
    "niche": "Fast-growing special sweeper with Speed and SpA setup.",
    "moveTheme": {
@@ -16174,7 +17950,10 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "butterfly with long striped wings with lightning-shaped edges and a hurricane-eye swirl on each wing"
+   "look": "butterfly with long striped wings with lightning-shaped edges and a hurricane-eye swirl on each wing",
+   "learnAdded": {
+    "sap_churn": "0.41"
+   }
   },
   {
    "id": 130,
@@ -16226,8 +18005,16 @@
      "scoop_dive"
     ],
     [
+     30,
+     "fly_by"
+    ],
+    [
      32,
      "perch_rest"
+    ],
+    [
+     34,
+     "tide_turn"
     ],
     [
      38,
@@ -16279,7 +18066,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "mist_coat"
    ],
    "niche": "Physical spear attacker with crits.",
    "moveTheme": {
@@ -16294,7 +18082,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "serpentine water-bird creature with an extremely long scaled snake-like neck coiled in an S, a spearhead-shaped bill, fin-like wings with wave stripes, a finned tail; NOT a realistic bird"
+   "look": "serpentine water-bird creature with an extremely long scaled snake-like neck coiled in an S, a spearhead-shaped bill, fin-like wings with wave stripes, a finned tail; NOT a realistic bird",
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "fly_by": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 131,
@@ -16417,7 +18210,8 @@
    ],
    "female": 0.5,
    "look": "black-and-white raptor with a forked tail like two blades and diamond kite patterns on its wings",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {}
   },
   {
    "id": 132,
@@ -16524,7 +18318,10 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "flit_strike"
+    "flit_strike",
+    "snipe_cut",
+    "tide_turn",
+    "husk_burst"
    ],
    "niche": "Physical poisoner that punishes contact.",
    "moveTheme": {
@@ -16540,7 +18337,12 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "banded young snake with a glowing lure tail tip"
+   "look": "banded young snake with a glowing lure tail tip",
+   "learnAdded": {
+    "snipe_cut": "0.41",
+    "tide_turn": "0.41",
+    "husk_burst": "0.41"
+   }
   },
   {
    "id": 133,
@@ -16588,6 +18390,10 @@
      "undertow"
     ],
     [
+     22,
+     "mist_coat"
+    ],
+    [
      26,
      "toxic_sting"
     ],
@@ -16598,6 +18404,10 @@
     [
      32,
      "venom_spray"
+    ],
+    [
+     35,
+     "tide_turn"
     ],
     [
      38,
@@ -16651,7 +18461,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "flit_strike"
+    "flit_strike",
+    "snipe_cut",
+    "husk_burst"
    ],
    "niche": "Physical poisoner that punishes contact.",
    "moveTheme": {
@@ -16667,7 +18479,13 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "snake with a glowing cotton-white mouth, fin-like hood, toxic dripping fangs"
+   "look": "snake with a glowing cotton-white mouth, fin-like hood, toxic dripping fangs",
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "snipe_cut": "0.41",
+    "husk_burst": "0.41"
+   }
   },
   {
    "id": 134,
@@ -16724,8 +18542,16 @@
      "night_nip"
     ],
     [
+     24,
+     "mend"
+    ],
+    [
      28,
      "hind_kick"
+    ],
+    [
+     32,
+     "slip_away"
     ],
     [
      33,
@@ -16788,7 +18614,11 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "masked kit with a mask of living shadow, hand-like paws, a ringed tail"
+   "look": "masked kit with a mask of living shadow, hand-like paws, a ringed tail",
+   "learnAdded": {
+    "mend": "0.41",
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 135,
@@ -16844,8 +18674,16 @@
      "jeer"
     ],
     [
+     24,
+     "mend"
+    ],
+    [
      28,
      "hind_kick"
+    ],
+    [
+     32,
+     "slip_away"
     ],
     [
      33,
@@ -16912,7 +18750,11 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "bandit beast with a shadow-cloak tail of glowing rings and lockpick-like claws"
+   "look": "bandit beast with a shadow-cloak tail of glowing rings and lockpick-like claws",
+   "learnAdded": {
+    "mend": "0.41",
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 136,
@@ -16961,6 +18803,10 @@
      "hind_kick"
     ],
     [
+     19,
+     "mend"
+    ],
+    [
      21,
      "sprite_jab"
     ],
@@ -16971,6 +18817,10 @@
     [
      32,
      "body_check"
+    ],
+    [
+     37,
+     "glitter_shot"
     ],
     [
      38,
@@ -17020,7 +18870,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "moon_glint"
    ],
    "niche": "Gentle support: lowers attack, heals, passes boosts.",
    "moveTheme": {
@@ -17034,7 +18885,12 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "tiny fawn-like fairy creature with oversized leaf-shaped ears, a glowing keyhole-shaped mark on its forehead, sea-glass sparkle spots, a fluffy cloud-like tail, tiny hooves; NOT a realistic deer"
+   "look": "tiny fawn-like fairy creature with oversized leaf-shaped ears, a glowing keyhole-shaped mark on its forehead, sea-glass sparkle spots, a fluffy cloud-like tail, tiny hooves; NOT a realistic deer",
+   "learnAdded": {
+    "glitter_shot": "0.41",
+    "mend": "0.41",
+    "moon_glint": "0.41"
+   }
   },
   {
    "id": 137,
@@ -17078,6 +18934,10 @@
      "hind_kick"
     ],
     [
+     19,
+     "mend"
+    ],
+    [
      21,
      "sprite_jab"
     ],
@@ -17092,6 +18952,10 @@
     [
      32,
      "body_check"
+    ],
+    [
+     37,
+     "glitter_shot"
     ],
     [
      38,
@@ -17145,7 +19009,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "moon_glint"
    ],
    "niche": "Gentle support: lowers attack, heals, passes boosts.",
    "moveTheme": {
@@ -17159,7 +19024,12 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "tiny stag with velvet antlers shaped like old keys and dotted with blossoms, sea-glass eyes"
+   "look": "tiny stag with velvet antlers shaped like old keys and dotted with blossoms, sea-glass eyes",
+   "learnAdded": {
+    "glitter_shot": "0.41",
+    "mend": "0.41",
+    "moon_glint": "0.41"
+   }
   },
   {
    "id": 138,
@@ -17223,6 +19093,14 @@
      "dive_peck"
     ],
     [
+     37,
+     "shove_off"
+    ],
+    [
+     38,
+     "break_guard"
+    ],
+    [
      42,
      "piledriver"
     ]
@@ -17266,7 +19144,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "gust"
+    "gust",
+    "fly_by"
    ],
    "niche": "Technical brawler: high crits, priority, recoil finishers.",
    "moveTheme": {
@@ -17281,7 +19160,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "scrappy chick with blade-like spurs and a headband-shaped crest"
+   "look": "scrappy chick with blade-like spurs and a headband-shaped crest",
+   "learnAdded": {
+    "shove_off": "0.41",
+    "break_guard": "0.41",
+    "fly_by": "0.41"
+   }
   },
   {
    "id": 139,
@@ -17345,6 +19229,14 @@
      "dive_peck"
     ],
     [
+     37,
+     "shove_off"
+    ],
+    [
+     38,
+     "break_guard"
+    ],
+    [
      42,
      "piledriver"
     ]
@@ -17392,7 +19284,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "gust"
+    "gust",
+    "fly_by"
    ],
    "niche": "Technical brawler: high crits, priority, recoil finishers.",
    "moveTheme": {
@@ -17407,7 +19300,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "rooster brawler with wing feathers bunched like boxing gloves, a flame-mohawk comb, blade spurs"
+   "look": "rooster brawler with wing feathers bunched like boxing gloves, a flame-mohawk comb, blade spurs",
+   "learnAdded": {
+    "shove_off": "0.41",
+    "break_guard": "0.41",
+    "fly_by": "0.41"
+   }
   },
   {
    "id": 140,
@@ -17468,6 +19366,14 @@
      "brine_soak"
     ],
     [
+     35,
+     "grit_blast"
+    ],
+    [
+     38,
+     "steam_vent"
+    ],
+    [
      40,
      "grit_wall"
     ],
@@ -17515,7 +19421,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "mist_coat",
+    "tide_flow"
    ],
    "niche": "Special wall that resets and grinds.",
    "moveTheme": {
@@ -17530,7 +19438,13 @@
     "Mineral"
    ],
    "female": 0.5,
-   "look": "small conch with a rock-spiked spiral shell, eyes on stalks, a claw-like foot"
+   "look": "small conch with a rock-spiked spiral shell, eyes on stalks, a claw-like foot",
+   "learnAdded": {
+    "steam_vent": "0.41",
+    "grit_blast": "0.41",
+    "mist_coat": "0.41",
+    "tide_flow": "0.41"
+   }
   },
   {
    "id": 141,
@@ -17590,6 +19504,14 @@
      "brine_soak"
     ],
     [
+     35,
+     "grit_blast"
+    ],
+    [
+     38,
+     "steam_vent"
+    ],
+    [
      40,
      "grit_wall"
     ],
@@ -17641,7 +19563,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "mist_coat",
+    "tide_flow"
    ],
    "niche": "Special wall that resets and grinds.",
    "moveTheme": {
@@ -17656,7 +19580,13 @@
     "Mineral"
    ],
    "female": 0.5,
-   "look": "large spiral conch snail with a crown of tall spikes on its shell, a glowing pink shell opening, stern eyes on stalks"
+   "look": "large spiral conch snail with a crown of tall spikes on its shell, a glowing pink shell opening, stern eyes on stalks",
+   "learnAdded": {
+    "steam_vent": "0.41",
+    "grit_blast": "0.41",
+    "mist_coat": "0.41",
+    "tide_flow": "0.41"
+   }
   },
   {
    "id": 142,
@@ -17708,8 +19638,16 @@
      "air_dart"
     ],
     [
+     30,
+     "fly_by"
+    ],
+    [
      32,
      "scoop_dive"
+    ],
+    [
+     33,
+     "slip_away"
     ],
     [
      38,
@@ -17776,7 +19714,11 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "dark seabird with a big red balloon-like throat pouch, ragged black wings with holes like torn sails, a hooked beak, a white mask-shaped marking on its face feathers"
+   "look": "dark seabird with a big red balloon-like throat pouch, ragged black wings with holes like torn sails, a hooked beak, a white mask-shaped marking on its face feathers",
+   "learnAdded": {
+    "fly_by": "0.41",
+    "slip_away": "0.41"
+   }
   },
   {
    "id": 143,
@@ -17823,12 +19765,20 @@
      "flipper_beat"
     ],
     [
+     22,
+     "mist_coat"
+    ],
+    [
      23,
      "undertow"
     ],
     [
      29,
      "limber_up"
+    ],
+    [
+     32,
+     "tide_turn"
     ],
     [
      36,
@@ -17897,7 +19847,11 @@
    ],
    "female": 0.5,
    "look": "silvery fry with mirror scales and bubble gills",
-   "bloomer": 1.15
+   "bloomer": 1.15,
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 144,
@@ -17940,12 +19894,20 @@
      "flipper_beat"
     ],
     [
+     22,
+     "mist_coat"
+    ],
+    [
      23,
      "undertow"
     ],
     [
      29,
      "limber_up"
+    ],
+    [
+     32,
+     "tide_turn"
     ],
     [
      35,
@@ -18021,7 +19983,11 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "tarpon-like fish with huge mirror-plate scales and a crown-shaped dorsal fin"
+   "look": "tarpon-like fish with huge mirror-plate scales and a crown-shaped dorsal fin",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 145,
@@ -18069,6 +20035,10 @@
      "undertow"
     ],
     [
+     20,
+     "mist_coat"
+    ],
+    [
      23,
      "wail"
     ],
@@ -18079,6 +20049,10 @@
     [
      37,
      "brine_soak"
+    ],
+    [
+     38,
+     "grave_toll"
     ],
     [
      43,
@@ -18128,7 +20102,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "steam_vent",
+    "tide_flow"
    ],
    "niche": "Special tank that drains and slows.",
    "moveTheme": {
@@ -18144,7 +20120,13 @@
    ],
    "female": null,
    "look": "small sea-foam spirit shaped like a ghostly seahorse, white bubbly body with a curled tail, hollow glowing eyes, little fin arms; NOT a cloud",
-   "bloomer": 1.15
+   "bloomer": 1.15,
+   "learnAdded": {
+    "grave_toll": "0.41",
+    "mist_coat": "0.41",
+    "steam_vent": "0.41",
+    "tide_flow": "0.41"
+   }
   },
   {
    "id": 146,
@@ -18188,6 +20170,10 @@
      "undertow"
     ],
     [
+     20,
+     "mist_coat"
+    ],
+    [
      23,
      "wail"
     ],
@@ -18202,6 +20188,10 @@
     [
      37,
      "brine_soak"
+    ],
+    [
+     38,
+     "grave_toll"
     ],
     [
      43,
@@ -18255,7 +20245,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "steam_vent",
+    "tide_flow"
    ],
    "niche": "Special tank that drains and slows.",
    "moveTheme": {
@@ -18270,7 +20262,13 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "ghostly eel-tailed sea wraith with a ragged sail-cloth fin around its shoulders, barnacle-crusted claws, long spectral tail instead of legs, hollow glowing eyes; a creature, NOT a person in clothes"
+   "look": "ghostly eel-tailed sea wraith with a ragged sail-cloth fin around its shoulders, barnacle-crusted claws, long spectral tail instead of legs, hollow glowing eyes; a creature, NOT a person in clothes",
+   "learnAdded": {
+    "grave_toll": "0.41",
+    "mist_coat": "0.41",
+    "steam_vent": "0.41",
+    "tide_flow": "0.41"
+   }
   },
   {
    "id": 147,
@@ -18322,8 +20320,16 @@
      "plate_brace"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      29,
      "undertow"
+    ],
+    [
+     32,
+     "tide_turn"
     ],
     [
      35,
@@ -18377,7 +20383,11 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "flit_strike"
+    "flit_strike",
+    "gear_grind",
+    "husk_burst",
+    "hard_edge",
+    "snipe_cut"
    ],
    "niche": "Physical wall with Def setup and heavy hits.",
    "moveTheme": {
@@ -18394,7 +20404,15 @@
    ],
    "female": 0.5,
    "look": "hermit crab whose shell is grown from fused gold coin plates, metal-plated claws",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "gear_grind": "0.41",
+    "husk_burst": "0.41",
+    "hard_edge": "0.41",
+    "snipe_cut": "0.41"
+   }
   },
   {
    "id": 148,
@@ -18442,8 +20460,16 @@
      "plate_brace"
     ],
     [
+     23,
+     "mist_coat"
+    ],
+    [
      29,
      "undertow"
+    ],
+    [
+     32,
+     "tide_turn"
     ],
     [
      34,
@@ -18505,7 +20531,11 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "flit_strike"
+    "flit_strike",
+    "gear_grind",
+    "husk_burst",
+    "hard_edge",
+    "snipe_cut"
    ],
    "niche": "Physical wall with Def setup and heavy hits.",
    "moveTheme": {
@@ -18526,6 +20556,14 @@
    "evolve": {
     "to": 18,
     "level": 33
+   },
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_turn": "0.41",
+    "gear_grind": "0.41",
+    "husk_burst": "0.41",
+    "hard_edge": "0.41",
+    "snipe_cut": "0.41"
    }
   },
   {
@@ -18569,6 +20607,10 @@
      "bubble_shell"
     ],
     [
+     20,
+     "mist_coat"
+    ],
+    [
      21,
      "spray_burst"
     ],
@@ -18587,6 +20629,10 @@
     [
      44,
      "riptide"
+    ],
+    [
+     46,
+     "tide_flow"
     ]
    ],
    "desc": "A rainbow fish that chews coral all day. Much of the white sand on these beaches came out of it.",
@@ -18630,7 +20676,8 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "steam_vent"
    ],
    "niche": "Support that heals and lowers accuracy.",
    "moveTheme": {
@@ -18645,7 +20692,12 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "parrotfish with a beak, geometric rainbow scales, a crest fin"
+   "look": "parrotfish with a beak, geometric rainbow scales, a crest fin",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_flow": "0.41",
+    "steam_vent": "0.41"
+   }
   },
   {
    "id": 150,
@@ -18706,6 +20758,14 @@
      "plate_brace"
     ],
     [
+     37,
+     "filing_spray"
+    ],
+    [
+     38,
+     "wire_spool"
+    ],
+    [
      42,
      "arc_flare"
     ],
@@ -18753,7 +20813,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "shock_net"
    ],
    "niche": "Slow special cannon: big SpA setup, then launch-grade nukes.",
    "moveTheme": {
@@ -18768,7 +20829,12 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "small beetle-like creature with steel girder plating on its back, a radio-mast antenna, tread-like legs. A creature, NOT a tower or machine"
+   "look": "small beetle-like creature with steel girder plating on its back, a radio-mast antenna, tread-like legs. A creature, NOT a tower or machine",
+   "learnAdded": {
+    "wire_spool": "0.41",
+    "filing_spray": "0.41",
+    "shock_net": "0.41"
+   }
   },
   {
    "id": 151,
@@ -18828,6 +20894,14 @@
      "girder_swing"
     ],
     [
+     37,
+     "filing_spray"
+    ],
+    [
+     38,
+     "wire_spool"
+    ],
+    [
      42,
      "arc_flare"
     ],
@@ -18879,7 +20953,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "shock_net"
    ],
    "niche": "Slow special cannon: big SpA setup, then launch-grade nukes.",
    "moveTheme": {
@@ -18894,7 +20969,12 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "tall praying-mantis insect with a green-grey exoskeleton, riveted steel plates grown over its forelimbs, glowing blue coil-like joints, fierce insect face with mandibles"
+   "look": "tall praying-mantis insect with a green-grey exoskeleton, riveted steel plates grown over its forelimbs, glowing blue coil-like joints, fierce insect face with mandibles",
+   "learnAdded": {
+    "wire_spool": "0.41",
+    "filing_spray": "0.41",
+    "shock_net": "0.41"
+   }
   },
   {
    "id": 152,
@@ -18950,8 +21030,16 @@
      "reentry"
     ],
     [
+     32,
+     "fly_by"
+    ],
+    [
      38,
      "gale_burst"
+    ],
+    [
+     40,
+     "hard_edge"
     ],
     [
      44,
@@ -18997,7 +21085,11 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "cinder_ram",
+    "volt_ram",
+    "forge_hammer",
+    "gear_grind"
    ],
    "niche": "Fast mixed attacker with recoil finishers.",
    "moveTheme": {
@@ -19020,6 +21112,14 @@
     "to": 182,
     "level": 28,
     "orig": 28
+   },
+   "learnAdded": {
+    "hard_edge": "0.41",
+    "fly_by": "0.41",
+    "cinder_ram": "0.41",
+    "volt_ram": "0.41",
+    "forge_hammer": "0.41",
+    "gear_grind": "0.41"
    }
   },
   {
@@ -19064,6 +21164,10 @@
      "plate_brace"
     ],
     [
+     19,
+     "deep_chill"
+    ],
+    [
      21,
      "rime_spray"
     ],
@@ -19076,8 +21180,16 @@
      "grit_wall"
     ],
     [
+     36,
+     "rock_slam"
+    ],
+    [
      38,
      "frost_lance"
+    ],
+    [
+     38,
+     "filing_spray"
     ],
     [
      44,
@@ -19129,7 +21241,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "grit_blast",
+    "ice_toll"
    ],
    "niche": "Rare Ice/Steel special wall that vents cold.",
    "moveTheme": {
@@ -19146,7 +21260,13 @@
    ],
    "female": null,
    "look": "round armadillo-like creature with frost-crusted banded steel plates grown into its back, frosty vapour venting, a snout, four stubby legs, sleepy eyes; NOT a tank",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "filing_spray": "0.41",
+    "deep_chill": "0.41",
+    "grit_blast": "0.41",
+    "ice_toll": "0.41"
+   }
   },
   {
    "id": 154,
@@ -19194,6 +21314,10 @@
      "quake_stomp"
     ],
     [
+     20,
+     "sand_cloak"
+    ],
+    [
      23,
      "scrap_fling"
     ],
@@ -19204,6 +21328,10 @@
     [
      37,
      "girder_swing"
+    ],
+    [
+     39,
+     "gear_grind"
     ],
     [
      43,
@@ -19253,7 +21381,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "hard_edge"
    ],
    "niche": "Slow physical wall-breaker.",
    "moveTheme": {
@@ -19269,7 +21398,12 @@
    ],
    "female": null,
    "look": "small mole with scoop-shaped steel claws and a plated snout. A creature, NOT a bucket",
-   "bloomer": 1.15
+   "bloomer": 1.15,
+   "learnAdded": {
+    "sand_cloak": "0.41",
+    "gear_grind": "0.41",
+    "hard_edge": "0.41"
+   }
   },
   {
    "id": 155,
@@ -19313,6 +21447,10 @@
      "quake_stomp"
     ],
     [
+     20,
+     "sand_cloak"
+    ],
+    [
      23,
      "scrap_fling"
     ],
@@ -19327,6 +21465,10 @@
     [
      37,
      "girder_swing"
+    ],
+    [
+     39,
+     "gear_grind"
     ],
     [
      43,
@@ -19380,7 +21522,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "hard_edge"
    ],
    "niche": "Slow physical wall-breaker.",
    "moveTheme": {
@@ -19395,7 +21538,12 @@
     "Mineral"
    ],
    "female": null,
-   "look": "huge plated beast with a long boom-like neck ending in a steel bucket jaw, tread-plated feet. A creature, NOT a machine"
+   "look": "huge plated beast with a long boom-like neck ending in a steel bucket jaw, tread-plated feet. A creature, NOT a machine",
+   "learnAdded": {
+    "sand_cloak": "0.41",
+    "gear_grind": "0.41",
+    "hard_edge": "0.41"
+   }
   },
   {
    "id": 156,
@@ -19445,6 +21593,10 @@
     [
      24,
      "shade_claw"
+    ],
+    [
+     25,
+     "shale_chip"
     ],
     [
      31,
@@ -19502,7 +21654,8 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "scale_breaker"
    ],
    "niche": "Physical Rock/Ghost sweeper with crits.",
    "moveTheme": {
@@ -19519,7 +21672,11 @@
    ],
    "female": null,
    "look": "small ghostly shark fry whose body is a black fossil tooth with ghostly fins and tail, hollow eyes",
-   "bloomer": 1.15
+   "bloomer": 1.15,
+   "learnAdded": {
+    "shale_chip": "0.41",
+    "scale_breaker": "0.41"
+   }
   },
   {
    "id": 157,
@@ -19565,6 +21722,10 @@
     [
      24,
      "shade_claw"
+    ],
+    [
+     25,
+     "shale_chip"
     ],
     [
      31,
@@ -19630,7 +21791,8 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "scale_breaker"
    ],
    "niche": "Physical Rock/Ghost sweeper with crits.",
    "moveTheme": {
@@ -19645,7 +21807,11 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": null
+   "female": null,
+   "learnAdded": {
+    "shale_chip": "0.41",
+    "scale_breaker": "0.41"
+   }
   },
   {
    "id": 158,
@@ -19687,6 +21853,10 @@
     [
      15,
      "venom_spray"
+    ],
+    [
+     19,
+     "sand_cloak"
     ],
     [
      21,
@@ -19750,7 +21920,10 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "steam_vent",
+    "tide_flow",
+    "tide_turn"
    ],
    "niche": "Poison/Ground stall: chips and heals.",
    "moveTheme": {
@@ -19765,7 +21938,13 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "learnAdded": {
+    "sand_cloak": "0.41",
+    "steam_vent": "0.41",
+    "tide_flow": "0.41",
+    "tide_turn": "0.41"
+   }
   },
   {
    "id": 159,
@@ -19872,7 +22051,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "grave_toll"
    ],
    "niche": "Fast special sweeper with SpA setup.",
    "moveTheme": {
@@ -19888,7 +22068,10 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "kitten with a glowing third-eye gem, a twin-tipped tail that floats, crystal-ball eyes"
+   "look": "kitten with a glowing third-eye gem, a twin-tipped tail that floats, crystal-ball eyes",
+   "learnAdded": {
+    "grave_toll": "0.41"
+   }
   },
   {
    "id": 160,
@@ -19950,6 +22133,10 @@
     [
      38,
      "mind_surge"
+    ],
+    [
+     39,
+     "grave_toll"
     ],
     [
      44,
@@ -20015,7 +22202,10 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "ghostly cat with candle-flame tail tips and a third-eye gem"
+   "look": "ghostly cat with candle-flame tail tips and a third-eye gem",
+   "learnAdded": {
+    "grave_toll": "0.41"
+   }
   },
   {
    "id": 161,
@@ -20072,8 +22262,16 @@
      "nectar_sip"
     ],
     [
+     27,
+     "moon_glint"
+    ],
+    [
      31,
      "wonder_beam"
+    ],
+    [
+     32,
+     "glitter_shot"
     ],
     [
      36,
@@ -20123,7 +22321,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "wire_spool"
    ],
    "niche": "Special tank: lowers accuracy and heals.",
    "moveTheme": {
@@ -20139,7 +22338,12 @@
     "Anomalous"
    ],
    "female": null,
-   "night": true
+   "night": true,
+   "learnAdded": {
+    "moon_glint": "0.41",
+    "glitter_shot": "0.41",
+    "wire_spool": "0.41"
+   }
   },
   {
    "id": 162,
@@ -20191,12 +22395,20 @@
      "nectar_sip"
     ],
     [
+     27,
+     "moon_glint"
+    ],
+    [
      28,
      "trance"
     ],
     [
      31,
      "wonder_beam"
+    ],
+    [
+     32,
+     "glitter_shot"
     ],
     [
      36,
@@ -20250,7 +22462,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "wire_spool"
    ],
    "niche": "Special tank: lowers accuracy and heals.",
    "moveTheme": {
@@ -20266,7 +22479,12 @@
     "Anomalous"
    ],
    "female": null,
-   "night": true
+   "night": true,
+   "learnAdded": {
+    "moon_glint": "0.41",
+    "glitter_shot": "0.41",
+    "wire_spool": "0.41"
+   }
   },
   {
    "id": 163,
@@ -20313,6 +22531,10 @@
      "spirit_sap"
     ],
     [
+     25,
+     "drone_hum"
+    ],
+    [
      26,
      "scorch"
     ],
@@ -20323,6 +22545,10 @@
     [
      38,
      "shade_veil"
+    ],
+    [
+     38,
+     "grave_toll"
     ],
     [
      44,
@@ -20372,18 +22598,21 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "searing_arc",
+    "wire_spool"
    ],
    "niche": "Spooky special wall that saps HP.",
    "moveTheme": {
     "can": [
+     "Bug",
      "Dark",
      "Electric",
      "Fire",
      "Ghost",
      "Normal"
     ],
-    "why": "A porch lantern that lights itself for the dead: ghost fire (Fire) and old flickering light."
+    "why": "A porch lantern that lights itself for the dead: ghost fire (Fire) and old flickering light. It still hums with the wingbeat it had as a Glimmoth (Bug)."
    },
    "eggGroups": [
     "Anomalous"
@@ -20391,7 +22620,12 @@
    "female": null,
    "night": true,
    "look": "moth-like spirit whose glowing body hangs inside a cage of iron ribs it grew, like a lantern, dusty wings, hollow eyes. A creature, NOT a lantern",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "grave_toll": "0.41",
+    "searing_arc": "0.41",
+    "wire_spool": "0.41"
+   }
   },
   {
    "id": 164,
@@ -20447,6 +22681,18 @@
      "scorch"
     ],
     [
+     34,
+     "flurry"
+    ],
+    [
+     35,
+     "filing_spray"
+    ],
+    [
+     35,
+     "grave_toll"
+    ],
+    [
      38,
      "soul_flare"
     ],
@@ -20500,24 +22746,31 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "searing_arc"
    ],
    "niche": "Slow Ghost/Steel special cannon.",
    "moveTheme": {
     "can": [
+     "Fighting",
      "Fire",
      "Ghost",
      "Normal",
      "Steel"
     ],
-    "why": "A haunted fort cannon: iron barrel (Steel), ghostly powder smoke, and a booming blast (Fire)."
+    "why": "A haunted fort cannon: iron barrel (Steel), ghostly powder smoke, and a booming blast (Fire). It still fights hand to hand like the Garrisoul it was (Fighting)."
    },
    "eggGroups": [
     "Mineral"
    ],
    "female": null,
    "look": "ghostly beast with iron-plated hide and a cannon-bore mouth, smoke trailing from it, eerie eyes. A creature, NOT a cannon",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "filing_spray": "0.41",
+    "grave_toll": "0.41",
+    "searing_arc": "0.41"
+   }
   },
   {
    "id": 165,
@@ -20623,7 +22876,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "break_guard",
+    "shove_off"
    ],
    "niche": "Ghost/Fighting technical brawler.",
    "moveTheme": {
@@ -20638,7 +22893,11 @@
     "Anomalous"
    ],
    "female": null,
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "break_guard": "0.41",
+    "shove_off": "0.41"
+   }
   },
   {
    "id": 166,
@@ -20698,8 +22957,16 @@
      "flurry"
     ],
     [
+     38,
+     "shove_off"
+    ],
+    [
      40,
      "haunt_grip"
+    ],
+    [
+     43,
+     "break_guard"
     ],
     [
      46,
@@ -20769,6 +23036,10 @@
    "evolve": {
     "to": 164,
     "level": 32
+   },
+   "learnAdded": {
+    "break_guard": "0.41",
+    "shove_off": "0.41"
    }
   },
   {
@@ -20825,8 +23096,16 @@
      "limber_up"
     ],
     [
+     36,
+     "shove_off"
+    ],
+    [
      38,
      "flipper_beat"
+    ],
+    [
+     38,
+     "break_guard"
     ],
     [
      44,
@@ -20874,7 +23153,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "tide_turn",
+    "mist_coat"
    ],
    "niche": "Fast Water/Fighting attacker with priority.",
    "moveTheme": {
@@ -20889,7 +23170,13 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "small goby with a sucker belly, fists for pectoral fins, a headband-stripe"
+   "look": "small goby with a sucker belly, fists for pectoral fins, a headband-stripe",
+   "learnAdded": {
+    "break_guard": "0.41",
+    "shove_off": "0.41",
+    "tide_turn": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 168,
@@ -20938,6 +23225,10 @@
     [
      26,
      "rock_slam"
+    ],
+    [
+     31,
+     "shale_chip"
     ],
     [
      32,
@@ -21013,7 +23304,10 @@
    ],
    "female": null,
    "look": "low crawling rock creature like a stone tortoise with a cracked crumbling rim for a shell, four rocky legs, grumpy eyes under a rock brow; NOT a plain rock",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "shale_chip": "0.41"
+   }
   },
   {
    "id": 169,
@@ -21061,6 +23355,10 @@
      "deep_sap"
     ],
     [
+     22,
+     "slow_spores"
+    ],
+    [
      26,
      "bloom"
     ],
@@ -21071,6 +23369,10 @@
     [
      38,
      "soul_flare"
+    ],
+    [
+     38,
+     "grave_toll"
     ],
     [
      44,
@@ -21118,7 +23420,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "harden"
+    "harden",
+    "sap_churn"
    ],
    "niche": "Rare special drainer.",
    "moveTheme": {
@@ -21134,7 +23437,12 @@
    ],
    "female": null,
    "night": true,
-   "look": "ghostly floating orchid creature: a white orchid flower as its face with two hollow glowing eyes, long trailing root tendrils as limbs, no leaves, eerie hovering pose"
+   "look": "ghostly floating orchid creature: a white orchid flower as its face with two hollow glowing eyes, long trailing root tendrils as limbs, no leaves, eerie hovering pose",
+   "learnAdded": {
+    "slow_spores": "0.41",
+    "grave_toll": "0.41",
+    "sap_churn": "0.41"
+   }
   },
   {
    "id": 170,
@@ -21199,8 +23507,16 @@
      "toxic_sting"
     ],
     [
+     34,
+     "snipe_cut"
+    ],
+    [
      38,
      "drone_hum"
+    ],
+    [
+     50,
+     "husk_burst"
     ]
    ],
    "desc": "A wriggling larva that hangs below the swamp surface. The whole water seems to buzz.",
@@ -21242,7 +23558,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "fly_by"
    ],
    "niche": "Fast drainer that spreads poison.",
    "moveTheme": {
@@ -21258,7 +23575,12 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "wriggling larva with a snorkel tail that glows, buzzing ripples"
+   "look": "wriggling larva with a snorkel tail that glows, buzzing ripples",
+   "learnAdded": {
+    "husk_burst": "0.41",
+    "snipe_cut": "0.41",
+    "fly_by": "0.41"
+   }
   },
   {
    "id": 171,
@@ -21322,8 +23644,16 @@
      "toxic_sting"
     ],
     [
+     34,
+     "snipe_cut"
+    ],
+    [
      38,
      "drone_hum"
+    ],
+    [
+     50,
+     "husk_burst"
     ]
    ],
    "desc": "A huge mosquito with a whine you hear in your sleep. It drinks and flies off before you can swat it.",
@@ -21369,7 +23699,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "fly_by"
    ],
    "niche": "Fast drainer that spreads poison.",
    "moveTheme": {
@@ -21385,7 +23716,12 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "mosquito with a crimson glass-like abdomen, a rapier needle, sound-wave patterned wings"
+   "look": "mosquito with a crimson glass-like abdomen, a rapier needle, sound-wave patterned wings",
+   "learnAdded": {
+    "husk_burst": "0.41",
+    "snipe_cut": "0.41",
+    "fly_by": "0.41"
+   }
   },
   {
    "id": 172,
@@ -21433,6 +23769,10 @@
      "brine_soak"
     ],
     [
+     21,
+     "mist_coat"
+    ],
+    [
      26,
      "primal_bite"
     ],
@@ -21443,6 +23783,10 @@
     [
      38,
      "trance"
+    ],
+    [
+     39,
+     "steam_vent"
     ],
     [
      44,
@@ -21488,7 +23832,9 @@
     "spa": 2
    },
    "tutor": [],
-   "seed": [],
+   "seed": [
+    "tide_flow"
+   ],
    "niche": "Post-game guardian: bulky special Dragon.",
    "moveTheme": {
     "can": [
@@ -21501,7 +23847,12 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "learnAdded": {
+    "steam_vent": "0.41",
+    "mist_coat": "0.41",
+    "tide_flow": "0.41"
+   }
   },
   {
    "id": 173,
@@ -21549,6 +23900,10 @@
      "geode_beam"
     ],
     [
+     24,
+     "mist_coat"
+    ],
+    [
      26,
      "still_mind"
     ],
@@ -21559,6 +23914,10 @@
     [
      38,
      "grit_wall"
+    ],
+    [
+     42,
+     "tide_flow"
     ],
     [
      44,
@@ -21606,7 +23965,9 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "grit_blast",
+    "steam_vent"
    ],
    "niche": "Accurate special wall.",
    "moveTheme": {
@@ -21622,7 +23983,13 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "pale cavefish with stone plates, no eyes but glowing crystal sense pits along its body"
+   "look": "pale cavefish with stone plates, no eyes but glowing crystal sense pits along its body",
+   "learnAdded": {
+    "mist_coat": "0.41",
+    "tide_flow": "0.41",
+    "grit_blast": "0.41",
+    "steam_vent": "0.41"
+   }
   },
   {
    "id": 174,
@@ -21726,7 +24093,11 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "forge_hammer",
+    "hard_edge",
+    "gear_grind",
+    "cinder_ram"
    ],
    "niche": "Ghost wall that grinds with chip and heals.",
    "moveTheme": {
@@ -21742,7 +24113,13 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "ghostly owl-like warden creature with a hood of feathers, a lantern-glow in its chest, a ring of key-shaped feathers on its tail, hollow glowing eyes, wings folded; NOT a human, no props"
+   "look": "ghostly owl-like warden creature with a hood of feathers, a lantern-glow in its chest, a ring of key-shaped feathers on its tail, hollow glowing eyes, wings folded; NOT a human, no props",
+   "learnAdded": {
+    "forge_hammer": "0.41",
+    "hard_edge": "0.41",
+    "gear_grind": "0.41",
+    "cinder_ram": "0.41"
+   }
   },
   {
    "id": 175,
@@ -21790,8 +24167,16 @@
      "spray_burst"
     ],
     [
+     24,
+     "mist_coat"
+    ],
+    [
      26,
      "eddy_turn"
+    ],
+    [
+     30,
+     "tide_turn"
     ],
     [
      32,
@@ -21851,7 +24236,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "fly_by"
    ],
    "niche": "Fast special pivot.",
    "moveTheme": {
@@ -21867,7 +24253,12 @@
    ],
    "female": 0.5,
    "look": "tern with soot-black wave-tipped wings, smoke-trail tail streamers, sea-foam rings around its eyes",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "fly_by": "0.41"
+   }
   },
   {
    "id": 176,
@@ -21930,6 +24321,10 @@
      "air_dart"
     ],
     [
+     23,
+     "mend"
+    ],
+    [
      24,
      "perch_rest"
     ],
@@ -21940,6 +24335,10 @@
     [
      30,
      "limber_up"
+    ],
+    [
+     32,
+     "fly_by"
     ],
     [
      36,
@@ -22000,7 +24399,10 @@
    "tutor": [
     "headlong"
    ],
-   "seed": [],
+   "seed": [
+    "husk_burst",
+    "snipe_cut"
+   ],
    "niche": "Early bird with priority; future hazard removal (Defog-style).",
    "moveTheme": {
     "can": [
@@ -22014,7 +24416,13 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "sleek swift-like bird with a crest of swirling grey storm-cloud feathers, long scythe wings edged with wind-curl markings, three long ribbon tail streamers, piercing gold eyes, a fierce forward-leaning posture"
+   "look": "sleek swift-like bird with a crest of swirling grey storm-cloud feathers, long scythe wings edged with wind-curl markings, three long ribbon tail streamers, piercing gold eyes, a fierce forward-leaning posture",
+   "learnAdded": {
+    "mend": "0.41",
+    "fly_by": "0.41",
+    "husk_burst": "0.41",
+    "snipe_cut": "0.41"
+   }
   },
   {
    "id": 177,
@@ -22081,12 +24489,20 @@
      "hind_kick"
     ],
     [
+     24,
+     "mend"
+    ],
+    [
      27,
      "timber_slam"
     ],
     [
      32,
      "war_cry"
+    ],
+    [
+     37,
+     "root_clasp"
     ],
     [
      38,
@@ -22146,7 +24562,10 @@
     "pebble_shot",
     "spark_jolt",
     "spark_relay",
-    "tangle_root"
+    "tangle_root",
+    "shale_chip",
+    "volt_ram",
+    "slow_spores"
    ],
    "niche": "Fast revenge-killer with priority.",
    "moveTheme": {
@@ -22163,7 +24582,14 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "tall jackalope-like hare-stag with branching antlers made of thistle stems tipped with purple blooms, a burr-studded mane, long ears, powerful hind legs, alert amber eyes, proud stance"
+   "look": "tall jackalope-like hare-stag with branching antlers made of thistle stems tipped with purple blooms, a burr-studded mane, long ears, powerful hind legs, alert amber eyes, proud stance",
+   "learnAdded": {
+    "mend": "0.41",
+    "root_clasp": "0.41",
+    "shale_chip": "0.41",
+    "volt_ram": "0.41",
+    "slow_spores": "0.41"
+   }
   },
   {
    "id": 178,
@@ -22234,6 +24660,14 @@
      "shell_crush"
     ],
     [
+     30,
+     "tide_turn"
+    ],
+    [
+     30,
+     "shale_chip"
+    ],
+    [
      36,
      "riptide"
     ],
@@ -22288,7 +24722,8 @@
     "stare_down"
    ],
    "seed": [
-    "spray_burst"
+    "spray_burst",
+    "mist_coat"
    ],
    "niche": "Physical wall; future entry-hazard setter (rock shards).",
    "moveTheme": {
@@ -22303,7 +24738,12 @@
     "Mineral"
    ],
    "female": 0.5,
-   "look": "massive clam-turtle creature whose coquina shell has grown into a small fortress of stacked shell-stone arches, stubby stone legs, a broad face with calm heavy-lidded eyes peering from the central arch, a barnacle crown, tiny tide pools in its walls"
+   "look": "massive clam-turtle creature whose coquina shell has grown into a small fortress of stacked shell-stone arches, stubby stone legs, a broad face with calm heavy-lidded eyes peering from the central arch, a barnacle crown, tiny tide pools in its walls",
+   "learnAdded": {
+    "tide_turn": "0.41",
+    "shale_chip": "0.41",
+    "mist_coat": "0.41"
+   }
   },
   {
    "id": 179,
@@ -22353,6 +24793,10 @@
      "deep_sap"
     ],
     [
+     19,
+     "slow_spores"
+    ],
+    [
      20,
      "bloom"
     ],
@@ -22371,6 +24815,10 @@
     [
      38,
      "bramble_burst"
+    ],
+    [
+     46,
+     "sap_churn"
     ]
    ],
    "desc": "An old guardian of the woods, cloaked in moss and vines. Saplings sprout wherever it rests.",
@@ -22438,7 +24886,11 @@
    ],
    "female": 0.5,
    "look": "tall gentle forest guardian creature cloaked in thick green moss, a crown of curling fern fronds, vine-wrapped arms ending in leafy hands, a mossy beard, kind glowing green eyes, sturdy root-like feet",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "sap_churn": "0.41",
+    "slow_spores": "0.41"
+   }
   },
   {
    "id": 180,
@@ -22498,8 +24950,16 @@
      "flurry"
     ],
     [
+     33,
+     "shove_off"
+    ],
+    [
      35,
      "riptide"
+    ],
+    [
+     36,
+     "tide_turn"
     ],
     [
      38,
@@ -22554,7 +25014,9 @@
    "tutor": [],
    "seed": [
     "harden",
-    "headlong"
+    "headlong",
+    "mist_coat",
+    "break_guard"
    ],
    "niche": "Technical brawler: combos, priority and grapples.",
    "moveTheme": {
@@ -22570,7 +25032,13 @@
    ],
    "female": 0.5,
    "look": "towering upright water brawler with a sleek blue-grey body, a wave-crest mane of falling white water, chest and forearms armoured in river-stone plates, fists wrapped in swirling water, a tail ending in a crashing wave, stern fierce eyes; NOT a realistic otter",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "shove_off": "0.41",
+    "tide_turn": "0.41",
+    "mist_coat": "0.41",
+    "break_guard": "0.41"
+   }
   },
   {
    "id": 181,
@@ -22620,6 +25088,10 @@
     [
      23,
      "pilfer"
+    ],
+    [
+     23,
+     "mend"
     ],
     [
      24,
@@ -22705,7 +25177,10 @@
    ],
    "female": 0.5,
    "look": "large crested jay creature with a tall blue crest that flares like a flame, armour-like acorn-cap plates on its shoulders, bright banded wings, sharp watchful eyes, perched upright like a sentry",
-   "regroup": 1
+   "regroup": 1,
+   "learnAdded": {
+    "mend": "0.41"
+   }
   },
   {
    "id": 182,
@@ -22761,8 +25236,16 @@
      "reentry"
     ],
     [
+     32,
+     "fly_by"
+    ],
+    [
      38,
      "gale_burst"
+    ],
+    [
+     40,
+     "hard_edge"
     ],
     [
      44,
@@ -22817,7 +25300,11 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "dive_peck"
+    "dive_peck",
+    "cinder_ram",
+    "volt_ram",
+    "forge_hammer",
+    "gear_grind"
    ],
    "niche": "Fast mixed attacker with recoil finishers.",
    "moveTheme": {
@@ -22834,7 +25321,15 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "sleek tern-like steel bird creature with long swept wings plated in dark-blue solar-cell scales that glint, twin antenna crest feathers with glowing tips, streaming jet-trail tail feathers, sharp bright eyes. A living creature, NOT a satellite or machine"
+   "look": "sleek tern-like steel bird creature with long swept wings plated in dark-blue solar-cell scales that glint, twin antenna crest feathers with glowing tips, streaming jet-trail tail feathers, sharp bright eyes. A living creature, NOT a satellite or machine",
+   "learnAdded": {
+    "hard_edge": "0.41",
+    "fly_by": "0.41",
+    "cinder_ram": "0.41",
+    "volt_ram": "0.41",
+    "forge_hammer": "0.41",
+    "gear_grind": "0.41"
+   }
   }
  ],
  "routes": {

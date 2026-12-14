@@ -587,6 +587,9 @@ function useMove(att, def0, aSide, mvId) {
       } else if (ef.kind === 'poison') {
         if (def.status || statusImmune(def, 'psn')) steps.push(msg(`It doesn't affect ${dName}...`));
         else { def.status = 'psn'; B.st[dSide].tox = 0; steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} was badly poisoned!`)); }
+      } else if (ef.kind === 'frostbite') { // v0.41 status frostbite moves (DEEP CHILL)
+        if (def.status || statusImmune(def, 'frb')) steps.push(msg(`It doesn't affect ${dName}...`));
+        else { def.status = 'frb'; steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} got frostbite!`)); }
       } else if (ef.kind === 'heal') {
         const mx = maxHp(att); if (att.hp >= mx) steps.push(msg('Its HP is already full!'));
         else steps.push(hpStep(() => { att.hp = Math.min(mx, att.hp + Math.ceil(mx * ef.fraction)); sfx.heal(); }, [`${aName} restored HP!`]));
@@ -791,11 +794,15 @@ function checkFaint() {
     // v0.26.12 (Rob): EXP x3, split across non-fainted participants; the bench never gains EXP (no EXP share item yet)
     const earners = [...B.part].filter(m => team.includes(m) && m.hp > 0);
     if (!B.practice) for (const m of earners) { addEVs(m, SPECIES[foe.id].evYield); steps.push(...gainXp(m, Math.ceil(gain / earners.length))); }
+    else if (B.practice.copy) for (const m of earners) { // v0.41 (Rob): the BATTLE SIM trains EVs. They go to the real monster (the team copy is thrown away)
+      const orig = B.practice.saved[B.practice.copy.indexOf(m)]; if (!orig) continue;
+      const before = evTotal(orig); addEVs(orig, SPECIES[foe.id].evYield);
+      if (evTotal(orig) > before) steps.push(msg(`${nameOf(orig)} gained effort! (EVs ${evTotal(orig)}/510)`)); }
     const tr = B.trainer;
     if (tr && bench('foe').length) { // trainer picks its next monster
       return seq(steps, () => switchFoe(aiPick(), () => checkFaint()));
     }
-    if (B.practice) { steps.push(msg('BATTLE SIM: You won the practice battle!', 'No XP or money in practice. Your team is back to how it was.')); return seq(steps, () => endBattle()); }
+    if (B.practice) { steps.push(msg('BATTLE SIM: You won the practice battle!', 'No XP or money in practice, but EVs earned are kept.', 'Your team is back to how it was.')); return seq(steps, () => endBattle()); }
     if (tr) {
       const t = tr.def, pay = t.pay * Math.max(...tr.team.map(m => m.lv));
       steps.push(n => { money += pay; if (!beaten.includes(tr.id)) beaten.push(tr.id); beatenAt[tr.id] = Date.now(); sfx.save(); say([`You defeated ${trName(t)}!`, ...t.lose.map(l => `${t.name}: "${l}"`), `You got $${pay} for winning!`], n); });
@@ -838,20 +845,28 @@ function gainXp(m, amt) {
     loop();
   }];
 }
+// v0.41 (Rob 12-14): a full move list no longer drops the oldest move. The player picks one to forget, or
+// DON'T LEARN (B also skips). The move stays known either way, so the relearner can teach it later.
+function offerMove(m, mv, done) {
+  const M = MOVES[mv], N = nameOf(m); learnedMove(m, mv);
+  if (m.moves.some(x => x.id === mv)) return done();
+  if (m.moves.length < MAX_MOVES) { m.moves.push({ id: mv, pp: M.pp }); sfx.happy(); return say([`${N} learned ${M.name}!`], done); }
+  const skip = () => { menu = null; say([`${N} did not learn ${M.name}.`], done); };
+  const pick = () => openMenu({ x: 4, y: 4, w: 152, onBack: skip,
+    items: m.moves.map(o => ({ label: `${MOVES[o.id].name}  ${MOVES[o.id].type.toUpperCase()}`, fn: () => { menu = null; const i = m.moves.indexOf(o); m.moves[i] = { id: mv, pp: M.pp }; sfx.happy(); say([`${N} forgot ${MOVES[o.id].name}, and learned ${M.name}!`], done); } }))
+      .concat([{ label: "DON'T LEARN", fn: skip }]) });
+  say([`${N} wants to learn ${M.name} (${M.type.toUpperCase()}, ${M.category === 'status' ? 'STATUS' : 'POWER ' + M.power}).`, `But ${N} already knows ${MAX_MOVES} moves. Forget one?`], pick);
+}
 function levelUp(m, then) {
   const before = STATS.map(k => k === 'hp' ? maxHp(m) : statOf(m, k)), oldMax = maxHp(m);
   m.lv++; m.hp += maxHp(m) - oldMax;
   const after = STATS.map(k => k === 'hp' ? maxHp(m) : statOf(m, k));
   sfx.levelUp(); if (m === lead()) { B.lvFlash = .7; B.dispMe = m.hp; }
   const later = [];
-  for (const [l, mv] of SPECIES[m.id].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) {
-    learnedMove(m, mv);
-    if (m.moves.length < MAX_MOVES) { m.moves.push({ id: mv, pp: MOVES[mv].pp }); later.push(`${nameOf(m)} learned ${MOVES[mv].name}!`); }
-    else { const old = m.moves.shift(); m.moves.push({ id: mv, pp: MOVES[mv].pp }); later.push(`${nameOf(m)} forgot ${MOVES[old.id].name} and learned ${MOVES[mv].name}!`); }
-  }
+  for (const [l, mv] of SPECIES[m.id].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) later.push(n => offerMove(m, mv, n));
   const ev = SPECIES[m.id].evolve; if (ev && m.lv >= ev.level && !B.evo.includes(m)) B.evo.push(m);
   say([`${nameOf(m)} grew to Lv ${m.lv}!`], () => {
-    B.lvPop = { m, rows: ['HP', 'ATTACK', 'DEFENSE', 'S. ATK', 'S. DEF', 'SPEED'].map((l, i) => [l, before[i], after[i]]), done: () => later.length ? say(later, then) : then() };
+    B.lvPop = { m, rows: ['HP', 'ATTACK', 'DEFENSE', 'S. ATK', 'S. DEF', 'SPEED'].map((l, i) => [l, before[i], after[i]]), done: () => seq(later, then) };
   });
 }
 function battleSwitch(i) {
@@ -930,8 +945,8 @@ function runEvos(evo) {
     const steps = [];
     for (const m of evo) steps.push(n => {
       const to = SPECIES[m.id].evolve.to, from = nameOf(m); sfx.happy();
-      say([`What? ${from} is evolving!`, '. . . . . .', '(Press B to stop it.)'], () => { const oldMax = maxHp(m); const was = m.id, oldAb = abilsOf(m).slice(); m.id = to; fixAbility(m); m.hp += maxHp(m) - oldMax; buddy.spr = buddyArt(); const learned = [], newAb = abilsOf(m).filter(x => !oldAb.includes(x)); if (newAb.length) learned.push(`${nameOf(m)} gained the abilit${newAb.length > 1 ? 'ies' : 'y'} ${newAb.map(x => ABIL[x].name).join(' and ')}!`); for (const [l, mv] of SPECIES[to].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) { learnedMove(m, mv); if (m.moves.length < MAX_MOVES) { m.moves.push({ id: mv, pp: MOVES[mv].pp }); learned.push(`${nameOf(m)} learned ${MOVES[mv].name}!`); } else { const old = m.moves.shift(); m.moves.push({ id: mv, pp: MOVES[mv].pp }); learned.push(`${nameOf(m)} forgot ${MOVES[old.id].name} and learned ${MOVES[mv].name}!`); } }
-        say([`${from} evolved into ${nameOf(m)}!`].concat(discover(to), learned), n); }, () => say([`Huh? ${from} stopped evolving!`], n));
+      say([`What? ${from} is evolving!`, '. . . . . .', '(Press B to stop it.)'], () => { const oldMax = maxHp(m); const was = m.id, oldAb = abilsOf(m).slice(); m.id = to; fixAbility(m); m.hp += maxHp(m) - oldMax; buddy.spr = buddyArt(); const learned = [], newAb = abilsOf(m).filter(x => !oldAb.includes(x)); if (newAb.length) learned.push(`${nameOf(m)} gained the abilit${newAb.length > 1 ? 'ies' : 'y'} ${newAb.map(x => ABIL[x].name).join(' and ')}!`); const offers = []; for (const [l, mv] of SPECIES[to].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) offers.push(nn => offerMove(m, mv, nn));
+        say([`${from} evolved into ${nameOf(m)}!`].concat(discover(to), learned), () => seq(offers, n)); }, () => say([`Huh? ${from} stopped evolving!`], n));
     });
     seq(steps);
   }
@@ -2025,7 +2040,7 @@ function drawPC() {
 
 // ---------- BATTLE SIM terminal: practice battles (no XP, money or catching; team restored after) ----------
 const SIM_LEVELS = [5, 10, 20, 30, 50];
-function simOpen() { say(['BATTLE SIM TERMINAL', 'Practice battles: no XP, no money, no catching. Your team is restored afterward.'], simStep1); }
+function simOpen() { say(['BATTLE SIM TERMINAL', 'Practice battles: no XP, no money, no catching. Your team is restored afterward.', 'EVs your monsters earn here are kept, so you can train them.'], simStep1); }
 function simStep1() {
   openMenu({ x: 4, y: 4, w: 152, onBack: () => { menu = null; }, items: [
     { label: 'MY TEAM, AS IS', fn: () => simStep2({ copyLv: null }) },
@@ -2062,5 +2077,5 @@ function simStart(o) {
     foes = t.team.map(([sid, l]) => newMon(sid, o.lv || Math.max(l, lv)));
   }
   team = copy; sfx.encounter();
-  flashThen(() => startBattle(foes[0], null, { saved, def, foes }));
+  flashThen(() => startBattle(foes[0], null, { saved, def, foes, copy: copy.slice() }));
 }
