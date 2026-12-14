@@ -2193,9 +2193,9 @@
    "class": "ANGLER",
    "name": "Earl",
    "area": "river",
-   "x": 27,
-   "y": 8,
-   "dir": "right",
+   "x": 24,
+   "y": 37,
+   "dir": "left",
    "sight": 3,
    "sprite": "sailor",
    "pay": 26,
@@ -2223,10 +2223,10 @@
    "class": "BIRDER",
    "name": "Marsha",
    "area": "river",
-   "x": 10,
-   "y": 26,
-   "dir": "up",
-   "sight": 4,
+   "x": 8,
+   "y": 33,
+   "dir": "left",
+   "sight": 2,
    "sprite": "birder",
    "pay": 24,
    "team": [
@@ -2253,9 +2253,9 @@
    "class": "AIRBOAT PILOT",
    "name": "Rhett",
    "area": "river",
-   "x": 40,
-   "y": 15,
-   "dir": "left",
+   "x": 35,
+   "y": 40,
+   "dir": "up",
    "sight": 4,
    "sprite": "beach",
    "pay": 28,
@@ -2563,6 +2563,198 @@
    ],
    "after": [
     "The walls are coquina, shell stone. Cannonballs just sank into it."
+   ]
+  },
+  "hollis": {
+   "class": "HIKER",
+   "name": "Hollis",
+   "area": "river",
+   "x": 18,
+   "y": 28,
+   "dir": "up",
+   "sight": 2,
+   "sprite": "hiker",
+   "pay": 26,
+   "team": [
+    [
+     14,
+     28
+    ],
+    [
+     100,
+     27
+    ]
+   ],
+   "before": [
+    "I walk this road every week. Never the same way twice!"
+   ],
+   "lose": [
+    "Turned around again..."
+   ],
+   "after": [
+    "Try the east bank sometime. The sandbar takes you right back here."
+   ]
+  },
+  "lena": {
+   "class": "CAMPER",
+   "name": "Lena",
+   "area": "river_n",
+   "x": 28,
+   "y": 35,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "girl",
+   "pay": 28,
+   "team": [
+    [
+     104,
+     30
+    ],
+    [
+     96,
+     31
+    ]
+   ],
+   "before": [
+    "The camp told me I'd meet a rival today!"
+   ],
+   "lose": [
+    "They didn't say I'd lose."
+   ],
+   "after": [
+    "SPIRIT CAMP's INN is the only bed between the Cape and PRAIRIETON."
+   ]
+  },
+  "otis": {
+   "class": "BIRDER",
+   "name": "Otis",
+   "area": "river_n",
+   "x": 26,
+   "y": 24,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "birder",
+   "pay": 28,
+   "team": [
+    [
+     102,
+     30
+    ],
+    [
+     14,
+     31
+    ],
+    [
+     103,
+     32
+    ]
+   ],
+   "before": [
+    "Shh! You'll scare off the marsh birds. Fine, battle me quietly."
+   ],
+   "lose": [
+    "My notes are ruined!"
+   ],
+   "after": [
+    "WAILSTILT only call at night. People swear the marsh is haunted."
+   ]
+  },
+  "boone": {
+   "class": "HIKER",
+   "name": "Boone",
+   "area": "river_n",
+   "x": 38,
+   "y": 22,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 30,
+   "team": [
+    [
+     98,
+     32
+    ],
+    [
+     96,
+     31
+    ]
+   ],
+   "before": [
+    "Going round the marsh is the long way. Good for the legs!"
+   ],
+   "lose": [
+    "My legs are fine. My team isn't."
+   ],
+   "after": [
+    "The boardwalk's quicker, but where's the fun in that?"
+   ]
+  },
+  "tad": {
+   "class": "BUG CATCHER",
+   "name": "Tad",
+   "area": "river_n",
+   "x": 12,
+   "y": 18,
+   "dir": "left",
+   "sight": 2,
+   "sprite": "bugkid",
+   "pay": 26,
+   "team": [
+    [
+     104,
+     30
+    ],
+    [
+     9,
+     30
+    ],
+    [
+     163,
+     31
+    ]
+   ],
+   "before": [
+    "The sandhill bugs here are huge!"
+   ],
+   "lose": [
+    "Squashed..."
+   ],
+   "after": [
+    "Bugs love the creek banks. Check the tall grass by the water."
+   ]
+  },
+  "mae": {
+   "class": "RANCHER",
+   "name": "Mae",
+   "area": "river_n",
+   "x": 16,
+   "y": 9,
+   "dir": "down",
+   "sight": 2,
+   "sprite": "hiker",
+   "pay": 32,
+   "team": [
+    [
+     101,
+     32
+    ],
+    [
+     100,
+     30
+    ],
+    [
+     98,
+     33
+    ]
+   ],
+   "before": [
+    "Prairie folk don't back down from a challenge!"
+   ],
+   "lose": [
+    "Well, I'll be."
+   ],
+   "after": [
+    "The road north's closed, but PRAIRIETON's worth the wait."
    ]
   }
  }

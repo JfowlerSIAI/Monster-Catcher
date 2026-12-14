@@ -13599,7 +13599,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "River Road (Route 12) (evolve; not in the wild yet)",
+   "home": "River Road North (Route 13) - wild since v0.44",
    "moves": [
     [
      1,
@@ -13895,7 +13895,7 @@
     "to": 99,
     "level": 46
    },
-   "home": "River Road (young), River of Grass and Tamiami Trail (adults) (evolve; not in the wild yet)",
+   "home": "River Road North at night (Route 13) - wild since v0.44; adults also River of Grass and Tamiami Trail",
    "moves": [
     [
      1,
@@ -14343,7 +14343,7 @@
    },
    "catchRate": 45,
    "xp": 165,
-   "home": "River Road backwaters (Route 12) (evolve; not in the wild yet)",
+   "home": "River Road North backwaters (Route 13) - wild since v0.44",
    "moves": [
     [
      1,
@@ -14638,7 +14638,7 @@
    },
    "catchRate": 45,
    "xp": 165,
-   "home": "River Road marshes (Route 12) (evolve; not in the wild yet)",
+   "home": "River Road North marsh at night (Route 13) - wild since v0.44",
    "moves": [
     [
      1,
@@ -26515,14 +26515,14 @@
    ]
   },
   "river_road": {
-   "name": "RIVER ROAD",
+   "name": "RIVER ROAD SOUTH",
    "levels": [
     26,
     32
    ],
    "band": [
     22,
-    62
+    48
    ],
    "day": [
     [
@@ -26530,41 +26530,37 @@
      25
     ],
     [
-     100,
+     97,
      20
     ],
     [
-     97,
-     15
-    ],
-    [
      104,
-     15
+     20
     ],
     [
      13,
-     10
+     15
     ],
     [
      8,
      10
     ],
     [
-     102,
-     5
+     100,
+     10
     ]
    ],
    "night": [
     [
-     102,
+     97,
      25
     ],
     [
-     97,
+     95,
      20
     ],
     [
-     95,
+     104,
      15
     ],
     [
@@ -26576,7 +26572,7 @@
      15
     ],
     [
-     104,
+     102,
      10
     ]
    ]
@@ -26834,6 +26830,69 @@
     [
      166,
      5
+    ]
+   ]
+  },
+  "river_north": {
+   "name": "RIVER ROAD NORTH",
+   "levels": [
+    30,
+    36
+   ],
+   "band": [
+    28,
+    56
+   ],
+   "day": [
+    [
+     100,
+     25
+    ],
+    [
+     104,
+     20
+    ],
+    [
+     102,
+     20
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     96,
+     10
+    ],
+    [
+     101,
+     10
+    ]
+   ],
+   "night": [
+    [
+     102,
+     25
+    ],
+    [
+     9,
+     20
+    ],
+    [
+     97,
+     20
+    ],
+    [
+     96,
+     15
+    ],
+    [
+     98,
+     10
+    ],
+    [
+     103,
+     10
     ]
    ]
   }

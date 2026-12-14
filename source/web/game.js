@@ -880,61 +880,160 @@ function buildLaunch() {
     exit(nx, ny) { if (nx < 0 && ny >= 12 && ny <= 13) return ['cape', AREAS.cape.MW - 1, ny]; },
   };
 }
-// v0.32 RIVER ROAD (Route 12, real anchor: the north-flowing St. Johns River). East: Cape Halcyon. West (Prairieton),
-// north (Spirit Camp trail) and south (Old Fort trail) are closed for now. The river splits the route: a bridge on the
-// road and a sandbar ford to the south make a loop; marshes north of the road drop back to it by ledges.
+// v0.44 (Rob 12-14): Route 12 split in two around SPIRIT CAMP. RIVER ROAD SOUTH (Route 12, real anchor: the north-flowing
+// St. Johns). South: Cape Halcyon (x20-21). North: Spirit Camp (x12-13). South x34-35: Old Fort, across the bridge.
+// West bank: road bends round a tall-grass maze with ledge drops; east bank walk is reached by the bridge and loops back
+// over the sandbar ford (ledge strip = one-way drop south). Draft: design/maps/river_s.py.
 function buildRiver() {
   const ROWS = [
-    'TTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'TTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'TT,,,,,,,,,,::,,,,.;~~~~~~;.................TT',
-    'TT,,,,,,,,,,::,,,,.;~~~~~~;...,,,,,,,,,,,,..TT',
-    'TT,,,,~~~,,,,,,,,,.;~~~~~~;...,,,,,,,R,,,,..TT',
-    'TT,,,,~~~,,,,,,,,,.;~~~~~~;...,,,~~,,,,,,,..TT',
-    'TT,,,,~~~,,,,,,,,,.;~MMM~~;.Y.,,,~~,,,,,,,..TT',
-    'TT,,,,,,,,,,,,,,,,.;~MMM~~;.Y.,,,,,,,,,,,,..TT',
-    'TT,,,,,,,,,,,,,,,,.;~~~~~~;...,,,,,,,,,,,,..TT',
-    'TT,,,,,,,,,,,,,,,,.;~~~~~~;...,,,,,,,,,,,,..TT',
-    'TTLLLLLLLL..LLLLLLL;~~~~~~;.LLLLLLLL..LLLLLLTT',
-    'TT.................;~~~~~~;.................TT',
-    'TT:::::::::::::::::BBBBBBBB:::::::::::::::::TT',
-    'TT:::::::::::::::::BBBBBBBB:::::::::::::::::TT',
-    '::::::.............;~~~~~~;.............::..TT',
-    '::::::.............;~~~~~~;.............::..TT',
-    'TTT,,,,,,,,,,,,,,,.;~~~~~~;...,,,,,,,,,,::,TTT',
-    'TTT,,,,,,,,,,,~~~,.;~~~~~~;...,,,,,,,,,,::,TTT',
-    'TTT,,,,YY,,,,,~~~,.;~~MM~~;...,,,,~~~,,,::,TTT',
-    'TTT,,,,YY,,,,,,,,,.;~~MM~~;...,,,,~~~,,,::,TTT',
-    'TTT,,,,YY,,,,,,,,,.;~~MM~~;...,,,,~~~,,,::,TTT',
-    'TTT,,,,YY,,,,,,,,,.;~~~~~~;...,,,,,,,,,,::,TTT',
-    'TTT,,,,,,,,,YYYY,,.;~~~~~~;...,,,,,,,,,,::,TTT',
-    'TTT,,,,,,,,,,,,,,,.;;;;;;;;...,,,,,,,,,,::,TTT',
-    'TTT,,,,,,,,,,,,,,,.;~~~~~~;,,,,,,,,,,,,,::,,TT',
-    'TTT,,,,,,,,,,,,,,,.;~~~~~~;,,,,,,,,,,,,,::,,TT',
-    'TT.................;~~~~~~;.......::....::..TT',
-    'TT.................;~~~~~~;.......::....::..TT',
-    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT::TTTT::TTTT',
-    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT::TTTT::TTTT',
+    'TTTTTTTTTTTT::TTTTTTTTTTTT~~~~~~TTTTTTTT',
+    'TTTTTTTTTTTT::TTTTTTTTTTTT~~~~~~TTTTTTTT',
+    'TT,,,,,,,,,.::...........;~~~~~~;,,,,,TT',
+    'TT,TTT,,,,,.::..,,,,.....;~~~~~~;,,,,,TT',
+    'TT,TTT,,,,,.::..,,,,.....;~~~~~~;,,,,,TT',
+    'TT,,,,,,,,,.::..,,,,..YY.;~~~~~~;,,,,,TT',
+    'TT,,,,,,,,,.::...........;~~~~~~;.....TT',
+    'TT,,,,,,,,,.::...........;~~~~~~;.....TT',
+    'TT,,,,,~~,,.::...........;~~~~~~;..RR.TT',
+    'TT,,,,,~~,,.::...........;~MM~~~;..RR.TT',
+    'TT,,,,,,,,,.::,,,,,,,,...;~MM~~~;.....TT',
+    'TTTTT,,,,,,.::,,,,,,,,...;~MM~~~;.....TT',
+    'TTTTT,,,,,,.::::::::::...;~~~~~~;,,,,,TT',
+    'TTTT.,,,,,,.::::::::::...;~~~~~~;,,,,,TT',
+    'TT..................::,,,;~~~~~~;,,,,,TT',
+    'TTLLLLLLL..LLLLLLLL.::,,,;~~~~~~;,,,,,TT',
+    'TT,,,,,,,,,,,,,,,,,.::,,,;~~~~~~;,,,,,TT',
+    'TT,,,,,,,,,,,,,,,,,.::,,,;~~~~~~;,,,,,TT',
+    'TT,,,TTT,,,,,,,,,,,.::,,,;~~~~~~;,,,,,TT',
+    'TT,,,TTT,,,,,,,,,,,.::,,,;~~~~~~;,,,,,TT',
+    'TT,,,TTT,,,,~~~~,,,.::,,,;~~~~~~;.....TT',
+    'TT,,,,,,,,,,~~~~,,,.::...;;;;~~~;.....TT',
+    'TT,,,,,,,,,,~~~~,,,.::...;~~;;;;;.....TT',
+    'TT,,,,,,,,,,,,,YY,,.::...;~~~~~~;.....TT',
+    'TT,,,,,,,,,,,,,,,,,.::...;~~~~~~;,,,,,TT',
+    'TT,,,,,,,,,,,,,,,,,.::...;~~~~~~;,,,,,TT',
+    'TT....::::::::::::::::...;~~~~~~;,,,,,TT',
+    'TT....::::::::::::::::...;~~~~~~;,,,,,TT',
+    'TT....::.................;~~~~~~;,,,,,TT',
+    'TT....::.................;~~~~~~;,,,,,TT',
+    'TT,,,,::.,,,,,,,,,,,..,,,;~~~~~~;LLLLLTT',
+    'TT,,,,::.,,,,,,,,,,,..,,,;~~~~~~;.....TT',
+    'TT,,,,::.,,,TT,,,,,,..,,,;~~~~~~;.....TT',
+    'TT,,,,::.,,,TT,,,,,,..,,,;~~~~~~;.....TT',
+    'TT,,,,::.,,,,,,,~~,,..,,,;~~~~~~;.....TT',
+    'TT,,,,::.,,,,,,,~~,,..,,,;~~~~~~;,,,,,TT',
+    'TT,,,,::.,TTT,,,,,,,..,,,;~~~~~~;,,,,,TT',
+    'TT,,,,::.,,,,,,,,,,,..,,,;~~~~~~;,,,,,TT',
+    'TT....::..............,,,;~~~~~~;,,,,,TT',
+    'TT....::::::::::::::::...;~~~~~~;,,,,,TT',
+    'TT....::::::::::::::::...;~~~MM~;,,,,,TT',
+    'TT,,,,,,,,,,,,,,,,,,::...;~~~MM~;,,,,,TT',
+    'TT,,,,,,,,,,,,~~~,,,::...;~~~MM~;,,,,,TT',
+    'TT,,TT,,,,,,,,~~~,,,::...;~~~~~~;.....TT',
+    'TT,,TT,,,,,,,,,,,,,,::...;~~~~~~;...YYTT',
+    'TT,,,,,,,,,,,,,,,,,,::...;~~~~~~;...YYTT',
+    'TTLLLLLLLL..LLLLLLLL::...;~~~~~~;...YYTT',
+    'TT..................::...;~~~~~~;.....TT',
+    'TT..................:::::BBBBBBBB:::..TT',
+    'TT..................:::::BBBBBBBB:::..TT',
+    'TT.,,,,,,,,,,,,,,,..::...;~~~~~~;.::..TT',
+    'TT.,,,,,,,,,,,,,,,..::,,,;~~~~~~;.::..TT',
+    'TT.,,,~~~,,,,,,,,,..::,,,;~~~~~~;,::,,TT',
+    'TT.,,,~~~,,,,,,,,,..::,,,;~~~~~~;,::,,TT',
+    'TT.,,,,,,,,,,YY,,,..::,,,;~~~~~~;,::,,TT',
+    'TT.,,,,,,,,,,,,,,,..::,,,;~~~~~~;,::,,TT',
+    'TT.,,,,,,,,,,,,,,,..::,,,;~~~~~~;,::,,TT',
+    'TT..................::...;~~~~~~;.::TTTT',
+    'TTTTTTTTTTTTTTTTTTTT::TTTT~~~~~~TT::TTTT',
+    'TTTTTTTTTTTTTTTTTTTT::TTTT~~~~~~TT::TTTT',
   ];
   const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
   return {
-    name: 'RIVER ROAD', MW: W, MH: H, map: m, route: 'river_road', start: [40, 28],
+    name: 'RIVER ROAD SOUTH', MW: W, MH: H, map: m, route: 'river_road', start: [20, 57],
     signs: [
-      { x: 43, y: 11, text: ['ROUTE 12: RIVER ROAD', 'WEST: Prairieton   SOUTH: Cape Halcyon'] },
-      { x: 2, y: 11, text: ['WEST: PRAIRIETON', 'The road is flooded past here. (Coming soon!)'] },
-      { x: 14, y: 2, text: ['NORTH: SPIRIT CAMP', 'Readings daily. Lights over the pond at night.'] },
-      { x: 33, y: 27, text: ['SOUTH: OLD FORT', 'The coquina fort. Open dawn to dusk, they say.'] },
+      { x: 19, y: 57, text: ['ROUTE 12: RIVER ROAD SOUTH', 'NORTH: Spirit Camp   SOUTH: Cape Halcyon'] },
+      { x: 14, y: 2, text: ['NORTH: SPIRIT CAMP', 'A quiet camp with an INN. Readings daily.'] },
+      { x: 33, y: 50, text: ['SOUTH: OLD FORT', 'The coquina fort. Open dawn to dusk, they say.'] },
     ],
     buildings: [],
     npcs: [
-      ['elder', 27, 2, ['This river flows NORTH. One of the few that does.', 'Old-timers say that is why the river spirits are so restless.']],
-      ['girl', 18, 24, ['At low water you can cross on the sandbar.', 'Watch your step, the gators like it too!']],
+      ['elder', 24, 8, ['This river flows NORTH. One of the few that does.', 'Old-timers say that is why the river spirits are so restless.']],
+      ['girl', 23, 24, ['At low water you can cross on the sandbar.', 'Watch your step, the gators like it too!']],
+      ['ranger', 35, 46, ['The old fort is just south of the bridge.', 'The east bank path loops back north over the sandbar.']],
     ],
     exit(nx, ny) {
-      if (ny >= H && nx >= 40 && nx <= 41) return ['cape', nx - 25, 0];   // v0.42 (Rob): Cape's NORTH road (Prairieton is northwest)
-      if (nx < 0) return 'The road to PRAIRIETON is flooded. (Coming soon!)';
+      if (ny >= H && nx >= 20 && nx <= 21) return ['cape', nx - 5, 0];   // Cape's NORTH road
       if (ny < 0 && nx >= 12 && nx <= 13) return ['spirit', nx, AREAS.spirit.MH - 1];
       if (ny >= H && nx >= 34 && nx <= 35) return ['fort', nx, 0];
+    },
+  };
+}
+// v0.44 RIVER ROAD NORTH (Route 13): Spirit Camp (east rows 36-37) to Prairieton (north x6-7, closed for now).
+// A creek cuts the route (two bridges); the sink marsh has a boardwalk cross as a shortcut, or go round by the
+// east loop / west sandhill road. North woods ledge down onto the Prairieton road. Draft: design/maps/river_n.py.
+function buildRiverN() {
+  const ROWS = [
+    'TTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TT,,,,::............YYY.........RR....,,,,,,,,..TT',
+    'TT,,,,::.,,,,,,,,...YYY.........RR....,,,,,,,,..TT',
+    'TT,,,,::.,,,,,,,,.......,,,,,,........,,,TTT,,,,TT',
+    'TT,,,,::.,,,,,,,,.......,,,,,,........,,,TTT,,,,TT',
+    'TT~~,,::................,,,,,,........,,,,,,,,,,TT',
+    'TT~~,,::..............................,,,,,,,,,,TT',
+    'TT,,,,::LLLLLLLLLLLLLL..LLLLLLLLLLLLLL,,,,,,,,,,TT',
+    'TT,,,,::..............................,,,,,,,,,,TT',
+    'TT....::::::::::::::::::::::::::::::::..........TT',
+    'TT....::::::::::::::::::::::::::::::::LLLLLL.LLLTT',
+    'TT,,,,,,,,::,,,,,,,,,,,,,BB,,,,,,,,,::,,,,,,,,,,TT',
+    'TT,,,,,,,,::,,,R,,,,,,,,,BB,,,,,,,,,::,,,,,,,,,,TT',
+    'TT,,YY,,,,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,,,,,,,TT',
+    'TT,,YY,,,,::,,,,~~MMM~~~~BB~~~~~~~~~::,,,,TTT,,,TT',
+    'TT,,,,,,,,::,,,,~~MMM~~~~BB~~~~~~~~~::,,,,TTT,,,TT',
+    'TT,,,,,,,,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,TTT,,,TT',
+    'TT,,,,,,,,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,,,,,,,TT',
+    'TT,,,,,,,,::,,,,BBBBBBBBBBBBBBBBBBBB::,,,,,,,,,,TT',
+    'TT,,,,,RR,::,,,,BBBBBBBBBBBBBBBBBBBB::,,,,,,,,,,TT',
+    'TT,,,,,RR,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,,,,,,,TT',
+    'TT,,,,,,,,::,,,,~~~~~~~~~BB~~~~MMM~~::,,YY,,,,,,TT',
+    'TT,,,,,,,,::,,,,~~~~~~~~~BB~~~~MMM~~::,,YY,,,,,,TT',
+    'TT,YYY,,,,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,,,,,,,TT',
+    'TT,YYY,,,,::,,,,~~~~~~~~~BB~~~~~~~~~::,,,,,,~~,,TT',
+    'TT,,,,,,,,::,,,,,,,,,,,,,BB,,,,,,,,,::,,,,,,~~,,TT',
+    'TT,,,,,,,,::,,,,,,,,,,,,,BB,,,,,,,,,::,,,,,,,,,,TT',
+    'TT........::.............BB.........::,,,,,,,,,,TT',
+    'TT;;;;;;;;BB;;;;;;;;;;;;;BB;;;;;;;;;BB;;;;;;;;;;TT',
+    'TT~~~~~~~~BB~~~~~~~~~~~~~~~~~~~~~~~~BB~~~~~~~~~~TT',
+    'TT~~~~~~~~BB~~~~~~~~~~~~~~~~~~~~~~~~BB~~~~~~~~~~TT',
+    'TT~~~~~~~~BB~~~~~~~~~~~~~~~~~~~~~~~~BB~~~~~~~~~~TT',
+    'TT;;;;;;;;BB;;;;;;;;;;;;;;;;;;;;;;;;BB;;;;;;;;;;TT',
+    'TT,,,,,,,,::,,......................::,,,,,,,,,,TT',
+    'TT,,,,,,,,::,,......................::,,,,,,,,,,TT',
+    'TT,,~~,,,,::::::::::::::::::::::::::::::::::::::::',
+    'TT,,~~,,,,::::::::::::::::::::::::::::::::::::::::',
+    'TT,,,,,,,,,,,,..,,,,,,,,,,,,,,~~,,,,,,,,,,,,,,..TT',
+    'TTTTT,,,,,,,,,..,,,,TTT,,,,,,,~~,,,,,,,,,,YY,,..TT',
+    'TTTTT,,,,,,,,,..,,,,,,,,,,,,,,,,,,,,,,,,,,YY,,..TT',
+    'TT..............................................TT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'RIVER ROAD NORTH', MW: W, MH: H, map: m, route: 'river_north', start: [47, 36],
+    signs: [
+      { x: 47, y: 38, text: ['ROUTE 13: RIVER ROAD NORTH', 'NORTH: Prairieton   EAST: Spirit Camp'] },
+      { x: 8, y: 2, text: ['NORTH: PRAIRIETON', 'The road is closed for repairs. (Coming soon!)'] },
+      { x: 24, y: 12, text: ['SINK MARSH BOARDWALK', 'Stay on the boards. The marsh floor is deeper than it looks.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['elder', 27, 28, ['This boardwalk was built for birders.', 'Now the KEENLING use it more than people do.']],
+      ['ranger', 34, 10, ['PRAIRIETON is just up the road, but it is closed for repairs.', 'Come back once the crews are done!']],
+    ],
+    exit(nx, ny) {
+      if (nx >= W && ny >= 36 && ny <= 37) return ['spirit', 0, ny - 17];
+      if (ny < 0) return 'The road to PRAIRIETON is closed for repairs. (Coming soon!)';
     },
   };
 }
@@ -1045,10 +1144,10 @@ function buildSpirit() {
   const ROWS = [
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'TT,,,,,,,,,.***..........,,,,,,,,,TT',
-    'TT,TT,,,,,,.***..........,,,,,TT,,TT',
-    'TT,TT,,,,,,..............,,,,,,,,,TT',
-    'TT,,,,,,,,,..............,,,,,,,,,TT',
+    'TT,,,,,,,,,.***...................TT',
+    'TT,TT,,,,,,.***...................TT',
+    'TT,TT,,,,,,.......................TT',
+    'TT,,,,,,,,,.......................TT',
     'TTLLL..........................LLLTT',
     'TT,,,::::::::::::::::::::::::::,,,TT',
     'TT,,,::::::::::::::::::::::::::,,,TT',
@@ -1062,9 +1161,9 @@ function buildSpirit() {
     'TT,,,::.,,,,,,.;~~~~~~~~;,,,,::,,,TT',
     'TT,,,::.,,,,,,.;~~~~~~~~;,,,,::,,,TT',
     'TT,,,::......................::,,,TT',
-    'TT,,,::::::::::::::::::::::::::,,,TT',
-    'TT...::::::::::::::::::::::::::...TT',
-    'TT,,,,,,,,,.::................T...TT',
+    ':::::::::::::::::::::::::::::::,,,TT',
+    ':::::::::::::::::::::::::::::::...TT',
+    'TT.,,,,,,,,.::................T...TT',
     'TT,,,,,,,,,.::.,,,,,,,,,,,,,,,TTTTTT',
     'TT,~~,,,,,,.::.,,,,,TTT,,,,,,,T...TT',
     'TT,~~,,,,,,.::.,,,,,TTT,,,,,,,..,,TT',
@@ -1080,16 +1179,23 @@ function buildSpirit() {
     signs: [
       { x: 11, y: 21, text: ['SPIRIT CAMP', 'Readings daily. Please keep your voice down near the pond.'] },
       { x: 14, y: 18, text: ['SPIRIT POND', 'Lights are often seen over the water. Do not follow them.'] },
+      { x: 24, y: 6, text: ['SPIRIT CAMP INN', 'Rest for travelers and their monsters.'] },
+      { x: 3, y: 18, text: ['WEST: RIVER ROAD NORTH', 'Route 13 to Prairieton.   SOUTH: Route 12'] },
     ],
     buildings: [
       { x: 12, y: 2, w: 5, h: 5, art: 'houseRed', door: [14, 6], text: ['A sign on the door: "READINGS BY APPOINTMENT."', 'Somewhere inside, a cat is purring.'] },
       { x: 19, y: 2, w: 5, h: 5, art: 'houseGreen', door: [21, 6], text: ['The porch light flickers on as you knock...', '...and off again. Nobody answers.'] },
+      { x: 25, y: 2, w: 5, h: 5, art: 'healHall', door: [27, 6], enter: ['center_s', 5, 7] },
     ],
     npcs: [
       ['girl', 10, 9, ['A WISPLET bobbed over the pond last night.', 'I followed it, and somehow I ended up right back here.']],
       ['elder', 27, 18, ['SEANKIT stare at empty corners.', 'When they grow up, they stare back at whatever is there.']],
+      ['ranger', 4, 21, ['Halfway between the Cape and PRAIRIETON, this camp is where river folk rest.', 'The INN keeps a light on all night.']],
     ],
-    exit(nx, ny) { if (ny >= H && nx >= 12 && nx <= 13) return ['river', nx, 0]; },
+    exit(nx, ny) {
+      if (ny >= H && nx >= 12 && nx <= 13) return ['river', nx, 0];
+      if (nx < 0 && ny >= 19 && ny <= 20) return ['river_n', AREAS.river_n.MW - 1, ny + 17];   // v0.44: west = Route 13
+    },
   };
 }
 // OLD FORT (real anchor: St. Augustine's coquina fort). South of River Road.
@@ -1184,7 +1290,7 @@ function buildCape() {
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 15 && nx <= 16) return ['lagoon', nx - 5, 0];
-      if (ny < 0 && nx >= 15 && nx <= 16) return ['river', nx + 25, AREAS.river.MH - 1];   // v0.42: north = River Road (Prairieton)
+      if (ny < 0 && nx >= 15 && nx <= 16) return ['river', nx + 5, AREAS.river.MH - 1];   // v0.42: north = River Road (Prairieton); v0.44 split map
       if (nx < 0 && ny >= 12 && ny <= 13) return ['beachline', AREAS.beachline.MW - 1, ny + 29]; // west = Beachline (Starlight)
       if (nx >= W && ny >= 12 && ny <= 13) return badges.includes('liftoff') ? ['launch', 0, ny] : 'LAUNCH RANGE is restricted. Crews only: show a LIFTOFF BADGE.';
     },
@@ -1219,7 +1325,8 @@ function buildCenter2(down = 'center') {
 const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
-  ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
+  ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
+  center_s: buildCenter('center2_s', ['spirit', 27, 7]), center2_s: buildCenter2('center_s') };
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -1634,7 +1741,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.43', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.44', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

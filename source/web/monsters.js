@@ -534,7 +534,7 @@ function playFx(parts, next) { // parts: [{kind, from, to, dur}]; headless sandb
   B.fx = { parts: ok, i: 0, t: 0, done: next };
 }
 function moveFx(mv, aSide, dSide) {
-  const t = mv.type, self = mv.effect && ['raise_self', 'heal', 'baton'].includes(mv.effect.kind);
+  const t = mv.type, self = mv.effect && ['raise_self', 'heal', 'baton', 'protect', 'weather', 'screen', 'mist', 'haze', 'defog', 'spin', 'charge'].includes(mv.effect.kind); // v0.44 (Rob): own-side moves animate on the user
   if (mv.category === 'physical') return n => playFx([{ frames: fxFrames(t, 'hit'), at: dSide, dur: .36 }], n);
   if (mv.category === 'special') return n => playFx([{ frames: fxFrames(t, 'shot'), from: aSide, at: dSide, dur: .34, type: t.toLowerCase() }, { frames: fxFrames(t, 'blast'), at: dSide, dur: .36 }], n);
   return n => playFx([{ frames: fxFrames(t, 'aura'), at: self ? aSide : dSide, dur: .5 }], n);
@@ -552,7 +552,7 @@ function drawFx() {
   const [x0, y0] = FX_C[p.from], dx = x - x0, dy = y - y0, nat = FX_HEAD[p.type] ?? -1;
   x = x0 + dx * k; y = y0 + dy * k;
   g.save(); g.translate(Math.round(x), Math.round(y));
-  if (nat) { if (nat * dx < 0) g.scale(-1, 1); const sx = Math.sign(dx) || 1; g.rotate(Math.atan2(dy * sx, Math.abs(dx))); }
+  if (nat) { const sx = Math.sign(dx) || 1; g.rotate(Math.atan2(dy * sx, Math.abs(dx))); if (nat * dx < 0) g.scale(-1, 1); } /* v0.44: tilt AFTER the flip (rotate first in call order); flipped shots pointed down */
   g.drawImage(im, -16, -16); g.restore();
 }
 const hpStep = (fn, msgs) => n => { fn(); waitBars(() => msgs ? say(msgs, n) : n()); };
@@ -2049,7 +2049,7 @@ const RMAP = {
   gyms: ['bi', 'bw', 'gp', 'ch', 'sc', 'pr', 'sl', 'fk'],
   built: { ph: 'PALM HAVEN', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON' },
   // where each area sits: a town, or a fraction along a road
-  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], river: ['pr', 'ch', .8, 'RIVER ROAD'], reef: ['gp', 'ch', .08, 'SHIPWRECK REEF'], bone: ['gp', 'bw', .45, 'BONE VALLEY PITS'], spirit: ['pr', 'ch', .6, 'SPIRIT CAMP'], fort: ['pr', 'ch', .92, 'OLD FORT'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
+  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], river: ['pr', 'ch', .75, 'RIVER ROAD SOUTH'], river_n: ['pr', 'ch', .25, 'RIVER ROAD NORTH'], reef: ['gp', 'ch', .08, 'SHIPWRECK REEF'], bone: ['gp', 'bw', .45, 'BONE VALLEY PITS'], spirit: ['pr', 'ch', .5, 'SPIRIT CAMP'], center_s: ['pr', 'ch', .5], center2_s: ['pr', 'ch', .5], fort: ['pr', 'ch', .92, 'OLD FORT'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
 };
 const rmXY = ([x, y]) => [16 + x * .085, 13 + (y - 90) * .085];
 // v0.35 (Rob 12-14): interactive region map. No labels on the map: D-pad moves a cursor that snaps between places,
@@ -2057,9 +2057,10 @@ const rmXY = ([x, y]) => [16 + x * .085, 13 + (y - 90) * .085];
 const RM_SPURS = { // dead end: [name, at (town key or [a,b,frac]), offset in map units, line]
   launch: ['LAUNCH RANGE', 'ch', [90, -40], 'Dead end off Cape Halcyon'], reef: ['SHIPWRECK REEF', 'gp', [120, 0], 'Dead end off Grovepoint'],
   bone: ['BONE VALLEY PITS', ['gp', 'bw', .3], [-28, 148], 'Dead end off Route 6'],
-  spirit: ['SPIRIT CAMP', ['pr', 'ch', .62], [0, -70], 'Dead end off Route 12'], fort: ['OLD FORT', ['pr', 'ch', .88], [-10, 80], 'Dead end off Route 12'] };
-const RM_BUILT_ROADS = [['ph', 'bi', 1], ['bi', 'gp', 1], ['gp', 'ch', 1], ['gp', 'bw', .5], ['ch', 'sc', .5], ['ch', 'pr', .55]];
-const RM_ROUTES = { trail: 1, gate: 2, beach: 5, ridge: 6, lagoon: 7, beachline: 8, river: 12 };
+  fort: ['OLD FORT', ['pr', 'ch', .88], [-10, 80], 'Dead end off Route 12'] };
+const RM_BUILT_ROADS = [['ph', 'bi', 1], ['bi', 'gp', 1], ['gp', 'ch', 1], ['gp', 'bw', .5], ['ch', 'sc', .5], ['ch', 'pr', .95]];
+const RM_STOPS = { spirit: ['SPIRIT CAMP', 'Rest stop with an INN'] }, RM_STOP_OF = { spirit: 'spirit', center_s: 'spirit', center2_s: 'spirit' }; // v0.44: hamlet on a road
+const RM_ROUTES = { trail: 1, gate: 2, beach: 5, ridge: 6, lagoon: 7, beachline: 8, river: 12, river_n: 13 };
 const RM_GYM = { bi: 'coquina', gp: 'blossom', ch: 'liftoff' };
 const rmLerp = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f), rmAt = s => typeof s === 'string' ? RMAP.towns[s] : rmLerp(RMAP.towns[s[0]], RMAP.towns[s[1]], s[2]);
 function rmPlaces() { // every selectable place: {key, kind, p (map units), name, line}
@@ -2067,10 +2068,11 @@ function rmPlaces() { // every selectable place: {key, kind, p (map units), name
   for (const [k, p] of Object.entries(RMAP.towns)) { const nm = RMAP.built[k], b = RM_GYM[k];
     out.push({ key: k, kind: 'town', p, name: nm || '???', line: !nm ? 'Not yet explored' : k === 'ph' ? 'Your hometown' : b ? `Gym: ${BADGES[b].name} BADGE${badges.includes(b) ? ' (earned)' : ''}` : 'Town' }); }
   for (const [k, n] of Object.entries(RM_ROUTES)) { const a = RMAP.areas[k]; out.push({ key: k, kind: 'route', p: rmLerp(RMAP.towns[a[0]], RMAP.towns[a[1]], a[2]), name: a[3], line: `Route ${n}` }); }
+  for (const [k, [nm, line]] of Object.entries(RM_STOPS)) { const a = RMAP.areas[k]; out.push({ key: k, kind: 'stop', p: rmLerp(RMAP.towns[a[0]], RMAP.towns[a[1]], a[2]), name: nm, line }); }
   for (const [k, [nm, from, off, line]] of Object.entries(RM_SPURS)) { const p = rmAt(from); out.push({ key: k, kind: 'dead', from: p, p: [p[0] + off[0], p[1] + off[1]], name: nm, line }); }
   return out;
 }
-function rmHereKey() { if (RM_SPURS[areaName] || RM_ROUTES[areaName]) return areaName; const a = RMAP.areas[areaName] || RMAP.areas.town; return a[0]; }
+function rmHereKey() { if (RM_SPURS[areaName] || RM_ROUTES[areaName]) return areaName; if (RM_STOP_OF[areaName]) return RM_STOP_OF[areaName]; const a = RMAP.areas[areaName] || RMAP.areas.town; return a[0]; }
 function rmView(places) { // map units -> screen: fit (z1) or 2x centered on the cursor (z2)
   const z2 = tcView.zoom, c = z2 ? rmXY(places[tcView.cur].p) : [80, 73], s = z2 ? 2 : .93, o = [80, 69];
   return p => { const [x, y] = rmXY(p); return [o[0] + (x - c[0]) * s, o[1] + (y - c[1]) * s]; };
@@ -2100,6 +2102,7 @@ function drawRegionMap() {
   for (const q of P) { const [x, y] = V(q.p);
     if (q.kind === 'dead') { line(q.from, q.p, '#7a4a20', 1.2); const r = 3 * k; g.fillStyle = '#283048'; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill();
       g.fillStyle = '#f0e0b0'; g.fillRect(x - k, y - k, 2 * k, 2 * k); }
+    else if (q.kind === 'stop') { g.fillStyle = '#283048'; g.fillRect(x - 2 * k, y - 2 * k, 4 * k, 4 * k); g.fillStyle = '#e8d8a8'; g.fillRect(x - k, y - k, 2 * k, 2 * k); }
     else if (q.kind === 'route') { g.fillStyle = '#7a4a20'; g.fillRect(x - 1.5 * k, y - 1.5 * k, 3 * k, 3 * k); g.fillStyle = '#e8d8a8'; g.fillRect(x - .5 * k, y - .5 * k, k, k); }
     else { const b = RMAP.built[q.key]; g.fillStyle = b ? '#283048' : 'rgba(40,48,72,.35)'; g.fillRect(x - 2.5 * k, y - 2.5 * k, 5 * k, 5 * k);
       g.fillStyle = b ? (RMAP.gyms.includes(q.key) ? '#d04030' : '#fff') : 'rgba(255,255,255,.5)'; g.fillRect(x - 1.5 * k, y - 1.5 * k, 3 * k, 3 * k); } }

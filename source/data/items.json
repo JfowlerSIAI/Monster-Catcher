@@ -685,8 +685,6 @@
   "beachline:31,41": "herb_elixir",
   "launch:3,2": "herb_elixir",
   "launch:26,25": "orbit_pod",
-  "river:4,4": "herb_elixir",
-  "river:43,26": "spark_bloom",
   "reef:34,23": "herb_elixir",
   "reef:3,24": "full_bloom",
   "bone:3,25": "skill_rock_slam",
@@ -694,7 +692,11 @@
   "spirit:32,25": "grand_remedy",
   "spirit:2,2": "herb_elixir",
   "fort:9,13": "herb_elixir",
-  "fort:36,11": "full_bloom"
+  "fort:36,11": "full_bloom",
+  "river:4,13": "herb_elixir",
+  "river:36,6": "spark_bloom",
+  "river_n:15,40": "herb_elixir",
+  "river_n:46,2": "full_bloom"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -714,17 +716,21 @@
   "cape:23,22": "herb_elixir",
   "beachline:11,9": "orbit_pod",
   "launch:30,13": "static_coil",
-  "river:3,24": "tide_pearl",
   "reef:30,2": "tide_pearl",
   "bone:16,18": "salt_stone",
   "spirit:11,13": "last_leaf",
-  "fort:2,26": "panacea_moss"
+  "fort:2,26": "panacea_moss",
+  "river:3,57": "tide_pearl",
+  "river_n:4,6": "panacea_moss"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",
   "trail:3,17": "trail:15,40",
   "trail:21,36": "trail:22,9",
-  "gate:16,21": "gate:27,36"
+  "gate:16,21": "gate:27,36",
+  "river:4,4": "river:4,13",
+  "river:43,26": "river:36,6",
+  "river:3,24": "river:3,57"
  },
  "wildHeld": [
   [
