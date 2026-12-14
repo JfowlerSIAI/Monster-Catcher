@@ -3,11 +3,12 @@
 const SPECIES = {}; for (const s of DATA.species) SPECIES[s.id] = s;
 const MOVES = DATA.moves, ABIL = DATA.abilities, TYPECHART = DATA.types.chart, TYPECOL = DATA.types.colors;
 const MSPR = {};
+function hflip(c) { const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(c, 0, 0); return o; }
 function monSprites() {
   for (const s of DATA.species) {
     const ai = IMG['mon' + s.id + 'F'];
     if (ai) { const old = s.sprite === 'mossling' ? mk(MOSS_FRONT, MOSS_PAL) : mk(s.mirror ? mir(s.sprite) : s.sprite, s.palette);
-      MSPR[s.id] = { front: ai, back: IMG['mon' + s.id + 'B'] || ai, icon: IMG['mon' + s.id + 'I'] || old }; continue; }
+      MSPR[s.id] = { front: ai, back: IMG['mon' + s.id + 'B'] || hflip(ai), icon: IMG['mon' + s.id + 'I'] || old }; continue; } // v0.32: front-only AI art gets a mirrored back
     if (s.sprite === 'mossling') MSPR[s.id] = { front: mk(MOSS_FRONT, MOSS_PAL), back: mk(MOSS_BACK, MOSS_PAL) };
     else { const rows = s.mirror ? mir(s.sprite) : s.sprite; MSPR[s.id] = { front: mk(rows, s.palette), back: mk(flip(rows), s.palette) }; }
   }
@@ -1726,7 +1727,7 @@ const RMAP = {
   gyms: ['bi', 'bw', 'gp', 'ch', 'sc', 'pr', 'sl', 'fk'],
   built: { ph: 'MOSSBROOK', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON' },
   // where each area sits: a town, or a fraction along a road
-  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
+  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], river: ['pr', 'ch', .8, 'RIVER ROAD'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
 };
 const rmXY = ([x, y]) => [16 + x * .085, 13 + (y - 90) * .085];
 function drawRegionMap() {

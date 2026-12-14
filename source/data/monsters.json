@@ -11590,7 +11590,7 @@
     "to": 96,
     "level": 25
    },
-   "home": "River Road (Route 12) - not yet wild",
+   "home": "River Road (Route 12) - wild since v0.32",
    "moves": [
     [
      1,
@@ -11706,7 +11706,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "River Road (Route 12) - not yet wild",
+   "home": "River Road (Route 12) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -11835,7 +11835,7 @@
     "to": 98,
     "level": 26
    },
-   "home": "River Road (young), River of Grass and Tamiami Trail (adults) - not yet wild",
+   "home": "River Road (young), River of Grass and Tamiami Trail (adults) - wild since v0.32",
    "moves": [
     [
      1,
@@ -11961,7 +11961,7 @@
     "to": 99,
     "level": 46
    },
-   "home": "River Road (young), River of Grass and Tamiami Trail (adults) - not yet wild",
+   "home": "River Road (young), River of Grass and Tamiami Trail (adults) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -12222,7 +12222,7 @@
     "to": 101,
     "level": 26
    },
-   "home": "River Road backwaters (Route 12) - not yet wild",
+   "home": "River Road backwaters (Route 12) - wild since v0.32",
    "moves": [
     [
      1,
@@ -12340,7 +12340,7 @@
    },
    "catchRate": 45,
    "xp": 165,
-   "home": "River Road backwaters (Route 12) - not yet wild",
+   "home": "River Road backwaters (Route 12) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -12470,7 +12470,7 @@
     "to": 103,
     "level": 28
    },
-   "home": "River Road marshes (Route 12) - not yet wild",
+   "home": "River Road marshes (Route 12) - wild since v0.32",
    "moves": [
     [
      1,
@@ -12589,7 +12589,7 @@
    },
    "catchRate": 45,
    "xp": 165,
-   "home": "River Road marshes (Route 12) - not yet wild",
+   "home": "River Road marshes (Route 12) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -12716,7 +12716,7 @@
    },
    "catchRate": 90,
    "xp": 138,
-   "home": "River Road still water (Route 12) - not yet wild",
+   "home": "River Road still water (Route 12) - wild since v0.32",
    "moves": [
     [
      1,
@@ -22031,6 +22031,73 @@
     [
      153,
      5
+    ]
+   ]
+  },
+  "river_road": {
+   "name": "RIVER ROAD",
+   "levels": [
+    26,
+    32
+   ],
+   "band": [
+    22,
+    62
+   ],
+   "day": [
+    [
+     95,
+     25
+    ],
+    [
+     100,
+     20
+    ],
+    [
+     97,
+     15
+    ],
+    [
+     104,
+     15
+    ],
+    [
+     13,
+     10
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     102,
+     5
+    ]
+   ],
+   "night": [
+    [
+     102,
+     25
+    ],
+    [
+     97,
+     20
+    ],
+    [
+     95,
+     15
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     104,
+     10
     ]
    ]
   }

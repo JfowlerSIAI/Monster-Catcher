@@ -2152,6 +2152,100 @@
    "after": [
     "I found an EMBERITE right where a meteor hit. It was still warm!"
    ]
+  },
+  "earl": {
+   "class": "ANGLER",
+   "name": "Earl",
+   "area": "river",
+   "x": 27,
+   "y": 8,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "sailor",
+   "pay": 26,
+   "team": [
+    [
+     95,
+     26
+    ],
+    [
+     13,
+     27
+    ]
+   ],
+   "before": [
+    "You're scaring the bass!"
+   ],
+   "lose": [
+    "The big one got away... again."
+   ],
+   "after": [
+    "LUNKERLING grow huge in this river. I've seen one swallow a duck!"
+   ]
+  },
+  "marsha": {
+   "class": "BIRDER",
+   "name": "Marsha",
+   "area": "river",
+   "x": 10,
+   "y": 26,
+   "dir": "up",
+   "sight": 4,
+   "sprite": "birder",
+   "pay": 24,
+   "team": [
+    [
+     102,
+     26
+    ],
+    [
+     100,
+     27
+    ]
+   ],
+   "before": [
+    "Did you hear that scream? Don't worry, it's just a bird. Probably."
+   ],
+   "lose": [
+    "Oh my. You're braver than I am."
+   ],
+   "after": [
+    "KEENLING scream at night. Folks thought this marsh was haunted for years."
+   ]
+  },
+  "rhett": {
+   "class": "AIRBOAT PILOT",
+   "name": "Rhett",
+   "area": "river",
+   "x": 40,
+   "y": 15,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "beach",
+   "pay": 28,
+   "team": [
+    [
+     97,
+     27
+    ],
+    [
+     104,
+     27
+    ],
+    [
+     95,
+     28
+    ]
+   ],
+   "before": [
+    "Hold on to your hat! Airboat battle!"
+   ],
+   "lose": [
+    "Ran aground!"
+   ],
+   "after": [
+    "Gators float like logs. If a log blinks, back away slow."
+   ]
   }
  }
 }

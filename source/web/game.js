@@ -871,6 +871,64 @@ function buildLaunch() {
     exit(nx, ny) { if (nx < 0 && ny >= 12 && ny <= 13) return ['cape', AREAS.cape.MW - 1, ny]; },
   };
 }
+// v0.32 RIVER ROAD (Route 12, real anchor: the north-flowing St. Johns River). East: Cape Halcyon. West (Prairieton),
+// north (Spirit Camp trail) and south (Old Fort trail) are closed for now. The river splits the route: a bridge on the
+// road and a sandbar ford to the south make a loop; marshes north of the road drop back to it by ledges.
+function buildRiver() {
+  const ROWS = [
+    'TTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TT,,,,,,,,,,::,,,,.;~~~~~~;.................TT',
+    'TT,,,,,,,,,,::,,,,.;~~~~~~;...,,,,,,,,,,,,..TT',
+    'TT,,,,~~~,,,,,,,,,.;~~~~~~;...,,,,,,,R,,,,..TT',
+    'TT,,,,~~~,,,,,,,,,.;~~~~~~;...,,,~~,,,,,,,..TT',
+    'TT,,,,~~~,,,,,,,,,.;~MMM~~;.Y.,,,~~,,,,,,,..TT',
+    'TT,,,,,,,,,,,,,,,,.;~MMM~~;.Y.,,,,,,,,,,,,..TT',
+    'TT,,,,,,,,,,,,,,,,.;~~~~~~;...,,,,,,,,,,,,..TT',
+    'TT,,,,,,,,,,,,,,,,.;~~~~~~;...,,,,,,,,,,,,..TT',
+    'TTLLLLLLLL..LLLLLLL;~~~~~~;.LLLLLLLL..LLLLLLTT',
+    'TT.................;~~~~~~;.................TT',
+    'TT:::::::::::::::::BBBBBBBB:::::::::::::::::::',
+    'TT:::::::::::::::::BBBBBBBB:::::::::::::::::::',
+    '::::::.............;~~~~~~;.................TT',
+    '::::::.............;~~~~~~;.................TT',
+    'TTT,,,,,,,,,,,,,,,.;~~~~~~;...,,,,,,,,,,,,,TTT',
+    'TTT,,,,,,,,,,,~~~,.;~~~~~~;...,,,,,,,,,,,,,TTT',
+    'TTT,,,,YY,,,,,~~~,.;~~MM~~;...,,,,~~~,,,,,,TTT',
+    'TTT,,,,YY,,,,,,,,,.;~~MM~~;...,,,,~~~,,,YY,TTT',
+    'TTT,,,,YY,,,,,,,,,.;~~MM~~;...,,,,~~~,,,YY,TTT',
+    'TTT,,,,YY,,,,,,,,,.;~~~~~~;...,,,,,,,,,,,,,TTT',
+    'TTT,,,,,,,,,YYYY,,.;~~~~~~;...,,,,,,,,,,,,,TTT',
+    'TTT,,,,,,,,,,,,,,,.;;;;;;;;...,,,,,,,,,,,,,TTT',
+    'TTT,,,,,,,,,,,,,,,.;~~~~~~;,,,,,,,,,,,,,,,,,TT',
+    'TTT,,,,,,,,,,,,,,,.;~~~~~~;,,,,,,,,,,,,,,,,,TT',
+    'TT.................;~~~~~~;.......::........TT',
+    'TT.................;~~~~~~;.......::........TT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT::TTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'RIVER ROAD', MW: W, MH: H, map: m, route: 'river_road', start: [44, 12],
+    signs: [
+      { x: 43, y: 11, text: ['ROUTE 12: RIVER ROAD', 'WEST: Prairieton   EAST: Cape Halcyon'] },
+      { x: 2, y: 11, text: ['WEST: PRAIRIETON', 'The road is flooded past here. (Coming soon!)'] },
+      { x: 14, y: 2, text: ['NORTH: SPIRIT CAMP', 'Trail closed for the season. (Coming soon!)'] },
+      { x: 33, y: 27, text: ['SOUTH: OLD FORT', 'Trail closed for repairs. (Coming soon!)'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['elder', 27, 2, ['This river flows NORTH. One of the few that does.', 'Old-timers say that is why the river spirits are so restless.']],
+      ['girl', 18, 24, ['At low water you can cross on the sandbar.', 'Watch your step, the gators like it too!']],
+    ],
+    exit(nx, ny) {
+      if (nx >= W && ny >= 12 && ny <= 13) return ['cape', 0, ny];
+      if (nx < 0) return 'The road to PRAIRIETON is flooded. (Coming soon!)';
+      if (ny < 0) return 'The SPIRIT CAMP trail is closed for the season. (Coming soon!)';
+      if (ny >= H) return 'The OLD FORT trail is closed for repairs. (Coming soon!)';
+    },
+  };
+}
 // v0.27 CAPE HALCYON (Space Coast town, real anchor: Titusville/Cape Canaveral). South: Glowwater Lagoon bridge.
 // North Beachline, west River Road and east Launch Range are closed for now; the gym is still being built.
 function buildCape() {
@@ -894,7 +952,7 @@ function buildCape() {
       { x: 6, y: 9, text: ['INN', 'Free healing for every monster.'] },
       { x: 11, y: 9, text: ['ORBIT MARKET', 'Launch-day supplies, medicine and Skill Seeds.'] },
       { x: 19, y: 17, text: ['LAUNCH VIEW PARK', 'On launch days the whole town stops to watch.'] },
-      { x: 3, y: 11, text: ['WEST: RIVER ROAD', 'Closed: the river is in flood. (Coming soon!)'] },
+      { x: 3, y: 11, text: ['WEST: RIVER ROAD', 'Route 12 to Prairieton.'] },
       { x: 29, y: 11, text: ['EAST: LAUNCH RANGE', 'Restricted area. Crews with the LIFTOFF BADGE only.'] },
       { x: 17, y: 2, text: ['NORTH: BEACHLINE', 'Route 8 to Starlight City.'] },
     ],
@@ -914,7 +972,7 @@ function buildCape() {
     exit(nx, ny) {
       if (ny >= H && nx >= 15 && nx <= 16) return ['lagoon', nx - 5, 0];
       if (ny < 0 && nx >= 15 && nx <= 16) return ['beachline', nx + 1, AREAS.beachline.MH - 1];
-      if (nx < 0) return 'The RIVER ROAD is flooded. (Coming soon!)';
+      if (nx < 0 && ny >= 12 && ny <= 13) return ['river', AREAS.river.MW - 1, ny];
       if (nx >= W && ny >= 12 && ny <= 13) return badges.includes('liftoff') ? ['launch', 0, ny] : 'LAUNCH RANGE is restricted. Crews only: show a LIFTOFF BADGE.';
     },
   };
@@ -948,7 +1006,7 @@ function buildCenter2(down = 'center') {
 const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
-  ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
+  ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c') };
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -1362,7 +1420,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.31', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.32', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

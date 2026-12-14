@@ -684,7 +684,9 @@
   "beachline:30,8": "spark_bloom",
   "beachline:31,41": "herb_elixir",
   "launch:3,2": "herb_elixir",
-  "launch:26,25": "orbit_pod"
+  "launch:26,25": "orbit_pod",
+  "river:4,4": "herb_elixir",
+  "river:43,26": "spark_bloom"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -703,7 +705,8 @@
   "ridge:45,27": "full_bloom",
   "cape:23,22": "herb_elixir",
   "beachline:11,9": "orbit_pod",
-  "launch:30,13": "static_coil"
+  "launch:30,13": "static_coil",
+  "river:3,24": "tide_pearl"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",
