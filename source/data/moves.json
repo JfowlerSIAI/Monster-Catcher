@@ -2523,6 +2523,560 @@
    },
    "desc": "Swoops past the foe, then switches out.",
    "added_in": "0.41"
+  },
+  "hot_breath": {
+   "name": "HOT BREATH",
+   "type": "Fire",
+   "category": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "burn",
+    "chance": 30
+   },
+   "desc": "A blast of scorching air. 30% chance to burn.",
+   "added_in": "0.43"
+  },
+  "sear_mark": {
+   "name": "SEAR MARK",
+   "type": "Fire",
+   "category": "status",
+   "power": 0,
+   "accuracy": 85,
+   "pp": 15,
+   "effect": {
+    "kind": "burn",
+    "chance": 100
+   },
+   "desc": "Marks the foe with heat. Burns it.",
+   "added_in": "0.43"
+  },
+  "numb_spark": {
+   "name": "NUMB SPARK",
+   "type": "Electric",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "paralyze",
+    "chance": 30
+   },
+   "desc": "A numbing jolt. 30% chance to paralyze.",
+   "added_in": "0.43"
+  },
+  "jolt_wave": {
+   "name": "JOLT WAVE",
+   "type": "Electric",
+   "category": "status",
+   "power": 0,
+   "accuracy": 90,
+   "pp": 20,
+   "effect": {
+    "kind": "paralyze",
+    "chance": 100
+   },
+   "desc": "A weak current that paralyzes the foe.",
+   "added_in": "0.43"
+  },
+  "stun_pollen": {
+   "name": "STUN POLLEN",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 75,
+   "pp": 30,
+   "effect": {
+    "kind": "paralyze",
+    "chance": 100
+   },
+   "desc": "Tingling pollen that paralyzes the foe.",
+   "added_in": "0.43"
+  },
+  "spore_drift": {
+   "name": "SPORE DRIFT",
+   "type": "Grass",
+   "category": "status",
+   "power": 0,
+   "accuracy": 75,
+   "pp": 15,
+   "effect": {
+    "kind": "sleep",
+    "chance": 100
+   },
+   "desc": "Drowsy spores that put the foe to sleep.",
+   "added_in": "0.43"
+  },
+  "hush_song": {
+   "name": "HUSH SONG",
+   "type": "Fairy",
+   "category": "status",
+   "power": 0,
+   "accuracy": 60,
+   "pp": 15,
+   "effect": {
+    "kind": "sleep",
+    "chance": 100
+   },
+   "desc": "A soft lullaby that puts the foe to sleep.",
+   "added_in": "0.43"
+  },
+  "muddle_eye": {
+   "name": "MUDDLE EYE",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "confuse",
+    "chance": 100
+   },
+   "desc": "A swirling stare that confuses the foe.",
+   "added_in": "0.43"
+  },
+  "dizzy_pulse": {
+   "name": "DIZZY PULSE",
+   "type": "Psychic",
+   "category": "special",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "confuse",
+    "chance": 20
+   },
+   "desc": "A warping wave. 20% chance to confuse.",
+   "added_in": "0.43"
+  },
+  "pelt_barrage": {
+   "name": "PELT BARRAGE",
+   "type": "Normal",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "multi"
+   },
+   "desc": "A flurry of blows that hits 2-5 times.",
+   "added_in": "0.43"
+  },
+  "needle_rain": {
+   "name": "NEEDLE RAIN",
+   "type": "Bug",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 95,
+   "pp": 20,
+   "effect": {
+    "kind": "multi"
+   },
+   "desc": "Sharp needles that hit 2-5 times.",
+   "added_in": "0.43"
+  },
+  "double_step": {
+   "name": "DOUBLE STEP",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 35,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "multi",
+    "hits": 2
+   },
+   "desc": "Two quick kicks. Always hits twice.",
+   "added_in": "0.43"
+  },
+  "shard_spiral": {
+   "name": "SHARD SPIRAL",
+   "type": "Rock",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 90,
+   "pp": 15,
+   "effect": {
+    "kind": "multi"
+   },
+   "desc": "Spinning rock shards that hit 2-5 times.",
+   "added_in": "0.43"
+  },
+  "flake_shower": {
+   "name": "FLAKE SHOWER",
+   "type": "Ice",
+   "category": "physical",
+   "power": 25,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "multi"
+   },
+   "desc": "Hard ice flakes that hit 2-5 times.",
+   "added_in": "0.43"
+  },
+  "peck_burst": {
+   "name": "PECK BURST",
+   "type": "Flying",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "multi"
+   },
+   "desc": "Rapid pecks that hit 2-5 times.",
+   "added_in": "0.43"
+  },
+  "ward_off": {
+   "name": "WARD OFF",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "protect"
+   },
+   "desc": "Blocks every move this turn. Repeats may fail.",
+   "added_in": "0.43"
+  },
+  "guard_wall": {
+   "name": "GUARD WALL",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "screen",
+    "screen": "phys"
+   },
+   "desc": "Halves physical damage to your side for 5 turns.",
+   "added_in": "0.43"
+  },
+  "mirror_wall": {
+   "name": "MIRROR WALL",
+   "type": "Psychic",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "screen",
+    "screen": "spec"
+   },
+   "desc": "Halves special damage to your side for 5 turns.",
+   "added_in": "0.43"
+  },
+  "mist_veil": {
+   "name": "MIST VEIL",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "mist"
+   },
+   "desc": "Foes can't lower your side's stats for 5 turns.",
+   "added_in": "0.43"
+  },
+  "clear_slate": {
+   "name": "CLEAR SLATE",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "haze"
+   },
+   "desc": "Wipes away every stat change on both sides.",
+   "added_in": "0.43"
+  },
+  "tack_strip": {
+   "name": "TACK STRIP",
+   "type": "Ground",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "hazard",
+    "hazard": "spikes"
+   },
+   "desc": "Scatters spikes. Grounded foes are hurt on entry.",
+   "added_in": "0.43"
+  },
+  "shard_field": {
+   "name": "SHARD FIELD",
+   "type": "Rock",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "hazard",
+    "hazard": "rocks"
+   },
+   "desc": "Floats sharp rocks that hurt foes on entry.",
+   "added_in": "0.43"
+  },
+  "toxic_barbs": {
+   "name": "TOXIC BARBS",
+   "type": "Poison",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "hazard",
+    "hazard": "toxic"
+   },
+   "desc": "Scatters barbs that poison grounded foes on entry.",
+   "added_in": "0.43"
+  },
+  "snare_web": {
+   "name": "SNARE WEB",
+   "type": "Bug",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "hazard",
+    "hazard": "web"
+   },
+   "desc": "A sticky web that slows grounded foes on entry.",
+   "added_in": "0.43"
+  },
+  "clear_wind": {
+   "name": "CLEAR WIND",
+   "type": "Flying",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 15,
+   "effect": {
+    "kind": "defog"
+   },
+   "desc": "Blows away all hazards and foe walls. Foe EVA -1.",
+   "added_in": "0.43"
+  },
+  "spin_out": {
+   "name": "SPIN OUT",
+   "type": "Normal",
+   "category": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 40,
+   "effect": {
+    "kind": "spin"
+   },
+   "desc": "A fast spin that clears hazards and binds on your side.",
+   "added_in": "0.43"
+  },
+  "blow_away": {
+   "name": "BLOW AWAY",
+   "type": "Flying",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "phaze"
+   },
+   "desc": "Blasts the foe out. Moves last.",
+   "added_in": "0.43"
+  },
+  "bellow": {
+   "name": "BELLOW",
+   "type": "Normal",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "phaze"
+   },
+   "desc": "A huge roar that drives the foe out. Moves last.",
+   "added_in": "0.43"
+  },
+  "pin_down": {
+   "name": "PIN DOWN",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 5,
+   "effect": {
+    "kind": "trap"
+   },
+   "desc": "A menacing glare. The foe can't switch or run.",
+   "added_in": "0.43"
+  },
+  "wrap_up": {
+   "name": "WRAP UP",
+   "type": "Normal",
+   "category": "physical",
+   "power": 20,
+   "accuracy": 90,
+   "pp": 20,
+   "effect": {
+    "kind": "bind"
+   },
+   "desc": "Binds the foe for 4-5 turns, 1/8 HP each turn.",
+   "added_in": "0.43"
+  },
+  "whirl_trap": {
+   "name": "WHIRL TRAP",
+   "type": "Water",
+   "category": "special",
+   "power": 35,
+   "accuracy": 85,
+   "pp": 15,
+   "effect": {
+    "kind": "bind"
+   },
+   "desc": "A whirlpool that binds the foe for 4-5 turns.",
+   "added_in": "0.43"
+  },
+  "ember_cage": {
+   "name": "EMBER CAGE",
+   "type": "Fire",
+   "category": "special",
+   "power": 35,
+   "accuracy": 85,
+   "pp": 15,
+   "effect": {
+    "kind": "bind"
+   },
+   "desc": "A ring of fire that binds the foe for 4-5 turns.",
+   "added_in": "0.43"
+  },
+  "sun_lance": {
+   "name": "SUN LANCE",
+   "type": "Grass",
+   "category": "special",
+   "power": 120,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "charge",
+    "sun": true
+   },
+   "desc": "Gathers light, then fires. No charge in harsh sun.",
+   "added_in": "0.43"
+  },
+  "resolve_blow": {
+   "name": "RESOLVE BLOW",
+   "type": "Fighting",
+   "category": "physical",
+   "power": 130,
+   "accuracy": 90,
+   "pp": 10,
+   "effect": {
+    "kind": "charge"
+   },
+   "desc": "Steadies itself for a turn, then strikes.",
+   "added_in": "0.43"
+  },
+  "deep_dig": {
+   "name": "DEEP DIG",
+   "type": "Ground",
+   "category": "physical",
+   "power": 110,
+   "accuracy": 95,
+   "pp": 10,
+   "effect": {
+    "kind": "charge"
+   },
+   "desc": "Tunnels down a turn, then erupts under the foe.",
+   "added_in": "0.43"
+  },
+  "kiln_blast": {
+   "name": "KILN BLAST",
+   "type": "Fire",
+   "category": "special",
+   "power": 150,
+   "accuracy": 90,
+   "pp": 5,
+   "effect": {
+    "kind": "recharge"
+   },
+   "desc": "An enormous blast. The user must rest next turn.",
+   "added_in": "0.43"
+  },
+  "overdrive": {
+   "name": "OVERDRIVE",
+   "type": "Normal",
+   "category": "special",
+   "power": 150,
+   "accuracy": 90,
+   "pp": 5,
+   "effect": {
+    "kind": "recharge"
+   },
+   "desc": "An all-out beam. The user must rest next turn.",
+   "added_in": "0.43"
+  },
+  "call_rain": {
+   "name": "CALL RAIN",
+   "type": "Water",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 5,
+   "effect": {
+    "kind": "weather",
+    "weather": "rain"
+   },
+   "desc": "Summons rain for 5 turns.",
+   "added_in": "0.43"
+  },
+  "call_sun": {
+   "name": "CALL SUN",
+   "type": "Fire",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 5,
+   "effect": {
+    "kind": "weather",
+    "weather": "sun"
+   },
+   "desc": "Summons harsh sunlight for 5 turns.",
+   "added_in": "0.43"
+  },
+  "call_sand": {
+   "name": "CALL SAND",
+   "type": "Rock",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "weather",
+    "weather": "sand"
+   },
+   "desc": "Whips up a sandstorm for 5 turns.",
+   "added_in": "0.43"
+  },
+  "call_snow": {
+   "name": "CALL SNOW",
+   "type": "Ice",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 10,
+   "effect": {
+    "kind": "weather",
+    "weather": "snow"
+   },
+   "desc": "Brings a snowstorm for 5 turns.",
+   "added_in": "0.43"
   }
  }
 }

@@ -20,9 +20,9 @@ const ODDS = (() => {
         if (ef.kind === 'heal') s = att.hp < maxHp(att) * .45 ? 70 : att.hp < maxHp(att) * .7 ? 20 : -50;
         else if (ef.kind === 'raise_self') s = B.st[aSide][ef.stat] < 2 && att.hp > maxHp(att) * .6 ? 28 - B.st[aSide][ef.stat] * 10 : -20;
         else if (ef.kind === 'lower_foe') s = B.st[dSide][ef.stat] > -2 ? 16 + B.st[dSide][ef.stat] * 4 : -20;
-        else s = 5;
+        else s = typeof utilScore === 'function' ? utilScore(att, def, aSide, mv.id) : 5; // v0.43 weather, hazards, screens, status moves...
       } else {
-        const dc = calcDamage(att, def, aSide, mv.id), avg = dc ? (dc.min + dc.max) / 2 : 0, acc = M.accuracy / 100;
+        const dc = calcDamage(att, def, aSide, mv.id), avg = dc ? (dc.min + dc.max) / 2 * (typeof avgHits === 'function' ? avgHits(ef) : 1) : 0, acc = M.accuracy / 100 * (ef && ef.kind === 'recharge' ? .6 : ef && ef.kind === 'charge' ? .5 : 1);
         s = Math.min(100, avg / Math.max(1, def.hp) * 100) * acc;
         if (dc && dc.min >= def.hp) s += 60 * acc + (prioOf(mv.id) && !fast ? 40 : 0);
         else if (dc && dc.max >= def.hp) s += 30 * acc;
@@ -63,12 +63,12 @@ const ODDS = (() => {
   function rollout(st0, maxTurns = 150, first = null, decide = null) {
     const me = clone(st0.me), foe = clone(st0.foe), v13 = typeof switchFoe === 'function';
     team = me.slice(); const l = team.splice(st0.meLead || 0, 1)[0]; team.unshift(l);
-    B = { foe: foe[st0.foeLead || 0], st: clone(st0.st || { me: fresh(), foe: fresh() }), field: [], sides: { me: [], foe: [] }, part: new Set([team[0]]), evo: [], over: false, t: 0, turn: 0,
+    B = { foe: foe[st0.foeLead || 0], st: clone(st0.st || { me: fresh(), foe: fresh() }), wx: st0.wx ? clone(st0.wx) : null, sc: clone(st0.sc || { me: {}, foe: {} }), field: [], sides: { me: [], foe: [] }, part: new Set([team[0]]), evo: [], over: false, t: 0, turn: 0,
       bar: { me: {}, foe: {} }, gone: { me: false, foe: false }, practice: true, trainer: { id: null, def: { class: '', name: 'FOE' }, team: foe, i: st0.foeLead || 0 } };
     const noop = () => { }, log = decide && decide.log;
     const inMe = m => { const i = team.indexOf(m); if (v13) switchMe(i, noop); else { team.splice(i, 1); team.unshift(m); B.st.me = fresh(); } };
     const inFoe = m => { const i = foe.indexOf(m); if (v13) switchFoe(i, noop); else { B.foe = m; B.trainer.i = i; B.st.foe = fresh(); } };
-    const snap = () => ({ me, foe, meLead: me.indexOf(team[0]), foeLead: foe.indexOf(B.foe), st: B.st, foeAI: st0.foeAI });
+    const snap = () => ({ me, foe, meLead: me.indexOf(team[0]), foeLead: foe.indexOf(B.foe), st: B.st, wx: B.wx, sc: B.sc, foeAI: st0.foeAI });
     for (let t = 1; t <= maxTurns; t++) {
       B.turn = t;
       let oa = t === 1 && first && first.side === 'me' ? first : null, of = t === 1 && first && first.side === 'foe' ? first : null;
@@ -101,7 +101,8 @@ const ODDS = (() => {
     const lk = typeof lockedMove === 'function' && st0.st ? (() => { const keep = B; B = { st: st0.st }; try { return lockedMove(act, side); } finally { B = keep; } })() : null;
     act.moves.forEach((mv, i) => { if (mv.pp > 0 && (!lk || mv.id === lk)) out.push({ side, type: 'move', i, label: MOVES[mv.id].name }); });
     if (!out.length) act.moves.forEach((mv, i) => out.push({ side, type: 'move', i, label: MOVES[mv.id].name }));
-    if (act.hp > 0) list.forEach((m, i) => { if (i !== ai && m.hp > 0) out.push({ side, type: 'switch', i, label: 'SWITCH ' + nameOf(m) }); });
+    const tr = st0.st && st0.st[side] && (st0.st[side].trapped || st0.st[side].bind) && !monTypes(act).includes('Ghost');
+    if (act.hp > 0 && !tr) list.forEach((m, i) => { if (i !== ai && m.hp > 0) out.push({ side, type: 'switch', i, label: 'SWITCH ' + nameOf(m) }); });
     return out;
   }
   // Successive elimination: sample every option round-robin, drop options whose upper 95% bound
@@ -182,7 +183,7 @@ const ODDS = (() => {
     return res;
   }
   // state from the live battle (sim.js globals: team, B, SIM_FOES)
-  function liveState(foeAI) { return { me: team, foe: SIM_FOES, meLead: 0, foeLead: SIM_FOES.indexOf(B.foe), st: B.st, foeAI }; }
+  function liveState(foeAI) { return { me: team, foe: SIM_FOES, meLead: 0, foeLead: SIM_FOES.indexOf(B.foe), st: B.st, wx: B.wx, sc: B.sc, foeAI }; }
   return { aiPick, rollout, breakdown, run, liveState, sandbox, options, think };
 })();
 if (typeof module !== 'undefined') module.exports = ODDS;

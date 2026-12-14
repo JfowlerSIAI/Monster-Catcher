@@ -141,6 +141,47 @@ function drawTint() {
   g.fillRect(0, 0, VW, VH); g.restore();
 }
 
+// ---------- v0.43 overworld weather (Rob 12-14): outdoor areas roll weather per real-world hour, Florida-style ----------
+// Wet season (Jun-Sep) brings afternoon storms; midday sun turns harsh in spring/summer; sandy areas get sandstorms.
+// Battles that start outdoors begin with that weather (it lasts the whole battle unless a move changes it).
+const AREA_SAND = { bone: 25, beachline: 6, beach: 6, launch: 10 };
+function areaWeather(name, d = clockNow()) {
+  const A = typeof AREAS !== 'undefined' && AREAS[name]; if (!A || A.indoor) return null;
+  if (window.MC_WEATHER !== undefined) return window.MC_WEATHER; // test / debug override
+  const mo = d.getMonth() + 1, h = d.getHours(), key = `${d.getFullYear()}-${mo}-${d.getDate()}-${h}-${name}`;
+  let x = 0; for (let i = 0; i < key.length; i++) x = (x * 31 + key.charCodeAt(i)) >>> 0;
+  const r = (x % 1000) / 10, r2 = ((x >>> 10) % 1000) / 10; // two independent 0-100 rolls
+  const wet = mo >= 6 && mo <= 9, shoulder = mo === 5 || mo === 10, aft = h >= 13 && h <= 19;
+  const rain = wet ? (aft ? 45 : 12) : shoulder ? (aft ? 25 : 8) : 8;
+  if (r < rain) return 'rain';
+  if ((AREA_SAND[name] || 0) > r2) return 'sand';
+  if (mo >= 4 && mo <= 9 && h >= 10 && h <= 16 && r2 > 70) return 'sun';
+  return null;
+}
+const curWeather = () => typeof areaName !== 'undefined' && scene !== 'battle' ? areaWeather(areaName) : null;
+function drawWeather(kind) {
+  if (!kind) return;
+  const t = performance.now() / 1000;
+  g.save();
+  if (kind === 'rain') {
+    g.fillStyle = 'rgba(30,45,95,.3)'; g.fillRect(0, 0, VW, VH);
+    g.strokeStyle = 'rgba(215,228,255,.85)'; g.lineWidth = 1; g.beginPath();
+    for (let i = 0; i < 90; i++) { const x = ((i * 53.7 + t * 50) % (VW + 20)) - 10, y = ((i * 37.3 + t * 230) % (VH + 20)) - 10; g.moveTo(x, y); g.lineTo(x - 3, y + 9); }
+    g.stroke();
+  } else if (kind === 'sun') {
+    g.globalCompositeOperation = 'overlay'; g.fillStyle = 'rgba(255,185,70,.45)'; g.fillRect(0, 0, VW, VH);
+    g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,240,190,${.14 + Math.sin(t * 1.5) * .03})`; g.fillRect(0, 0, VW, VH);
+  } else if (kind === 'sand') {
+    g.fillStyle = 'rgba(185,140,80,.4)'; g.fillRect(0, 0, VW, VH);
+    g.fillStyle = 'rgba(235,205,150,.9)';
+    for (let i = 0; i < 110; i++) { const x = ((i * 61.3 + t * 140) % (VW + 10)) - 5, y = (i * 29.7 + Math.sin(t * 2 + i) * 5) % VH; g.fillRect(x, y, 3, 1); }
+  } else if (kind === 'snow') {
+    g.fillStyle = 'rgba(220,230,255,.2)'; g.fillRect(0, 0, VW, VH); g.fillStyle = 'rgba(255,255,255,.85)';
+    for (let i = 0; i < 45; i++) { const x = (i * 47.1 + Math.sin(t + i) * 6 + t * 10) % VW, y = (i * 33.9 + t * 30) % VH; g.fillRect(x, y, 1.5, 1.5); }
+  }
+  g.restore();
+}
+
 // ---------- Monster Index (discovery-ordered, per save) ----------
 function lineOrder() { const o = []; for (const id of seen) { const l = SPECIES[id].line; if (!o.includes(l)) o.push(l); } return o; }
 function indexCode(id, list = seen) {
@@ -450,6 +491,7 @@ function startBattle(foe, trainerId, practice) {
   B = { foe, mode: 'msg', sel: 0, msel: 0, dispFoe: foe.hp, dispMe: lead().hp, st: { me: freshStages(), foe: freshStages() }, field: [], sides: { me: [], foe: [] }, shake: null, pod: null, part: new Set(), evo: [], t: 0, bar: { me: {}, foe: {} }, gone: { me: false, foe: false }, faint: null, waitBars: null };
   // team order is the player's (v0.15): battles reorder a working copy only; endBattle/whiteout restore it.
   B.order = team.slice();
+  { const w = !practice && typeof areaName !== 'undefined' ? areaWeather(areaName) : null; if (w) { B.wx = { kind: w, turns: 999, area: true }; } } // v0.43: outdoor weather carries into battle
   // a fainted lead can't start: bring out the first able monster
   const i = team.findIndex(m => m.hp > 0); if (i > 0) { const m = team.splice(i, 1)[0]; team.unshift(m); B.dispMe = m.hp; }
   for (const m of team) for (const mv of m.moves) mv.pp = MOVES[mv.id].pp; // PP is per battle
@@ -537,13 +579,14 @@ const abName = (m, hook) => { const p = abHook(m, hook); return p ? p._n : ''; }
 const abStat = (m, k) => { let x = 1; for (const id of abilsOf(m)) { const a = ABIL[id], q = a.params; if (q.stat !== k) continue; if (a.hook === 'stat_mult' || (a.hook === 'pinch_stat' && m.hp <= maxHp(m) / 3) || (a.hook === 'guts' && m.status)) x *= q.mult; } return x; };
 // v0.26.12 abilities: absorb_type (immune + heal), entry_lower (on entry), stage changes
 const absorbs = (m, type) => abHook(m, 'absorb_type', q => q.type === type);
-function stageStep(m, side, stat, d, why) { return n => { const st = B.st[side], nm = (side === 'foe' ? foeTag() : '') + nameOf(m), N = nm[0].toUpperCase() + nm.slice(1); if (!B || B.over || m.hp <= 0) return n(); if (d < 0 && abHook(m, 'no_stat_drop')) return say([`${N}'s ${abName(m, 'no_stat_drop')} keeps its stats steady!`], n); if (d > 0 ? st[stat] >= 6 : st[stat] <= -6) return say([`${N}'s ${STAGE_NAME[stat]} can't go any ${d > 0 ? 'higher' : 'lower'}!`], n); st[stat] = Math.max(-6, Math.min(6, st[stat] + d)); say([`${why} ${d > 0 ? 'raised' : 'lowered'} ${why.startsWith(nm) ? 'its' : nm + "'s"} ${STAGE_NAME[stat]}!`], n); }; }
-function entryStep(side, next) { if (!B || B.over) return next(); const m = sideMon(side), q = abHook(m, 'entry_lower'); if (!q || m.hp <= 0) return next(); const o = side === 'me' ? 'foe' : 'me'; stageStep(sideMon(o), o, q.stat, -1, `${side === 'foe' ? foeTag() : ''}${nameOf(m)}'s ${q._n}`)(next); }
+function stageStep(m, side, stat, d, why) { return n => { const st = B.st[side], nm = (side === 'foe' ? foeTag() : '') + nameOf(m), N = nm[0].toUpperCase() + nm.slice(1); if (!B || B.over || m.hp <= 0) return n(); if (d < 0 && B.sc && B.sc[side] && B.sc[side].mist) return say([`${N} is protected by the MIST!`], n); if (d < 0 && abHook(m, 'no_stat_drop')) return say([`${N}'s ${abName(m, 'no_stat_drop')} keeps its stats steady!`], n); if (d > 0 ? st[stat] >= 6 : st[stat] <= -6) return say([`${N}'s ${STAGE_NAME[stat]} can't go any ${d > 0 ? 'higher' : 'lower'}!`], n); st[stat] = Math.max(-6, Math.min(6, st[stat] + d)); say([`${why} ${d > 0 ? 'raised' : 'lowered'} ${why.startsWith(nm) ? 'its' : nm + "'s"} ${STAGE_NAME[stat]}!`], n); }; }
+function entryStep(side, next) { if (!B || B.over) return next(); hazardStep(side)(() => entryAbil(side, next)); }
+function entryAbil(side, next) { if (!B || B.over) return next(); const m = sideMon(side), q = abHook(m, 'entry_lower'); if (!q || m.hp <= 0) return next(); const o = side === 'me' ? 'foe' : 'me'; stageStep(sideMon(o), o, q.stat, -1, `${side === 'foe' ? foeTag() : ''}${nameOf(m)}'s ${q._n}`)(next); }
 function entryBoth(next) { entryStep('me', () => entryStep('foe', next)); }
 function switchHeal(m) { const q = abHook(m, 'switch_heal'); if (q && m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.floor(maxHp(m) * q.fraction)); }
 // types incl. ability-granted extra types (e.g. PALE PHANTOM adds Ghost): count for STAB and for matchups
 const monTypes = m => { const t = SPECIES[m.id].types.slice(); for (const id of abilsOf(m)) { const a = ABIL[id]; if (a.hook === 'extra_type' && !t.includes(a.params.type)) t.push(a.params.type); } return t; };
-const statusImmune = (m, st) => (st === 'psn' && monTypes(m).some(t => t === 'Poison' || t === 'Steel')) || (st === 'frb' && monTypes(m).includes('Ice')) || !!abHook(m, 'status_immune', q => q.status.includes(st));
+const statusImmune = (m, st) => (st === 'psn' && monTypes(m).some(t => t === 'Poison' || t === 'Steel')) || (st === 'frb' && monTypes(m).includes('Ice')) || (st === 'brn' && monTypes(m).includes('Fire')) || (st === 'par' && monTypes(m).includes('Electric')) || !!abHook(m, 'status_immune', q => q.status.includes(st));
 // ---------- held items (v0.13): one per monster in m.item; effect.kind 'hold', params in effect.hold ----------
 function heldHook(m, hook) { const it = m && m.item && ITEMS[m.item]; return it && it.effect.kind === 'hold' && it.effect.hold.hook === hook ? it.effect.hold : null; }
 const heldName = m => m.item ? ITEMS[m.item].name : 'None';
@@ -566,24 +609,181 @@ function effMult(type, def) { let x = 1; for (const t of monTypes(def)) { const 
 // The attacker must still be in when its turn comes; the target is whoever is in on the other side then
 // (a monster that switched in at the top of the turn, or after a pivot move, takes the hit).
 const sideMon = side => side === 'me' ? lead() : B.foe;
-function useMove(att, def0, aSide, mvId) {
-  const dSide = aSide === 'me' ? 'foe' : 'me', mv = MOVES[mvId];
+// ===== v0.43 battle mechanics (Rob 12-14): weather, side conditions (screens, hazards, mist), burn / paralysis / sleep /
+// confusion, protect, multi-hit, two-turn and recharge moves, trapping and binding, forced switch, stat reset.
+// State: B.wx = {kind, turns} (weather); B.sc = {me:{}, foe:{}} side conditions; volatile per-monster flags live in B.st[side]
+// (reset on switch-out): conf, prot, protN, charge, recharge, trapped, bind. Sleep turns live on the monster (m.slp).
+const WEATHER = {
+  rain: { name: 'RAIN', desc: 'Water moves x1.5, Fire moves x0.5.', start: 'It started to rain!', up: 'Rain continues to fall.', end: 'The rain stopped.' },
+  sun: { name: 'HARSH SUN', desc: 'Fire moves x1.5, Water moves x0.5. No frostbite.', start: 'The sunlight turned harsh!', up: 'The sunlight is strong.', end: 'The harsh sunlight faded.' },
+  sand: { name: 'SANDSTORM', desc: 'Rock types S. DEF x1.5. Non Rock/Ground/Steel lose 1/16 HP a turn.', start: 'A sandstorm kicked up!', up: 'The sandstorm rages.', end: 'The sandstorm subsided.', chip: t => !t.some(x => ['Rock', 'Ground', 'Steel'].includes(x)) },
+  snow: { name: 'SNOWSTORM', desc: 'Ice types DEF x1.5. Non-Ice lose 1/16 HP a turn.', start: 'A snowstorm blew in!', up: 'The snowstorm rages.', end: 'The snowstorm stopped.', chip: t => !t.includes('Ice') },
+};
+const WX_TURNS = 5, SCREEN_TURNS = 5, MIST_TURNS = 5;
+const wxNow = () => B && B.wx && B.wx.kind || null;
+const scOf = side => { if (!B.sc) B.sc = { me: {}, foe: {} }; return B.sc[side]; };
+const otherSide = s => s === 'me' ? 'foe' : 'me';
+const sideOfMon = m => m === B.foe ? 'foe' : 'me';
+const HAZ = { spikes: { name: 'SPIKES', max: 3, set: 'Spikes were scattered around', ground: true }, rocks: { name: 'SHARP ROCKS', max: 1, set: 'Sharp rocks float around' }, toxic: { name: 'TOXIC BARBS', max: 1, set: 'Toxic barbs were scattered around', ground: true }, web: { name: 'STICKY WEB', max: 1, set: 'A sticky web spreads out around', ground: true } };
+const grounded = m => !monTypes(m).includes('Flying') && !abHook(m, 'levitate');
+const sideTxt = side => side === 'me' ? 'your team' : 'the foe\'s team';
+// status (major): brn par slp + existing psn frb. Immunities by type: Fire can't burn, Electric can't be paralyzed.
+const STATUS_MSG = { brn: 'was burned!', par: 'is paralyzed! It may be unable to move!', slp: 'fell asleep!', psn: 'was badly poisoned!', frb: 'got frostbite!' };
+const KIND_STATUS = { burn: 'brn', paralyze: 'par', sleep: 'slp', poison: 'psn', frostbite: 'frb' };
+const canStatus = (m, st) => m.hp > 0 && !m.status && !statusImmune(m, st) && !(st === 'frb' && wxNow() === 'sun');
+function setStatus(m, side, st) { m.status = st; if (st === 'psn') B.st[side].tox = 0; if (st === 'slp') m.slp = 1 + Math.floor(Math.random() * 3); }
+function statusStep(m, side, st, chance, loud) { // inflict st with chance%; loud = report failure (status moves)
+  return n => {
+    const N = cap((side === 'foe' ? foeTag() : '') + nameOf(m));
+    if (Math.random() * 100 >= chance) return n();
+    if (!canStatus(m, st)) return loud ? say([m.status === st ? `${N} is already ${STATUS_NAME[st].toLowerCase()}!` : `It doesn't affect ${N}...`], n) : n();
+    setStatus(m, side, st); say([`${N} ${STATUS_MSG[st]}`], n);
+  };
+}
+function confuseStep(m, side, chance, loud) {
+  return n => { const N = cap((side === 'foe' ? foeTag() : '') + nameOf(m)), st = B.st[side];
+    if (m.hp <= 0 || Math.random() * 100 >= chance) return n();
+    if (st.conf || abHook(m, 'no_confuse')) return loud ? say([st.conf ? `${N} is already confused!` : `It doesn't affect ${N}...`], n) : n();
+    st.conf = 2 + Math.floor(Math.random() * 4); say([`${N} became confused!`], n); };
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+// before acting: recharge, sleep, paralysis, confusion. Returns a step that calls go() if the monster may act, else n().
+function canActStep(m, side, go, n) {
+  const st = B.st[side], N = cap((side === 'foe' ? foeTag() : '') + nameOf(m));
+  if (st.recharge) { st.recharge = false; return say([`${N} must recharge!`], n); }
+  const conf = () => {
+    if (!st.conf) return go();
+    if (--st.conf <= 0) { st.conf = 0; return say([`${N} snapped out of its confusion!`], go); }
+    say([`${N} is confused!`], () => {
+      if (Math.random() >= 1 / 3) return go();
+      const d = Math.max(1, Math.floor(Math.floor(Math.floor(2 * m.lv / 5 + 2) * 40 * statOf(m, 'atk') * STAGE(st.atk) / (statOf(m, 'def') * STAGE(st.def))) / 50) + 2);
+      st.charge = null; hpStep(() => { m.hp = Math.max(0, m.hp - d); B.shake = { side, t: .3 }; }, ['It hurt itself in its confusion!'])(n);
+    });
+  };
+  if (m.status === 'slp') {
+    if ((m.slp || 0) > 0) { m.slp--; st.charge = null; return say([`${N} is fast asleep.`], n); }
+    m.status = null; return say([`${N} woke up!`], conf);
+  }
+  if (m.status === 'par' && Math.random() < .25) { st.charge = null; return say([`${N} is paralyzed! It can't move!`], n); }
+  conf();
+}
+const isTrapped = side => { const st = B.st[side], m = sideMon(side); if (!m || monTypes(m).includes('Ghost')) return false; return !!(st.trapped || st.bind); };
+// ---- hazards on entry ----
+function hazardStep(side) {
+  return n => {
+    if (!B || B.over) return n();
+    const m = sideMon(side), sc = scOf(side), N = cap((side === 'foe' ? foeTag() : '') + nameOf(m)), steps = [];
+    if (!m || m.hp <= 0) return n();
+    if (sc.rocks) steps.push(k => { const d = Math.max(1, Math.floor(maxHp(m) / 8 * effMult('Rock', m))); hpStep(() => { m.hp = Math.max(0, m.hp - d); B.shake = { side, t: .3 }; }, [`Sharp rocks dug into ${N}!`])(k); });
+    if (grounded(m)) {
+      if (sc.spikes) steps.push(k => { if (m.hp <= 0) return k(); const d = Math.max(1, Math.floor(maxHp(m) * [0, 1 / 8, 1 / 6, 1 / 4][sc.spikes])); hpStep(() => { m.hp = Math.max(0, m.hp - d); B.shake = { side, t: .3 }; }, [`${N} is hurt by the spikes!`])(k); });
+      if (sc.toxic) steps.push(k => { if (m.hp <= 0) return k(); if (monTypes(m).includes('Poison')) { sc.toxic = 0; return say([`${N} absorbed the toxic barbs!`], k); } if (canStatus(m, 'psn')) { setStatus(m, side, 'psn'); return say([`${N} was badly poisoned by the toxic barbs!`], k); } k(); });
+      if (sc.web) steps.push(k => m.hp > 0 ? stageStep(m, side, 'spe', -1, 'The sticky web')(k) : k());
+    }
+    seq(steps, n);
+  };
+}
+// ---- end-of-turn field upkeep: weather chip + countdown, screens / mist countdown, binding damage ----
+function fieldUpkeep(next) {
+  if (!B || B.over) return next();
+  const steps = [], w = B.wx;
+  if (w) {
+    const W = WEATHER[w.kind];
+    steps.push(n => { if (w.area) return n(); if (--w.turns <= 0) { B.wx = null; return say([W.end], n); } say([W.up], n); });
+    if (W.chip) for (const side of ['me', 'foe']) steps.push(n => { const m = sideMon(side); if (!B.wx || !m || m.hp <= 0 || !W.chip(monTypes(m)) || abHook(m, 'weather_immune')) return n(); hpStep(() => { m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(maxHp(m) / 16))); B.shake = { side, t: .3 }; }, [`${cap((side === 'foe' ? foeTag() : '') + nameOf(m))} is buffeted by the ${W.name.toLowerCase()}!`])(n); });
+  }
+  for (const side of ['me', 'foe']) {
+    const sc = scOf(side), st = B.st[side];
+    for (const [k, nm] of [['phys', 'GUARD WALL'], ['spec', 'MIRROR WALL'], ['mist', 'MIST']]) if (sc[k]) steps.push(n => { if (sc[k] && --sc[k] <= 0) { delete sc[k]; return say([`${cap(sideTxt(side))}'s ${nm} wore off!`], n); } n(); });
+    steps.push(n => { const m = sideMon(side), b = st.bind; if (!b || !m || m.hp <= 0) return n(); if (--b.turns <= 0) { st.bind = null; return say([`${cap((side === 'foe' ? foeTag() : '') + nameOf(m))} was freed!`], n); } hpStep(() => { m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(maxHp(m) / 8))); B.shake = { side, t: .3 }; }, [`${cap((side === 'foe' ? foeTag() : '') + nameOf(m))} is hurt by the bind!`])(n); });
+  }
+  seq(steps, next);
+}
+// ---- status-move effects (non-damaging) ----
+function fieldMoveStep(ef, att, aSide, def, dSide) {
+  const aN = cap((aSide === 'foe' ? foeTag() : '') + nameOf(att)), dN = cap((dSide === 'foe' ? foeTag() : '') + nameOf(def)), fail = msg('But it failed!');
+  switch (ef.kind) {
+    case 'weather': return n => { if (wxNow() === ef.weather) return fail(n); B.wx = { kind: ef.weather, turns: WX_TURNS }; say([WEATHER[ef.weather].start], n); };
+    case 'screen': return n => { const sc = scOf(aSide), k = ef.screen; if (sc[k]) return fail(n); sc[k] = SCREEN_TURNS; say([k === 'phys' ? `A GUARD WALL shields ${sideTxt(aSide)} from physical moves!` : `A MIRROR WALL shields ${sideTxt(aSide)} from special moves!`], n); };
+    case 'mist': return n => { const sc = scOf(aSide); if (sc.mist) return fail(n); sc.mist = MIST_TURNS; say([`${cap(sideTxt(aSide))} is shrouded in MIST!`], n); };
+    case 'hazard': return n => { const sc = scOf(dSide), H = HAZ[ef.hazard]; if ((sc[ef.hazard] || 0) >= H.max) return fail(n); sc[ef.hazard] = (sc[ef.hazard] || 0) + 1; say([`${H.set} ${sideTxt(dSide)}!`], n); };
+    case 'defog': return n => { for (const s of ['me', 'foe']) for (const k of Object.keys(HAZ)) delete scOf(s)[k]; delete scOf(dSide).phys; delete scOf(dSide).spec; delete scOf(dSide).mist; say(['The wind blew away hazards and barriers!'], () => stageStep(def, dSide, 'eva', -1, aN + "'s gust")(n)); };
+    case 'haze': return n => { for (const s of ['me', 'foe']) for (const k of ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva', 'crit']) B.st[s][k] = 0; say(['All stat changes were wiped away!'], n); };
+    case 'protect': return n => { const st = B.st[aSide], ok = Math.random() < 1 / Math.pow(3, st.protN || 0); st.protN = ok ? (st.protN || 0) + 1 : 0; if (!ok) return fail(n); st.prot = true; say([`${aN} braced itself!`], n); };
+    case 'trap': return n => { const st = B.st[dSide]; if (st.trapped || monTypes(def).includes('Ghost')) return fail(n); st.trapped = true; say([`${dN} can't escape now!`], n); };
+    case 'phaze': return n => phazeStep(def, dSide, aN)(n);
+    case 'burn': case 'paralyze': case 'sleep': return statusStep(def, dSide, KIND_STATUS[ef.kind], 100, true);
+    case 'confuse': return confuseStep(def, dSide, 100, true);
+    case 'frostbite': return statusStep(def, dSide, 'frb', 100, true);
+  }
+  return null;
+}
+// forced switch: trainer/sim battles drag in a random benched monster; in a wild battle the target flees (or your monster is swapped)
+function phazeStep(def, dSide, aN) {
+  return n => {
+    if (!B || B.over || def.hp <= 0) return n();
+    const ids = bench(dSide), N = cap((dSide === 'foe' ? foeTag() : '') + nameOf(def));
+    if (dSide === 'foe' && !B.trainer) { B.over = true; return say([`${N} fled in fear!`], () => endBattle(true)); }
+    if (!ids.length) return say(['But it failed!'], n);
+    const i = ids[Math.floor(Math.random() * ids.length)];
+    say([`${N} was blown away!`], () => dSide === 'me' ? switchMe(i, n) : switchFoe(i, n, false));
+  };
+}
+// expected value (0-100, same scale as the sim AI's damage scores) of a non-damaging move for AI pickers
+function utilScore(att, def, aSide, id) {
+  const ef = MOVES[id].effect || {}, dSide = otherSide(aSide), sc = scOf(aSide), osc = scOf(dSide), hpf = att.hp / maxHp(att);
+  const stSum = s => ['atk', 'def', 'spa', 'spd', 'spe'].reduce((a, k) => a + Math.max(0, B.st[s][k]), 0);
+  const benchN = s => typeof bench === 'function' && B.trainer ? bench(s).length : 0;
+  switch (ef.kind) {
+    case 'burn': return canStatus(def, 'brn') ? (statOf(def, 'atk') > statOf(def, 'spa') ? 35 : 18) : -30;
+    case 'paralyze': return canStatus(def, 'par') ? (effSpe(def, dSide) > effSpe(att, aSide) ? 35 : 20) : -30;
+    case 'sleep': return canStatus(def, 'slp') ? 40 : -30;
+    case 'poison': case 'frostbite': return canStatus(def, KIND_STATUS[ef.kind]) ? 26 : -30;
+    case 'confuse': return B.st[dSide].conf ? -30 : 16;
+    case 'weather': return wxNow() === ef.weather ? -40 : 22;
+    case 'screen': return sc[ef.screen] ? -40 : hpf > .5 ? 24 : 8;
+    case 'mist': return sc.mist ? -40 : 6;
+    case 'hazard': return (osc[ef.hazard] || 0) >= HAZ[ef.hazard].max ? -40 : 14 + benchN(dSide) * 5 - (osc[ef.hazard] || 0) * 6;
+    case 'defog': return Object.keys(HAZ).some(k => sc[k]) || osc.phys || osc.spec ? 30 : -20;
+    case 'haze': return stSum(dSide) - stSum(aSide) >= 2 ? 45 : -30;
+    case 'phaze': return stSum(dSide) >= 2 && benchN(dSide) ? 40 : (!B.trainer && aSide === 'foe') ? -60 : 4;
+    case 'protect': return (B.st[aSide].protN || 0) ? -40 : 6 + (def.status === 'psn' || def.status === 'brn' || def.status === 'frb' || B.st[dSide].bind ? 12 : 0);
+    case 'trap': return B.st[dSide].trapped ? -40 : 8;
+  }
+  return 2;
+}
+const multiHits = ef => ef.hits ? ef.hits : [2, 2, 3, 3, 3, 4, 5][Math.floor(Math.random() * 7)] ; // 2-5: 2/7 two, 3/7 three, 1/7 four, 1/7 five
+const avgHits = ef => ef && ef.kind === 'multi' ? (ef.hits || 22 / 7) : 1;
+function useMove(att, def0, aSide, mvId0) {
+  const dSide = aSide === 'me' ? 'foe' : 'me';
   return next => {
     if (!B || B.over || att.hp <= 0 || sideMon(aSide) !== att) return next();
-    const def = sideMon(dSide), aName = (aSide === 'foe' ? foeTag() : '') + nameOf(att), dName = (dSide === 'foe' ? foeTag().toLowerCase() : '') + nameOf(def);
+    const S = B.st[aSide], aName = (aSide === 'foe' ? foeTag() : '') + nameOf(att);
     if (!B.acted) B.acted = {}; B.acted[aSide] = true;
-    if (B.st[aSide].flinch) { B.st[aSide].flinch = false; return say([`${aName[0].toUpperCase() + aName.slice(1)} flinched and couldn't move!`], next); } // v0.26.13
+    if (S.flinch) { S.flinch = false; S.charge = null; return say([`${aName[0].toUpperCase() + aName.slice(1)} flinched and couldn't move!`], next); } // v0.26.13
+    // v0.43: recharge / sleep / paralysis / confusion may stop the move; a charged two-turn move fires whatever was picked
+    canActStep(att, aSide, () => { const rel = S.charge && MOVES[S.charge] ? S.charge : null; S.charge = null; const id = rel || mvId0; if (!id || !MOVES[id]) return next(); useMoveNow(att, aSide, dSide, id, !!rel, next); }, next);
+  };
+}
+function useMoveNow(att, aSide, dSide, mvId, released, next) {
+  const mv = MOVES[mvId], S = B.st[aSide];
+  {
+    const def = sideMon(dSide), aName = (aSide === 'foe' ? foeTag() : '') + nameOf(att), dName = (dSide === 'foe' ? foeTag().toLowerCase() : '') + nameOf(def);
     discoverMove(mvId);
+    if (!mv.effect || mv.effect.kind !== 'protect') S.protN = 0;
     if (heldHook(att, 'choice') && !B.st[aSide].lock) B.st[aSide].lock = mvId;
     const steps = [msg(`${aName} used ${mv.name}!`)];
-    const selfMv = mv.effect && ['raise_self', 'heal', 'baton'].includes(mv.effect.kind);
+    if (mv.effect && mv.effect.kind === 'charge' && !released && !(mv.effect.sun && wxNow() === 'sun')) { S.charge = mvId; steps.push(msg(`${aName[0].toUpperCase() + aName.slice(1)} is gathering power!`)); return seq(steps, next); }
+    const selfMv = mv.effect && ['raise_self', 'heal', 'baton', 'protect', 'weather', 'screen', 'mist', 'haze', 'hazard'].includes(mv.effect.kind);
+    if (!selfMv && B.st[dSide].prot) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} protected itself!`)); return seq(steps, next); }
     if (!selfMv && !abHook(att, 'sure_hit') && Math.random() * 100 >= mv.accuracy * ACC_STAGE(Math.max(-6, Math.min(6, B.st[aSide].acc - B.st[dSide].eva)))) { steps.push(msg('But it missed!')); return seq(steps, next); }
     const ef = mv.effect;
     if (!selfMv && !abHook(att, 'sure_hit') && Math.random() < evadeChance(def, dSide, att, aSide)) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} dodged the attack!`)); return seq(steps, next); }
     if (mv.category === 'status') {
       steps.push(moveFx(mv, aSide, dSide));
       if (ef.kind === 'lower_foe') {
-        if (abHook(def, 'no_stat_drop')) steps.push(msg(`${dName}'s ${abName(def, 'no_stat_drop')} keeps its stats steady!`));
+        if (scOf(dSide).mist) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} is protected by the MIST!`));
+        else if (abHook(def, 'no_stat_drop')) steps.push(msg(`${dName}'s ${abName(def, 'no_stat_drop')} keeps its stats steady!`));
         else if (B.st[dSide][ef.stat] <= -6) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)}'s ${STAGE_NAME[ef.stat]} can't go any lower!`));
         else { B.st[dSide][ef.stat] = Math.max(-6, B.st[dSide][ef.stat] - ef.stages); steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)}'s ${STAGE_NAME[ef.stat]} ${ef.stages > 1 ? 'harshly fell' : 'fell'}!`)); }
       } else if (ef.kind === 'raise_self') {
@@ -600,7 +800,7 @@ function useMove(att, def0, aSide, mvId) {
       } else if (ef.kind === 'heal') {
         const mx = maxHp(att); if (att.hp >= mx) steps.push(msg('Its HP is already full!'));
         else steps.push(hpStep(() => { att.hp = Math.min(mx, att.hp + Math.ceil(mx * ef.fraction)); sfx.heal(); }, [`${aName} restored HP!`]));
-      }
+      } else { const f = fieldMoveStep(ef, att, aSide, def, dSide); if (f) steps.push(f); }
       return seq(steps, next);
     }
     // damage
@@ -610,20 +810,28 @@ function useMove(att, def0, aSide, mvId) {
     let dmg = eff === 0 ? 0 : Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (crit ? 1.5 : 1)); // one of 16 rolls, 85%..100%; crit x1.5
     const endure = dmg >= def.hp && def.hp >= maxHp(def) && def.hp > 1 ? (abHook(def, 'endure_full') ? abName(def, 'endure_full') : heldHook(def, 'survive') ? ITEMS[def.item].name : null) : null;
     const sash = endure; if (sash) { dmg = def.hp - 1; if (!abHook(def, 'endure_full')) consumeHeld(def); }
+    if (crit && dmg && screenUp(dSide, mv.category)) dmg = Math.floor(dmg * 2); // crits ignore GUARD / MIRROR WALL
+    const extra = []; if (ef && ef.kind === 'multi' && eff !== 0) { const h = multiHits(ef); for (let i = 1; i < h; i++) extra.push(Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (Math.random() < CRIT_RATE[Math.min(3, B.st[aSide].crit)] ? 1.5 : 1))); }
+    let hitsDone = 1;
     if (eff !== 0) steps.push(moveFx(mv, aSide, dSide));
     steps.push(hpStep(() => { def.hp = Math.max(0, def.hp - dmg); if (dmg) { B.shake = { side: dSide, t: .4 }; sfx.hit(); } }));
+    for (const x of extra) steps.push(n => def.hp > 0 && att.hp > 0 ? hpStep(() => { const d = Math.min(def.hp, x); def.hp -= d; dmg += d; hitsDone++; B.shake = { side: dSide, t: .4 }; sfx.hit(); })(n) : n());
+    if (extra.length) steps.push(n => say([`Hit ${hitsDone} time${hitsDone > 1 ? 's' : ''}!`], n));
     if (crit) steps.push(msg('A critical hit!'));
     if (sash) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} hung on using its ${sash}!`));
     if (eff === 0) steps.push(msg(`It doesn't affect ${dName}...`));
     else if (eff > 1) steps.push(msg("It's super effective!"));
     else if (eff < 1) steps.push(msg("It's not very effective..."));
     if (ef && ef.kind === 'flinch' && dmg > 0) steps.push(n => { if (def.hp > 0 && !(B.acted || {})[dSide] && Math.random() * 100 < ef.chance) B.st[dSide].flinch = true; n(); }); // only if the user moved first
-    if (ef && ef.kind === 'frostbite') steps.push(n => { if (def.hp > 0 && !def.status && !statusImmune(def, 'frb') && Math.random() * 100 < ef.chance) { def.status = 'frb'; say([`${dName} got frostbite!`], n); } else n(); });
-    if (ef && ef.kind === 'poison') steps.push(n => { if (def.hp > 0 && !def.status && !statusImmune(def, 'psn') && Math.random() * 100 < ef.chance) { def.status = 'psn'; B.st[dSide].tox = 0; say([`${dName} was badly poisoned!`], n); } else n(); });
+    if (ef && KIND_STATUS[ef.kind] && eff !== 0) steps.push(n => def.hp > 0 ? statusStep(def, dSide, KIND_STATUS[ef.kind], ef.chance, false)(n) : n());
+    if (ef && ef.kind === 'confuse' && eff !== 0) steps.push(n => def.hp > 0 ? confuseStep(def, dSide, ef.chance, false)(n) : n());
+    if (ef && ef.kind === 'bind' && dmg > 0) steps.push(n => { const st = B.st[dSide]; if (def.hp > 0 && !st.bind && !monTypes(def).includes('Ghost')) { st.bind = { turns: 4 + (Math.random() < .5 ? 1 : 0) }; say([`${dName[0].toUpperCase() + dName.slice(1)} was caught in a bind!`], n); } else n(); });
+    if (ef && ef.kind === 'recharge' && eff !== 0) steps.push(n => { S.recharge = true; n(); });
+    if (ef && ef.kind === 'spin' && dmg > 0) steps.push(n => { const sc = scOf(aSide); let had = false; for (const k of Object.keys(HAZ)) if (sc[k]) { delete sc[k]; had = true; } if (S.bind || S.trapped) { S.bind = null; S.trapped = false; had = true; } if (att.hp > 0 && had) say([`${aName} cleared the way!`], n); else n(); });
     // secondary effects of damaging moves (v0.18)
     if (ef && dmg > 0 && ef.kind === 'drain') steps.push(n => { const h = Math.min(maxHp(att) - att.hp, Math.max(1, Math.floor(dmg * ef.fraction))); if (att.hp > 0 && h > 0) hpStep(() => { att.hp += h; sfx.heal(); }, [`${aName} drained some HP!`])(n); else n(); });
     if (ef && dmg > 0 && ef.kind === 'recoil') steps.push(n => { if (att.hp > 0) hpStep(() => { att.hp = Math.max(0, att.hp - Math.max(1, Math.floor(dmg * ef.fraction))); B.shake = { side: aSide, t: .3 }; }, [`${aName} is hit with recoil!`])(n); else n(); });
-    if (ef && eff !== 0 && ef.kind === 'lower_foe') steps.push(n => { const DN = dName[0].toUpperCase() + dName.slice(1); if (def.hp > 0 && Math.random() * 100 < (ef.chance == null ? 100 : ef.chance)) { if (abHook(def, 'no_stat_drop')) return say([`${DN}'s ${abName(def, 'no_stat_drop')} keeps its stats steady!`], n); if (B.st[dSide][ef.stat] <= -6) return say([`${DN}'s ${STAGE_NAME[ef.stat]} can't go any lower!`], n); B.st[dSide][ef.stat] = Math.max(-6, B.st[dSide][ef.stat] - ef.stages); say([`${DN}'s ${STAGE_NAME[ef.stat]} ${ef.stages > 1 ? 'harshly fell' : 'fell'}!`], n); } else n(); });
+    if (ef && eff !== 0 && ef.kind === 'lower_foe') steps.push(n => { const DN = dName[0].toUpperCase() + dName.slice(1); if (def.hp > 0 && !scOf(dSide).mist && Math.random() * 100 < (ef.chance == null ? 100 : ef.chance)) { if (abHook(def, 'no_stat_drop')) return say([`${DN}'s ${abName(def, 'no_stat_drop')} keeps its stats steady!`], n); if (B.st[dSide][ef.stat] <= -6) return say([`${DN}'s ${STAGE_NAME[ef.stat]} can't go any lower!`], n); B.st[dSide][ef.stat] = Math.max(-6, B.st[dSide][ef.stat] - ef.stages); say([`${DN}'s ${STAGE_NAME[ef.stat]} ${ef.stages > 1 ? 'harshly fell' : 'fell'}!`], n); } else n(); });
     if (ef && eff !== 0 && (ef.kind === 'raise_self' || ef.kind === 'lower_self')) steps.push(n => { const up = ef.kind === 'raise_self', cur = B.st[aSide][ef.stat]; if (att.hp > 0 && Math.random() * 100 < (ef.chance == null ? 100 : ef.chance)) { if (up ? cur >= 6 : cur <= -6) return say([`${aName}'s ${STAGE_NAME[ef.stat]} can't go any ${up ? 'higher' : 'lower'}!`], n); B.st[aSide][ef.stat] = Math.max(-6, Math.min(6, cur + (up ? ef.stages : -ef.stages))); say([`${aName}'s ${STAGE_NAME[ef.stat]} ${up ? (ef.stages > 1 ? 'sharply rose' : 'rose') : (ef.stages > 1 ? 'harshly fell' : 'fell')}!`], n); } else n(); });
     { const q = abHook(def, 'hit_raise', q => !q.category || q.category === mv.category); if (q && dmg > 0) steps.push(n => def.hp > 0 ? stageStep(def, dSide, q.stat, 1, `${dName[0].toUpperCase() + dName.slice(1)}'s ${q._n}`)(n) : n()); }
     if (mv.category === 'physical') {
@@ -636,7 +844,7 @@ function useMove(att, def0, aSide, mvId) {
     steps.push(berryStep(def, dSide), berryStep(att, aSide));
     if (ef && ef.kind === 'pivot') steps.push(pivotStep(att, aSide));
     seq(steps, next);
-  };
+  }
 }
 // Damage formula, shared by attacks and the move info panel.
 // base = floor(floor(floor(2L/5+2) * Pow * A/D) / 50) + 2, then STAB, type, ability multipliers;
@@ -645,7 +853,8 @@ function calcDamage(att, def, aSide, mvId) {
   const dSide = aSide === 'me' ? 'foe' : 'me', mv = MOVES[mvId];
   if (mv.category === 'status') return null;
   const [ak, dk] = mv.category === 'physical' ? ['atk', 'def'] : ['spa', 'spd'];
-  const A = statOf(att, ak) * abStat(att, ak) * STAGE(B.st[aSide][ak]), D = statOf(def, dk) * abStat(def, dk) * STAGE(B.st[dSide][dk]);
+  const w = wxNow(), wxDef = (w === 'sand' && dk === 'spd' && monTypes(def).includes('Rock')) || (w === 'snow' && dk === 'def' && monTypes(def).includes('Ice')) ? 1.5 : 1;
+  const A = statOf(att, ak) * abStat(att, ak) * STAGE(B.st[aSide][ak]), D = statOf(def, dk) * abStat(def, dk) * STAGE(B.st[dSide][dk]) * wxDef;
   const mods = powerMods(att, def, mvId), eff = absorbs(def, mv.type) ? 0 : effMult(mv.type, def);
   let base = Math.floor(Math.floor(Math.floor(2 * att.lv / 5 + 2) * mv.power * A / D) / 50) + 2;
   base *= mods.mult * eff; const se = eff > 1 && abHook(def, 'se_reduce'); if (se) { base *= se.mult; mods.list.push('foe ' + se._n); }
@@ -666,18 +875,24 @@ function powerMods(att, def, mvId) {
     else if (a.hook === 'full_hp_boost' && def.hp >= maxHp(def)) add(q.mult, a.name);
     else if (a.hook === 'nve_boost' && effMult(mv.type, def) < 1 && effMult(mv.type, def) > 0) add(q.mult, a.name); }
   if (att.status === 'frb' && mv.category === 'special') add(.5, 'FROSTBITE');
+  if (att.status === 'brn' && mv.category === 'physical' && !abHook(att, 'guts')) add(.5, 'BURN');
+  { const w = wxNow(); if (w === 'rain' || w === 'sun') { const up = w === 'rain' ? 'Water' : 'Fire', dn = w === 'rain' ? 'Fire' : 'Water'; if (mv.type === up) add(1.5, WEATHER[w].name); else if (mv.type === dn) add(.5, WEATHER[w].name); } }
   if ((p = heldHook(att, 'type_boost')) && p.type === mv.type) add(p.mult, ITEMS[att.item].name);
   if ((p = heldHook(att, 'choice')) && p.category === mv.category) add(p.mult, ITEMS[att.item].name);
   const atkMult = mult;
+  if (B && mv.category !== 'status' && screenUp(monSide(def), mv.category)) { mult *= .5; list.push(mv.category === 'physical' ? 'foe GUARD WALL' : 'foe MIRROR WALL'); }
   for (const id of abilsOf(def)) { const a = ABIL[id], q = a.params || {};
     if ((a.hook === 'damage_taken_mult' && (q.category || 'physical') === mv.category) || (a.hook === 'resist_type' && q.types.includes(mv.type))) { mult *= q.mult; list.push('foe ' + a.name); } }
   return { mult, atkMult, list };
 }
 // Speed: turn order and evasion. Evasion = 10% x (defender Spe / attacker Spe - 1), capped at 10%:
 // 0% at equal speed, 5% at 1.5x, 10% at 2x or faster.
-const effSpe = (m, side) => statOf(m, 'spe') * abStat(m, 'spe') * STAGE(B.st[side].spe);
+const effSpe = (m, side) => statOf(m, 'spe') * abStat(m, 'spe') * STAGE(B.st[side].spe) * (m.status === 'par' && !abHook(m, 'guts') ? .5 : 1);
+const screenUp = (side, cat) => !!(B && B.sc && B.sc[side] && B.sc[side][cat === 'physical' ? 'phys' : 'spec']);
+const monSide = m => B && (m === B.foe || (B.trainer && B.trainer.team.includes(m))) ? 'foe' : 'me';
 function evadeChance(def, dSide, att, aSide) { return Math.max(0, Math.min(.1, (effSpe(def, dSide) / effSpe(att, aSide) - 1) * .1)); }
 function foeMove() {
+  if (B.st.foe.charge) return B.st.foe.charge; if (B.st.foe.recharge) return B.foe.moves[0].id;
   const lk = lockedMove(B.foe, 'foe'); if (lk) return lk;
   const ms = B.foe.moves;
   const strat = B.trainer && B.trainer.def.strategy;
@@ -687,7 +902,7 @@ function foeMove() {
   let best = null, bestV = -1; const me = lead();
   for (const mv of ms) {
     const dc = calcDamage(B.foe, me, 'foe', mv.id), M = MOVES[mv.id];
-    let v = dc ? (dc.min + dc.max) / 2 * M.accuracy / 100 : (M.effect && M.effect.kind === 'heal' && B.foe.hp < maxHp(B.foe) / 2 ? 15 : 2);
+    let v = dc ? (dc.min + dc.max) / 2 * M.accuracy / 100 * avgHits(M.effect) * (M.effect && M.effect.kind === 'recharge' ? .6 : M.effect && M.effect.kind === 'charge' ? .5 : 1) : (M.effect && M.effect.kind === 'heal' ? (B.foe.hp < maxHp(B.foe) / 2 ? 15 : 2) : Math.max(0, utilScore(B.foe, me, 'foe', mv.id)) / 100 * me.hp);
     if (dc && koChance(dc, me.hp, me) >= 1) v += 100;
     if (v > bestV) { bestV = v; best = mv.id; }
   }
@@ -713,14 +928,14 @@ function battleTurn(action) {
   const fsw = foeSwitchChoice();
   let foeAct = null, fmId = null;
   if (fsw < 0) { fmId = foeMove(); foeAct = useMove(foe, me, 'foe', fmId); }
-  if (!action.move) top.push(n => action.pre(n));
+  if (action.pre) top.push(n => action.pre(n));
   if (fsw >= 0) top.push(n => { if (B.over) return; switchFoe(fsw, n, true); });
-  if (action.move) {
-    const mm = me.moves[action.move - 1]; mm.pp--;
-    const mine = useMove(me, foe, 'me', mm.id);
+  if (action.move || action.forced) {
+    const mm = action.forced ? null : me.moves[action.move - 1]; if (mm) mm.pp--;
+    const myId = mm ? mm.id : B.st.me.charge || null, mine = useMove(me, foe, 'me', myId);
     if (!foeAct) moves.push(mine);
     else {
-      const ps = prioOf(mm.id) - prioOf(fmId), sa = effSpe(me, 'me'), sb = effSpe(foe, 'foe');
+      const ps = prioOf(myId) - prioOf(fmId), sa = effSpe(me, 'me'), sb = effSpe(foe, 'foe');
       const meFirst = ps ? ps > 0 : sa !== sb ? sa > sb : Math.random() < .5;
       moves.push(...(meFirst ? [mine, foeAct] : [foeAct, mine]));
     }
@@ -730,12 +945,12 @@ function battleTurn(action) {
 // ---------- switching ----------
 const bench = side => side === 'me' ? team.map((m, i) => i).filter(i => i > 0 && team[i].hp > 0) : B.trainer ? B.trainer.team.map((m, i) => i).filter(i => i !== B.trainer.i && B.trainer.team[i].hp > 0) : [];
 function switchMe(i, then, outMsg) {
-  switchHeal(team[0]); const m = team.splice(i, 1)[0]; team.unshift(m); B.part.add(m); B.st.me = freshStages(); B.dispMe = m.hp; B.gone.me = false; B.bar.me = {};
+  switchHeal(team[0]); B.st.foe.trapped = false; B.st.foe.bind = null; const m = team.splice(i, 1)[0]; team.unshift(m); B.part.add(m); B.st.me = freshStages(); B.dispMe = m.hp; B.gone.me = false; B.bar.me = {};
   say((outMsg ? [outMsg] : []).concat([`Go, ${nameOf(m)}!`]), () => entryStep('me', then));
 }
 function switchFoe(i, then, withdraw) {
   const tr = B.trainer, old = B.foe, nx = tr.team[i]; tr.i = i;
-  switchHeal(old); B.foe = nx; B.st.foe = freshStages(); B.st.foe.since = B.turn || 0; B.gone.foe = false; B.dispFoe = nx.hp; B.bar.foe = {}; B.part = new Set([lead()]);
+  switchHeal(old); B.st.me.trapped = false; B.st.me.bind = null; B.foe = nx; B.st.foe = freshStages(); B.st.foe.since = B.turn || 0; B.gone.foe = false; B.dispFoe = nx.hp; B.bar.foe = {}; B.part = new Set([lead()]);
   say((withdraw && old.hp > 0 ? [`${trName(tr.def)} withdrew ${nameOf(old)}!`] : []).concat([`${trName(tr.def)} sent out ${nameOf(nx)}!`], B.practice ? [] : discover(nx.id)), () => entryStep('foe', then));
 }
 // forced pick from the team screen (after a faint or a pivot move); can't be cancelled
@@ -764,7 +979,7 @@ function matchup(m) { const me = lead(); return bestHit(m, me, 'foe') / Math.max
 function aiPick() { const ids = bench('foe'); if (Math.random() < .25) return ids[0]; return ids.reduce((a, b) => matchup(B.trainer.team[b]) > matchup(B.trainer.team[a]) ? b : a); }
 // voluntary trainer switch: only smart picks, not two turns running, and only for a much better matchup
 function foeSwitchChoice() {
-  if (!B.trainer || Math.random() < .25) return -1;
+  if (!B.trainer || Math.random() < .25 || isTrapped('foe') || B.st.foe.charge || B.st.foe.recharge) return -1;
   const ids = bench('foe'); if (!ids.length || (B.st.foe.since != null && (B.turn || 0) - B.st.foe.since < 2)) return -1;
   const cur = matchup(B.foe), best = aiPick();
   return matchup(B.trainer.team[best]) > cur + .5 && cur < 0 ? best : -1;
@@ -772,25 +987,26 @@ function foeSwitchChoice() {
 // End-of-turn status damage. Bad poison: n/16 max HP, n = 1, 2, 3... (cap 15), reset on switch-out.
 // Frostbite: 1/16 max HP. tick=true advances the poison counter (the real tick); otherwise it is a preview.
 function residual(m, side, tick) {
-  if (m.status === 'frb') return Math.max(1, Math.floor(maxHp(m) / 16));
+  if (m.status === 'frb' || m.status === 'brn') return Math.max(1, Math.floor(maxHp(m) / 16));
   if (m.status !== 'psn') return 0;
   const st = B.st[side], n = Math.min(15, (st.tox || 0) + 1); if (tick) st.tox = n;
   return Math.max(1, Math.floor(maxHp(m) * n / 16));
 }
 function endOfTurn(next) {
   if (B.over) return;
-  B.acted = {}; B.st.me.flinch = B.st.foe.flinch = false;
+  B.acted = {}; B.st.me.flinch = B.st.foe.flinch = false; B.st.me.prot = B.st.foe.prot = false;
   const steps = [];
   for (const [m, side] of [[lead(), 'me'], [B.foe, 'foe']]) {
     const nm = (side === 'foe' ? foeTag() : '') + nameOf(m);
     steps.push(n => { if (m.hp > 0 && m.status === 'psn') hpStep(() => { m.hp = Math.max(0, m.hp - residual(m, side, true)); B.shake = { side, t: .3 }; }, [`${nm} is hurt by poison!`])(n); else n(); });
+    steps.push(n => { if (m.hp > 0 && m.status === 'brn') hpStep(() => { m.hp = Math.max(0, m.hp - residual(m, side)); B.shake = { side, t: .3 }; }, [`${nm} is hurt by its burn!`])(n); else n(); });
     steps.push(n => { if (m.hp > 0 && m.status === 'frb') hpStep(() => { m.hp = Math.max(0, m.hp - residual(m, side)); B.shake = { side, t: .3 }; }, [`${nm} is hurt by frostbite!`])(n); else n(); });
     steps.push(n => { const q = abHook(m, 'regen'); if (q && m.hp > 0 && m.hp < maxHp(m)) hpStep(() => { m.hp = Math.min(maxHp(m), m.hp + Math.max(1, Math.floor(maxHp(m) * q.fraction))); }, [`${nm}'s ${q._n} restored a little HP.`])(n); else n(); });
     steps.push(n => { const q = heldHook(m, 'regen'); if (q && m.hp > 0 && m.hp < maxHp(m)) hpStep(() => { m.hp = Math.min(maxHp(m), m.hp + Math.max(1, Math.floor(maxHp(m) * q.fraction))); }, [`${nm} restored a little HP using its ${ITEMS[m.item].name}.`])(n); else n(); });
     steps.push(n => { const q = abHook(m, 'status_cure'); if (q && m.hp > 0 && m.status && Math.random() * 100 < q.chance) { m.status = null; B.st[side].tox = 0; say([`${nm}'s ${q._n} cured its status!`], n); } else n(); });
     steps.push(berryStep(m, side));
   }
-  seq(steps, next);
+  seq(steps, () => fieldUpkeep(next));
 }
 function checkFaint() {
   if (B.over) return;
@@ -934,6 +1150,7 @@ function battleForfeit() {
 }
 function battleRun() {
   if (B.trainer || B.practice) return battleForfeit();
+  if (isTrapped('me')) return say([`${nameOf(lead())} can't escape!`], () => B.mode = 'menu');
   const me = lead(), ok = abHook(me, 'escape') || Math.random() < .5 + statOf(me, 'spe') / (2 * statOf(B.foe, 'spe')) * .5;
   if (ok) { B.mode = 'msg'; const sc = B.foe.scoped && scopeChain.n; if (B.foe.scoped) scopeChain = { id: scopeChain.id, n: 0 }; say([abHook(me, 'escape') ? `${nameOf(me)}'s SKITTISH got you away!` : 'Got away safely!'].concat(sc ? ['The TRAILSCOPE chain was broken.'] : []), () => endBattle(true)); }
   else battleTurn({ pre: n => say(["Couldn't get away!"], n) });
@@ -965,12 +1182,13 @@ function updateBattle(dt) {
   updateFx(dt);
   if (B.pod) B.pod.t += dt;
   if (B.mode === 'menu') {
+    if (B.st.me.charge || B.st.me.recharge) { battleTurn({ forced: true }); return; } // v0.43 two-turn / recharge moves play out on their own
     const s = B.sel;
     // v0.21.1 (Rob): no items in battle. Grid: FIGHT INFO / TEAM POD / RUN
     const fix = i => i === 5 ? 4 : i;
     if (jp('left') || jp('right')) { B.sel = fix(B.sel ^ 1); sfx.move(); }
     if (jp('up')) { B.sel = fix((B.sel + 4) % 6); sfx.move(); } if (jp('down')) { B.sel = fix((B.sel + 2) % 6); sfx.move(); }
-    if (jp('a')) { sfx.ok(); [() => { B.mode = 'moves'; B.msel = Math.min(B.msel, lead().moves.length - 1); }, () => openBattleInfo(), () => team.some((m, i) => i > 0 && m.hp > 0) ? teamMenu(true) : say(['No other monsters can fight!'], () => B.mode = 'menu'), () => battleCatch(), () => battleRun()][B.sel](); }
+    if (jp('a')) { sfx.ok(); [() => { B.mode = 'moves'; B.msel = Math.min(B.msel, lead().moves.length - 1); }, () => openBattleInfo(), () => isTrapped('me') ? say([`${nameOf(lead())} can't escape!`], () => B.mode = 'menu') : team.some((m, i) => i > 0 && m.hp > 0) ? teamMenu(true) : say(['No other monsters can fight!'], () => B.mode = 'menu'), () => battleCatch(), () => battleRun()][B.sel](); }
   } else if (B.mode === 'info') { updateBattleInfo(dt);
   } else if (B.mode === 'moves') {
     const n = lead().moves.length;
@@ -1004,7 +1222,7 @@ function drawBattle() {
     drawPod(px, py, B.pod.col);
   } else if (foeVis && !B.gone.foe) drawMonFaint(MSPR[B.foe.id].front, 94 + sh('foe'), 6, 'foe');
   if (!B.gone.me) drawMonFaint(MSPR[lead().id].back, 18 + sh('me'), 52, 'me');
-  drawFx();
+  drawFx(); drawWeather(B.wx && B.wx.kind);
   // status boxes
   const f = B.foe, me = lead();
   box(4, 4, 80, 28); text(nameOf(f), 9, 15, C.uiB, 7); drawGender(Math.round(10 + measure(nameOf(f), 7)), 9, f.gender); text(`L${f.lv}`, 79, 15, C.uiB, 7, { right: true });
@@ -1034,7 +1252,8 @@ const pct = (d, hp) => hp > 0 ? Math.min(100, Math.round(d / hp * 100)) : 0;
 const koChance = (dc, hp, tgt) => { if (!dc) return 0; if (tgt && hp >= maxHp(tgt) && hp > 1 && (heldHook(tgt, 'survive') || abHook(tgt, 'endure_full'))) return 0; let k = 0; for (let r = 85; r <= 100; r++) if (dc.roll(r) >= hp) k++; return k / 16; };
 const effMark = e => e === 0 ? 'x' : e > 1 ? '+' : e < 1 ? '-' : '';
 const effCol = e => e === 0 ? '#808080' : e > 1 ? '#1f8a3a' : e < 1 ? '#c03028' : C.uiB; // Rob: green = super, red = not very, grey = none
-const prioOf = id => MOVES[id].effect && MOVES[id].effect.kind === 'priority' ? 1 : 0;
+const prioOf = id => { const e = id && MOVES[id] && MOVES[id].effect; return !e ? 0 : e.kind === 'priority' ? 1 : e.kind === 'protect' ? 4 : e.kind === 'phaze' ? -6 : 0; };
+const prioTxt = id => { const p = prioOf(id); return p > 0 ? '+' + p : '' + p; };
 function catIcon(cat, x, y) { // 9x7 category badge: physical burst, special rings, status dot
   g.fillStyle = cat === 'physical' ? '#c84030' : cat === 'special' ? '#4060c0' : '#808898'; g.fillRect(x, y, 9, 7);
   g.fillStyle = '#fff';
@@ -1059,6 +1278,24 @@ function moveNotes(mvId, att, def) {
     if (ef.kind === 'drain') n.push(`Heals ${Math.round(ef.fraction * 100)}% of damage`);
     if (ef.kind === 'recoil') n.push(`${Math.round(ef.fraction * 100)}% recoil`);
     if (ef.kind === 'high_crit') n.push('High crit rate');
+    if (ef.kind === 'burn') n.push(`${pc || (mv.category === 'status' ? '' : '')}burn`);
+    if (ef.kind === 'paralyze') n.push(`${pc}paralysis`);
+    if (ef.kind === 'sleep') n.push(`${pc}sleep (1-3 turns)`);
+    if (ef.kind === 'confuse') n.push(`${pc}confusion`);
+    if (ef.kind === 'multi') n.push(ef.hits ? `Hits ${ef.hits} times` : 'Hits 2-5 times');
+    if (ef.kind === 'charge') n.push('Charges 1 turn, then hits');
+    if (ef.kind === 'recharge') n.push('Must rest next turn');
+    if (ef.kind === 'bind') n.push('Binds 4-5 turns: 1/8 HP each, no escape');
+    if (ef.kind === 'trap') n.push('Foe cannot switch or run');
+    if (ef.kind === 'spin') n.push('Clears hazards + binds on your side');
+    if (ef.kind === 'protect') n.push('Blocks moves this turn (+4); repeats may fail');
+    if (ef.kind === 'phaze') n.push('Forces the foe out (-6)');
+    if (ef.kind === 'haze') n.push('Resets all stat changes');
+    if (ef.kind === 'defog') n.push('Clears all hazards + foe walls; foe EVA -1');
+    if (ef.kind === 'weather') n.push(`${WEATHER[ef.weather].name} for ${WX_TURNS} turns`);
+    if (ef.kind === 'screen') n.push(`${ef.screen === 'phys' ? 'Physical' : 'Special'} damage halved ${SCREEN_TURNS} turns`);
+    if (ef.kind === 'mist') n.push(`No stat drops from foes ${MIST_TURNS} turns`);
+    if (ef.kind === 'hazard') n.push(`Sets ${HAZ[ef.hazard].name} on the foe's side`);
   }
   if (att && B && heldHook(att, 'choice')) { const lk = lockedMove(att, att === B.foe ? 'foe' : 'me'); n.push(lk ? `Locked into ${MOVES[lk].name}` : `${ITEMS[att.item].name} locks this move`); }
   if (def && def.hp >= maxHp(def) && heldHook(def, 'survive') && mv.category !== 'status') n.push(`Foe ${ITEMS[def.item].name} survives at 1 HP`);
@@ -1087,7 +1324,7 @@ function drawInfoPanel(me, foe, mvId) {
     text('Damage range', L, y(0), C.uiB, 5);
     text(`${pct(dc.min, foe.hp)}% - ${pct(dc.max, foe.hp)}%`, L, y(1), C.uiB, 6);
     const rs = foe.status ? residual(foe, 'foe') : 0;
-    text(rs ? `of foe HP; +${pct(rs, foe.hp)}% ${foe.status === 'psn' ? 'poison' : 'frostbite'} at end` : `of foe's current HP`, L, y(2), dark, rs ? 4 : 5);
+    text(rs ? `of foe HP; +${pct(rs, foe.hp)}% ${({ psn: 'poison', frb: 'frostbite', brn: 'burn' })[foe.status] || ''} at end` : `of foe's current HP`, L, y(2), dark, rs ? 4 : 5);
     const k = koChance(dc, foe.hp, foe), hit = mv.accuracy >= 100 && evadeChance(foe, 'foe', me, 'me') === 0;
     const sashed = dc.max >= foe.hp && foe.hp >= maxHp(foe) && (abHook(foe, 'endure_full') || heldHook(foe, 'survive'));
     const ko = sashed ? `Foe ${abHook(foe, 'endure_full') ? abName(foe, 'endure_full') : ITEMS[foe.item].name}: lives at 1` : k >= 1 ? (hit ? 'Guaranteed KO' : 'KO if it hits') : k > 0 ? `KO chance ${Math.round(k * 100)}%` : (a => `${a}${Math.ceil(foe.hp / dc.min) > a ? '-' + Math.ceil(foe.hp / dc.min) : ''} hits to KO`)(Math.ceil(foe.hp / dc.max));
@@ -1096,14 +1333,14 @@ function drawInfoPanel(me, foe, mvId) {
     text('PRI', R - 18, 108.5, dark, 4, { right: true }); text('KO', R, 108.5, dark, 4, { right: true });
     foe.moves.forEach((m, i) => {
       const t6 = foe.moves.length > 4, fs = t6 ? 4 : 5, yy = (t6 ? 114 : 115) + i * (t6 ? 5 : 7.5), dc = calcDamage(foe, me, 'foe', m.id), k = koChance(dc, me.hp, me);
-      text(MOVES[m.id].name, L, yy, C.uiB, fs); text(prioOf(m.id) ? '+1' : '0', R - 18, yy, C.uiB, fs, { right: true });
+      text(MOVES[m.id].name, L, yy, C.uiB, fs); text(prioTxt(m.id), R - 18, yy, C.uiB, fs, { right: true });
       text(k >= 1 ? 'YES' : k > 0 ? `${Math.round(k * 100)}%` : '-', R, yy, k >= 1 ? '#c03028' : k > 0 ? '#c07018' : dark, fs, { right: true });
     });
   } else if (infoPage === 2) { // move info
     const e = effMult(mv.type, foe);
     text('Power', L, y(0), C.uiB, 5); catIcon(mv.category, R - 28, y(0) - 6); text(mv.category === 'status' ? '-' : `${mv.power}`, R, y(0), C.uiB, 5, { right: true });
     text('Accuracy', L, y(1), C.uiB, 5); text(`${mv.accuracy}`, R, y(1), C.uiB, 5, { right: true });
-    text('Priority', L, y(2), C.uiB, 5); text(prioOf(mvId) ? '+1' : '0', R, y(2), C.uiB, 5, { right: true });
+    text('Priority', L, y(2), C.uiB, 5); text(prioTxt(mvId), R, y(2), C.uiB, 5, { right: true });
     text('Type', L, y(3), C.uiB, 5); text(`${mv.category === 'status' ? '' : effMark(e) + ' '}${mv.type.toUpperCase()}`, R, y(3), mv.category === 'status' ? C.uiB : effCol(e), 5, { right: true });
   } else if (infoPage === 3) { // details
     const pm = powerMods(me, foe, mvId), tp = mv.category === 'status' ? '-' : `${Math.round(mv.power * pm.atkMult)}`;
@@ -1117,9 +1354,9 @@ function drawInfoPanel(me, foe, mvId) {
     const sa = Math.floor(effSpe(me, 'me')), sb = Math.floor(effSpe(foe, 'foe'));
     const rows = sa >= sb ? [[nameOf(me), sa], [nameOf(foe), sb]] : [[nameOf(foe), sb], [nameOf(me), sa]];
     rows.forEach(([n, v], i) => { text(n, L, y(i), C.uiB, 5); text(`${v}`, R, y(i), C.uiB, 5, { right: true }); });
-    const order = prioOf(mvId) ? 'You go first (priority)' : sa > sb ? 'You move first' : sa < sb ? 'Foe moves first' : 'Speed tie: 50/50';
-    text(order, L, y(2), sa >= sb || prioOf(mvId) ? '#287038' : '#c03028', 5);
-    if (foe.moves.some(m => prioOf(m.id))) text('Foe has a priority move', L, y(3), dark, 4);
+    const order = prioOf(mvId) > 0 ? 'You go first (priority)' : prioOf(mvId) < 0 ? 'You go last (priority)' : sa > sb ? 'You move first' : sa < sb ? 'Foe moves first' : 'Speed tie: 50/50';
+    text(order, L, y(2), prioOf(mvId) > 0 || (!prioOf(mvId) && sa >= sb) ? '#287038' : '#c03028', 5);
+    if (foe.moves.some(m => prioOf(m.id) > 0)) text('Foe has a priority move', L, y(3), dark, 4);
     else text(`Dodge: you ${Math.round(evadeChance(me, 'me', foe, 'foe') * 100)}% / foe ${Math.round(evadeChance(foe, 'foe', me, 'me') * 100)}%`, L, y(3), dark, 4);
   }
 }
@@ -1338,8 +1575,22 @@ function teachItem(id, m, done) {
 const INFO_TARGETS = [['STATS', 'MOVES', 'ABILITIES', 'SPEED ORDER', 'PARTY'], ['FIELD', 'YOUR SIDE', 'FOE SIDE', 'SPEED ORDER', 'PARTY'], ['STATS', 'MOVES', 'ABILITIES', 'SPEED ORDER', 'PARTY']];
 function openBattleInfo() { B.mode = 'info'; B.info = B.info || { tgt: 2, page: 0 }; }
 // Data hooks for future weather / terrain / side conditions: push {name, desc} into B.field or B.sides[side].
-function fieldEffects() { return B.field.slice(); }
-function sideEffects(side) { return B.sides[side].slice(); }
+function fieldEffects() { const o = B.field.slice(); if (B.wx) { const W = WEATHER[B.wx.kind]; o.push({ name: B.wx.area ? `${W.name} (outdoor)` : `${W.name} (${B.wx.turns} turns)`, desc: W.desc }); } return o; }
+function sideEffects(side) {
+  const o = B.sides[side].slice(), sc = scOf(side), st = B.st[side];
+  if (sc.phys) o.push({ name: `GUARD WALL (${sc.phys} turns)`, desc: 'Physical damage to this side is halved. Critical hits ignore it.' });
+  if (sc.spec) o.push({ name: `MIRROR WALL (${sc.spec} turns)`, desc: 'Special damage to this side is halved. Critical hits ignore it.' });
+  if (sc.mist) o.push({ name: `MIST (${sc.mist} turns)`, desc: 'Foes cannot lower this side\'s stats.' });
+  if (sc.rocks) o.push({ name: 'SHARP ROCKS', desc: 'Monsters switching in lose 1/8 HP, scaled by Rock effectiveness.' });
+  if (sc.spikes) o.push({ name: `SPIKES x${sc.spikes}`, desc: `Grounded monsters switching in lose ${['', '1/8', '1/6', '1/4'][sc.spikes]} HP.` });
+  if (sc.toxic) o.push({ name: 'TOXIC BARBS', desc: 'Grounded monsters switching in are badly poisoned. A grounded Poison type clears them.' });
+  if (sc.web) o.push({ name: 'STICKY WEB', desc: 'Grounded monsters switching in lose 1 SPEED stage.' });
+  if (st.trapped || st.bind) o.push({ name: st.bind ? `BOUND (${st.bind.turns} turns)` : 'TRAPPED', desc: st.bind ? 'Loses 1/8 HP each turn and cannot switch out.' : 'Cannot switch out or run while the trapper stays in.' });
+  if (st.conf) o.push({ name: 'CONFUSED', desc: 'May hurt itself instead of moving (1 in 3). Wears off in a few turns.' });
+  if (st.charge) o.push({ name: 'CHARGING', desc: `Will unleash ${MOVES[st.charge].name} this turn.` });
+  if (st.recharge) o.push({ name: 'RECHARGING', desc: 'Must rest this turn.' });
+  return o;
+}
 function updateBattleInfo(dt) {
   // LEFT/RIGHT: page. L/R (or UP/DOWN off the MOVES page): target. MOVES page UP/DOWN: cursor, details live.
   const v = B.info, pages = INFO_TARGETS[v.tgt], page = pages[v.page];
@@ -1427,7 +1678,7 @@ function drawBattleInfo() {
       text('MOVE', mx, y0 + 17, dark, 4); text('PRI', RX - 22, y0 + 17, dark, 4, { right: true }); text('KO', RX - 2, y0 + 17, dark, 4, { right: true });
       m.moves.forEach((mv, i) => {
         const fs = m.moves.length > 4 ? 4 : 4.6, yy = y0 + 25 + i * (m.moves.length > 4 ? 5.6 : 8), dc = calcDamage(m, other, side, mv.id), k = koChance(dc, other.hp, other);
-        text(MOVES[mv.id].name, mx, yy, C.uiB, fs); text(prioOf(mv.id) ? '+1' : '0', RX - 22, yy, C.uiB, fs, { right: true });
+        text(MOVES[mv.id].name, mx, yy, C.uiB, fs); text(prioTxt(mv.id), RX - 22, yy, C.uiB, fs, { right: true });
         text(k >= 1 ? 'YES' : k > 0 ? `${Math.round(k * 100)}%` : '-', RX - 2, yy, k >= 1 ? '#c03028' : k > 0 ? '#c07018' : dark, fs, { right: true });
       });
     });
@@ -1458,7 +1709,7 @@ function drawBattleInfo() {
       wrap(e.desc, RX - X - 4, 4.6).slice(0, 2).forEach((l, i) => text(l, X + 2, y + 8 + i * 6, dark, 4.6));
       y += 30;
     }
-    if (page === 'FIELD') text(`Weather: none   Terrain: none   ${isNight() ? 'Night' : 'Day'}`, (X + RX) / 2, 138, dark, 4, { center: true });
+    if (page === 'FIELD') text(`Weather: ${B.wx ? WEATHER[B.wx.kind].name : 'none'}   ${isNight() ? 'Night' : 'Day'}`, (X + RX) / 2, 138, dark, 4, { center: true });
   }
 }
 
@@ -1734,7 +1985,7 @@ function drawDetailBody(d, x, y, w) { // fits in ~58px of height
   }
   const M = MOVES[d.mv.id];
   text(M.name, L, y + 9, C.uiB, 6.5); catIcon(M.category, R - 52, y + 3); text(M.category.toUpperCase(), R, y + 9, dark, 4.4, { right: true });
-  const half = w / 2, rows = [['Power', M.category === 'status' ? '-' : M.power], ['Accuracy', M.accuracy], ['PP', `${d.mv.pp}/${M.pp}`], ['Priority', prioOf(d.mv.id) ? '+1' : '0'], ['Contact', M.category === 'physical' ? 'Yes' : 'No'], ['Type', M.type.toUpperCase()]];
+  const half = w / 2, rows = [['Power', M.category === 'status' ? '-' : M.power], ['Accuracy', M.accuracy], ['PP', `${d.mv.pp}/${M.pp}`], ['Priority', prioTxt(d.mv.id)], ['Contact', M.category === 'physical' ? 'Yes' : 'No'], ['Type', M.type.toUpperCase()]];
   rows.forEach(([k, v2], i) => { const cx = L + (i % 2) * (half + 3), cy = y + 18 + (i >> 1) * 7; text(k, cx, cy, dark, 4.6); text(String(v2), cx + half - 5, cy, k === 'Type' ? TYPECOL[M.type] : C.uiB, 4.6, { right: true }); });
   let yy = y + 41;
   if (d.opp && M.category !== 'status') {

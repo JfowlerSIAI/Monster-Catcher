@@ -1634,7 +1634,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.42', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.43', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------
@@ -1667,7 +1667,7 @@ function loop() {
   g.clearRect(0, 0, VW, VH);
   if (scene === 'title') { drawTitle(); flushLayer(); if (menu) drawMenu(menu); }
   else {
-    if (scene === 'battle') drawBattle(); else { drawWorld(); if (!AREA.indoor) drawTint(); if (AREA.glow && isNight()) drawLagoonGlow(...lastCam); drawFlash(); drawAreaBanner(); }
+    if (scene === 'battle') drawBattle(); else { drawWorld(); if (!AREA.indoor) { drawTint(); drawWeather(curWeather()); } if (AREA.glow && isNight()) drawLagoonGlow(...lastCam); drawFlash(); drawAreaBanner(); }
     flushLayer();
     if (teamView && !card) { drawTeam(); flushLayer(); }
     if (pcView && !card) { drawPC(); flushLayer(); }
