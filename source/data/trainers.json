@@ -1687,7 +1687,8 @@
     2,
     "star_lens"
    ],
-   "_doc_strategy": "LAUNCH: setup members Glow Charge to SpA+2, then fire high-power low-accuracy nukes (Storm Lance, Jet Stream, Arc Flare). From 2 badges the non-ace team holds STAR LENS (special Choice, never sets up, locks into one nuke). Ace holds STATIC COIL."
+   "_doc_strategy": "LAUNCH: setup members Glow Charge to SpA+2, then fire high-power low-accuracy nukes (Storm Lance, Jet Stream, Arc Flare). From 2 badges the non-ace team holds STAR LENS (special Choice, never sets up, locks into one nuke). Ace holds STATIC COIL.",
+   "underLevelOk": true
   },
   "juno": {
    "class": "LAUNCH TECH",
@@ -1790,7 +1791,8 @@
    "after": [
     "VEGA's team charges up before it fires. GLOW CHARGE sharply raises S. ATK.",
     "Hit them hard while they're still charging."
-   ]
+   ],
+   "underLevelOk": true
   },
   "rigel": {
    "class": "PILOT",
@@ -1894,7 +1896,8 @@
    "after": [
     "Some of VEGA's team hold a STAR LENS. They hit harder but get stuck on one move.",
     "Switch to something that takes that move well, and they're grounded."
-   ]
+   ],
+   "underLevelOk": true
   },
   "lyra": {
    "class": "MISSION CREW",
@@ -1997,7 +2000,8 @@
    "after": [
     "Their biggest moves are strong but miss a lot.",
     "A bulky monster can ride out the barrage."
-   ]
+   ],
+   "underLevelOk": true
   },
   "wade": {
    "class": "LINE WORKER",
@@ -2109,7 +2113,7 @@
      20
     ],
     [
-     152,
+     61,
      21
     ]
    ],

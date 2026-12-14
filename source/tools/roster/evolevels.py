@@ -6,7 +6,10 @@ import json, sys, os
 ROOT = sys.argv[1]; p = os.path.join(ROOT, 'data/monsters.json'); D = json.load(open(p)); S = {s['id']: s for s in D['species']}
 LATE2 = {'toothshard': 36, 'knotling': 35, 'bucketling': 35, 'bilgewisp': 35, 'podling': 36, 'glintfry': 35}
 THREE = {'burrowee': (18, 35), 'snapling': (28, 46), 'zebraling': (12, 21),   # snapling = late bloomer, zebraling = early
-         'fluffinch': (12, 21), 'burrbit': (12, 21), 'coquill': (12, 21)}           # v0.37 early 3-stage lines (finals 176-178, tools/roster/early3.py)
+         'fluffinch': (12, 21), 'burrbit': (12, 21), 'coquill': (12, 21),
+         'lampkrill': (12, 21), 'mossling': (16, 34)}   # v0.38 regroup: other 3-stage lines get std() = late teens / mid 30s
+import hashlib
+def std(ln): h = int(hashlib.md5(ln.encode()).hexdigest(), 16); return (16 + h % 4, 32 + (h >> 8) % 5)           # v0.37 early 3-stage lines (finals 176-178, tools/roster/early3.py)
 BLOOM = set(LATE2) | {'snapling'}
 pre = {s['evolve']['to'] for s in D['species'] if s.get('evolve')}
 for s in D['species']:
@@ -14,7 +17,7 @@ for s in D['species']:
     ch = [s]
     while ch[-1].get('evolve'): ch.append(S[ch[-1]['evolve']['to']])
     ln = s['line']
-    if len(ch) == 3: lv = THREE[ln]
+    if len(ch) == 3: lv = THREE.get(ln) or std(ln)
     elif ln in LATE2: lv = (LATE2[ln],)
     else:
         cur = s['evolve'].get('orig', s['evolve']['level'])

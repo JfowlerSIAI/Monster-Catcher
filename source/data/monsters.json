@@ -21,7 +21,7 @@
    "xp": 64,
    "evolve": {
     "to": 2,
-    "level": 23,
+    "level": 16,
     "orig": 16
    },
    "moves": [
@@ -111,12 +111,12 @@
     "Grass"
    ],
    "base": {
-    "hp": 65,
-    "atk": 68,
-    "def": 66,
-    "spa": 80,
-    "spd": 74,
-    "spe": 58
+    "hp": 63,
+    "atk": 66,
+    "def": 64,
+    "spa": 78,
+    "spd": 72,
+    "spe": 56
    },
    "catchRate": 45,
    "xp": 142,
@@ -227,7 +227,11 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "evolve": {
+    "to": 179,
+    "level": 34
+   }
   },
   {
    "id": 3,
@@ -968,9 +972,7 @@
     "dew_drink",
     "sap_mend",
     "soft_down",
-    "water_veil",
-    "tide_rally",
-    "hive_rally"
+    "water_veil"
    ],
    "evYield": {
     "spd": 1
@@ -999,7 +1001,13 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "regroup": 1,
+   "evolve": {
+    "to": 104,
+    "level": 26,
+    "orig": 25
+   }
   },
   {
    "id": 9,
@@ -1095,9 +1103,7 @@
     "nightglow",
     "hive_rally",
     "scale_dust",
-    "dazzle_wings",
-    "skittish",
-    "prey_sense"
+    "dazzle_wings"
    ],
    "evYield": {
     "spa": 1
@@ -1122,7 +1128,13 @@
    "eggGroups": [
     "Insectoid"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "regroup": 1,
+   "evolve": {
+    "to": 163,
+    "level": 26,
+    "orig": 25
+   }
   },
   {
    "id": 10,
@@ -1604,8 +1616,7 @@
    ],
    "evolve": {
     "to": 14,
-    "level": 24,
-    "orig": 20
+    "level": 18
    },
    "niche": "Fast pivot and scout; future Defog-style hazard clearer.",
    "moveTheme": {
@@ -1620,7 +1631,8 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "stocky seabird chick wearing a cap of white shell scutes, a fish-fin tail instead of tail feathers, wave-curl crest, webbed fin-wings"
+   "look": "stocky seabird chick wearing a cap of white shell scutes, a fish-fin tail instead of tail feathers, wave-curl crest, webbed fin-wings",
+   "regroup": 1
   },
   {
    "id": 14,
@@ -1632,12 +1644,12 @@
     "Flying"
    ],
    "base": {
-    "hp": 65,
-    "atk": 80,
-    "def": 55,
-    "spa": 65,
-    "spd": 55,
-    "spe": 90
+    "hp": 63,
+    "atk": 78,
+    "def": 54,
+    "spa": 63,
+    "spd": 54,
+    "spe": 88
    },
    "catchRate": 60,
    "xp": 150,
@@ -1750,7 +1762,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "big seabird with fin-tipped wings, a tall foam-white wave crest, a tail like a fish fluke, shell plates on its brow"
+   "look": "big seabird with fin-tipped wings, a tall foam-white wave crest, a tail like a fish fluke, shell plates on its brow",
+   "regroup": 1,
+   "evolve": {
+    "to": 175,
+    "level": 34
+   }
   },
   {
    "id": 15,
@@ -1844,9 +1861,7 @@
     "beamglow",
     "live_wire",
     "charge_sink",
-    "tide_rally",
-    "skittish",
-    "dazzle_wings"
+    "tide_rally"
    ],
    "evYield": {
     "spa": 1
@@ -1869,7 +1884,12 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "regroup": 1,
+   "evolve": {
+    "to": 31,
+    "level": 12
+   }
   },
   {
    "id": 16,
@@ -2128,19 +2148,19 @@
   {
    "id": 18,
    "name": "CORALITH",
-   "line": "coralith",
-   "stage": 0,
+   "line": "coinclaw",
+   "stage": 2,
    "types": [
     "Rock",
     "Bug"
    ],
    "base": {
-    "hp": 85,
-    "atk": 60,
-    "def": 95,
-    "spa": 60,
-    "spd": 110,
-    "spe": 35
+    "hp": 95,
+    "atk": 67,
+    "def": 106,
+    "spa": 67,
+    "spd": 122,
+    "spe": 39
    },
    "catchRate": 45,
    "xp": 160,
@@ -2227,12 +2247,16 @@
     "........"
    ],
    "abilities": [
-    "reef_mend",
-    "barbed",
-    "sea_born",
-    "poison_proof",
+    "treasure_pile",
+    "steel_core",
+    "iron_rally",
+    "plated",
+    "hard_shell",
     "stone_body",
-    "hard_shell"
+    "brace",
+    "calm_waters",
+    "reef_mend",
+    "barbed"
    ],
    "evYield": {
     "spd": 2
@@ -2259,7 +2283,8 @@
     "Insectoid"
    ],
    "female": null,
-   "look": "crab-like creature whose shell is a branching coral colony with tiny polyps, segmented legs, stinging tendril arms, two eyes on stalks; NOT a coral lump"
+   "look": "crab-like creature whose shell is a branching coral colony with tiny polyps, segmented legs, stinging tendril arms, two eyes on stalks; NOT a coral lump",
+   "regroup": 1
   },
   {
    "id": 19,
@@ -2500,8 +2525,7 @@
    ],
    "evolve": {
     "to": 21,
-    "level": 28,
-    "orig": 34
+    "level": 19
    },
    "niche": "Slow bulky pivot that grinds with Ground and Water chip.",
    "moveTheme": {
@@ -2516,7 +2540,8 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "hatchling whose shell is packed sand studded with tiny shells, moon-pale glowing spots, spade-shaped flippers, face clearly visible"
+   "look": "hatchling whose shell is packed sand studded with tiny shells, moon-pale glowing spots, spade-shaped flippers, face clearly visible",
+   "regroup": 1
   },
   {
    "id": 21,
@@ -2528,12 +2553,12 @@
     "Ground"
    ],
    "base": {
-    "hp": 85,
-    "atk": 70,
-    "def": 95,
-    "spa": 70,
-    "spd": 70,
-    "spe": 50
+    "hp": 77,
+    "atk": 64,
+    "def": 86,
+    "spa": 64,
+    "spd": 64,
+    "spe": 45
    },
    "catchRate": 45,
    "xp": 170,
@@ -2662,7 +2687,12 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "big creature whose shell is a little sand dune with sea oats sprouting from it and barnacle clusters, spade flippers, face clearly visible"
+   "look": "big creature whose shell is a little sand dune with sea oats sprouting from it and barnacle clusters, spade flippers, face clearly visible",
+   "regroup": 1,
+   "evolve": {
+    "to": 113,
+    "level": 33
+   }
   },
   {
    "id": 22,
@@ -2674,12 +2704,12 @@
     "Ghost"
    ],
    "base": {
-    "hp": 60,
-    "atk": 75,
-    "def": 60,
-    "spa": 45,
-    "spd": 40,
-    "spe": 80
+    "hp": 50,
+    "atk": 62,
+    "def": 50,
+    "spa": 38,
+    "spd": 33,
+    "spe": 67
    },
    "catchRate": 150,
    "xp": 90,
@@ -2759,9 +2789,7 @@
     "nightglow",
     "skittish",
     "pincer",
-    "pale_phantom",
-    "prey_sense",
-    "burrower"
+    "pale_phantom"
    ],
    "evYield": {
     "spe": 1
@@ -2786,7 +2814,13 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "pale sand-coloured crab spirit, eyes on tall stalks glowing pale blue, legs fading into wisps of smoke, one oversized claw (solid, not see-through)"
+   "look": "pale sand-coloured crab spirit, eyes on tall stalks glowing pale blue, legs fading into wisps of smoke, one oversized claw (solid, not see-through)",
+   "regroup": 1,
+   "evolve": {
+    "to": 126,
+    "level": 26,
+    "orig": 25
+   }
   },
   {
    "id": 23,
@@ -3626,19 +3660,19 @@
   {
    "id": 30,
    "name": "COMBGLIM",
-   "line": "combglim",
-   "stage": 0,
+   "line": "lampkrill",
+   "stage": 2,
    "types": [
     "Water",
     "Fairy"
    ],
    "base": {
-    "hp": 55,
-    "atk": 30,
-    "def": 45,
-    "spa": 85,
-    "spd": 80,
-    "spe": 65
+    "hp": 69,
+    "atk": 38,
+    "def": 56,
+    "spa": 106,
+    "spd": 100,
+    "spe": 81
    },
    "catchRate": 120,
    "xp": 95,
@@ -3714,12 +3748,16 @@
     "........"
    ],
    "abilities": [
+    "beamglow",
+    "live_wire",
+    "charge_sink",
+    "tide_rally",
+    "skittish",
+    "dazzle_wings",
     "lagoon_glow",
-    "comb_shimmer",
-    "fairy_glow",
-    "slow_graze",
-    "frost_proof",
-    "trailing_tendrils"
+    "hive_mind",
+    "cold_light",
+    "quick_feet"
    ],
    "evYield": {
     "spa": 1
@@ -3739,24 +3777,25 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "regroup": 1
   },
   {
    "id": 31,
    "name": "GLOWMOTE",
-   "line": "glowmote",
-   "stage": 0,
+   "line": "lampkrill",
+   "stage": 1,
    "types": [
     "Water",
     "Psychic"
    ],
    "base": {
-    "hp": 40,
-    "atk": 25,
-    "def": 40,
-    "spa": 90,
-    "spd": 60,
-    "spe": 95
+    "hp": 42,
+    "atk": 26,
+    "def": 42,
+    "spa": 94,
+    "spd": 63,
+    "spe": 99
    },
    "catchRate": 140,
    "xp": 90,
@@ -3828,12 +3867,14 @@
     "........"
    ],
    "abilities": [
-    "lagoon_glow",
+    "beamglow",
+    "live_wire",
+    "charge_sink",
+    "tide_rally",
     "skittish",
-    "hive_mind",
-    "cold_light",
     "dazzle_wings",
-    "quick_feet"
+    "lagoon_glow",
+    "hive_mind"
    ],
    "evYield": {
     "spe": 1
@@ -3853,7 +3894,12 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "swarm creature shaped like a glowing jellyfish: a bell made of countless tiny blue specks with one face, trailing light tendrils as limbs, floating pose; NOT a cloud"
+   "look": "swarm creature shaped like a glowing jellyfish: a bell made of countless tiny blue specks with one face, trailing light tendrils as limbs, floating pose; NOT a cloud",
+   "regroup": 1,
+   "evolve": {
+    "to": 30,
+    "level": 21
+   }
   },
   {
    "id": 32,
@@ -5351,8 +5397,7 @@
    "xp": 57,
    "evolve": {
     "to": 45,
-    "level": 26,
-    "orig": 25
+    "level": 18
    },
    "home": "Canefield Road canals and marsh (Route 3) - not yet wild",
    "moves": [
@@ -5451,7 +5496,8 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "fluffy raptor chick with an oversized sickle-shaped hook beak, spiral-shell markings in its eyes"
+   "look": "fluffy raptor chick with an oversized sickle-shaped hook beak, spiral-shell markings in its eyes",
+   "regroup": 1
   },
   {
    "id": 45,
@@ -5463,12 +5509,12 @@
     "Water"
    ],
    "base": {
-    "hp": 73,
-    "atk": 88,
-    "def": 56,
-    "spa": 39,
-    "spd": 66,
-    "spe": 98
+    "hp": 70,
+    "atk": 84,
+    "def": 53,
+    "spa": 37,
+    "spd": 63,
+    "spe": 93
    },
    "catchRate": 45,
    "xp": 162,
@@ -5577,7 +5623,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "hovering raptor with spiral-shell patterns on its wings, a sickle hook beak, a fish-fin tail"
+   "look": "hovering raptor with spiral-shell patterns on its wings, a sickle hook beak, a fish-fin tail",
+   "regroup": 1,
+   "evolve": {
+    "to": 131,
+    "level": 35
+   }
   },
   {
    "id": 46,
@@ -5599,7 +5650,7 @@
    "xp": 59,
    "evolve": {
     "to": 47,
-    "level": 27,
+    "level": 17,
     "orig": 30
    },
    "home": "Loxahatchee River banks (Route 4) - not yet wild",
@@ -5711,12 +5762,12 @@
     "Fighting"
    ],
    "base": {
-    "hp": 70,
-    "atk": 100,
-    "def": 66,
-    "spa": 48,
-    "spd": 60,
-    "spe": 96
+    "hp": 64,
+    "atk": 91,
+    "def": 60,
+    "spa": 44,
+    "spd": 55,
+    "spe": 87
    },
    "catchRate": 45,
    "xp": 169,
@@ -5825,7 +5876,11 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "upright brawler creature with a chest and knuckles armoured in river-stone plates, sleek blue-grey body, a wave-crest mane, a tail ending in a fist-shaped knot of water; NOT a realistic otter"
+   "look": "upright brawler creature with a chest and knuckles armoured in river-stone plates, sleek blue-grey body, a wave-crest mane, a tail ending in a fist-shaped knot of water; NOT a realistic otter",
+   "evolve": {
+    "to": 180,
+    "level": 34
+   }
   },
   {
    "id": 48,
@@ -5848,8 +5903,7 @@
    "xp": 60,
    "evolve": {
     "to": 49,
-    "level": 26,
-    "orig": 28
+    "level": 16
    },
    "home": "Loxahatchee River logs (Route 4) - not yet wild",
    "moves": [
@@ -5948,7 +6002,8 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "small turtle whose shell is a stack of smooth river stones, a sun-disc marking on its head"
+   "look": "small turtle whose shell is a stack of smooth river stones, a sun-disc marking on its head",
+   "regroup": 1
   },
   {
    "id": 49,
@@ -5960,12 +6015,12 @@
     "Rock"
    ],
    "base": {
-    "hp": 79,
-    "atk": 70,
-    "def": 115,
-    "spa": 55,
-    "spd": 72,
-    "spe": 49
+    "hp": 72,
+    "atk": 64,
+    "def": 105,
+    "spa": 50,
+    "spd": 65,
+    "spe": 45
    },
    "catchRate": 45,
    "xp": 169,
@@ -6074,7 +6129,12 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "turtle with a mossy rock-slab shell bristling with small crystals and a spiky stone ridge"
+   "look": "turtle with a mossy rock-slab shell bristling with small crystals and a spiky stone ridge",
+   "regroup": 1,
+   "evolve": {
+    "to": 168,
+    "level": 35
+   }
   },
   {
    "id": 50,
@@ -7095,7 +7155,7 @@
    "xp": 55,
    "evolve": {
     "to": 59,
-    "level": 25,
+    "level": 17,
     "orig": 24
    },
    "home": "Citrus Ridge oak scrub (Route 6) - wild since v0.28",
@@ -7208,12 +7268,12 @@
     "Flying"
    ],
    "base": {
-    "hp": 66,
-    "atk": 74,
-    "def": 60,
-    "spa": 81,
-    "spd": 60,
-    "spe": 69
+    "hp": 64,
+    "atk": 72,
+    "def": 59,
+    "spa": 79,
+    "spd": 59,
+    "spe": 67
    },
    "catchRate": 45,
    "xp": 158,
@@ -7323,7 +7383,11 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "blue bird with a crown of acorn caps for a crest and a pouch-like tail full of acorns"
+   "look": "blue bird with a crown of acorn caps for a crest and a pouch-like tail full of acorns",
+   "evolve": {
+    "to": 181,
+    "level": 36
+   }
   },
   {
    "id": 60,
@@ -7346,8 +7410,7 @@
    "xp": 58,
    "evolve": {
     "to": 61,
-    "level": 27,
-    "orig": 30
+    "level": 18
    },
    "home": "Beachline power lines (Route 8) - wild since v0.30",
    "moves": [
@@ -7450,7 +7513,8 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "fluffy chick whose static-charged down stands on end, a lightning-bolt crest, feet like ceramic insulator cups"
+   "look": "fluffy chick whose static-charged down stands on end, a lightning-bolt crest, feet like ceramic insulator cups",
+   "regroup": 1
   },
   {
    "id": 61,
@@ -7462,12 +7526,12 @@
     "Flying"
    ],
    "base": {
-    "hp": 66,
-    "atk": 50,
-    "def": 55,
-    "spa": 99,
-    "spd": 69,
-    "spe": 106
+    "hp": 59,
+    "atk": 45,
+    "def": 49,
+    "spa": 89,
+    "spd": 62,
+    "spe": 95
    },
    "catchRate": 45,
    "xp": 171,
@@ -7580,7 +7644,12 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "osprey-like raptor, wings edged in crackling yellow stripes, zigzag bolt tail feathers, sparking eyes"
+   "look": "osprey-like raptor, wings edged in crackling yellow stripes, zigzag bolt tail feathers, sparking eyes",
+   "regroup": 1,
+   "evolve": {
+    "to": 152,
+    "level": 32
+   }
   },
   {
    "id": 62,
@@ -7602,8 +7671,7 @@
    "xp": 59,
    "evolve": {
     "to": 63,
-    "level": 26,
-    "orig": 28
+    "level": 19
    },
    "home": "Beachline pastures and road shoulders (Route 8) - wild since v0.30",
    "moves": [
@@ -7702,7 +7770,8 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "armadillo pup with banded shell plates studded with rivet-like knobs, oversized dish-shaped ears, springy hind legs"
+   "look": "armadillo pup with banded shell plates studded with rivet-like knobs, oversized dish-shaped ears, springy hind legs",
+   "regroup": 1
   },
   {
    "id": 63,
@@ -7714,12 +7783,12 @@
     "Rock"
    ],
    "base": {
-    "hp": 71,
-    "atk": 67,
-    "def": 129,
-    "spa": 43,
-    "spd": 82,
-    "spe": 48
+    "hp": 65,
+    "atk": 61,
+    "def": 117,
+    "spa": 39,
+    "spd": 75,
+    "spe": 44
    },
    "catchRate": 45,
    "xp": 169,
@@ -7828,7 +7897,12 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "armadillo creature banded with granite plates and quartz studs, its tail a spiked stone knob"
+   "look": "armadillo creature banded with granite plates and quartz studs, its tail a spiked stone knob",
+   "regroup": 1,
+   "evolve": {
+    "to": 153,
+    "level": 32
+   }
   },
   {
    "id": 64,
@@ -9716,19 +9790,19 @@
   {
    "id": 79,
    "name": "STRIKEPINE",
-   "line": "strikepine",
-   "stage": 0,
+   "line": "tuftseed",
+   "stage": 2,
    "types": [
     "Electric",
     "Grass"
    ],
    "base": {
-    "hp": 98,
-    "atk": 49,
-    "def": 83,
-    "spa": 93,
-    "spd": 80,
-    "spe": 52
+    "hp": 108,
+    "atk": 54,
+    "def": 91,
+    "spa": 102,
+    "spd": 88,
+    "spe": 57
    },
    "catchRate": 45,
    "xp": 157,
@@ -9803,12 +9877,16 @@
     ".kBBk.k."
    ],
    "abilities": [
+    "fire_renewal",
+    "photosynth",
+    "bright_mind",
+    "steady_mind",
+    "kindling",
+    "ember_rally",
+    "magma_core",
+    "sun_lover",
     "lightning_rod",
-    "volt_rally",
-    "static_cling",
-    "live_wire",
-    "charge_sink",
-    "steady_mind"
+    "volt_rally"
    ],
    "evYield": {
     "hp": 2
@@ -9831,7 +9909,8 @@
     "Botanical"
    ],
    "female": null,
-   "look": "tall pine-tree creature that walks on root legs, a face in its trunk with sparking yellow eyes, a jagged glowing lightning scar down its chest, branch arms crackling with static; NOT a plain tree"
+   "look": "tall pine-tree creature that walks on root legs, a face in its trunk with sparking yellow eyes, a jagged glowing lightning scar down its chest, branch arms crackling with static; NOT a plain tree",
+   "regroup": 1
   },
   {
    "id": 80,
@@ -12845,19 +12924,19 @@
   {
    "id": 104,
    "name": "SPINSKIM",
-   "line": "spinskim",
-   "stage": 0,
+   "line": "dewmite",
+   "stage": 1,
    "types": [
     "Bug",
     "Water"
    ],
    "base": {
-    "hp": 53,
-    "atk": 79,
-    "def": 48,
-    "spa": 65,
-    "spd": 54,
-    "spe": 101
+    "hp": 58,
+    "atk": 87,
+    "def": 53,
+    "spa": 72,
+    "spd": 59,
+    "spe": 111
    },
    "catchRate": 90,
    "xp": 138,
@@ -12932,12 +13011,14 @@
     ".k...k.."
    ],
    "abilities": [
-    "whirl_eyes",
+    "dew_drink",
+    "sap_mend",
+    "soft_down",
     "water_veil",
-    "calm_waters",
-    "keen_eye",
-    "first_strike",
-    "hive_rally"
+    "tide_rally",
+    "hive_rally",
+    "whirl_eyes",
+    "calm_waters"
    ],
    "evYield": {
     "spe": 2
@@ -12960,7 +13041,8 @@
     "Insectoid"
    ],
    "female": 0.5,
-   "look": "whirligig beetle with split eyes (one pair on top, one below), a spiral-patterned shell, ripple rings around it drawn as solid blue"
+   "look": "whirligig beetle with split eyes (one pair on top, one below), a spiral-patterned shell, ripple rings around it drawn as solid blue",
+   "regroup": 1
   },
   {
    "id": 105,
@@ -13734,8 +13816,7 @@
    "xp": 57,
    "evolve": {
     "to": 112,
-    "level": 27,
-    "orig": 32
+    "level": 19
    },
    "home": "Suwannee Trail longleaf flatwoods (Route 13) - not yet wild",
    "moves": [
@@ -13834,7 +13915,8 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "tiny round seedling creature with a tuft of grass hair, a scorched-black protective shell body, two big eyes, stubby legs; NOT a grass tuft"
+   "look": "tiny round seedling creature with a tuft of grass hair, a scorched-black protective shell body, two big eyes, stubby legs; NOT a grass tuft",
+   "regroup": 1
   },
   {
    "id": 112,
@@ -13846,12 +13928,12 @@
     "Fire"
    ],
    "base": {
-    "hp": 81,
-    "atk": 41,
-    "def": 70,
-    "spa": 111,
-    "spd": 89,
-    "spe": 58
+    "hp": 72,
+    "atk": 36,
+    "def": 62,
+    "spa": 99,
+    "spd": 79,
+    "spe": 52
    },
    "catchRate": 45,
    "xp": 173,
@@ -13960,24 +14042,29 @@
     "Botanical"
    ],
    "female": 0.5,
-   "look": "tall walking longleaf-pine creature with a face in its trunk, needle-tuft arms whose tips glow like candle flames, root legs, stern eyes; NOT a plain tree"
+   "look": "tall walking longleaf-pine creature with a face in its trunk, needle-tuft arms whose tips glow like candle flames, root legs, stern eyes; NOT a plain tree",
+   "regroup": 1,
+   "evolve": {
+    "to": 79,
+    "level": 34
+   }
   },
   {
    "id": 113,
    "name": "SHOALSNAP",
-   "line": "shoalsnap",
-   "stage": 0,
+   "line": "shellhatch",
+   "stage": 2,
    "types": [
     "Ground",
     "Water"
    ],
    "base": {
-    "hp": 85,
-    "atk": 109,
-    "def": 95,
-    "spa": 43,
-    "spd": 67,
-    "spe": 61
+    "hp": 90,
+    "atk": 115,
+    "def": 100,
+    "spa": 45,
+    "spd": 71,
+    "spe": 64
    },
    "catchRate": 45,
    "xp": 159,
@@ -14052,12 +14139,16 @@
     "kk..kkk."
    ],
    "abilities": [
-    "worm_lure",
-    "dirt_rally",
-    "sand_binder",
+    "shell_tuck",
+    "dash_to_sea",
+    "tide_rally",
+    "skittish",
     "burrower",
-    "grit",
-    "stone_body"
+    "hard_shell",
+    "stone_body",
+    "sand_binder",
+    "worm_lure",
+    "dirt_rally"
    ],
    "evYield": {
     "atk": 2
@@ -14081,7 +14172,8 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "huge turtle with a jagged rock-ridge shell, beaked jaws open, a glowing pink worm-lure tongue"
+   "look": "huge turtle with a jagged rock-ridge shell, beaked jaws open, a glowing pink worm-lure tongue",
+   "regroup": 1
   },
   {
    "id": 114,
@@ -15576,19 +15668,19 @@
   {
    "id": 126,
    "name": "SURFMOLE",
-   "line": "surfmole",
-   "stage": 0,
+   "line": "paleclaw",
+   "stage": 1,
    "types": [
     "Ground",
     "Water"
    ],
    "base": {
-    "hp": 77,
-    "atk": 58,
-    "def": 113,
-    "spa": 42,
-    "spd": 76,
-    "spe": 34
+    "hp": 85,
+    "atk": 64,
+    "def": 124,
+    "spa": 46,
+    "spd": 84,
+    "spe": 37
    },
    "catchRate": 90,
    "xp": 138,
@@ -15663,12 +15755,14 @@
     "........"
    ],
    "abilities": [
-    "wave_dig",
-    "dirt_rally",
-    "sand_binder",
+    "nightglow",
+    "skittish",
+    "pincer",
+    "pale_phantom",
+    "prey_sense",
     "burrower",
-    "bedrock",
-    "stone_body"
+    "wave_dig",
+    "dirt_rally"
    ],
    "evYield": {
     "def": 2
@@ -15691,7 +15785,8 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "small mole-crab with a smooth flat oval shell with one fin ridge down its middle, digging claws, feathery antennae"
+   "look": "small mole-crab with a smooth flat oval shell with one fin ridge down its middle, digging claws, feathery antennae",
+   "regroup": 1
   },
   {
    "id": 127,
@@ -16207,18 +16302,18 @@
   {
    "id": 131,
    "name": "FORKITE",
-   "line": "forkite",
-   "stage": 0,
+   "line": "hooklet",
+   "stage": 2,
    "types": [
     "Flying"
    ],
    "base": {
-    "hp": 69,
-    "atk": 51,
-    "def": 65,
-    "spa": 105,
-    "spd": 61,
-    "spe": 109
+    "hp": 74,
+    "atk": 55,
+    "def": 70,
+    "spa": 113,
+    "spd": 66,
+    "spe": 117
    },
    "catchRate": 45,
    "xp": 159,
@@ -16293,12 +16388,16 @@
     "...kBk.k"
    ],
    "abilities": [
-    "forked_tail",
-    "bright_mind",
-    "swoop",
-    "breezy",
+    "shell_pry",
     "gale_rally",
-    "keen_eye"
+    "last_stand",
+    "swoop",
+    "calm_waters",
+    "tough_hide",
+    "adrenaline",
+    "brace",
+    "forked_tail",
+    "bright_mind"
    ],
    "evYield": {
     "spe": 2
@@ -16320,7 +16419,8 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "black-and-white raptor with a forked tail like two blades and diamond kite patterns on its wings"
+   "look": "black-and-white raptor with a forked tail like two blades and diamond kite patterns on its wings",
+   "regroup": 1
   },
   {
    "id": 132,
@@ -18196,8 +18296,7 @@
    "xp": 58,
    "evolve": {
     "to": 148,
-    "level": 28,
-    "orig": 34
+    "level": 16
    },
    "home": "Shipwreck Reef (dead end off Grovepoint) - not yet wild",
    "moves": [
@@ -18297,7 +18396,8 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "hermit crab whose shell is grown from fused gold coin plates, metal-plated claws"
+   "look": "hermit crab whose shell is grown from fused gold coin plates, metal-plated claws",
+   "regroup": 1
   },
   {
    "id": 148,
@@ -18309,12 +18409,12 @@
     "Water"
    ],
    "base": {
-    "hp": 99,
-    "atk": 78,
-    "def": 104,
-    "spa": 49,
-    "spd": 74,
-    "spe": 46
+    "hp": 88,
+    "atk": 69,
+    "def": 92,
+    "spa": 44,
+    "spd": 66,
+    "spe": 41
    },
    "catchRate": 45,
    "xp": 173,
@@ -18424,7 +18524,12 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "big crab whose back is a mound of fused coin plates and gem studs, heavy plated claws"
+   "look": "big crab whose back is a mound of fused coin plates and gem studs, heavy plated claws",
+   "regroup": 1,
+   "evolve": {
+    "to": 18,
+    "level": 33
+   }
   },
   {
    "id": 149,
@@ -18797,19 +18902,19 @@
   {
    "id": 152,
    "name": "JUNKSAT",
-   "line": "junksat",
-   "stage": 0,
+   "line": "perchspark",
+   "stage": 2,
    "types": [
     "Steel",
     "Flying"
    ],
    "base": {
-    "hp": 57,
-    "atk": 98,
-    "def": 55,
-    "spa": 70,
-    "spd": 55,
-    "spe": 105
+    "hp": 64,
+    "atk": 110,
+    "def": 62,
+    "spa": 79,
+    "spd": 62,
+    "spe": 118
    },
    "catchRate": 90,
    "xp": 152,
@@ -18884,12 +18989,16 @@
     ".kkkk..."
    ],
    "abilities": [
+    "line_charge",
+    "volt_rally",
+    "static_cling",
+    "live_wire",
+    "charge_sink",
+    "bright_mind",
+    "gale_rally",
+    "swoop",
     "orbit_speed",
-    "steel_core",
-    "iron_rally",
-    "plated",
-    "hard_shell",
-    "stone_body"
+    "steel_core"
    ],
    "evYield": {
     "spe": 2
@@ -18914,24 +19023,25 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "bird-like creature with metal wings plated like solar panels grown from its body, a dish-shaped crest, a blinking antenna. A creature, NOT a satellite"
+   "look": "bird-like creature with metal wings plated like solar panels grown from its body, a dish-shaped crest, a blinking antenna. A creature, NOT a satellite",
+   "regroup": 1
   },
   {
    "id": 153,
    "name": "FROSTCASK",
-   "line": "frostcask",
-   "stage": 0,
+   "line": "platepup",
+   "stage": 2,
    "types": [
     "Ice",
     "Steel"
    ],
    "base": {
-    "hp": 85,
-    "atk": 55,
-    "def": 78,
-    "spa": 76,
-    "spd": 108,
-    "spe": 48
+    "hp": 94,
+    "atk": 61,
+    "def": 86,
+    "spa": 84,
+    "spd": 119,
+    "spe": 53
    },
    "catchRate": 45,
    "xp": 155,
@@ -19006,12 +19116,16 @@
     ".kkkk..."
    ],
    "abilities": [
+    "armor_bands",
+    "last_stand",
+    "scavenger",
+    "brace",
+    "rock_rally",
+    "bedrock",
+    "hard_shell",
+    "adrenaline",
     "cryo_shell",
-    "frost_edge",
-    "frost_rally",
-    "thick_blubber",
-    "frost_proof",
-    "steel_core"
+    "frost_edge"
    ],
    "evYield": {
     "spd": 2
@@ -19035,7 +19149,8 @@
     "Mineral"
    ],
    "female": null,
-   "look": "round armadillo-like creature with frost-crusted banded steel plates grown into its back, frosty vapour venting, a snout, four stubby legs, sleepy eyes; NOT a tank"
+   "look": "round armadillo-like creature with frost-crusted banded steel plates grown into its back, frosty vapour venting, a snout, four stubby legs, sleepy eyes; NOT a tank",
+   "regroup": 1
   },
   {
    "id": 154,
@@ -20160,8 +20275,8 @@
   {
    "id": 163,
    "name": "PORCHGLOW",
-   "line": "porchglow",
-   "stage": 0,
+   "line": "glimmoth",
+   "stage": 1,
    "types": [
     "Ghost"
    ],
@@ -20246,12 +20361,14 @@
     ".....kk."
    ],
    "abilities": [
+    "nightglow",
+    "hive_rally",
+    "scale_dust",
+    "dazzle_wings",
+    "skittish",
+    "prey_sense",
     "midnight_lamp",
-    "haunting",
-    "grave_rally",
-    "cursed_touch",
-    "waxy_leaves",
-    "first_strike"
+    "haunting"
    ],
    "evYield": {
     "spd": 2
@@ -20277,24 +20394,25 @@
    ],
    "female": null,
    "night": true,
-   "look": "moth-like spirit whose glowing body hangs inside a cage of iron ribs it grew, like a lantern, dusty wings, hollow eyes. A creature, NOT a lantern"
+   "look": "moth-like spirit whose glowing body hangs inside a cage of iron ribs it grew, like a lantern, dusty wings, hollow eyes. A creature, NOT a lantern",
+   "regroup": 1
   },
   {
    "id": 164,
    "name": "SALVOGHAST",
-   "line": "salvoghast",
-   "stage": 0,
+   "line": "drillshade",
+   "stage": 2,
    "types": [
     "Ghost",
     "Steel"
    ],
    "base": {
-    "hp": 86,
-    "atk": 51,
-    "def": 75,
-    "spa": 114,
-    "spd": 79,
-    "spe": 55
+    "hp": 90,
+    "atk": 53,
+    "def": 78,
+    "spa": 119,
+    "spd": 82,
+    "spe": 57
    },
    "catchRate": 45,
    "xp": 159,
@@ -20369,12 +20487,16 @@
     ".kkkk..."
    ],
    "abilities": [
-    "powder_keg",
+    "on_guard",
     "haunting",
     "grave_rally",
     "cursed_touch",
-    "iron_rally",
-    "plated"
+    "brawler",
+    "fight_rally",
+    "grit",
+    "pincer",
+    "powder_keg",
+    "iron_rally"
    ],
    "evYield": {
     "spa": 2
@@ -20398,7 +20520,8 @@
     "Mineral"
    ],
    "female": null,
-   "look": "ghostly beast with iron-plated hide and a cannon-bore mouth, smoke trailing from it, eerie eyes. A creature, NOT a cannon"
+   "look": "ghostly beast with iron-plated hide and a cannon-bore mouth, smoke trailing from it, eerie eyes. A creature, NOT a cannon",
+   "regroup": 1
   },
   {
    "id": 165,
@@ -20420,8 +20543,7 @@
    "xp": 57,
    "evolve": {
     "to": 166,
-    "level": 27,
-    "orig": 32
+    "level": 16
    },
    "home": "Old Fort parade ground (dead end off River Road) - not yet wild",
    "moves": [
@@ -20519,7 +20641,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "regroup": 1
   },
   {
    "id": 166,
@@ -20531,12 +20654,12 @@
     "Fighting"
    ],
    "base": {
-    "hp": 77,
-    "atk": 101,
-    "def": 91,
-    "spa": 51,
-    "spd": 70,
-    "spe": 60
+    "hp": 68,
+    "atk": 90,
+    "def": 81,
+    "spa": 45,
+    "spd": 62,
+    "spe": 53
    },
    "catchRate": 45,
    "xp": 173,
@@ -20645,7 +20768,12 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "ghostly armoured beast like an upright armadillo knight: rusted armour plates grown into its body, spectral fists, hollow glowing eyes in a helm-shaped head, fighting stance, no weapons; NOT a human"
+   "look": "ghostly armoured beast like an upright armadillo knight: rusted armour plates grown into its body, spectral fists, hollow glowing eyes in a helm-shaped head, fighting stance, no weapons; NOT a human",
+   "regroup": 1,
+   "evolve": {
+    "to": 164,
+    "level": 32
+   }
   },
   {
    "id": 167,
@@ -20770,18 +20898,18 @@
   {
    "id": 168,
    "name": "CRUMBLEDGE",
-   "line": "crumbledge",
-   "stage": 0,
+   "line": "basklet",
+   "stage": 2,
    "types": [
     "Rock"
    ],
    "base": {
-    "hp": 79,
-    "atk": 61,
-    "def": 132,
-    "spa": 43,
-    "spd": 80,
-    "spe": 45
+    "hp": 88,
+    "atk": 68,
+    "def": 147,
+    "spa": 48,
+    "spd": 89,
+    "spe": 50
    },
    "catchRate": 90,
    "xp": 152,
@@ -20856,12 +20984,16 @@
     "....kkkk"
    ],
    "abilities": [
-    "crumbling_rim",
+    "sun_bask",
     "rock_rally",
+    "brace",
     "tough_hide",
-    "stone_body",
+    "dew_drink",
+    "calm_waters",
     "bedrock",
-    "hard_shell"
+    "hard_shell",
+    "crumbling_rim",
+    "stone_body"
    ],
    "evYield": {
     "def": 2
@@ -20884,7 +21016,8 @@
     "Mineral"
    ],
    "female": null,
-   "look": "low crawling rock creature like a stone tortoise with a cracked crumbling rim for a shell, four rocky legs, grumpy eyes under a rock brow; NOT a plain rock"
+   "look": "low crawling rock creature like a stone tortoise with a cracked crumbling rim for a shell, four rocky legs, grumpy eyes under a rock brow; NOT a plain rock",
+   "regroup": 1
   },
   {
    "id": 169,
@@ -21618,19 +21751,19 @@
   {
    "id": 175,
    "name": "SOOTWING",
-   "line": "sootwing",
-   "stage": 0,
+   "line": "gullit",
+   "stage": 2,
    "types": [
     "Water",
     "Flying"
    ],
    "base": {
-    "hp": 54,
-    "atk": 93,
-    "def": 52,
-    "spa": 72,
-    "spd": 49,
-    "spe": 110
+    "hp": 62,
+    "atk": 107,
+    "def": 60,
+    "spa": 83,
+    "spd": 56,
+    "spe": 127
    },
    "catchRate": 90,
    "xp": 148,
@@ -21705,12 +21838,16 @@
     "...kBk.k"
    ],
    "abilities": [
-    "never_land",
     "breezy",
-    "gale_rally",
-    "swoop",
+    "scavenger",
+    "skittish",
     "keen_eye",
-    "quick_feet"
+    "dive_bomb",
+    "tide_rally",
+    "feeding_frenzy",
+    "quick_feet",
+    "never_land",
+    "gale_rally"
    ],
    "evYield": {
     "spe": 2
@@ -21733,7 +21870,8 @@
     "Avian"
    ],
    "female": 0.5,
-   "look": "tern with soot-black wave-tipped wings, smoke-trail tail streamers, sea-foam rings around its eyes"
+   "look": "tern with soot-black wave-tipped wings, smoke-trail tail streamers, sea-foam rings around its eyes",
+   "regroup": 1
   },
   {
    "id": 176,
@@ -22170,6 +22308,408 @@
    ],
    "female": 0.5,
    "look": "massive clam-turtle creature whose coquina shell has grown into a small fortress of stacked shell-stone arches, stubby stone legs, a broad face with calm heavy-lidded eyes peering from the central arch, a barnacle crown, tiny tide pools in its walls"
+  },
+  {
+   "id": 179,
+   "name": "MOSSTHANE",
+   "line": "mossling",
+   "stage": 2,
+   "types": [
+    "Grass"
+   ],
+   "base": {
+    "hp": 80,
+    "atk": 84,
+    "def": 81,
+    "spa": 98,
+    "spd": 91,
+    "spe": 71
+   },
+   "catchRate": 45,
+   "xp": 225,
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "leaf_flick"
+    ],
+    [
+     1,
+     "bristle"
+    ],
+    [
+     1,
+     "vine_lash"
+    ],
+    [
+     10,
+     "seed_pelt"
+    ],
+    [
+     13,
+     "sun_soak"
+    ],
+    [
+     16,
+     "deep_sap"
+    ],
+    [
+     20,
+     "bloom"
+    ],
+    [
+     26,
+     "body_check"
+    ],
+    [
+     32,
+     "timber_slam"
+    ],
+    [
+     34,
+     "timber_slam"
+    ],
+    [
+     38,
+     "bramble_burst"
+    ]
+   ],
+   "desc": "An old guardian of the woods, cloaked in moss and vines. Saplings sprout wherever it rests.",
+   "mirror": true,
+   "palette": {
+    "k": "#1b1b2a",
+    "w": "#ffffff",
+    "g": "#7cb548",
+    "G": "#327121",
+    "f": "#569c74",
+    "F": "#316951",
+    "p": "#cc768a"
+   },
+   "sprite": [
+    "......kk",
+    ".....kgg",
+    "....kgGk",
+    "...kkgk.",
+    "..kffkk.",
+    ".kffffff",
+    "kffffffk",
+    "kfkkffff",
+    "kfkwffff",
+    "kpffffff",
+    "kffffffF",
+    ".kFfffFk",
+    "..kFFFFk",
+    ".kgkFFkk",
+    "kgGk.kk.",
+    ".kk....."
+   ],
+   "abilities": [
+    "green_rally",
+    "sap_mend",
+    "sun_lover",
+    "waxy_leaves",
+    "bloom_burst",
+    "deep_roots",
+    "bright_mind",
+    "unshaken",
+    "steady_mind"
+   ],
+   "evYield": {
+    "spa": 2,
+    "hp": 1
+   },
+   "tutor": [
+    "stare_down"
+   ],
+   "seed": [
+    "headlong",
+    "harden",
+    "tangle_root"
+   ],
+   "niche": "Bulky special attacker that heals itself.",
+   "moveTheme": {
+    "can": [
+     "Grass",
+     "Normal"
+    ],
+    "why": "A moss blob: plant growth, sunlight healing and soft body blows. No Fire, Electric, Ice, Rock or Flying power: it has no heat, charge, cold, stone or wings."
+   },
+   "eggGroups": [
+    "Botanical"
+   ],
+   "female": 0.5,
+   "look": "tall gentle forest guardian creature cloaked in thick green moss, a crown of curling fern fronds, vine-wrapped arms ending in leafy hands, a mossy beard, kind glowing green eyes, sturdy root-like feet",
+   "regroup": 1
+  },
+  {
+   "id": 180,
+   "name": "CASCADON",
+   "line": "rillpup",
+   "stage": 2,
+   "types": [
+    "Water",
+    "Fighting"
+   ],
+   "base": {
+    "hp": 80,
+    "atk": 114,
+    "def": 75,
+    "spa": 55,
+    "spd": 68,
+    "spe": 109
+   },
+   "catchRate": 45,
+   "xp": 225,
+   "home": "Loxahatchee River banks (Route 4) - not yet wild",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "jet_squirt"
+    ],
+    [
+     3,
+     "dew_splash"
+    ],
+    [
+     9,
+     "quick_jab"
+    ],
+    [
+     15,
+     "undertow"
+    ],
+    [
+     21,
+     "grapple"
+    ],
+    [
+     26,
+     "chomp"
+    ],
+    [
+     30,
+     "counter_throw"
+    ],
+    [
+     32,
+     "flurry"
+    ],
+    [
+     35,
+     "riptide"
+    ],
+    [
+     38,
+     "flipper_beat"
+    ],
+    [
+     44,
+     "tide_ram"
+    ]
+   ],
+   "desc": "It stands in waterfalls to train. Its mane of white water never stops falling.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "A": "#543b26",
+    "a": "#937359",
+    "B": "#c0b3a0",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    ".kk.....",
+    "kAAk....",
+    "kAaAk.kk",
+    ".kAAAkAA",
+    "..kAAAAA",
+    "..kAwkAA",
+    ".kkAAAAA",
+    "kAAkaAkB",
+    "kAAAkaaA",
+    "kAAAkaaa",
+    "kAAAAkaa",
+    ".kAAAkAA",
+    ".kAAkkAA",
+    ".kBBk.kk",
+    "..kk...."
+   ],
+   "abilities": [
+    "river_play",
+    "dew_drink",
+    "calm_waters",
+    "feeding_frenzy",
+    "brawler",
+    "fight_rally",
+    "grit",
+    "pincer",
+    "troop_call"
+   ],
+   "evYield": {
+    "atk": 3
+   },
+   "tutor": [],
+   "seed": [
+    "harden",
+    "headlong"
+   ],
+   "niche": "Technical brawler: combos, priority and grapples.",
+   "moveTheme": {
+    "can": [
+     "Fighting",
+     "Normal",
+     "Water"
+    ],
+    "why": "A river otter: water play, and rough-and-tumble wrestling (Fighting)."
+   },
+   "eggGroups": [
+    "Mammalian"
+   ],
+   "female": 0.5,
+   "look": "powerful upright otter-like water brawler with a flowing mane of falling white water, banded forearms like river stones, webbed fists, a fierce grin of determination, sleek dark-blue fur with foam markings",
+   "regroup": 1
+  },
+  {
+   "id": 181,
+   "name": "SENTRIJAY",
+   "line": "jayskit",
+   "stage": 2,
+   "types": [
+    "Normal",
+    "Flying"
+   ],
+   "base": {
+    "hp": 79,
+    "atk": 88,
+    "def": 72,
+    "spa": 97,
+    "spd": 72,
+    "spe": 82
+   },
+   "catchRate": 45,
+   "xp": 225,
+   "home": "Citrus Ridge oak scrub (Route 6) (evolve; not in the wild)",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "gust"
+    ],
+    [
+     3,
+     "stare_down"
+    ],
+    [
+     8,
+     "quick_hop"
+    ],
+    [
+     13,
+     "swoop"
+    ],
+    [
+     18,
+     "wing_cut"
+    ],
+    [
+     23,
+     "pilfer"
+    ],
+    [
+     24,
+     "dive_peck"
+    ],
+    [
+     28,
+     "flit_strike"
+    ],
+    [
+     33,
+     "perch_rest"
+    ],
+    [
+     35,
+     "dive_peck"
+    ],
+    [
+     38,
+     "hand_off"
+    ]
+   ],
+   "desc": "Keeps watch from the tallest oak. Its blue crest flares like a flame when danger comes near.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "A": "#3b60a0",
+    "a": "#86a0c0",
+    "B": "#a0998c",
+    "w": "#ffffff"
+   },
+   "sprite": [
+    "........",
+    "....kkkk",
+    "...kAAAA",
+    "..kAAaAA",
+    "..kAwkaA",
+    ".kkAAAkB",
+    "kAAkAAkB",
+    "kAAAkAaB",
+    "kAAAAkaa",
+    ".kAAAkaa",
+    ".kAAAkaa",
+    "..kAAkAa",
+    "...kkkAA",
+    "....kkAA",
+    "....kBkk",
+    "...kBk.k"
+   ],
+   "abilities": [
+    "acorn_cache",
+    "last_stand",
+    "gale_rally",
+    "swoop",
+    "scavenger",
+    "brace",
+    "adrenaline",
+    "tough_hide",
+    "keen_eye",
+    "unshaken"
+   ],
+   "evYield": {
+    "spe": 2,
+    "atk": 1
+   },
+   "tutor": [],
+   "seed": [
+    "chomp",
+    "harden"
+   ],
+   "niche": "Utility pivot that heals and passes boosts.",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Dark",
+     "Flying",
+     "Normal"
+    ],
+    "why": "A scrub-jay: wings and beak, a clever habit of hiding acorns, and a knack for snatching snacks from hands (Dark)."
+   },
+   "eggGroups": [
+    "Avian"
+   ],
+   "female": 0.5,
+   "look": "large crested jay creature with a tall blue crest that flares like a flame, armour-like acorn-cap plates on its shoulders, bright banded wings, sharp watchful eyes, perched upright like a sentry",
+   "regroup": 1
   }
  ],
  "routes": {
@@ -22654,7 +23194,7 @@
      25
     ],
     [
-     152,
+     61,
      20
     ],
     [
@@ -22670,7 +23210,7 @@
      15
     ],
     [
-     153,
+     63,
      5
     ],
     [
@@ -22688,7 +23228,7 @@
      20
     ],
     [
-     152,
+     61,
      20
     ],
     [
@@ -22700,7 +23240,7 @@
      10
     ],
     [
-     153,
+     63,
      5
     ]
    ]
