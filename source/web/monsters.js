@@ -485,6 +485,7 @@ function waitBars(next) { if (barsSettled()) next(); else B.waitBars = next; }
 // ---- move FX (v0.39): AI frames fx_<type>_<hit|shot|aura|blast><0-3>, 32x32, from the atlas ----
 // physical = hit on target; special = shot flies user->target, then blast; status = aura on user (self moves) or target
 const FX_C = { me: [42, 76], foe: [118, 30] };
+const FX_HEAD = { normal: 1, dark: 0, fairy: 0, fighting: 0, ice: 0, steel: 0 }; // shot frame heading: -1 left (default), 1 right, 0 round
 function fxFrames(type, kind) { const a = []; for (let i = 0; i < 4; i++) { const im = IMG['fx_' + type.toLowerCase() + '_' + kind + i]; if (im) a.push(im); } return a; }
 function playFx(parts, next) { // parts: [{kind, from, to, dur}]; headless sandboxes replace this with (p, n) => n()
   const ok = parts.filter(p => p.frames.length); if (!B || !ok.length) return next();
@@ -493,7 +494,7 @@ function playFx(parts, next) { // parts: [{kind, from, to, dur}]; headless sandb
 function moveFx(mv, aSide, dSide) {
   const t = mv.type, self = mv.effect && ['raise_self', 'heal', 'baton'].includes(mv.effect.kind);
   if (mv.category === 'physical') return n => playFx([{ frames: fxFrames(t, 'hit'), at: dSide, dur: .36 }], n);
-  if (mv.category === 'special') return n => playFx([{ frames: fxFrames(t, 'shot'), from: aSide, at: dSide, dur: .34 }, { frames: fxFrames(t, 'blast'), at: dSide, dur: .36 }], n);
+  if (mv.category === 'special') return n => playFx([{ frames: fxFrames(t, 'shot'), from: aSide, at: dSide, dur: .34, type: t.toLowerCase() }, { frames: fxFrames(t, 'blast'), at: dSide, dur: .36 }], n);
   return n => playFx([{ frames: fxFrames(t, 'aura'), at: self ? aSide : dSide, dur: .5 }], n);
 }
 function updateFx(dt) {
@@ -503,8 +504,14 @@ function updateFx(dt) {
 function drawFx() {
   const f = B.fx; if (!f) return; const p = f.parts[f.i], k = Math.min(1, f.t / p.dur);
   const im = p.frames[Math.min(p.frames.length - 1, Math.floor(k * p.frames.length * (p.from ? 2 : 1)) % p.frames.length)];
-  let [x, y] = FX_C[p.at]; if (p.from) { const [x0, y0] = FX_C[p.from]; x = x0 + (x - x0) * k; y = y0 + (y - y0) * k; }
-  g.drawImage(im, Math.round(x - 16), Math.round(y - 16));
+  let [x, y] = FX_C[p.at]; if (!p.from) return g.drawImage(im, Math.round(x - 16), Math.round(y - 16));
+  // v0.42 (Rob): projectiles point at their target. Shot frames are drawn heading left (most types), right (Normal)
+  // or are round (no turn); flip to the travel side, then tilt along the line from user to target.
+  const [x0, y0] = FX_C[p.from], dx = x - x0, dy = y - y0, nat = FX_HEAD[p.type] ?? -1;
+  x = x0 + dx * k; y = y0 + dy * k;
+  g.save(); g.translate(Math.round(x), Math.round(y));
+  if (nat) { if (nat * dx < 0) g.scale(-1, 1); const sx = Math.sign(dx) || 1; g.rotate(Math.atan2(dy * sx, Math.abs(dx))); }
+  g.drawImage(im, -16, -16); g.restore();
 }
 const hpStep = (fn, msgs) => n => { fn(); waitBars(() => msgs ? say(msgs, n) : n()); };
 const faintAnim = side => n => { sfx.faint(); B.faint = { side, t: 0, done: n }; };

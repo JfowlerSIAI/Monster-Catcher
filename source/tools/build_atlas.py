@@ -84,11 +84,26 @@ if os.path.isdir(AIO):
     for f in sorted(os.listdir(AIO)):
         if f.endswith('.png'):
             n = f[:-4]; items[:] = [it for it in items if it[0] != n]; add(n, Image.open(os.path.join(AIO, f)).convert('RGBA'))
+def fx_key(im):  # v0.42: the rock FX sheet was sliced with its pink cell box: flood-fill it away from the edges
+    w, h = im.size; px = im.load(); st = [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]; seen = set()
+    while st:
+        x, y = st.pop()
+        if (x, y) in seen or not (0 <= x < w and 0 <= y < h): continue
+        seen.add((x, y)); p = px[x, y]
+        if not (p[3] > 0 and p[2] > p[1] + 25): continue
+        px[x, y] = (0, 0, 0, 0); st += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a and r > 150 and b > 120 and g < 100: px[x, y] = (0, 0, 0, 0)
+    return im
 # move FX frames (v0.39): art/ai/out-fx/fx_<type>_<kind><n>.png, 32x32
 FXO = os.path.join(SRC, 'art', 'ai', 'out-fx')
 if os.path.isdir(FXO):
     for f in sorted(os.listdir(FXO)):
-        if f.endswith('.png'): add(f[:-4], Image.open(os.path.join(FXO, f)).convert('RGBA'))
+        if f.endswith('.png'):
+            im = Image.open(os.path.join(FXO, f)).convert('RGBA')
+            add(f[:-4], fx_key(im) if f.startswith('fx_rock_') else im)
 # shelf-pack
 W = 256; x = y = rowh = 0; rects = {}
 for n, im in sorted(items, key=lambda it: -it[1].height):
