@@ -371,6 +371,37 @@ for sid, ids in list({f'rd{n + 1:02d}': b for n, b in enumerate(_rb)}.items()) +
     sheets.append(sh)
     prompts.append({'id': sid, 'ref': REF2, 'prompt': STYLE.replace('The image is an exact 4 x 4 grid of equal square cells; every', 'Every').replace(' no labels, no numbers, no grid lines,', '').replace('All designs are original creatures', 'All designs are original') + "\n\n" + lay + "\n\n" + "\n".join(lines)})
 _rb = _rb + list(_rx.values())
+# ra = monster-readability redo (Rob 12-14: Rootwade + audit of sprites that read as plants/objects/rocks/blobs/people).
+# Briefs rewritten by the build thread in monsters.json `look`. Layout frozen in layout-ra.json.
+AUDIT = [28, 23, 34, 38, 39, 52, 53, 77, 78, 79, 93, 94, 105, 111, 112, 116, 117, 169, 17, 18, 33, 153, 168, 31, 145, 146, 166, 174]
+_LAYA = os.path.join(AI, 'layout-ra.json')
+if os.path.exists(_LAYA): _ra = json.load(open(_LAYA))
+else:
+    _al = {}
+    for _m in AUDIT: _al.setdefault(SP[_m]['line'], []).append(_m)
+    _nb = []
+    for _l in sorted(_al.values(), key=min):
+        _l = sorted(_l, key=lambda i: (SP[i]['stage'], i))
+        for _b in _nb:
+            if len(_b) + len(_l) <= 9: _b.extend(_l); break
+        else: _nb.append(list(_l))
+    _ra = {f'ra{n + 1:02d}': b for n, b in enumerate(_nb)}; json.dump(_ra, open(_LAYA, 'w'))
+for sid, ids in sorted(_ra.items()):
+    _cur = set(); got = _arr(sid)
+    acc = RDACCEPT.get(sid, {i + 1: m for i, m in enumerate(ids)} if got else {})
+    sh = {'id': sid, 'kind': 'monsters', 'grid': [3, 3], 'defaults': {'size': [48, 48], 'colors': 16, 'outline': False, 'anchor': 'bottom'}, 'cells': []}
+    for cell, mid in acc.items():
+        r, c = divmod(cell - 1, 3); f = .9 if SP[mid].get('evolve') else 1; gl = mid in GLASS
+        rg = {'region': REGION[(sid, mid)]} if (sid, mid) in REGION else {}
+        sh['cells'] += [{'row': r, 'col': c, 'name': f'mon{mid}F', 'group': f'mon{mid}', 'fill': f, 'glass': gl, **rg},
+                        {'row': r, 'col': c, 'name': f'mon{mid}I', 'size': [16, 16], 'colors': 10, 'glass': gl, **rg}]
+    lines = []
+    for i, mid in enumerate(ids):
+        lines.append(f"{POS[i]}: {desc3(SP[mid])}"); _cur.add(mid)
+    lay = LAYOUT3 + NODIGIT + (" Leave the remaining positions empty (plain magenta, no lines)." if len(ids) < 9 else "")
+    sheets.append(sh)
+    prompts.append({'id': sid, 'ref': REF2, 'prompt': STYLE.replace('The image is an exact 4 x 4 grid of equal square cells; every', 'Every').replace(' no labels, no numbers, no grid lines,', '').replace('All designs are original creatures', 'All designs are original') + "\n\n" + lay + "\n\n" + "\n".join(lines)})
+_rb = _rb + list(_ra.values())
 _all_bins += _rb
 _bins_all = _all_bins
 covered = DONE_IDS | {i for b in _bins_all for i in b}

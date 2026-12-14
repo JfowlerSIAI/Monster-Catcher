@@ -2104,7 +2104,8 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": null
+   "female": null,
+   "look": "hulking limestone beast with a huge cavern mouth full of stalactite teeth, pale pitted rock hide with water seeping from its pores, heavy legs, small fierce eyes; a creature, NOT a rock"
   },
   {
    "id": 18,
@@ -2239,7 +2240,8 @@
     "Mineral",
     "Insectoid"
    ],
-   "female": null
+   "female": null,
+   "look": "crab-like creature whose shell is a branching coral colony with tiny polyps, segmented legs, stinging tendril arms, two eyes on stalks; NOT a coral lump"
   },
   {
    "id": 19,
@@ -2881,7 +2883,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small sand-coloured fox-like creature whose fur is long dune-grass blades that hiss in the wind, seed-head tail, two eyes, four paws, alert crouch; NOT a grass tuft"
   },
   {
    "id": 24,
@@ -3829,7 +3832,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "swarm creature shaped like a glowing jellyfish: a bell made of countless tiny blue specks with one face, trailing light tendrils as limbs, floating pose; NOT a cloud"
   },
   {
    "id": 32,
@@ -4061,7 +4065,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small round citrus creature with a leaf sprout on its head, a face, little arms and legs, rolling pose; looks like a creature, the fruit is its body shape only"
   },
   {
    "id": 34,
@@ -4191,7 +4196,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "graceful deer-like grove spirit with a small citrus-tree crown of leaves, oranges and white blossoms growing from its antlers, bark-textured legs, gentle half-lidded eyes, standing pose; NOT a tree"
   },
   {
    "id": 35,
@@ -4675,7 +4681,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "thin stick-insect-like creature with a body of jointed green sugarcane segments, long leaf arms held still, big watchful eyes on a narrow head, upright frozen pose; NOT a plant"
   },
   {
    "id": 39,
@@ -4800,7 +4807,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "tall lean mantis-like stalker cloaked in dark cane leaves sharp as blades, shadowy body, narrow glowing eyes, leaf-blade forearms raised; NOT a plant"
   },
   {
    "id": 40,
@@ -6408,7 +6416,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small waddling creature shaped like a cypress knee: round knobby bark body with a face (two eyes, small mouth), stubby root feet mid-step, two little twig arms; NOT a stump"
   },
   {
    "id": 53,
@@ -6533,7 +6542,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "ancient tall cypress elder creature: long bearded face of bark with glowing green eyes, hunched body draped in hanging moss, long root-legs wading, arms like knotted branches; NOT a tree"
   },
   {
    "id": 54,
@@ -9534,7 +9544,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": null
+   "female": null,
+   "look": "small creature with a body of dry grass bundled like fur, a glowing ember at its tail tip, two bright eyes, four tiny legs, happy smouldering pose; NOT a stump"
   },
   {
    "id": 78,
@@ -9658,7 +9669,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": null
+   "female": null,
+   "look": "swift weasel-like creature whose mane and back are a running line of flame over grass-blade fur, ember eyes, long low body mid-dash; NOT a stump"
   },
   {
    "id": 79,
@@ -9777,7 +9789,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": null
+   "female": null,
+   "look": "tall pine-tree creature that walks on root legs, a face in its trunk with sparking yellow eyes, a jagged glowing lightning scar down its chest, branch arms crackling with static; NOT a plain tree"
   },
   {
    "id": 80,
@@ -11500,7 +11513,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "eel-like creature whose body is a long ribbon of green eelgrass, a small fish-like face with two eyes at the front, leaf fins, wiggling swim pose; NOT seaweed"
   },
   {
    "id": 94,
@@ -11625,7 +11639,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "graceful otter-like river creature with long flowing grass-ribbon tresses as a mane and tail, a full body with four webbed paws, calm eyes, swimming pose; NOT a head"
   },
   {
    "id": 95,
@@ -13014,7 +13029,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small pitcher-plant creature with a face on its pitcher (two sly eyes under the lid, a mouth at the rim), two leaf arms, short root legs; sweet nectar drip"
   },
   {
    "id": 106,
@@ -13761,7 +13777,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "tiny round seedling creature with a tuft of grass hair, a scorched-black protective shell body, two big eyes, stubby legs; NOT a grass tuft"
   },
   {
    "id": 112,
@@ -13886,7 +13903,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "tall walking longleaf-pine creature with a face in its trunk, needle-tuft arms whose tips glow like candle flames, root legs, stern eyes; NOT a plain tree"
   },
   {
    "id": 113,
@@ -14374,7 +14392,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "small spiky hedgehog-like creature whose quills are jagged sawgrass blades, two eyes, a pointed snout, short legs; NOT a grass tuft"
   },
   {
    "id": 117,
@@ -14499,7 +14518,8 @@
    "eggGroups": [
     "Botanical"
    ],
-   "female": 0.5
+   "female": 0.5,
+   "look": "large wading beast covered in a mane of tall serrated sawgrass blades that ripple like a sea, long legs, a heavy head with fierce eyes; NOT grass"
   },
   {
    "id": 118,
@@ -17957,7 +17977,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "small sea-foam spirit shaped like a ghostly seahorse, white bubbly body with a curled tail, hollow glowing eyes, little fin arms; NOT a cloud"
   },
   {
    "id": 146,
@@ -18025,7 +18046,7 @@
      "riptide"
     ]
    ],
-   "desc": "A drowned sailor still searching the wreck for its gold. Divers feel cold hands on their fins.",
+   "desc": "An eel-tailed wraith that rose from the wreck, still searching for its gold. Divers feel cold claws on their fins.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -18082,7 +18103,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "ghostly eel-tailed sea wraith with a ragged sail-cloth fin around its shoulders, barnacle-crusted claws, long spectral tail instead of legs, hollow glowing eyes; a creature, NOT a person in clothes"
   },
   {
    "id": 147,
@@ -18942,7 +18964,7 @@
     "Mineral"
    ],
    "female": null,
-   "look": "round creature with a frost-crusted banded steel shell like a fuel tank, frost vapour venting from its back, stubby legs. A creature, NOT a tank"
+   "look": "round armadillo-like creature with frost-crusted banded steel plates grown into its back, frosty vapour venting, a snout, four stubby legs, sleepy eyes; NOT a tank"
   },
   {
    "id": 154,
@@ -20489,7 +20511,7 @@
      "piledriver"
     ]
    ],
-   "desc": "A ghost soldier in rusty armor. It still guards the gate, and it still fights by the book.",
+   "desc": "Rusted armor plates have grown into its ghostly hide. It still guards the gate, and it still fights by the book.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -20546,7 +20568,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "ghostly armoured beast like an upright armadillo knight: rusted armour plates grown into its body, spectral fists, hollow glowing eyes in a helm-shaped head, fighting stance, no weapons; NOT a human"
   },
   {
    "id": 167,
@@ -20784,7 +20807,8 @@
    "eggGroups": [
     "Mineral"
    ],
-   "female": null
+   "female": null,
+   "look": "low crawling rock creature like a stone tortoise with a cracked crumbling rim for a shell, four rocky legs, grumpy eyes under a rock brow; NOT a plain rock"
   },
   {
    "id": 169,
@@ -20904,7 +20928,8 @@
     "Botanical"
    ],
    "female": null,
-   "night": true
+   "night": true,
+   "look": "ghostly floating orchid creature: a white orchid flower as its face with two hollow glowing eyes, long trailing root tendrils as limbs, no leaves, eerie hovering pose"
   },
   {
    "id": 170,
@@ -21454,7 +21479,7 @@
      "soul_flare"
     ]
    ],
-   "desc": "It still makes the rounds of the island fort with a lantern and a ring of keys, though no one has served there in a century.",
+   "desc": "An owl-like warden with a lantern glow in its chest. It still makes its rounds of the empty island fort.",
    "mirror": true,
    "palette": {
     "k": "#24282e",
@@ -21510,7 +21535,8 @@
    "eggGroups": [
     "Anomalous"
    ],
-   "female": null
+   "female": null,
+   "look": "ghostly owl-like warden creature with a hood of feathers, a lantern-glow in its chest, a ring of key-shaped feathers on its tail, hollow glowing eyes, wings folded; NOT a human, no props"
   },
   {
    "id": 175,
