@@ -21,7 +21,8 @@
    "xp": 64,
    "evolve": {
     "to": 2,
-    "level": 16
+    "level": 23,
+    "orig": 16
    },
    "moves": [
     [
@@ -248,7 +249,8 @@
    "xp": 50,
    "evolve": {
     "to": 4,
-    "level": 12
+    "level": 22,
+    "orig": 12
    },
    "moves": [
     [
@@ -508,7 +510,8 @@
    "xp": 50,
    "evolve": {
     "to": 6,
-    "level": 14
+    "level": 23,
+    "orig": 14
    },
    "moves": [
     [
@@ -1218,7 +1221,8 @@
    ],
    "evolve": {
     "to": 11,
-    "level": 11
+    "level": 22,
+    "orig": 11
    },
    "niche": "Physical wall; future entry-hazard setter (rock shards).",
    "moveTheme": {
@@ -1588,7 +1592,8 @@
    ],
    "evolve": {
     "to": 14,
-    "level": 20
+    "level": 24,
+    "orig": 20
    },
    "niche": "Fast pivot and scout; future Defog-style hazard clearer.",
    "moveTheme": {
@@ -1875,7 +1880,8 @@
    "xp": 95,
    "evolve": {
     "to": 17,
-    "level": 32
+    "level": 27,
+    "orig": 32
    },
    "home": "Great Sink (Springs) - not yet wild",
    "moves": [
@@ -2482,7 +2488,8 @@
    ],
    "evolve": {
     "to": 21,
-    "level": 34
+    "level": 28,
+    "orig": 34
    },
    "niche": "Slow bulky pivot that grinds with Ground and Water chip.",
    "moveTheme": {
@@ -3131,12 +3138,12 @@
     "Psychic"
    ],
    "base": {
-    "hp": 55,
-    "atk": 55,
-    "def": 45,
-    "spa": 70,
-    "spd": 55,
-    "spe": 75
+    "hp": 59,
+    "atk": 59,
+    "def": 49,
+    "spa": 76,
+    "spd": 59,
+    "spe": 81
    },
    "catchRate": 90,
    "xp": 80,
@@ -3236,7 +3243,8 @@
     "Mammalian"
    ],
    "female": 0.5,
-   "look": "small floating creature shaped like a teardrop, its body made of swirling solid violet-blue water, two fin-like ear flaps, a glowing third eye on its forehead, a forked comet tail; NOT a realistic dolphin"
+   "look": "small floating creature shaped like a teardrop, its body made of swirling solid violet-blue water, two fin-like ear flaps, a glowing third eye on its forehead, a forked comet tail; NOT a realistic dolphin",
+   "bloomer": true
   },
   {
    "id": 27,
@@ -4051,7 +4059,8 @@
    ],
    "evolve": {
     "to": 34,
-    "level": 28
+    "level": 26,
+    "orig": 28
    },
    "niche": "Fast special Grass sweeper.",
    "moveTheme": {
@@ -4338,7 +4347,8 @@
    "xp": 55,
    "evolve": {
     "to": 37,
-    "level": 18
+    "level": 24,
+    "orig": 18
    },
    "home": "Canefield Road cane fields and canals (Route 3) - not yet wild",
    "moves": [
@@ -4583,7 +4593,8 @@
    "xp": 59,
    "evolve": {
     "to": 39,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Canefield Road cane fields (Route 3) - not yet wild",
    "moves": [
@@ -4830,7 +4841,8 @@
    "xp": 58,
    "evolve": {
     "to": 41,
-    "level": 26
+    "level": 26,
+    "orig": 26
    },
    "home": "Canefield Road canals (Route 3) - not yet wild",
    "moves": [
@@ -5078,7 +5090,8 @@
    "xp": 57,
    "evolve": {
     "to": 43,
-    "level": 24
+    "level": 25,
+    "orig": 24
    },
    "home": "Canefield Road during the cane harvest burns (Route 3) - not yet wild",
    "moves": [
@@ -5326,7 +5339,8 @@
    "xp": 57,
    "evolve": {
     "to": 45,
-    "level": 25
+    "level": 26,
+    "orig": 25
    },
    "home": "Canefield Road canals and marsh (Route 3) - not yet wild",
    "moves": [
@@ -5573,7 +5587,8 @@
    "xp": 59,
    "evolve": {
     "to": 47,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Loxahatchee River banks (Route 4) - not yet wild",
    "moves": [
@@ -5821,7 +5836,8 @@
    "xp": 60,
    "evolve": {
     "to": 49,
-    "level": 28
+    "level": 26,
+    "orig": 28
    },
    "home": "Loxahatchee River logs (Route 4) - not yet wild",
    "moves": [
@@ -6069,7 +6085,8 @@
    "xp": 55,
    "evolve": {
     "to": 51,
-    "level": 22
+    "level": 25,
+    "orig": 22
    },
    "home": "Loxahatchee River cypress pools (Route 4) - not yet wild",
    "moves": [
@@ -6318,7 +6335,8 @@
    "xp": 61,
    "evolve": {
     "to": 53,
-    "level": 34
+    "level": 28,
+    "orig": 34
    },
    "home": "Loxahatchee River cypress swamp (Route 4) - not yet wild",
    "moves": [
@@ -6566,7 +6584,8 @@
    "xp": 60,
    "evolve": {
     "to": 55,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Loxahatchee River at night (Route 4) - not yet wild",
    "moves": [
@@ -6815,7 +6834,8 @@
    "xp": 57,
    "evolve": {
     "to": 57,
-    "level": 26
+    "level": 26,
+    "orig": 26
    },
    "home": "Citrus Ridge sand (Route 6) - wild since v0.28",
    "moves": [
@@ -7063,7 +7083,8 @@
    "xp": 55,
    "evolve": {
     "to": 59,
-    "level": 24
+    "level": 25,
+    "orig": 24
    },
    "home": "Citrus Ridge oak scrub (Route 6) - wild since v0.28",
    "moves": [
@@ -7313,7 +7334,8 @@
    "xp": 58,
    "evolve": {
     "to": 61,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Beachline power lines (Route 8) - wild since v0.30",
    "moves": [
@@ -7568,7 +7590,8 @@
    "xp": 59,
    "evolve": {
     "to": 63,
-    "level": 28
+    "level": 26,
+    "orig": 28
    },
    "home": "Beachline pastures and road shoulders (Route 8) - wild since v0.30",
    "moves": [
@@ -7940,7 +7963,7 @@
    "xp": 109,
    "evolve": {
     "to": 66,
-    "level": 38
+    "level": 35
    },
    "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
    "moves": [
@@ -8200,7 +8223,8 @@
    "xp": 54,
    "evolve": {
     "to": 68,
-    "level": 20
+    "level": 24,
+    "orig": 20
    },
    "home": "Beachline highway, May and September swarms (Route 8) - wild since v0.30",
    "moves": [
@@ -8447,7 +8471,8 @@
    "xp": 58,
    "evolve": {
     "to": 70,
-    "level": 32
+    "level": 27,
+    "orig": 32
    },
    "home": "Beachline road works (Route 8) - wild since v0.30",
    "moves": [
@@ -8696,7 +8721,8 @@
    "xp": 59,
    "evolve": {
     "to": 72,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Cowpen Prairie ranches (Route 9) - not yet wild",
    "moves": [
@@ -8941,7 +8967,8 @@
    "xp": 57,
    "evolve": {
     "to": 74,
-    "level": 32
+    "level": 27,
+    "orig": 32
    },
    "home": "Cowpen Prairie wet meadows (Route 9) - not yet wild",
    "moves": [
@@ -9197,7 +9224,8 @@
    "xp": 55,
    "evolve": {
     "to": 76,
-    "level": 24
+    "level": 25,
+    "orig": 24
    },
    "home": "Cowpen Prairie burrows (Route 9) - not yet wild",
    "moves": [
@@ -9446,7 +9474,8 @@
    "xp": 57,
    "evolve": {
     "to": 78,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Cowpen Prairie controlled burns (Route 9) - not yet wild",
    "moves": [
@@ -9813,7 +9842,8 @@
    "xp": 57,
    "evolve": {
     "to": 81,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Ocala Scrub sand pits (Route 10) - not yet wild",
    "moves": [
@@ -10062,7 +10092,8 @@
    "xp": 61,
    "evolve": {
     "to": 83,
-    "level": 32
+    "level": 27,
+    "orig": 32
    },
    "home": "Ocala Scrub forest (Route 10) - not yet wild",
    "moves": [
@@ -10308,7 +10339,8 @@
    "xp": 55,
    "evolve": {
     "to": 85,
-    "level": 28
+    "level": 26,
+    "orig": 28
    },
    "home": "Ocala Scrub burrows (Route 10) - not yet wild",
    "moves": [
@@ -10555,7 +10587,8 @@
    "xp": 53,
    "evolve": {
     "to": 87,
-    "level": 22
+    "level": 25,
+    "orig": 22
    },
    "home": "Ocala Scrub at night (Route 10) - not yet wild",
    "moves": [
@@ -10805,7 +10838,8 @@
    "xp": 59,
    "evolve": {
     "to": 89,
-    "level": 34
+    "level": 28,
+    "orig": 34
    },
    "home": "Spring Run boils (Route 11) - not yet wild",
    "moves": [
@@ -11050,7 +11084,8 @@
    "xp": 57,
    "evolve": {
     "to": 91,
-    "level": 28
+    "level": 26,
+    "orig": 28
    },
    "home": "Spring Run riverbanks (Route 11) - not yet wild",
    "moves": [
@@ -11415,7 +11450,8 @@
    "xp": 55,
    "evolve": {
     "to": 94,
-    "level": 26
+    "level": 26,
+    "orig": 26
    },
    "home": "Spring Run eelgrass beds (Route 11) - not yet wild",
    "moves": [
@@ -11662,7 +11698,8 @@
    "xp": 55,
    "evolve": {
     "to": 96,
-    "level": 25
+    "level": 26,
+    "orig": 25
    },
    "home": "River Road (Route 12) - wild since v0.32",
    "moves": [
@@ -11898,18 +11935,18 @@
     "Dark"
    ],
    "base": {
-    "hp": 52,
-    "atk": 55,
-    "def": 50,
-    "spa": 25,
-    "spd": 43,
-    "spe": 35
+    "hp": 56,
+    "atk": 59,
+    "def": 54,
+    "spa": 27,
+    "spd": 46,
+    "spe": 38
    },
    "catchRate": 190,
    "xp": 57,
    "evolve": {
     "to": 98,
-    "level": 26
+    "level": 28
    },
    "home": "River Road (young), River of Grass and Tamiami Trail (adults) - wild since v0.32",
    "moves": [
@@ -12017,7 +12054,8 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "small dragon-gator hatchling lurking low, dark tea-brown scales like swamp water with drifting shadow stripes, glowing marsh-green eyes, a row of sawgrass-blade spines, stubby nub horns, ambush crouch, tiny bared fangs. Small but hostile: crouched, glaring narrowed eyes, tiny bared teeth, NO smile."
+   "look": "small dragon-gator hatchling lurking low, dark tea-brown scales like swamp water with drifting shadow stripes, glowing marsh-green eyes, a row of sawgrass-blade spines, stubby nub horns, ambush crouch, tiny bared fangs. Small but hostile: crouched, glaring narrowed eyes, tiny bared teeth, NO smile.",
+   "bloomer": true
   },
   {
    "id": 98,
@@ -12311,7 +12349,8 @@
    "xp": 55,
    "evolve": {
     "to": 101,
-    "level": 26
+    "level": 26,
+    "orig": 26
    },
    "home": "River Road backwaters (Route 12) - wild since v0.32",
    "moves": [
@@ -12559,7 +12598,8 @@
    "xp": 55,
    "evolve": {
     "to": 103,
-    "level": 28
+    "level": 26,
+    "orig": 28
    },
    "home": "River Road marshes (Route 12) - wild since v0.32",
    "moves": [
@@ -12931,7 +12971,8 @@
    "xp": 57,
    "evolve": {
     "to": 106,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Suwannee Trail pitcher-plant bogs (Route 13) - not yet wild",
    "moves": [
@@ -13178,7 +13219,8 @@
    "xp": 55,
    "evolve": {
     "to": 108,
-    "level": 28
+    "level": 26,
+    "orig": 28
    },
    "home": "Suwannee Trail longleaf pines (Route 13) - not yet wild",
    "moves": [
@@ -13426,7 +13468,8 @@
    "xp": 57,
    "evolve": {
     "to": 110,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Suwannee Trail blackwater rivers (Route 13) - not yet wild",
    "moves": [
@@ -13679,7 +13722,8 @@
    "xp": 57,
    "evolve": {
     "to": 112,
-    "level": 32
+    "level": 27,
+    "orig": 32
    },
    "home": "Suwannee Trail longleaf flatwoods (Route 13) - not yet wild",
    "moves": [
@@ -14036,18 +14080,18 @@
     "Dark"
    ],
    "base": {
-    "hp": 57,
-    "atk": 68,
-    "def": 45,
-    "spa": 26,
-    "spd": 41,
-    "spe": 28
+    "hp": 62,
+    "atk": 73,
+    "def": 49,
+    "spa": 28,
+    "spd": 44,
+    "spe": 30
    },
    "catchRate": 150,
    "xp": 58,
    "evolve": {
     "to": 115,
-    "level": 36
+    "level": 35
    },
    "home": "River of Grass (Route 14), invasive - not yet wild",
    "moves": [
@@ -14146,7 +14190,8 @@
     "Reptilian"
    ],
    "female": 0.5,
-   "look": "young python with knot-shaped shadow patterns, glowing eyes, coiled in a loose knot"
+   "look": "young python with knot-shaped shadow patterns, glowing eyes, coiled in a loose knot",
+   "bloomer": true
   },
   {
    "id": 115,
@@ -14294,7 +14339,8 @@
    "xp": 55,
    "evolve": {
     "to": 117,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "River of Grass (Route 14) - not yet wild",
    "moves": [
@@ -14542,7 +14588,8 @@
    "xp": 55,
    "evolve": {
     "to": 119,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "River of Grass shallows (Route 14) - not yet wild",
    "moves": [
@@ -14789,7 +14836,8 @@
    "xp": 59,
    "evolve": {
     "to": 121,
-    "level": 34
+    "level": 28,
+    "orig": 34
    },
    "home": "River of Grass and Cypress Strand at night (rare) - not yet wild",
    "moves": [
@@ -15036,7 +15084,8 @@
    "xp": 58,
    "evolve": {
     "to": 123,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Gold Coast marinas (Route 15) - not yet wild",
    "moves": [
@@ -15284,7 +15333,8 @@
    "xp": 55,
    "evolve": {
     "to": 125,
-    "level": 26
+    "level": 26,
+    "orig": 26
    },
    "home": "Gold Coast palm-lined streets (Route 15), feral flocks - not yet wild",
    "moves": [
@@ -15651,7 +15701,7 @@
    "xp": 42,
    "evolve": {
     "to": 128,
-    "level": 7
+    "level": 12
    },
    "home": "Gold Coast gardens (Route 15); drifts in on storm days - not yet wild",
    "moves": [
@@ -15778,7 +15828,7 @@
    "xp": 68,
    "evolve": {
     "to": 129,
-    "level": 12
+    "level": 21
    },
    "home": "Gold Coast gardens (Route 15); drifts in on storm days - not yet wild",
    "moves": [
@@ -16280,7 +16330,8 @@
    "xp": 55,
    "evolve": {
     "to": 133,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Tamiami Trail swamps (Route 16) - not yet wild",
    "moves": [
@@ -16530,7 +16581,8 @@
    "xp": 55,
    "evolve": {
     "to": 135,
-    "level": 24
+    "level": 25,
+    "orig": 24
    },
    "home": "Tamiami Trail campgrounds (Route 16) - not yet wild",
    "moves": [
@@ -16774,7 +16826,8 @@
    "xp": 55,
    "evolve": {
     "to": 137,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Overseas Bridges pine islands (Route 17) - not yet wild",
    "moves": [
@@ -17019,7 +17072,8 @@
    "xp": 55,
    "evolve": {
     "to": 139,
-    "level": 28
+    "level": 26,
+    "orig": 28
    },
    "home": "Overseas Bridges island streets (Route 17), feral - not yet wild",
    "moves": [
@@ -17267,7 +17321,8 @@
    "xp": 57,
    "evolve": {
     "to": 141,
-    "level": 32
+    "level": 27,
+    "orig": 32
    },
    "home": "Overseas Bridges seagrass flats (Route 17) - not yet wild",
    "moves": [
@@ -17623,12 +17678,12 @@
     "Water"
    ],
    "base": {
-    "hp": 36,
-    "atk": 61,
-    "def": 31,
-    "spa": 23,
-    "spd": 32,
-    "spe": 67
+    "hp": 39,
+    "atk": 66,
+    "def": 33,
+    "spa": 25,
+    "spd": 35,
+    "spe": 72
    },
    "catchRate": 190,
    "xp": 54,
@@ -17732,7 +17787,8 @@
     "Anomalous"
    ],
    "female": 0.5,
-   "look": "silvery fry with mirror scales and bubble gills"
+   "look": "silvery fry with mirror scales and bubble gills",
+   "bloomer": true
   },
   {
    "id": 144,
@@ -17868,18 +17924,18 @@
     "Ghost"
    ],
    "base": {
-    "hp": 50,
-    "atk": 24,
-    "def": 44,
-    "spa": 61,
-    "spd": 53,
-    "spe": 33
+    "hp": 54,
+    "atk": 26,
+    "def": 48,
+    "spa": 66,
+    "spd": 57,
+    "spe": 36
    },
    "catchRate": 150,
    "xp": 58,
    "evolve": {
     "to": 146,
-    "level": 36
+    "level": 35
    },
    "home": "Shipwreck Reef (dead end off Grovepoint) - not yet wild",
    "moves": [
@@ -17978,7 +18034,8 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "small sea-foam spirit shaped like a ghostly seahorse, white bubbly body with a curled tail, hollow glowing eyes, little fin arms; NOT a cloud"
+   "look": "small sea-foam spirit shaped like a ghostly seahorse, white bubbly body with a curled tail, hollow glowing eyes, little fin arms; NOT a cloud",
+   "bloomer": true
   },
   {
    "id": 146,
@@ -18127,7 +18184,8 @@
    "xp": 58,
    "evolve": {
     "to": 148,
-    "level": 34
+    "level": 28,
+    "orig": 34
    },
    "home": "Shipwreck Reef (dead end off Grovepoint) - not yet wild",
    "moves": [
@@ -18496,7 +18554,8 @@
    "xp": 59,
    "evolve": {
     "to": 151,
-    "level": 34
+    "level": 28,
+    "orig": 34
    },
    "home": "Launch Range pads (dead end off Cape Halcyon) - wild since v0.31 (after LIFTOFF BADGE)",
    "moves": [
@@ -18976,18 +19035,18 @@
     "Ground"
    ],
    "base": {
-    "hp": 56,
-    "atk": 61,
-    "def": 56,
-    "spa": 27,
-    "spd": 39,
-    "spe": 31
+    "hp": 60,
+    "atk": 66,
+    "def": 60,
+    "spa": 29,
+    "spd": 42,
+    "spe": 33
    },
    "catchRate": 150,
    "xp": 59,
    "evolve": {
     "to": 155,
-    "level": 36
+    "level": 35
    },
    "home": "Bone Valley Pits (dead end off Citrus Ridge) - not yet wild",
    "moves": [
@@ -19086,7 +19145,8 @@
     "Mineral"
    ],
    "female": null,
-   "look": "small mole with scoop-shaped steel claws and a plated snout. A creature, NOT a bucket"
+   "look": "small mole with scoop-shaped steel claws and a plated snout. A creature, NOT a bucket",
+   "bloomer": true
   },
   {
    "id": 155,
@@ -19224,18 +19284,18 @@
     "Ghost"
    ],
    "base": {
-    "hp": 39,
-    "atk": 64,
-    "def": 38,
-    "spa": 26,
-    "spd": 37,
-    "spe": 61
+    "hp": 42,
+    "atk": 69,
+    "def": 41,
+    "spa": 28,
+    "spd": 40,
+    "spe": 66
    },
    "catchRate": 150,
    "xp": 58,
    "evolve": {
     "to": 157,
-    "level": 38
+    "level": 36
    },
    "home": "Bone Valley Pits fossil beds (dead end off Citrus Ridge) - not yet wild",
    "moves": [
@@ -19335,7 +19395,8 @@
     "Mineral"
    ],
    "female": null,
-   "look": "small ghostly shark fry whose body is a black fossil tooth with ghostly fins and tail, hollow eyes"
+   "look": "small ghostly shark fry whose body is a black fossil tooth with ghostly fins and tail, hollow eyes",
+   "bloomer": true
   },
   {
    "id": 157,
@@ -19603,7 +19664,8 @@
    "xp": 57,
    "evolve": {
     "to": 160,
-    "level": 30
+    "level": 27,
+    "orig": 30
    },
    "home": "Spirit Camp (dead end off River Road) - not yet wild",
    "moves": [
@@ -19853,7 +19915,8 @@
    "xp": 55,
    "evolve": {
     "to": 162,
-    "level": 28
+    "level": 26,
+    "orig": 28
    },
    "home": "Spirit Camp lake at night (dead end off River Road) - not yet wild",
    "moves": [
@@ -20345,7 +20408,8 @@
    "xp": 57,
    "evolve": {
     "to": 166,
-    "level": 32
+    "level": 27,
+    "orig": 32
    },
    "home": "Old Fort parade ground (dead end off River Road) - not yet wild",
    "moves": [
@@ -20952,7 +21016,8 @@
    "xp": 52,
    "evolve": {
     "to": 171,
-    "level": 22
+    "level": 25,
+    "orig": 22
    },
    "home": "Cypress Strand (dead end off Sawgrass Landing) - not yet wild",
    "moves": [
@@ -21191,11 +21256,11 @@
     "Dragon"
    ],
    "base": {
-    "hp": 96,
-    "atk": 51,
-    "def": 91,
-    "spa": 139,
-    "spd": 113,
+    "hp": 90,
+    "atk": 50,
+    "def": 84,
+    "spa": 124,
+    "spd": 100,
     "spe": 70
    },
    "catchRate": 5,
