@@ -1275,7 +1275,8 @@
    ],
    "seed": [
     "headlong",
-    "ward_off"
+    "ward_off",
+    "blind_spot"
    ],
    "niche": "Night-time special attacker.",
    "moveTheme": {
@@ -1298,7 +1299,8 @@
     "orig": 25
    },
    "learnAdded": {
-    "ward_off": "0.43"
+    "ward_off": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -5654,7 +5656,8 @@
     "chomp",
     "harden",
     "slow_spores",
-    "stun_pollen"
+    "stun_pollen",
+    "blind_spot"
    ],
    "niche": "Ambush attacker: priority Dark and Grass hits, high crits.",
    "moveTheme": {
@@ -5674,7 +5677,8 @@
     "root_clasp": "0.41",
     "slip_away": "0.41",
     "slow_spores": "0.41",
-    "stun_pollen": "0.43"
+    "stun_pollen": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -7801,7 +7805,8 @@
     "headlong",
     "spray_burst",
     "slip_away",
-    "call_rain"
+    "call_rain",
+    "blind_spot"
    ],
    "niche": "Armored night bruiser: hits back harder the longer it lasts.",
    "moveTheme": {
@@ -7822,7 +7827,8 @@
     "mist_coat": "0.41",
     "tide_turn": "0.41",
     "slip_away": "0.41",
-    "call_rain": "0.43"
+    "call_rain": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -7944,7 +7950,8 @@
     "headlong",
     "spray_burst",
     "slip_away",
-    "call_rain"
+    "call_rain",
+    "blind_spot"
    ],
    "niche": "Armored night bruiser: hits back harder the longer it lasts.",
    "moveTheme": {
@@ -7965,7 +7972,8 @@
     "mist_coat": "0.41",
     "tide_turn": "0.41",
     "slip_away": "0.41",
-    "call_rain": "0.43"
+    "call_rain": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -10045,7 +10053,8 @@
     "hard_edge",
     "wire_spool",
     "volt_ram",
-    "pin_down"
+    "pin_down",
+    "blind_spot"
    ],
    "niche": "Trickster: lowers foes' stats and steals momentum with pivots.",
    "moveTheme": {
@@ -10069,7 +10078,8 @@
     "hard_edge": "0.41",
     "wire_spool": "0.41",
     "volt_ram": "0.41",
-    "pin_down": "0.43"
+    "pin_down": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -12419,7 +12429,8 @@
     "chomp",
     "flit_strike",
     "slip_away",
-    "needle_rain"
+    "needle_rain",
+    "blind_spot"
    ],
    "niche": "Fast night attacker with priority and accuracy drops.",
    "moveTheme": {
@@ -12440,7 +12451,8 @@
     "snipe_cut": "0.41",
     "husk_burst": "0.41",
     "slip_away": "0.41",
-    "needle_rain": "0.43"
+    "needle_rain": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -13846,7 +13858,8 @@
     "headlong",
     "slip_away",
     "scale_breaker",
-    "whirl_trap"
+    "whirl_trap",
+    "blind_spot"
    ],
    "niche": "Late pseudo-apex: bulky physical wall-breaker.",
    "moveTheme": {
@@ -13869,7 +13882,8 @@
     "mist_coat": "0.41",
     "slip_away": "0.41",
     "scale_breaker": "0.41",
-    "whirl_trap": "0.43"
+    "whirl_trap": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -13998,7 +14012,8 @@
     "headlong",
     "slip_away",
     "scale_breaker",
-    "whirl_trap"
+    "whirl_trap",
+    "blind_spot"
    ],
    "niche": "Late pseudo-apex: bulky physical wall-breaker.",
    "moveTheme": {
@@ -14020,7 +14035,8 @@
     "mist_coat": "0.41",
     "slip_away": "0.41",
     "scale_breaker": "0.41",
-    "whirl_trap": "0.43"
+    "whirl_trap": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -14153,7 +14169,8 @@
     "harden",
     "headlong",
     "tide_turn",
-    "whirl_trap"
+    "whirl_trap",
+    "blind_spot"
    ],
    "niche": "Late pseudo-apex: bulky physical wall-breaker.",
    "moveTheme": {
@@ -14174,7 +14191,8 @@
     "slip_away": "0.41",
     "scale_breaker": "0.41",
     "tide_turn": "0.41",
-    "whirl_trap": "0.43"
+    "whirl_trap": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -15591,7 +15609,8 @@
     "husk_burst",
     "snipe_cut",
     "tide_turn",
-    "call_rain"
+    "call_rain",
+    "blind_spot"
    ],
    "niche": "Bulky night wall that punishes contact.",
    "moveTheme": {
@@ -15616,7 +15635,8 @@
     "husk_burst": "0.41",
     "snipe_cut": "0.41",
     "tide_turn": "0.41",
-    "call_rain": "0.43"
+    "call_rain": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -15740,7 +15760,8 @@
     "husk_burst",
     "snipe_cut",
     "tide_turn",
-    "call_rain"
+    "call_rain",
+    "blind_spot"
    ],
    "niche": "Bulky night wall that punishes contact.",
    "moveTheme": {
@@ -15765,7 +15786,8 @@
     "husk_burst": "0.41",
     "snipe_cut": "0.41",
     "tide_turn": "0.41",
-    "call_rain": "0.43"
+    "call_rain": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -16321,7 +16343,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "blind_spot"
    ],
    "niche": "Bulky trapper that squeezes and slows.",
    "moveTheme": {
@@ -16339,7 +16362,8 @@
    "look": "young python with knot-shaped shadow patterns, glowing eyes, coiled in a loose knot",
    "bloomer": 1.15,
    "learnAdded": {
-    "slip_away": "0.41"
+    "slip_away": "0.41",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -16455,7 +16479,8 @@
    "tutor": [],
    "seed": [
     "chomp",
-    "headlong"
+    "headlong",
+    "blind_spot"
    ],
    "niche": "Bulky trapper that squeezes and slows.",
    "moveTheme": {
@@ -16472,7 +16497,8 @@
    "female": 0.5,
    "look": "giant constrictor with a hood-like frill and toxic violet diamond patterns",
    "learnAdded": {
-    "slip_away": "0.41"
+    "slip_away": "0.41",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -17090,6 +17116,10 @@
      "sly_jab"
     ],
     [
+     19,
+     "blind_spot"
+    ],
+    [
      22,
      "chomp"
     ],
@@ -17172,7 +17202,8 @@
    "look": "spotted kitten with palmetto-frond-shaped ears and shadow spots that drift off its fur",
    "learnAdded": {
     "slip_away": "0.41",
-    "pin_down": "0.43"
+    "pin_down": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -17214,6 +17245,10 @@
     [
      16,
      "sly_jab"
+    ],
+    [
+     19,
+     "blind_spot"
     ],
     [
      22,
@@ -17306,7 +17341,8 @@
    "look": "panther with a mane of shadow, glowing rosette spots, a smoke-wisp tail tip",
    "learnAdded": {
     "slip_away": "0.41",
-    "pin_down": "0.43"
+    "pin_down": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -18987,6 +19023,10 @@
      "quick_hop"
     ],
     [
+     10,
+     "blind_spot"
+    ],
+    [
      13,
      "pilfer"
     ],
@@ -19079,7 +19119,8 @@
    "learnAdded": {
     "mend": "0.41",
     "slip_away": "0.41",
-    "pelt_barrage": "0.43"
+    "pelt_barrage": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -19118,6 +19159,10 @@
     [
      8,
      "quick_hop"
+    ],
+    [
+     10,
+     "blind_spot"
     ],
     [
      13,
@@ -19220,7 +19265,8 @@
    "learnAdded": {
     "mend": "0.41",
     "slip_away": "0.41",
-    "pelt_barrage": "0.43"
+    "pelt_barrage": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {
@@ -20109,6 +20155,10 @@
      "night_nip"
     ],
     [
+     18,
+     "blind_spot"
+    ],
+    [
      21,
      "wing_cut"
     ],
@@ -20198,7 +20248,8 @@
    "learnAdded": {
     "fly_by": "0.41",
     "slip_away": "0.41",
-    "ward_off": "0.43"
+    "ward_off": "0.43",
+    "blind_spot": "0.46"
    }
   },
   {

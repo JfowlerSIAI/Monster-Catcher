@@ -2756,6 +2756,581 @@
    "after": [
     "The road north's closed, but PRAIRIETON's worth the wait."
    ]
+  },
+  "sable": {
+   "class": "LEADER",
+   "name": "Sable",
+   "area": "gym4",
+   "x": 5,
+   "y": 2,
+   "dir": "down",
+   "sight": 0,
+   "sprite": "keeper",
+   "pay": 60,
+   "leader": true,
+   "badge": "encore",
+   "gift": "skill_blind_spot",
+   "team": [
+    [
+     136,
+     13
+    ],
+    [
+     124,
+     13
+    ],
+    [
+     134,
+     14
+    ]
+   ],
+   "before": [
+    "Welcome to the STARLIGHT STAGE. I am SABLE.",
+    "Watch closely. Now you see my team...",
+    "...and now you don't. Shall we begin the show?"
+   ],
+   "lose": [
+    "Bravo! You saw through every trick.",
+    "Take a bow, and the ENCORE BADGE."
+   ],
+   "after": [
+    "That SKILL SEED teaches BLIND SPOT. Make them swing at nothing.",
+    "Come back with more badges and I'll have new tricks.",
+    "The roads north and south of the city are still closed."
+   ],
+   "gym": true,
+   "pool": [
+    136,
+    124,
+    134
+   ],
+   "poolTiers": {
+    "0": [
+     136,
+     124,
+     134
+    ],
+    "1": [
+     136,
+     124,
+     120,
+     134
+    ],
+    "2": [
+     137,
+     125,
+     120,
+     135
+    ],
+    "3": [
+     137,
+     125,
+     142,
+     121,
+     135
+    ],
+    "5": [
+     125,
+     137,
+     142,
+     121,
+     125,
+     135
+    ]
+   },
+   "strategy": {
+    "name": "trickster",
+    "debuff": {
+     "acc": -1
+    },
+    "setup": {
+     "eva": 1
+    }
+   },
+   "sets": {
+    "134": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "sly_jab",
+     "ambush",
+     "pilfer"
+    ],
+    "135": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "sly_jab",
+     "ambush",
+     "jeer"
+    ],
+    "124": [
+     "gust",
+     "echo_pulse",
+     "mind_ping",
+     "wing_cut",
+     "gale_burst",
+     "mend"
+    ],
+    "125": [
+     "gust",
+     "echo_pulse",
+     "mind_ping",
+     "wing_cut",
+     "gale_burst",
+     "hand_off"
+    ],
+    "120": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "quick_hop",
+     "ambush",
+     "chomp"
+    ],
+    "121": [
+     "shade_veil",
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "ambush",
+     "quick_hop"
+    ],
+    "136": [
+     "glitter_shot",
+     "twinkle",
+     "sprite_jab",
+     "soft_song",
+     "quick_hop",
+     "mend"
+    ],
+    "137": [
+     "glitter_shot",
+     "wonder_beam",
+     "sprite_jab",
+     "soft_song",
+     "quick_hop",
+     "nectar_sip"
+    ],
+    "142": [
+     "blind_spot",
+     "night_nip",
+     "scoop_dive",
+     "slip_away",
+     "fly_by",
+     "ambush"
+    ]
+   },
+   "aceItem": "night_glass",
+   "teamItem": [
+    3,
+    "mend_berry"
+   ],
+   "_doc_strategy": "TRICKSTER: opens with accuracy drops (BLIND SPOT) and evasion (SHADE VEIL), fishes for crits (NIGHT NIP, MIND PING, SCOOP DIVE) and pivots out (SLIP AWAY, FLY BY) to break momentum. Ace holds NIGHT GLASS; from 3 badges the team holds MEND BERRY.",
+   "underLevelOk": true
+  },
+  "marlo": {
+   "class": "STAGEHAND",
+   "name": "Marlo",
+   "area": "gym4",
+   "x": 10,
+   "y": 4,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "boy",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    134,
+    120
+   ],
+   "poolTiers": {
+    "0": [
+     134,
+     120
+    ],
+    "2": [
+     135,
+     120
+    ],
+    "3": [
+     135,
+     121
+    ]
+   },
+   "strategy": {
+    "name": "trickster",
+    "debuff": {
+     "acc": -1
+    },
+    "setup": {
+     "eva": 1
+    }
+   },
+   "sets": {
+    "134": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "sly_jab",
+     "ambush",
+     "pilfer"
+    ],
+    "135": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "sly_jab",
+     "ambush",
+     "jeer"
+    ],
+    "124": [
+     "gust",
+     "echo_pulse",
+     "mind_ping",
+     "wing_cut",
+     "gale_burst",
+     "mend"
+    ],
+    "125": [
+     "gust",
+     "echo_pulse",
+     "mind_ping",
+     "wing_cut",
+     "gale_burst",
+     "hand_off"
+    ],
+    "120": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "quick_hop",
+     "ambush",
+     "chomp"
+    ],
+    "121": [
+     "shade_veil",
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "ambush",
+     "quick_hop"
+    ],
+    "136": [
+     "glitter_shot",
+     "twinkle",
+     "sprite_jab",
+     "soft_song",
+     "quick_hop",
+     "mend"
+    ],
+    "137": [
+     "glitter_shot",
+     "wonder_beam",
+     "sprite_jab",
+     "soft_song",
+     "quick_hop",
+     "nectar_sip"
+    ],
+    "142": [
+     "blind_spot",
+     "night_nip",
+     "scoop_dive",
+     "slip_away",
+     "fly_by",
+     "ambush"
+    ]
+   },
+   "team": [
+    [
+     134,
+     10
+    ],
+    [
+     120,
+     11
+    ]
+   ],
+   "before": [
+    "Lights down! Nobody gets backstage without a fight."
+   ],
+   "lose": [
+    "Okay, okay, the curtain's yours."
+   ],
+   "after": [
+    "SABLE's team makes you miss.",
+    "Hit hard while you still can."
+   ],
+   "underLevelOk": true
+  },
+  "cass": {
+   "class": "ASSISTANT",
+   "name": "Cass",
+   "area": "gym4",
+   "x": 1,
+   "y": 6,
+   "dir": "right",
+   "sight": 0,
+   "sprite": "girl",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    124,
+    136
+   ],
+   "poolTiers": {
+    "0": [
+     124,
+     136
+    ],
+    "2": [
+     125,
+     137
+    ],
+    "4": [
+     125,
+     137,
+     142
+    ]
+   },
+   "strategy": {
+    "name": "trickster",
+    "debuff": {
+     "acc": -1
+    },
+    "setup": {
+     "eva": 1
+    }
+   },
+   "sets": {
+    "134": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "sly_jab",
+     "ambush",
+     "pilfer"
+    ],
+    "135": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "sly_jab",
+     "ambush",
+     "jeer"
+    ],
+    "124": [
+     "gust",
+     "echo_pulse",
+     "mind_ping",
+     "wing_cut",
+     "gale_burst",
+     "mend"
+    ],
+    "125": [
+     "gust",
+     "echo_pulse",
+     "mind_ping",
+     "wing_cut",
+     "gale_burst",
+     "hand_off"
+    ],
+    "120": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "quick_hop",
+     "ambush",
+     "chomp"
+    ],
+    "121": [
+     "shade_veil",
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "ambush",
+     "quick_hop"
+    ],
+    "136": [
+     "glitter_shot",
+     "twinkle",
+     "sprite_jab",
+     "soft_song",
+     "quick_hop",
+     "mend"
+    ],
+    "137": [
+     "glitter_shot",
+     "wonder_beam",
+     "sprite_jab",
+     "soft_song",
+     "quick_hop",
+     "nectar_sip"
+    ],
+    "142": [
+     "blind_spot",
+     "night_nip",
+     "scoop_dive",
+     "slip_away",
+     "fly_by",
+     "ambush"
+    ]
+   },
+   "team": [
+    [
+     124,
+     10
+    ],
+    [
+     136,
+     11
+    ]
+   ],
+   "before": [
+    "Pick a card, any card! ...Wrong card. Battle!"
+   ],
+   "lose": [
+    "You found the trick!"
+   ],
+   "after": [
+    "Their tricks only work if you stay in.",
+    "Switching out wipes the slate clean."
+   ],
+   "underLevelOk": true
+  },
+  "remy": {
+   "class": "CARD SHARP",
+   "name": "Remy",
+   "area": "gym4",
+   "x": 10,
+   "y": 8,
+   "dir": "left",
+   "sight": 0,
+   "sprite": "sailor",
+   "pay": 30,
+   "gym": true,
+   "pool": [
+    142,
+    134
+   ],
+   "poolTiers": {
+    "0": [
+     134,
+     136
+    ],
+    "3": [
+     142,
+     135
+    ],
+    "4": [
+     142,
+     135,
+     121
+    ]
+   },
+   "strategy": {
+    "name": "trickster",
+    "debuff": {
+     "acc": -1
+    },
+    "setup": {
+     "eva": 1
+    }
+   },
+   "sets": {
+    "134": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "sly_jab",
+     "ambush",
+     "pilfer"
+    ],
+    "135": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "sly_jab",
+     "ambush",
+     "jeer"
+    ],
+    "124": [
+     "gust",
+     "echo_pulse",
+     "mind_ping",
+     "wing_cut",
+     "gale_burst",
+     "mend"
+    ],
+    "125": [
+     "gust",
+     "echo_pulse",
+     "mind_ping",
+     "wing_cut",
+     "gale_burst",
+     "hand_off"
+    ],
+    "120": [
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "quick_hop",
+     "ambush",
+     "chomp"
+    ],
+    "121": [
+     "shade_veil",
+     "blind_spot",
+     "night_nip",
+     "slip_away",
+     "ambush",
+     "quick_hop"
+    ],
+    "136": [
+     "glitter_shot",
+     "twinkle",
+     "sprite_jab",
+     "soft_song",
+     "quick_hop",
+     "mend"
+    ],
+    "137": [
+     "glitter_shot",
+     "wonder_beam",
+     "sprite_jab",
+     "soft_song",
+     "quick_hop",
+     "nectar_sip"
+    ],
+    "142": [
+     "blind_spot",
+     "night_nip",
+     "scoop_dive",
+     "slip_away",
+     "fly_by",
+     "ambush"
+    ]
+   },
+   "team": [
+    [
+     134,
+     10
+    ],
+    [
+     136,
+     11
+    ]
+   ],
+   "before": [
+    "The house always wins. Let's see your hand."
+   ],
+   "lose": [
+    "A full house... of losses."
+   ],
+   "after": [
+    "Watch for lucky hits. SABLE's team aims for the weak spots."
+   ],
+   "underLevelOk": true
   }
  }
 }

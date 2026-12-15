@@ -918,6 +918,7 @@ function strategyMove(st) {
   if (st.priority && effSpe(me, 'me') > effSpe(f, 'foe')) for (const id of ms) { const dc = ef(id).kind === 'priority' && calcDamage(f, me, 'foe', id); if (dc && koChance(dc, me.hp, me) >= 1) return id; }
   for (const id of ms) { const dc = calcDamage(f, me, 'foe', id); if (dc && koChance(dc, me.hp, me) >= 1) return null; }
   if (st.heal && hpf < st.heal && (S.heals || 0) < 3) { const h = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === 'heal'); if (h) { S.heals = (S.heals || 0) + 1; return h; } }
+  if (st.debuff && hpf >= .5) for (const [stat, goal] of Object.entries(st.debuff)) if (B.st.me[stat] > goal) { const u = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === 'lower_foe' && ef(id).stat === stat); if (u) return u; } // v0.46 trickster
   if (st.setup && hpf >= .5 && !heldHook(f, 'choice')) for (const [stat, goal] of Object.entries(st.setup)) if (S[stat] < goal) { const u = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === 'raise_self' && ef(id).stat === stat) || ms.find(id => ef(id).kind === 'raise_self' && ef(id).stat === stat && (ef(id).chance || 100) >= 100 && calcDamage(f, me, 'foe', id)); if (u) return u; }
   if (st.relay && st.setup && !f.relayed && Object.entries(st.setup).every(([k, v]) => S[k] >= v) && bench('foe').length) { const h = ms.find(id => ef(id).kind === 'baton'); if (h) { f.relayed = true; return h; } }
   if (st.status && !me.status) { const p = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === st.status); if (p) return p; }
@@ -1453,18 +1454,22 @@ function bagMenu(inBattle) {
 }
 
 // ---------- ACORN MARKET (shop) ----------
+const SHOP_NAME = { acorn_market: 'ACORN MARKET', beacon_market: 'BEACON MARKET', grove_market: 'GROVE MARKET', cape_market: 'ORBIT MARKET',
+  starlight_market: 'SPOTLIGHT MARKET', starlight_dept: 'LUMA DEPT. STORE', starlight_cafe: 'CORNER CAFE', starlight_seeds: 'SKILL SEED SHOP', starlight_gifts: 'CITY GIFTS' }; // v0.46
 function shopTalk(shop) {
-  say(['Clerk: "Welcome to the ACORN MARKET! What can I get you?"'], () => shopRoot(shop));
+  say([`Clerk: "Welcome to the ${SHOP_NAME[shop] || 'MARKET'}! What can I get you?"`], () => shopRoot(shop));
 }
+const shopBye = () => { menu = null; say(['Clerk: "Come again!"']); };
 function shopRoot(shop) {
-  const bye = () => { menu = null; say(['Clerk: "Come again!"']); };
+  const bye = shopBye;
+  if (!DATA.shops[shop + '_seeds']) return shopMenu(shop); // v0.46: single-counter shops (cafe, gifts, seed shop)
   openMenu({ x: 64, y: 30, w: 92, money: true, onBack: bye, items: [
     { label: 'SUPPLIES', fn: () => shopMenu(shop) },
     { label: 'SKILL SEEDS', fn: () => shopMenu(shop + '_seeds') }] });
 }
 function shopMenu(shop) {
   openMenu({
-    x: 4, y: 4, w: 152, money: true, info: itemInfo, onBack: () => shopRoot(shop.replace('_seeds', '')), items: DATA.shops[shop].map(id => ({
+    x: 4, y: 4, w: 152, money: true, info: itemInfo, onBack: () => { const base = shop.replace(/_seeds$/, ''); if (base !== shop || DATA.shops[shop + '_seeds']) shopRoot(base); else shopBye(); }, items: DATA.shops[shop].map(id => ({
       label: `${itemLabel(id).padEnd(18)}${String(ITEMS[id].price).padStart(4)}`, id,
       fn: () => {
         const it = ITEMS[id];
@@ -2009,8 +2014,8 @@ function drawDetailBody(d, x, y, w) { // fits in ~58px of height
 }
 
 // ---------- trainer card + badges (v0.16) ----------
-const BADGES = { coquina: { name: 'COQUINA', town: 'Beacon Inlet', leader: 'Bea', col: '#f2b48a', col2: '#c8705a' }, blossom: { name: 'BLOSSOM', town: 'Grovepoint', leader: 'Clem', col: '#f8f4e8', col2: '#f09030' }, liftoff: { name: 'LIFTOFF', town: 'Cape Halcyon', leader: 'Vega', col: '#f4f4f8', col2: '#e04028' } };
-const BADGE_ORDER = ['coquina', 'blossom', 'liftoff', null, null, null, null, null];
+const BADGES = { coquina: { name: 'COQUINA', town: 'Beacon Inlet', leader: 'Bea', col: '#f2b48a', col2: '#c8705a' }, blossom: { name: 'BLOSSOM', town: 'Grovepoint', leader: 'Clem', col: '#f8f4e8', col2: '#f09030' }, liftoff: { name: 'LIFTOFF', town: 'Cape Halcyon', leader: 'Vega', col: '#f4f4f8', col2: '#e04028' }, encore: { name: 'ENCORE', town: 'Starlight City', leader: 'Sable', col: '#f0c040', col2: '#6a3aa0' } };
+const BADGE_ORDER = ['coquina', 'blossom', 'liftoff', 'encore', null, null, null, null];
 let tcView = null;
 // ---------- quests (v0.20): data/quests.json; state per save in `quests` {id: 'active' | 'delivered' | 'done'} ----------
 function questReward(q) {
@@ -2059,9 +2064,9 @@ const RMAP = {
   towns: { su: [210, 262], pr: [840, 382], sr: [915, 517], sc: [1050, 705], ch: [1290, 667], gp: [1328, 847], bi: [1357, 975], ph: [1372, 1103], bw: [960, 997], sl: [1072, 1275], nb: [1342, 1305], fk: [705, 1478] },
   roads: [['ph', 'bi'], ['ph', 'bw'], ['bi', 'bw'], ['bi', 'gp'], ['bw', 'sc'], ['gp', 'ch'], ['bw', 'gp'], ['sc', 'ch'], ['sc', 'sr'], ['sr', 'pr'], ['pr', 'ch'], ['su', 'pr'], ['bw', 'sl'], ['ph', 'nb'], ['sl', 'nb'], ['nb', 'fk']],
   gyms: ['bi', 'bw', 'gp', 'ch', 'sc', 'pr', 'sl', 'fk'],
-  built: { ph: 'PALM HAVEN', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON' },
+  built: { ph: 'PALM HAVEN', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON', sc: 'STARLIGHT CITY' },
   // where each area sits: a town, or a fraction along a road
-  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], river: ['pr', 'ch', .75, 'RIVER ROAD SOUTH'], river_n: ['pr', 'ch', .25, 'RIVER ROAD NORTH'], reef: ['gp', 'ch', .08, 'SHIPWRECK REEF'], bone: ['gp', 'bw', .45, 'BONE VALLEY PITS'], spirit: ['pr', 'ch', .5, 'SPIRIT CAMP'], center_s: ['pr', 'ch', .5], center2_s: ['pr', 'ch', .5], fort: ['pr', 'ch', .92, 'OLD FORT'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
+  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], starlight: ['sc'], gym4: ['sc'], center_sc: ['sc'], center2_sc: ['sc'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], river: ['pr', 'ch', .75, 'RIVER ROAD SOUTH'], river_n: ['pr', 'ch', .25, 'RIVER ROAD NORTH'], reef: ['gp', 'ch', .08, 'SHIPWRECK REEF'], bone: ['gp', 'bw', .45, 'BONE VALLEY PITS'], spirit: ['pr', 'ch', .5, 'SPIRIT CAMP'], center_s: ['pr', 'ch', .5], center2_s: ['pr', 'ch', .5], fort: ['pr', 'ch', .92, 'OLD FORT'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
 };
 const rmXY = ([x, y]) => [16 + x * .085, 13 + (y - 90) * .085];
 // v0.35 (Rob 12-14): interactive region map. No labels on the map: D-pad moves a cursor that snaps between places,
@@ -2070,10 +2075,10 @@ const RM_SPURS = { // dead end: [name, at (town key or [a,b,frac]), offset in ma
   launch: ['LAUNCH RANGE', 'ch', [90, -40], 'Dead end off Cape Halcyon'], reef: ['SHIPWRECK REEF', 'gp', [120, 0], 'Dead end off Grovepoint'],
   bone: ['BONE VALLEY PITS', ['gp', 'bw', .3], [-28, 148], 'Dead end off Route 6'],
   fort: ['OLD FORT', ['pr', 'ch', .88], [-10, 80], 'Dead end off Route 12'] };
-const RM_BUILT_ROADS = [['ph', 'bi', 1], ['bi', 'gp', 1], ['gp', 'ch', 1], ['gp', 'bw', .5], ['ch', 'sc', .5], ['ch', 'pr', .95]];
+const RM_BUILT_ROADS = [['ph', 'bi', 1], ['bi', 'gp', 1], ['gp', 'ch', 1], ['gp', 'bw', .5], ['ch', 'sc', 1], ['ch', 'pr', .95]];
 const RM_STOPS = { spirit: ['SPIRIT CAMP', 'Rest stop with an INN'] }, RM_STOP_OF = { spirit: 'spirit', center_s: 'spirit', center2_s: 'spirit' }; // v0.44: hamlet on a road
 const RM_ROUTES = { trail: 1, gate: 2, beach: 5, ridge: 6, lagoon: 7, beachline: 8, river: 12, river_n: 13 };
-const RM_GYM = { bi: 'coquina', gp: 'blossom', ch: 'liftoff' };
+const RM_GYM = { bi: 'coquina', gp: 'blossom', ch: 'liftoff', sc: 'encore' };
 const rmLerp = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f), rmAt = s => typeof s === 'string' ? RMAP.towns[s] : rmLerp(RMAP.towns[s[0]], RMAP.towns[s[1]], s[2]);
 function rmPlaces() { // every selectable place: {key, kind, p (map units), name, line}
   const out = [];
@@ -2126,8 +2131,11 @@ function drawRegionMap() {
   box(0, VH - 19, VW, 19); text(sel.name, 6, VH - 11, C.uiB, 5.5); text(sel.line, 6, VH - 4, '#7a84a0', 4.4);
   if (here && sel === here) text('YOU ARE HERE', VW - 6, VH - 11, '#c08a10', 4.4, { right: true });
 }
-function drawBadge(id, x, y) { // coquina: fan shell; blossom: five-petal orange blossom
+function drawBadge(id, x, y) { // coquina: fan shell; blossom: five-petal orange blossom; encore: gold star on a violet curtain
   const b = BADGES[id];
+  if (id === 'encore') { g.fillStyle = '#283048'; g.fillRect(x + 1, y + 1, 12, 12); g.fillStyle = b.col2; g.fillRect(x + 2, y + 2, 10, 10);
+    g.fillStyle = b.col; g.fillRect(x + 6, y + 3, 2, 2); g.fillRect(x + 3, y + 5, 8, 2); g.fillRect(x + 4, y + 7, 6, 2); g.fillRect(x + 4, y + 9, 2, 2); g.fillRect(x + 8, y + 9, 2, 2);
+    g.fillStyle = '#fff8d0'; g.fillRect(x + 6, y + 5, 1, 1); return; }
   if (id === 'blossom') { g.fillStyle = '#283048'; g.fillRect(x + 1, y + 1, 12, 12);
     for (const [a, c] of [[6, 1], [2, 4], [10, 4], [3, 9], [9, 9]]) { g.fillStyle = b.col; g.fillRect(x + a, y + c + 1, 3, 3); }
     g.fillStyle = b.col2; g.fillRect(x + 5, y + 5, 4, 4); g.fillStyle = '#ffe890'; g.fillRect(x + 6, y + 6, 1, 1); return; } g.fillStyle = '#283048'; g.fillRect(x + 1, y + 1, 12, 10); g.fillRect(x + 5, y + 11, 4, 2);

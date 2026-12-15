@@ -574,6 +574,165 @@
     "move": "glow_charge"
    },
    "desc": "Teaches GLOW CHARGE (Electric) to a compatible monster. Used up after one use."
+  },
+  "spotlight_pod": {
+   "name": "SPOTLIGHT POD",
+   "price": 300,
+   "use": "battle",
+   "effect": {
+    "kind": "catch",
+    "mult": 1,
+    "cond": {
+     "types": [
+      "Dark",
+      "Ghost"
+     ]
+    },
+    "bonus": 3,
+    "col": [
+     "#2a2238",
+     "#f0c040"
+    ]
+   },
+   "desc": "A Starlight City pod with a tiny stage light inside. Works 3x better on Dark and Ghost monsters."
+  },
+  "velvet_ribbon": {
+   "name": "VELVET RIBBON",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Normal",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Normal moves deal 20% more damage."
+  },
+  "night_glass": {
+   "name": "NIGHT GLASS",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Dark",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Dark moves deal 20% more damage."
+  },
+  "skill_blind_spot": {
+   "name": "SKILL SEED",
+   "price": 900,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "blind_spot"
+   },
+   "desc": "Teaches BLIND SPOT (Dark) to a compatible monster. Used up after one use."
+  },
+  "skill_slip_away": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "slip_away"
+   },
+   "desc": "Teaches SLIP AWAY (Dark) to a compatible monster. Used up after one use."
+  },
+  "skill_ward_off": {
+   "name": "SKILL SEED",
+   "price": 800,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "ward_off"
+   },
+   "desc": "Teaches WARD OFF (Normal) to a compatible monster. Used up after one use."
+  },
+  "skill_glitter_shot": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "glitter_shot"
+   },
+   "desc": "Teaches GLITTER SHOT (Fairy) to a compatible monster. Used up after one use."
+  },
+  "skill_overdrive": {
+   "name": "SKILL SEED",
+   "price": 2000,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "overdrive"
+   },
+   "desc": "Teaches OVERDRIVE (Normal) to a compatible monster. Used up after one use."
+  },
+  "skill_pelt_barrage": {
+   "name": "SKILL SEED",
+   "price": 800,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "pelt_barrage"
+   },
+   "desc": "Teaches PELT BARRAGE (Normal) to a compatible monster. Used up after one use."
+  },
+  "skill_bellow": {
+   "name": "SKILL SEED",
+   "price": 1000,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "bellow"
+   },
+   "desc": "Teaches BELLOW (Normal) to a compatible monster. Used up after one use."
+  },
+  "skill_fly_by": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "fly_by"
+   },
+   "desc": "Teaches FLY BY (Flying) to a compatible monster. Used up after one use."
+  },
+  "skill_shove_off": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "shove_off"
+   },
+   "desc": "Teaches SHOVE OFF (Fighting) to a compatible monster. Used up after one use."
+  },
+  "skill_moon_glint": {
+   "name": "SKILL SEED",
+   "price": 1000,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "moon_glint"
+   },
+   "desc": "Teaches MOON GLINT (Fairy) to a compatible monster. Used up after one use."
+  },
+  "skill_dizzy_pulse": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "dizzy_pulse"
+   },
+   "desc": "Teaches DIZZY PULSE (Psychic) to a compatible monster. Used up after one use."
   }
  },
  "shops": {
@@ -663,6 +822,76 @@
    "skill_gust",
    "skill_dive_peck",
    "skill_frost_puff"
+  ],
+  "starlight_market": [
+   "seed_pod",
+   "herb_salve",
+   "herb_tonic",
+   "spark_bloom",
+   "cleanse_leaf",
+   "spotlight_pod",
+   "herb_elixir",
+   "panacea_moss",
+   "clear_berry"
+  ],
+  "starlight_market_seeds": [
+   "skill_blind_spot",
+   "skill_slip_away",
+   "skill_chomp"
+  ],
+  "starlight_dept": [
+   "seed_pod",
+   "herb_salve",
+   "herb_tonic",
+   "spark_bloom",
+   "cleanse_leaf",
+   "spotlight_pod",
+   "herb_elixir",
+   "full_bloom",
+   "grand_remedy",
+   "panacea_moss",
+   "burn_balm",
+   "unknot_root",
+   "rouse_mint",
+   "ember_charm",
+   "last_leaf"
+  ],
+  "starlight_dept_seeds": [
+   "skill_ward_off",
+   "skill_pelt_barrage",
+   "skill_harden",
+   "skill_headlong",
+   "skill_overdrive",
+   "skill_bellow"
+  ],
+  "starlight_cafe": [
+   "mend_berry",
+   "clear_berry",
+   "orange_peel",
+   "herb_salve",
+   "herb_tonic"
+  ],
+  "starlight_gifts": [
+   "velvet_ribbon",
+   "night_glass",
+   "fern_sprig",
+   "tide_pearl",
+   "hive_wax",
+   "down_plume",
+   "salt_stone",
+   "static_coil"
+  ],
+  "starlight_seeds": [
+   "skill_glitter_shot",
+   "skill_moon_glint",
+   "skill_dizzy_pulse",
+   "skill_fly_by",
+   "skill_shove_off",
+   "skill_slip_away",
+   "skill_dive_peck",
+   "skill_tangle_root",
+   "skill_spray_burst",
+   "skill_rock_slam"
   ]
  },
  "pickups": {
@@ -696,7 +925,9 @@
   "river:4,13": "herb_elixir",
   "river:36,6": "spark_bloom",
   "river_n:15,40": "herb_elixir",
-  "river_n:46,2": "full_bloom"
+  "river_n:46,2": "full_bloom",
+  "starlight:5,35": "herb_elixir",
+  "starlight:44,2": "skill_bellow"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -721,7 +952,8 @@
   "spirit:11,13": "last_leaf",
   "fort:2,26": "panacea_moss",
   "river:3,57": "tide_pearl",
-  "river_n:4,6": "panacea_moss"
+  "river_n:4,6": "panacea_moss",
+  "starlight:22,9": "spark_bloom"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",

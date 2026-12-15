@@ -149,6 +149,9 @@ function makeGroveArt() {
     x.fillStyle = '#e8d6ae'; x.fillRect(0, 0, 16, 1); x.fillRect(0, 8, 16, 1);
     x.fillStyle = '#a08a62'; for (const [a, b] of [[2, 2], [10, 3], [5, 5], [13, 1], [1, 11], [8, 10], [14, 12], [6, 13], [10, 5]]) x.fillRect(a, b, 1, 1);
   });
+  // v0.46: city ground (areas with paved:true draw '.' as pavement and ':' as asphalt road)
+  T.pave = canvasTile(x => { x.fillStyle = '#d6d2c8'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#c2bdb2'; x.fillRect(0, 7, 16, 1); x.fillRect(0, 15, 16, 1); x.fillRect(7, 0, 1, 7); x.fillRect(15, 8, 1, 7); x.fillStyle = '#e6e2da'; x.fillRect(0, 0, 7, 1); x.fillRect(8, 8, 7, 1); x.fillStyle = '#b8b2a6'; for (const [a, b] of [[3, 3], [11, 4], [5, 12], [12, 11]]) x.fillRect(a, b, 1, 1); });
+  T.road = canvasTile(x => { x.fillStyle = '#6e7280'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#62666f'; for (const [a, b] of [[2, 3], [9, 1], [13, 7], [5, 10], [11, 13], [1, 14], [7, 6]]) x.fillRect(a, b, 2, 1); x.fillStyle = '#7c808c'; for (const [a, b] of [[4, 6], [12, 3], [8, 12], [14, 15]]) x.fillRect(a, b, 1, 1); });
   T.board = canvasTile(x => { x.fillStyle = '#3a6a9a'; x.fillRect(0, 0, 16, 16); for (let i = 0; i < 4; i++) { x.fillStyle = i % 2 ? '#a87a4a' : '#b8885a'; x.fillRect(0, i * 4, 16, 4); x.fillStyle = '#6a4828'; x.fillRect(0, i * 4 + 3, 16, 1); } x.fillStyle = '#5a3a20'; x.fillRect(2, 0, 1, 16); x.fillRect(13, 0, 1, 16); });
   const gym = document.createElement('canvas'); gym.width = 80; gym.height = 80; const y = gym.getContext('2d');
   y.drawImage(IMG.houseGreen || IMG.lab, 0, 0);
@@ -169,6 +172,65 @@ function makeGroveArt() {
   z.fillStyle = '#f4f4f8'; z.fillRect(39, 33, 3, 6); z.fillRect(40, 32, 1, 1); z.fillStyle = '#e04028'; z.fillRect(38, 37, 1, 2); z.fillRect(42, 37, 1, 2);
   z.fillStyle = '#f8c040'; z.fillRect(39, 39, 3, 2); z.fillStyle = '#fff'; for (const [a, b] of [[31, 34], [47, 33], [33, 39], [49, 39]]) z.fillRect(a, b, 1, 1); // rocket + stars
   IMG.gymLaunch = gl;
+  // v0.46: Starlight City gym: violet stage hall, gold marquee lights, star crest
+  const gs = document.createElement('canvas'); gs.width = 80; gs.height = 80; const s5 = gs.getContext('2d');
+  s5.drawImage(IMG.houseGreen || IMG.lab, 0, 0);
+  const ds = s5.getImageData(0, 0, 80, 80), qs = ds.data;
+  for (let i = 0; i < qs.length; i += 4) { if (!qs[i + 3]) continue; const py = Math.floor(i / 4 / 80), l = (qs[i] + qs[i + 1] + qs[i + 2]) / 3; if (py < 41) { qs[i] = l * .55 + 50; qs[i + 1] = l * .25 + 12; qs[i + 2] = l * .7 + 70; } else { qs[i] = Math.min(255, l * .9 + 30); qs[i + 1] = l * .8 + 18; qs[i + 2] = l * .9 + 40; } }
+  s5.putImageData(ds, 0, 0);
+  s5.fillStyle = '#283048'; s5.fillRect(24, 30, 32, 14); s5.fillStyle = '#2a1040'; s5.fillRect(25, 31, 30, 12); // marquee board
+  for (let k = 0; k < 8; k++) { s5.fillStyle = k % 2 ? '#f8e070' : '#fff8d0'; s5.fillRect(26 + k * 4, 31, 2, 1); s5.fillRect(26 + k * 4, 42, 2, 1); }
+  s5.fillStyle = '#f0d070'; s5.fillRect(39, 33, 2, 8); s5.fillRect(36, 36, 8, 2); s5.fillRect(37, 34, 1, 1); s5.fillRect(42, 34, 1, 1); s5.fillRect(37, 39, 1, 1); s5.fillRect(42, 39, 1, 1); // star
+  s5.fillStyle = '#fff'; s5.fillRect(39, 36, 2, 2);
+  IMG.gymStage = gs;
+  // v0.46 WONDERWORLD park art (Starlight City): castle (7x7 tiles), sky wheel (5x5), recoloured fair stalls
+  const cs = document.createElement('canvas'); cs.width = 112; cs.height = 112; const c6 = cs.getContext('2d');
+  const tri = (x0, y0, x1, y1, x2, y2, col) => { c6.fillStyle = col; c6.beginPath(); c6.moveTo(x0, y0); c6.lineTo(x1, y1); c6.lineTo(x2, y2); c6.fill(); };
+  const wall = (x, y, w, h) => { c6.fillStyle = '#283048'; c6.fillRect(x - 1, y - 1, w + 2, h + 2); c6.fillStyle = '#f4ecdc'; c6.fillRect(x, y, w, h); c6.fillStyle = '#d8ccb4'; for (let yy = y + 6; yy < y + h; yy += 7) c6.fillRect(x, yy, w, 1); c6.fillStyle = '#fffaf0'; c6.fillRect(x, y, w, 2); };
+  wall(4, 56, 104, 54);                                       // curtain wall
+  for (let x = 4; x < 108; x += 8) { c6.fillStyle = '#283048'; c6.fillRect(x - 1, 49, 6, 8); c6.fillStyle = '#f4ecdc'; c6.fillRect(x, 50, 4, 7); } // battlements
+  wall(6, 34, 20, 76); wall(86, 34, 20, 76); wall(38, 22, 36, 88); // towers + keep
+  tri(3, 36, 16, 6, 29, 36, '#283048'); tri(5, 35, 16, 9, 27, 35, '#c860a8'); tri(16, 9, 27, 35, 18, 35, '#8a3a90');
+  tri(83, 36, 96, 6, 109, 36, '#283048'); tri(85, 35, 96, 9, 107, 35, '#c860a8'); tri(96, 9, 107, 35, 98, 35, '#8a3a90');
+  tri(34, 24, 56, -4, 78, 24, '#283048'); tri(36, 23, 56, 0, 76, 23, '#7a5ac0'); tri(56, 0, 76, 23, 60, 23, '#4a3a90');
+  for (const [x, y] of [[16, 4], [96, 4], [56, -2]]) { c6.fillStyle = '#5a4030'; c6.fillRect(x, y - 0, 1, 6); c6.fillStyle = '#f0d070'; c6.fillRect(x + 1, y + 1, 5, 3); }
+  c6.fillStyle = '#2a3a70'; for (const [x, y] of [[13, 46], [13, 64], [93, 46], [93, 64], [47, 34], [61, 34], [47, 52], [61, 52]]) { c6.fillRect(x, y, 5, 8); c6.fillStyle = '#f8e070'; c6.fillRect(x + 1, y + 1, 3, 2); c6.fillStyle = '#2a3a70'; }
+  c6.fillStyle = '#283048'; c6.fillRect(44, 76, 24, 36); c6.fillStyle = '#3a2a50'; c6.fillRect(46, 80, 20, 32); c6.beginPath(); c6.arc(56, 80, 10, Math.PI, 0); c6.fill(); // gate
+  c6.fillStyle = '#c8a040'; for (let x = 48; x < 66; x += 4) c6.fillRect(x, 78, 1, 34); for (let y = 84; y < 112; y += 5) c6.fillRect(46, y, 20, 1);
+  c6.fillStyle = '#f0d070'; c6.fillRect(55, 64, 2, 8); c6.fillRect(52, 67, 8, 2); // star crest
+  IMG.castle = cs;
+  const wh = document.createElement('canvas'); wh.width = 80; wh.height = 80; const w6 = wh.getContext('2d');
+  w6.strokeStyle = '#6a6a7a'; w6.lineWidth = 3; w6.beginPath(); w6.moveTo(40, 36); w6.lineTo(22, 79); w6.moveTo(40, 36); w6.lineTo(58, 79); w6.stroke();
+  w6.strokeStyle = '#283048'; w6.lineWidth = 4; w6.beginPath(); w6.arc(40, 36, 31, 0, 7); w6.stroke(); w6.strokeStyle = '#e8e8f4'; w6.lineWidth = 2; w6.beginPath(); w6.arc(40, 36, 31, 0, 7); w6.stroke();
+  w6.lineWidth = 1; w6.strokeStyle = '#b8b8cc'; for (let k = 0; k < 8; k++) { const t = k * Math.PI / 4; w6.beginPath(); w6.moveTo(40, 36); w6.lineTo(40 + Math.cos(t) * 31, 36 + Math.sin(t) * 31); w6.stroke(); }
+  const cab = ['#e8445a', '#f0a030', '#f0d040', '#4ab860', '#3a8ed0', '#7a5ac0', '#e070b0', '#40c0c0'];
+  for (let k = 0; k < 8; k++) { const t = k * Math.PI / 4 + .2, x = Math.round(40 + Math.cos(t) * 31), y = Math.round(36 + Math.sin(t) * 31); w6.fillStyle = '#283048'; w6.fillRect(x - 4, y - 2, 8, 7); w6.fillStyle = cab[k]; w6.fillRect(x - 3, y - 1, 6, 5); w6.fillStyle = '#fff'; w6.fillRect(x - 2, y, 2, 1); }
+  w6.fillStyle = '#283048'; w6.fillRect(37, 33, 7, 7); w6.fillStyle = '#f0d070'; w6.fillRect(38, 34, 5, 5);
+  w6.fillStyle = '#283048'; w6.fillRect(16, 74, 48, 6); w6.fillStyle = '#a87a4a'; w6.fillRect(17, 75, 46, 4); // base deck
+  IMG.wheel = wh;
+  const restall = (sw) => { const c = document.createElement('canvas'); c.width = IMG.stall.width; c.height = IMG.stall.height; const x = c.getContext('2d'); x.drawImage(IMG.stall, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), q = d.data; for (let i = 0; i < q.length; i += 4) { if (!q[i + 3] || Math.floor(i / 4 / c.width) > 48) continue; const [r, g2, b] = [q[i], q[i + 1], q[i + 2]]; if (r > b + 50 && r > g2 + 20) { const o = sw(r, g2, b); q[i] = o[0]; q[i + 1] = o[1]; q[i + 2] = o[2]; } }
+    x.putImageData(d, 0, 0); return c; };
+  IMG.stallPink = restall((r, g2, b) => [r, Math.round(b * .7 + 30), Math.round(g2 * 1.1 + 40)]);
+  IMG.stallBlue = restall((r, g2, b) => [Math.round(b * .8 + 30), Math.round(g2 * .9 + 20), r]);
+  // v0.46 Starlight City buildings (code-drawn): flat-roof city blocks with window grids, awnings and sign bands
+  const city = (wT, hT, o) => { const W = wT * 16, H = hT * 16, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    const top = o.top || 6; x.fillStyle = '#283048'; x.fillRect(1, top, W - 2, H - top);
+    x.fillStyle = o.wall; x.fillRect(2, top + 1, W - 4, H - top - 2); x.fillStyle = o.wall2; x.fillRect(2, H - 20, W - 4, 19); // ground floor band
+    x.fillStyle = o.roof; x.fillRect(0, top - 3, W, 5); x.fillStyle = '#283048'; x.fillRect(0, top + 2, W, 1);  // parapet
+    for (let yy = top + 7; yy < H - 26; yy += 12) for (let xx = 6; xx < W - 10; xx += 10) { x.fillStyle = '#283048'; x.fillRect(xx, yy, 7, 8); x.fillStyle = o.glass || '#9fd0f0'; x.fillRect(xx + 1, yy + 1, 5, 6); x.fillStyle = '#e8f6ff'; x.fillRect(xx + 1, yy + 1, 2, 2); }
+    if (o.sign) { x.fillStyle = '#283048'; x.fillRect(W / 2 - o.sign.length * 2.5 - 3, H - 30, o.sign.length * 5 + 6, 9); x.fillStyle = o.signBg || '#f8e070'; x.fillRect(W / 2 - o.sign.length * 2.5 - 2, H - 29, o.sign.length * 5 + 4, 7); x.fillStyle = '#283048'; x.font = 'bold 6px monospace'; x.textAlign = 'center'; x.fillText(o.sign, W / 2, H - 23.5); }
+    if (o.awn) for (let k = 0; k < W - 4; k += 6) { x.fillStyle = (k / 6) % 2 ? '#ffffff' : o.awn; x.fillRect(2 + k, H - 21, 6, 4); }
+    x.fillStyle = '#283048'; x.fillRect(W / 2 - 6, H - 16, 12, 16); x.fillStyle = o.door || '#5a3a28'; x.fillRect(W / 2 - 5, H - 15, 10, 15); x.fillStyle = '#9fd0f0'; x.fillRect(W / 2 - 3, H - 13, 6, 5);
+    if (o.shopWin) { x.fillStyle = '#283048'; x.fillRect(5, H - 15, W / 2 - 14, 10); x.fillRect(W / 2 + 9, H - 15, W / 2 - 14, 10); x.fillStyle = '#bfe4f8'; x.fillRect(6, H - 14, W / 2 - 16, 8); x.fillRect(W / 2 + 10, H - 14, W / 2 - 16, 8); }
+    return c; };
+  IMG.aptPeach = city(5, 6, { wall: '#f0c8a0', wall2: '#d8a880', roof: '#a86a48' });
+  IMG.aptBlue = city(5, 6, { wall: '#a8c8e8', wall2: '#88a8c8', roof: '#4a6a98' });
+  IMG.aptMint = city(5, 5, { wall: '#b8e0c8', wall2: '#98c0a8', roof: '#4a8a68', top: 10 });
+  IMG.deptStore = city(8, 7, { wall: '#f4ecdc', wall2: '#e0d0b0', roof: '#7a5ac0', sign: 'DEPT STORE', awn: '#7a5ac0', shopWin: true, glass: '#c8b8f0' });
+  IMG.cafe = city(5, 5, { wall: '#f8e0d0', wall2: '#e8c0b0', roof: '#c85a48', sign: 'CAFE', awn: '#e8445a', shopWin: true, top: 14 });
+  IMG.seedShop = city(5, 5, { wall: '#e0ecc8', wall2: '#c0d4a0', roof: '#4a8a3a', sign: 'SEEDS', awn: '#4ab860', shopWin: true, top: 14 });
+  IMG.boutique = city(5, 5, { wall: '#f0d8f0', wall2: '#d8b8d8', roof: '#a85aa0', sign: 'GIFTS', awn: '#c860a8', shopWin: true, top: 14 });
 }
 // night at the lagoon: the water sparkles blue-green (strongest near you, as if your steps stir it)
 let lastCam = [0, 0, 0, 0];
@@ -766,7 +828,7 @@ function buildBeachline() {
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
     '::..............::.,,,,,,,,,,,,,TT',
-    'TTFFFFFFFFFFFF..::.,,,,,,,,,,Y,,TT',
+    '::FFFFFFFFFFFF..::.,,,,,,,,,,Y,,TT',
     'TTF,,,,,,,,,,F..::.,,,,,,,,,,,,,TT',
     'TTF,R,,,,,,,,F..::.,R,,,R,,,R,,RTT',
     'TTF,,,,,,~~~,F..::....,,,,,,,,,,TT',
@@ -813,20 +875,20 @@ function buildBeachline() {
     name: 'BEACHLINE', MW: W, MH: H, map: m, route: 'beachline', start: [32, 41],
     signs: [
       { x: 30, y: 40, text: ['ROUTE 8: BEACHLINE', 'WEST: Starlight City   EAST: Cape Halcyon'] },
-      { x: 18, y: 2, text: ['WEST: STARLIGHT CITY', 'Highway work ahead. Road closed. (Coming soon!)'] },
+      { x: 18, y: 2, text: ['WEST: STARLIGHT CITY', 'The highway is open. Drive safe!'] },
       { x: 14, y: 6, text: ['PALMETTO RANCH', 'Please close the gate behind you. The cattle wander.'] },
       { x: 18, y: 28, text: ['GOPHER TORTOISE SANDHILL', 'Protected burrows. Look, but do not dig!'] },
     ],
     buildings: [],
     npcs: [
-      ['ranger', 16, 2, ['Sorry, the road to STARLIGHT CITY is closed.', 'Highway crews are still at work. Check back later!']],
+      ['ranger', 15, 4, ['The highway crews finally packed up.', 'STARLIGHT CITY is just west of here. Enjoy the lights!']],
       ['elder', 8, 29, ['One tortoise burrow can house hundreds of other creatures.', 'Snakes, frogs, owls... the tortoise lets them all in.']],
       ['girl', 24, 41, ['No beach out here, huh? Everyone asks.', 'It\'s called BEACHLINE because it\'s the line from STARLIGHT CITY out to the beaches.', 'Folks drive it every weekend. The scrub is just what you pass on the way!']],
       ['boy', 31, 12, ['The ospreys here nest on top of the power poles!', 'When a storm rolls in, their feathers stand straight up.']],
     ],
     exit(nx, ny) {
       if (nx >= W && ny >= 41 && ny <= 42) return ['cape', 0, ny - 29];   // v0.42 (Rob): Cape's WEST road (Starlight is due west)
-      if (nx < 0) return 'The road to STARLIGHT CITY is closed. (Coming soon!)';
+      if (nx < 0 && ny >= 2 && ny <= 3) return ['starlight', AREAS.starlight.MW - 1, ny + 18];   // v0.46: Starlight City open
     },
   };
 }
@@ -1296,6 +1358,120 @@ function buildCape() {
     },
   };
 }
+// v0.46 STARLIGHT CITY (gym 4; real anchor: downtown Orlando, Lake Eola fountain, citrus heritage; the theme parks are
+// out of town). Rob 12-14: "more of a city feel. More stuff to buy, people, houses" + paved ground (AREA.paved).
+// Street grid: Boulevard rows 20-21 (east exit: Beachline), North Rd x10-11 (Route 10, closed), South Rd x14-15
+// (Route 9, closed), Center Ave x30-31, Upper St rows 10-11, Lower St rows 30-31. Draft: design/maps/starlight.py.
+function buildStarlight() {
+  const ROWS = [
+    'TTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TT........::.*...........*....................TT',
+    'TT........::.*.~~~~~~~~..*....::..............TT',
+    'TT........::.*.~~~RR~~~..*....::..............TT',
+    'TT........::.*.~~~RR~~~..*....::..............TT',
+    'TT........::.*.~~~~~~~~..*....::..............TT',
+    'TT........::.*.~~~~~~~~..*....::..............TT',
+    'TT........::.*...........*....::..............TT',
+    'TT........::.*...........*....::..............TT',
+    'TT::::::::::::::::::::::::::::::::::::::::::::TT',
+    'TT::::::::::::::::::::::::::::::::::::::::::::TT',
+    'TT........::..................::..............TT',
+    'TT........::Y...............Y.::..............TT',
+    'TT........::..................::..............TT',
+    'TT........::..................::..............TT',
+    'TT........::..................::..............TT',
+    'TT........::Y...............Y.::..............TT',
+    'TT........::..................::..............TT',
+    'TT..Y...Y.::.....Y......Y.....::.....Y....Y...TT',
+    'TT::::::::::::::::::::::::::::::::::::::::::::::',
+    'TT::::::::::::::::::::::::::::::::::::::::::::::',
+    'TT..Y...Y.....::.Y......Y.....::...Y......Y...TT',
+    'TT............::..............::..............TT',
+    'TT............::..............::.Y..........Y.TT',
+    'TT............::..............::..............TT',
+    'TT............::..............::..............TT',
+    'TT............::..............::..............TT',
+    'TT............::..............::..............TT',
+    'TT............::..............::..............TT',
+    'TT::::::::::::::::::::::::::::::::::::::::::::TT',
+    'TT::::::::::::::::::::::::::::::::::::::::::::TT',
+    'TT............::..............::..............TT',
+    'TTOOOOOOOO....::..............::.************.TT',
+    'TTO......O....::..............::.***......***.TT',
+    'TTO......O....::..............::.***......***.TT',
+    'TTOOO..OOO....::..............::.************.TT',
+    'TT............::..............................TT',
+    'TTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  const B = (art, x, y, w, h, o) => Object.assign({ x, y, w, h, art, door: [x + (w >> 1), y + h - 1] }, o);
+  const home = (...t) => ({ text: t });
+  return {
+    name: 'STARLIGHT CITY', MW: W, MH: H, map: m, route: null, start: [46, 20], paved: true,
+    signs: [
+      { x: 45, y: 22, text: ['STARLIGHT CITY', 'The city that never dims.'] },
+      { x: 6, y: 9, text: ['STARLIGHT STAGE (GYM)', 'Leader: SABLE, the illusionist. Type: NORMAL and DARK'] },
+      { x: 36, y: 18, text: ['INN', 'Free healing for every monster.'] },
+      { x: 38, y: 18, text: ['SPOTLIGHT MARKET', 'Show-night supplies, medicine and Skill Seeds.'] },
+      { x: 12, y: 2, text: ['NORTH: ROUTE 10', 'Ocala Scrub. Road closed for now.'] },
+      { x: 16, y: 37, text: ['SOUTH: ROUTE 9', 'Cowpen Prairie. Road closed for now.'] },
+      { x: 16, y: 9, text: ['LAKE LUMA', 'At night the fountain lights up in every color.'] },
+      { x: 29, y: 19, text: ['LUMA DEPT. STORE', 'Five floors of everything. Medicine, gear and Skill Seeds.'] },
+      { x: 16, y: 28, text: ['CORNER CAFE', 'Berries, snacks and a cold drink for the road.'] },
+      { x: 29, y: 28, text: ['SKILL SEED SHOP  |  CITY GIFTS', 'Rare Skill Seeds next door to held items for your team.'] },
+    ],
+    buildings: [
+      B('gymStage', 3, 4, 5, 5, { enter: ['gym4', 5, 12] }),
+      B('aptBlue', 33, 3, 5, 6, home('BLUE HERON APARTMENTS. The buzzer list is long.', 'Someone upstairs is practicing a trumpet.')),
+      B('aptPeach', 39, 3, 5, 6, home('A note on the door: "Rehearsal tonight. Don\'t wait up!"')),
+      B('houseRed', 3, 13, 5, 5, home('An old citrus-grove house, the last one downtown.', 'A sign says: "Not for sale. Ever."')),
+      B('deptStore', 17, 12, 8, 7, { shop: 'starlight_dept' }),
+      B('healHall', 33, 13, 5, 5, { enter: ['center_sc', 5, 7] }),
+      B('stall', 39, 12, 5, 6, { shop: 'starlight_market' }),
+      B('houseGreen', 3, 23, 5, 5, home('Nobody answers. Through the window, a SKILL SEED sits on the shelf like a trophy.')),
+      B('aptMint', 8, 23, 5, 5, home('MINT STREET FLATS. Laundry hangs from every balcony.')),
+      B('cafe', 17, 23, 5, 5, { shop: 'starlight_cafe' }),
+      B('seedShop', 23, 23, 5, 5, { shop: 'starlight_seeds' }),
+      B('boutique', 33, 23, 5, 5, { shop: 'starlight_gifts' }),
+      B('aptPeach', 39, 23, 5, 6, home('LAKEVIEW TOWER. The doorman nods but won\'t let you in.')),
+      B('houseRed', 17, 32, 5, 5, home('It\'s locked. A note: "Gone to the theme parks. Back Monday!"')),
+      B('houseGreen', 23, 32, 5, 5, home('You hear a monster snoring inside. Loudly.')),
+    ],
+    npcs: [
+      ['ranger', 45, 19, ['Welcome to STARLIGHT CITY!', 'BEACHLINE runs east from here, out to CAPE HALCYON and the beaches.']],
+      ['girl', 20, 9, ['When the fountain lights up at night, monsters come to the lake to watch.']],
+      ['boy', 27, 6, ['The theme parks are way out of town.', 'Mom says we\'ll go when the highway opens.']],
+      ['elder', 12, 15, ['All of this was orange groves when I was a boy.', 'That red house on the corner is the last of them.']],
+      ['girl', 7, 19, ['SABLE\'s gym is a real theater!', 'I swear her monsters vanish right off the stage.']],
+      ['boy', 26, 19, ['The DEPT. STORE has everything. Medicine, Skill Seeds, the works.']],
+      ['keeper', 36, 19, ['The INN never closes. Neither does the city!']],
+      ['grower', 22, 29, ['The CAFE\'s berries come from the groves out west.', 'Give one to your monster to hold. It eats it when it needs to.']],
+      ['sailor', 29, 24, ['The SKILL SEED SHOP stocks seeds you can\'t find anywhere else.']],
+      ['hiker', 6, 32, ['They kept one orange grove in the middle of the city.', 'The trees still fruit every winter.']],
+      ['picker', 38, 34, ['This park is the quietest spot downtown.']],
+      ['elder', 44, 15, ['Dark monsters hide in the alleys after sundown.', 'A SPOTLIGHT POD helps you catch them. And ghosts, too.']],
+      ['girl', 28, 37, ['Lower Street is where the locals live.', 'Tourists never make it this far south.']],
+      ['birder', 16, 26, ['SABLE\'s monsters make you miss, then hit you where it hurts.', 'Bring something that can take a lucky hit.']],
+      ['boy', 44, 28, ['Ever wonder why it\'s called STARLIGHT? The city lights glow all night.', 'You can\'t see a single real star!']],
+    ],
+    exit(nx, ny) {
+      if (nx >= W && ny >= 20 && ny <= 21) return ['beachline', 0, ny - 18];
+      if (ny < 0) return 'ROUTE 10 to the OCALA SCRUB is closed. (Coming soon!)';
+      if (ny >= H) return 'ROUTE 9 to COWPEN PRAIRIE is closed. (Coming soon!)';
+    },
+  };
+}
+function buildGym4() {
+  const m = ['WWWWWWWWWWWW', 'W....RR....W', 'W..........W', 'WCCC.CCCC..W', 'W..........W', 'W..CCCC.CCCW', 'W..........W', 'WCC.CCCCC..W', 'W..........W', 'W.CCCCC.CC.W', 'W..........W', 'Wp........pW', 'W..........W', 'W....mm....W'].map(r => r.split(''));
+  return {
+    name: 'STARLIGHT STAGE', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
+    signs: [], buildings: [],
+    npcs: [['boy', 2, 12, ['Gym guide here! SABLE uses NORMAL and DARK types.', 'Her team plays tricks: they make you miss and slip away. Weave through the seats to reach the stage!']]],
+    exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['starlight', 5, 9]; },
+  };
+}
 // ---------- healing center interiors (one per town; Palm Haven's Inn) ----------
 // Legend (indoor maps): . floor, W wall, C counter, Q storage PC, V battle-sim terminal, U stairs,
 // p potted plant, t table, m door mat. Stairs are warp tiles; the mat row exits to the town door.
@@ -1326,7 +1502,8 @@ const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), cente
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
-  center_s: buildCenter('center2_s', ['spirit', 27, 7]), center2_s: buildCenter2('center_s') };
+  center_s: buildCenter('center2_s', ['spirit', 27, 7]), center2_s: buildCenter2('center_s'),
+  starlight: buildStarlight(), gym4: buildGym4(), center_sc: buildCenter('center2_sc', ['starlight', 35, 18]), center2_sc: buildCenter2('center_sc') };
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -1671,6 +1848,7 @@ function drawWorld() {
   for (let y = y0; y <= y0 + 10; y++) for (let x = x0; x <= x0 + 11; x++) {
     const t = tileAt(x, y), dx = x * TS - ox, dy = y * TS - oy;
     if (AREA.indoor) { if (x < 0 || y < 0 || x >= MW || y >= MH) { g.fillStyle = '#000'; g.fillRect(dx, dy, TS, TS); } else g.drawImage(T.in[t] || T.in['.'], dx, dy); continue; } // v0.26.3: nothing drawn past an indoor map's edge
+    if (AREA.paved && (t === '.' || t === ':')) { g.drawImage(t === ':' ? T.road : T.pave, dx, dy); continue; } // v0.46 city ground
     if (t === '~') g.drawImage(T.water[(af + x + y) & 1], dx, dy);
     else if (t === ':') g.drawImage(IMG.pathA, 16, 16, 16, 16, dx, dy, 16, 16);
     else if (t === 'T') {
@@ -1686,7 +1864,7 @@ function drawWorld() {
     else if (t === 'O') g.drawImage(T.orange, dx, dy);
     else if (t === 'K') g.drawImage(T.wall, dx, dy);
     else { // grass-based tiles: grass, edge lips, then any overlay (flowers, sign, fence)
-      g.drawImage(T.grass, dx, dy);
+      g.drawImage(AREA.paved && t !== '*' ? T.pave : T.grass, dx, dy);
       lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
       lipTile(IMG.pathA, IMG.pathI, (a, b) => tileAt(a, b) === ':', x, y, dx, dy);
       if (t === '*') g.drawImage(T.flower[af], dx, dy);
@@ -1741,7 +1919,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.45', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.46', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------
