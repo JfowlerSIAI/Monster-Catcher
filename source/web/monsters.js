@@ -1469,7 +1469,7 @@ function shopRoot(shop) {
 }
 function shopMenu(shop) {
   openMenu({
-    x: 4, y: 4, w: 152, money: true, info: itemInfo, onBack: () => { const base = shop.replace(/_seeds$/, ''); if (base !== shop || DATA.shops[shop + '_seeds']) shopRoot(base); else shopBye(); }, items: DATA.shops[shop].map(id => ({
+    x: 4, y: 4, w: 152, money: true, info: itemInfo, onBack: () => { const base = shop.replace(/_seeds$/, ''); if (base !== shop && DATA.shops[base]) shopRoot(base); else if (DATA.shops[shop + '_seeds']) shopRoot(shop); else shopBye(); }, items: DATA.shops[shop].map(id => ({
       label: `${itemLabel(id).padEnd(18)}${String(ITEMS[id].price).padStart(4)}`, id,
       fn: () => {
         const it = ITEMS[id];
