@@ -25037,7 +25037,7 @@
     "Anomalous"
    ],
    "female": null,
-   "look": "ghostly owl-like warden creature with a hood of feathers, a lantern-glow in its chest, a ring of key-shaped feathers on its tail, hollow glowing eyes, wings folded; NOT a human, no props",
+   "look": "ghostly owl-like warden creature with a hood of dark feathers, a lantern-glow shining from inside its chest, notched tail feathers, hollow glowing eyes, wings folded around its body like a cloak; NOT a human; no keys, no lantern object, no props",
    "learnAdded": {
     "forge_hammer": "0.41",
     "hard_edge": "0.41",
