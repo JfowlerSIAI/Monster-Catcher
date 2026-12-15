@@ -26,8 +26,8 @@ const oddsJs = process.argv[3] ? path.resolve(process.argv[3]) : null;
     const DUMMY = 'harden', NOAB = Object.keys(ABIL).find(k => ABIL[k].hook === 'escape');
     function fight(meMoves, foeMoves, opt = {}) {
       log.length = 0; B = null;
-      team = [mk(opt.meId || NORMAL, opt.meLv || 60, meMoves)].concat((opt.meBench || []).map(x => mk(NORMAL, 60, [DUMMY])));
-      const foes = [mk(opt.foeId || NORMAL, opt.foeLv || 60, foeMoves)].concat((opt.foeBench || []).map(id => mk(id, 60, [DUMMY])));
+      team = [Object.assign(mk(opt.meId || NORMAL, opt.meLv || 60, meMoves), opt.meAb ? { abils: opt.meAb } : {})].concat((opt.meBench || []).map(x => mk(NORMAL, 60, [DUMMY])));
+      const foes = [Object.assign(mk(opt.foeId || NORMAL, opt.foeLv || 60, foeMoves), opt.foeAb ? { abils: opt.foeAb } : {})].concat((opt.foeBench || []).map(id => mk(id, 60, [DUMMY])));
       if (opt.wild) startBattle(foes[0]); else startBattle(foes[0], null, { def: { class: 'TEST', name: 'BOT' }, foes, saved: team.slice() });
       B.st.me.acc = 6; B.st.foe.spe = -6; // sure hits, no speed-evasion: the mechanics are what's under test
       return { me: team[0], foe: B.foe, foes };
@@ -71,6 +71,51 @@ const oddsJs = process.argv[3] ? path.resolve(process.argv[3]) : null;
     T('weather rolls look sane', () => { const c = {}; for (let d = 0; d < 365; d++) for (const hr of [8, 15, 22]) { const w = areaWeather('trail', new Date(2026, 0, 1 + d, hr)) || 'clear'; c[w] = (c[w] || 0) + 1; } ok('mostly clear, some rain/sun ' + JSON.stringify(c), c.clear > 600 && c.rain > 60 && c.sun > 20, JSON.stringify(c)); });
     T('wild phaze ends battle', () => { fight(['bellow'], [DUMMY], { wild: true }); turn(0); ok('wild fled', B && B.over && has('fled in fear'), log.slice(-3)); });
     T('foe AI uses utility moves', () => { fight([DUMMY], ['bump', 'call_rain', 'shard_field'], { foeBench: [NORMAL] }); B.trainer.def = { class: 'T', name: 'X' }; const picks = {}; for (let i = 0; i < 200; i++) { const id = foeMove(); picks[id] = (picks[id] || 0) + 1; } ok('AI picks setup moves sometimes', (picks.call_rain || 0) + (picks.shard_field || 0) > 0, JSON.stringify(picks)); });
+
+    // ---- v0.47 ability catalog: one scripted check per ability (Rob: every hook gets a battle test) ----
+    const R0 = Math.random, lucky = f => { Math.random = () => 0; try { f(); } finally { Math.random = R0; } };
+    for (const [ab, w] of [['rainmaker', 'rain'], ['suncaller', 'sun'], ['dust_devil', 'sand'], ['cold_front', 'snow']]) T(ab, () => { fight([DUMMY], [DUMMY], { foeAb: [ab] }); ok(ab + ' sets ' + w, B.wx && B.wx.kind === w && B.wx.turns === 5 && has(ABIL[ab].name), JSON.stringify(B.wx)); });
+    T('warden', () => { fight([DUMMY], [DUMMY], { meAb: ['warden'] }); ok('warden guard wall 3 turns', scOf('me').phys === 3, JSON.stringify(scOf('me'))); });
+    T('scattershot', () => { fight(['bump'], [DUMMY], { foeAb: ['scattershot'] }); turn(0); ok('scattershot spikes on attacker side', scOf('me').spikes === 1, JSON.stringify(scOf('me'))); });
+    T('scout', () => { fight([DUMMY], ['bump', DUMMY], { meAb: ['scout'] }); ok('scout reveals move', has('Strongest move: BUMP')); });
+    T('hit_and_run', () => { fight(['bump'], [DUMMY], { meAb: ['hit_and_run'], meBench: [1] }); const first = team[0]; turn(0); ok('hit and run offers a swap (B stays)', teamView && teamView.onCancel && !teamView.forced, JSON.stringify(teamView && Object.keys(teamView)));
+      if (teamView) { const v = teamView; teamView = null; v.onPick(1); } ok('hit and run swapped out', team[0] !== first, nameOf(team[0])); teamView = null; });
+    T('rearguard', () => { const { me } = fight([DUMMY], [DUMMY], { meAb: ['rearguard'], meBench: [1] }); me.hp = 0; checkFaint(); ok('rearguard flag on faint', scOf('me').guard === true); teamView = null;
+      scOf('me').spikes = 2; const nx = team[1]; team.splice(0, 2, nx, me); hazardStep('me')(() => {}); ok('rearguard skips hazards', nx.hp === maxHp(nx) && !scOf('me').guard, nx.hp); });
+    T('momentum', () => { fight([DUMMY], [DUMMY], { meAb: ['momentum'] }); turn(0); ok('momentum +1 speed', B.st.me.spe === 1, B.st.me.spe); });
+    T('quick_trick', () => { const { me } = fight([DUMMY], [DUMMY], { meAb: ['quick_trick'] }); ok('status move +1', prioOf(DUMMY, me, 'me') === 1 && prioOf('bump', me, 'me') === 0); });
+    T('opening_move', () => { const { me } = fight(['bump'], [DUMMY], { meAb: ['opening_move'] }); ok('first move +1', prioOf('bump', me, 'me') === 1); turn(0); ok('then normal', prioOf('bump', me, 'me') === 0); });
+    T('slow_burn', () => { const { me } = fight([DUMMY], [DUMMY], { meAb: ['slow_burn'] }); ok('slow at first', abStat(me, 'atk') === .5 && abStat(me, 'spe') === .5); for (let i = 0; i < 3; i++) turn(0); ok('full power after 3 turns', abStat(me, 'atk') === 1.3 && has('kicked in'), abStat(me, 'atk')); });
+    T('last_word', () => { const { me, foe } = fight(['bump'], [DUMMY], { foeAb: ['last_word'] }); foe.hp = 1; turn(0); ok('last word hits attacker', me.hp === maxHp(me) - Math.floor(maxHp(me) / 4), [me.hp, maxHp(me)]); });
+    T('contrary', () => { fight([DUMMY], [DUMMY], { meAb: ['contrary'] }); turn(0); ok('contrary reverses', B.st.me.def === -1 && has('DEFENSE fell'), B.st.me.def); });
+    T('amplify', () => { fight([DUMMY], [DUMMY], { meAb: ['amplify'] }); turn(0); ok('amplify doubles', B.st.me.def === 2, B.st.me.def); });
+    T('spite', () => { fight([DUMMY], ['stare_down'], { meAb: ['spite'] }); B.st.me.spe = -6; B.st.foe.spe = 0; B.st.foe.acc = 6; turn(0); ok('spite +2 atk on drop', B.st.me.def === 0 && B.st.me.atk === 2, [B.st.me.def, B.st.me.atk]); });
+    T('blind_eye', () => { const { me, foe } = fight(['bump'], [DUMMY], { meAb: ['blind_eye'] }); const d0 = calcDamage(me, foe, 'me', 'bump').max; B.st.foe.def = 6; ok('ignores foe defense stages', calcDamage(me, foe, 'me', 'bump').max === d0); me.abils = [NOAB]; ok('(control) stages count without it', calcDamage(me, foe, 'me', 'bump').max < d0); });
+    T('mirror_hide', () => { fight(['stare_down'], [DUMMY], { foeAb: ['mirror_hide'] }); turn(0); ok('drop bounced', B.st.foe.def >= 0 && B.st.me.def === -1, [B.st.foe.def, B.st.me.def]); });
+    T('copy_stance', () => { fight([DUMMY], [DUMMY], { foeAb: ['copy_stance'] }); turn(0); ok('copies rises', B.st.foe.def >= 2 && B.st.me.def === 1, [B.st.foe.def, B.st.me.def]); });
+    for (const [ab, st] of [['static_skin', 'par'], ['ember_skin', 'brn'], ['drowsy_spores', 'slp']]) T(ab, () => { const { me } = fight(['bump'], [DUMMY], { foeAb: [ab] }); lucky(() => turn(0)); ok(ab + ' gives ' + st, me.status === st, me.status); });
+    T('mirror_curse', () => { const { me, foe } = fight(['sear_mark'], [DUMMY], { foeAb: ['mirror_curse'] }); turn(0); ok('status passed back', foe.status === 'brn' && me.status === 'brn', [foe.status, me.status]); });
+    T('shed', () => { const { me } = fight([DUMMY], [DUMMY], { meAb: ['shed'] }); me.status = 'psn'; lucky(() => turn(0)); ok('shed cures', me.status === null, me.status); });
+    T('toxic_feast', () => { const { me } = fight([DUMMY], [DUMMY], { meAb: ['toxic_feast'] }); me.status = 'psn'; me.hp -= 40; const h = me.hp; turn(0); ok('poison heals', me.hp > h && !has('hurt by poison'), [h, me.hp]); });
+    T('calm_focus', () => { const { me } = fight([DUMMY], [DUMMY], { meAb: ['calm_focus'] }); confuseStep(me, 'me', 100, true)(() => {}); ok('no confusion', !B.st.me.conf); });
+    T('full_volley', () => { fight(['pelt_barrage'], [DUMMY], { meAb: ['full_volley'], foeLv: 100 }); turn(0); ok('5 hits', has('Hit 5 times!'), log.filter(l => l.startsWith('Hit')).join()); });
+    T('lucky_star', () => { const { me } = fight([DUMMY], [DUMMY], { meAb: ['lucky_star'] }); ok('double chance', chOf(me, 30) === 60 && chOf(me, 70) === 100); });
+    T('wild_swing', () => { const { me, foe } = fight(['bump'], [DUMMY], { meAb: ['wild_swing'] }); ok('x1.5 physical', powerMods(me, foe, 'bump').list.includes('WILD SWING')); });
+    T('pressure', () => { const { me } = fight(['bump'], [DUMMY], { foeAb: ['pressure'] }); const pp = me.moves[0].pp; turn(0); ok('2 PP used', me.moves[0].pp === pp - 2, [pp, me.moves[0].pp]); });
+    T('steady_hands', () => { fight(['overdrive'], ['blind_spot'], { meAb: ['steady_hands'], foeLv: 100 }); turn(0); ok('no recharge', !B.st.me.recharge); ok('accuracy kept', B.st.me.acc === 6, B.st.me.acc); });
+    T('decoy', () => { const { foe } = fight(['bump'], [DUMMY], { foeAb: ['decoy'] }); turn(0); ok('first hit blocked', foe.hp === maxHp(foe) && has('took the hit'), foe.hp); turn(0); ok('second hit lands', foe.hp < maxHp(foe)); });
+    T('full_guard', () => { const { foe } = fight(['bump'], [DUMMY], { foeAb: ['full_guard'] }); turn(0); ok('halved at full HP', has('FULL GUARD softened')); });
+    T('levitate', () => { const { foe } = fight([DUMMY], [DUMMY], { foeAb: ['levitate'] }); ok('ground immune + not grounded', effMult('Ground', foe) === 0 && !grounded(foe)); });
+    T('sure_footing', () => { const { me } = fight([DUMMY], [DUMMY], { meAb: ['sure_footing'] }); scOf('me').spikes = 3; scOf('me').rocks = 1; hazardStep('me')(() => {}); ok('no hazard damage', me.hp === maxHp(me), me.hp); });
+    T('shadow_trap', () => { fight([DUMMY], [DUMMY], { foeAb: ['shadow_trap'], meBench: [1] }); ok('player trapped', isTrapped('me')); });
+    for (const [ab, w] of [['swift_current', 'rain'], ['sun_dash', 'sun']]) T(ab, () => { const { me } = fight([DUMMY], [DUMMY], { meAb: [ab] }); const s0 = effSpe(me, 'me'); B.wx = { kind: w, turns: 5 }; ok(ab + ' doubles speed', Math.abs(effSpe(me, 'me') - 2 * s0) < 1e-6); });
+    T('rain_dish', () => { const { me } = fight([DUMMY], [DUMMY], { meAb: ['rain_dish'] }); B.wx = { kind: 'rain', turns: 5 }; me.hp -= 30; const h = me.hp; turn(0); ok('heals in rain', me.hp > h, [h, me.hp]); });
+    for (const [ab, w] of [['solar_mend', 'sun'], ['dust_bath', 'sand'], ['frost_mend', 'snow']]) T(ab, () => { const { me } = fight([DUMMY], [DUMMY], { meAb: [ab, 'sure_footing'] }); B.wx = { kind: w, turns: 5 }; me.hp -= 30; const h = me.hp; turn(0); ok(ab + ' heals in ' + w, me.hp > h, [h, me.hp]); });
+    T('ambusher', () => { const { me, foe } = fight(['bump'], [DUMMY], { meAb: ['log_float'] }); ok('ambusher at full HP', powerMods(me, foe, 'bump').list.includes('AMBUSHER')); foe.hp--; ok('not below full', !powerMods(me, foe, 'bump').list.includes('AMBUSHER')); });
+    T('every catalog ability tested', () => { const cat = Object.keys(ABIL).filter(k => ABIL[k].added_in === '0.47'); ok(cat.length + ' catalog abilities', cat.length === 43, cat.length); });
+    T('keystone + reshuffle', () => { const s = DATA.species.find(x => x.abilities.length > abilN(x.id) + 1 && !x.sig); const m = newMon(s.id, 30); team = [m]; B = null; const before = m.abils.slice();
+      bag.keystone = 1; abilItem('keystone', m, () => {}); const pick = menu.items[0]; pick.fn(); const want = menu.items[0].ab; menu.items[0].fn(); ok('keystone picks', m.abils[0] === want && !before.includes(want) && !bag.keystone, [before, m.abils]);
+      bag.reshuffle_seed = 1; const b2 = m.abils.slice(); abilItem('reshuffle_seed', m, () => {}); menu.items[1].fn(); ok('reshuffle rerolls one', m.abils[1] !== b2[1] && s.abilities.includes(m.abils[1]) && m.abils[0] === b2[0], [b2, m.abils]); menu = null; });
     // rollouts through the sim's sandbox, every new mechanic in play
     if (typeof ODDS !== 'undefined') T('odds rollouts', () => {
       const ids = Object.keys(MOVES).filter(k => ['burn','paralyze','sleep','confuse','multi','protect','screen','mist','haze','hazard','defog','spin','phaze','trap','bind','charge','recharge','weather'].includes((MOVES[k].effect || {}).kind));

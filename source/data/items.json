@@ -733,6 +733,24 @@
     "move": "dizzy_pulse"
    },
    "desc": "Teaches DIZZY PULSE (Psychic) to a compatible monster. Used up after one use."
+  },
+  "reshuffle_seed": {
+   "name": "RESHUFFLE SEED",
+   "price": 1000,
+   "use": "field",
+   "effect": {
+    "kind": "abil_reroll"
+   },
+   "desc": "Swaps one of a monster's abilities for a random one it doesn't have yet, from its own species. Used up."
+  },
+  "keystone": {
+   "name": "KEYSTONE",
+   "price": 3000,
+   "use": "field",
+   "effect": {
+    "kind": "abil_pick"
+   },
+   "desc": "Swaps one of a monster's abilities for one you choose from its own species. Used up."
   }
  },
  "shops": {
@@ -854,7 +872,9 @@
    "unknot_root",
    "rouse_mint",
    "ember_charm",
-   "last_leaf"
+   "last_leaf",
+   "reshuffle_seed",
+   "keystone"
   ],
   "starlight_dept_seeds": [
    "skill_ward_off",

@@ -84,7 +84,8 @@
     "green_rally",
     "sap_mend",
     "sun_lover",
-    "waxy_leaves"
+    "waxy_leaves",
+    "sun_dash"
    ],
    "evYield": {
     "spa": 1
@@ -222,6 +223,7 @@
     "sap_mend",
     "sun_lover",
     "waxy_leaves",
+    "sun_dash",
     "bloom_burst",
     "deep_roots",
     "bright_mind",
@@ -979,7 +981,9 @@
     "venom_sac",
     "prey_sense",
     "poison_proof",
-    "quick_feet"
+    "quick_feet",
+    "full_volley",
+    "lucky_star"
    ],
    "evYield": {
     "atk": 1
@@ -1123,7 +1127,9 @@
     "dew_drink",
     "sap_mend",
     "soft_down",
-    "water_veil"
+    "water_veil",
+    "shed",
+    "opening_move"
    ],
    "evYield": {
     "spd": 1
@@ -1264,7 +1270,9 @@
     "nightglow",
     "hive_rally",
     "scale_dust",
-    "dazzle_wings"
+    "dazzle_wings",
+    "shadow_trap",
+    "last_word"
    ],
    "evYield": {
     "spa": 1
@@ -1712,7 +1720,9 @@
     "pressure_vent",
     "unshaken",
     "stone_body",
-    "rock_rally"
+    "rock_rally",
+    "dust_bath",
+    "amplify"
    ],
    "evYield": {
     "hp": 1
@@ -2295,7 +2305,9 @@
     "spring_fed",
     "unshaken",
     "stone_body",
-    "burrower"
+    "burrower",
+    "warden",
+    "copy_stance"
    ],
    "evYield": {
     "def": 1
@@ -2443,6 +2455,8 @@
     "unshaken",
     "stone_body",
     "burrower",
+    "warden",
+    "copy_stance",
     "deep_spring",
     "bedrock",
     "rock_rally",
@@ -2765,7 +2779,9 @@
     "magma_core",
     "frost_proof",
     "ember_rally",
-    "unshaken"
+    "unshaken",
+    "suncaller",
+    "copy_stance"
    ],
    "evYield": {
     "atk": 2
@@ -3226,7 +3242,9 @@
     "nightglow",
     "skittish",
     "pincer",
-    "pale_phantom"
+    "pale_phantom",
+    "swift_current",
+    "blind_eye"
    ],
    "evYield": {
     "spe": 1
@@ -3371,7 +3389,9 @@
     "sand_binder",
     "waxy_leaves",
     "sap_mend",
-    "green_rally"
+    "green_rally",
+    "drowsy_spores",
+    "lucky_star"
    ],
    "evYield": {
     "spd": 1
@@ -3501,7 +3521,9 @@
     "poison_proof",
     "trailing_tendrils",
     "tide_rally",
-    "calm_waters"
+    "calm_waters",
+    "rainmaker",
+    "quick_trick"
    ],
    "evYield": {
     "spd": 1
@@ -3637,7 +3659,9 @@
     "fairy_glow",
     "gentle_giant",
     "tide_rally",
-    "water_veil"
+    "water_veil",
+    "warden",
+    "rearguard"
    ],
    "evYield": {
     "hp": 2
@@ -3784,7 +3808,9 @@
     "echo_sense",
     "skittish",
     "quick_feet",
-    "water_veil"
+    "water_veil",
+    "calm_focus",
+    "momentum"
    ],
    "evYield": {
     "spe": 1
@@ -3940,6 +3966,8 @@
     "skittish",
     "quick_feet",
     "water_veil",
+    "calm_focus",
+    "momentum",
     "sonar_lock",
     "bright_mind",
     "tide_rally",
@@ -4089,7 +4117,9 @@
     "prop_roots",
     "water_veil",
     "deep_roots",
-    "unshaken"
+    "unshaken",
+    "suncaller",
+    "wild_swing"
    ],
    "evYield": {
     "def": 1,
@@ -4225,7 +4255,9 @@
     "keen_eye",
     "feeding_frenzy",
     "tide_rally",
-    "dive_bomb"
+    "dive_bomb",
+    "rain_dish",
+    "opening_move"
    ],
    "evYield": {
     "atk": 2
@@ -4652,7 +4684,9 @@
     "fairy_glow",
     "pollinate",
     "quick_feet",
-    "sun_lover"
+    "sun_lover",
+    "mirror_hide",
+    "lucky_star"
    ],
    "evYield": {
     "spe": 1
@@ -4782,7 +4816,9 @@
     "citrus_zest",
     "thick_rind",
     "green_rally",
-    "sour_juice"
+    "sour_juice",
+    "solar_mend",
+    "lucky_star"
    ],
    "evYield": {
     "spe": 1
@@ -4940,6 +4976,8 @@
     "thick_rind",
     "green_rally",
     "sour_juice",
+    "solar_mend",
+    "lucky_star",
     "grove_spirit",
     "fairy_glow",
     "pollinate",
@@ -5086,7 +5124,9 @@
     "sugar_rush",
     "hive_rally",
     "prey_sense",
-    "citrus_zest"
+    "citrus_zest",
+    "drowsy_spores",
+    "amplify"
    ],
    "evYield": {
     "atk": 2
@@ -5225,7 +5265,9 @@
     "canal_kick",
     "last_stand",
     "tough_hide",
-    "adrenaline"
+    "adrenaline",
+    "full_volley",
+    "hit_and_run"
    ],
    "evYield": {
     "spe": 1
@@ -5365,6 +5407,8 @@
     "last_stand",
     "tough_hide",
     "adrenaline",
+    "full_volley",
+    "hit_and_run",
     "brace",
     "calm_waters",
     "first_strike",
@@ -5504,7 +5548,9 @@
     "cane_mimic",
     "photosynth",
     "feeding_frenzy",
-    "deep_roots"
+    "deep_roots",
+    "drowsy_spores",
+    "wild_swing"
    ],
    "evYield": {
     "atk": 1
@@ -5643,6 +5689,8 @@
     "photosynth",
     "feeding_frenzy",
     "deep_roots",
+    "drowsy_spores",
+    "wild_swing",
     "night_edge",
     "dusk_rally",
     "first_strike",
@@ -5786,7 +5834,9 @@
     "pink_clutch",
     "calm_waters",
     "tough_hide",
-    "brace"
+    "brace",
+    "mirror_curse",
+    "full_guard"
    ],
    "evYield": {
     "def": 1
@@ -5923,6 +5973,8 @@
     "calm_waters",
     "tough_hide",
     "brace",
+    "mirror_curse",
+    "full_guard",
     "venom_rally",
     "dew_drink",
     "venom_sac",
@@ -6063,7 +6115,9 @@
     "harvest_smoke",
     "kindling",
     "ember_rally",
-    "magma_core"
+    "magma_core",
+    "ember_skin",
+    "hit_and_run"
    ],
    "evYield": {
     "spa": 1
@@ -6204,6 +6258,8 @@
     "kindling",
     "ember_rally",
     "magma_core",
+    "ember_skin",
+    "hit_and_run",
     "adrenaline",
     "bright_mind",
     "first_strike",
@@ -6637,7 +6693,8 @@
     "river_play",
     "dew_drink",
     "calm_waters",
-    "feeding_frenzy"
+    "feeding_frenzy",
+    "calm_focus"
    ],
    "evYield": {
     "atk": 1
@@ -6781,6 +6838,7 @@
     "dew_drink",
     "calm_waters",
     "feeding_frenzy",
+    "calm_focus",
     "brawler",
     "fight_rally",
     "grit",
@@ -7214,7 +7272,9 @@
     "hover_dart",
     "adrenaline",
     "first_strike",
-    "hive_rally"
+    "hive_rally",
+    "scattershot",
+    "amplify"
    ],
    "evYield": {
     "spe": 1
@@ -7362,6 +7422,8 @@
     "adrenaline",
     "first_strike",
     "hive_rally",
+    "scattershot",
+    "amplify",
     "gale_rally",
     "swoop",
     "prey_sense",
@@ -7510,7 +7572,9 @@
     "knee_roots",
     "steady_mind",
     "photosynth",
-    "deep_roots"
+    "deep_roots",
+    "suncaller",
+    "full_guard"
    ],
    "evYield": {
     "hp": 1
@@ -7652,6 +7716,8 @@
     "steady_mind",
     "photosynth",
     "deep_roots",
+    "suncaller",
+    "full_guard",
     "waxy_leaves",
     "tough_hide",
     "dew_drink",
@@ -7795,7 +7861,9 @@
     "ancient_scales",
     "night_edge",
     "dusk_rally",
-    "grit"
+    "grit",
+    "rainmaker",
+    "contrary"
    ],
    "evYield": {
     "atk": 1
@@ -7937,6 +8005,8 @@
     "night_edge",
     "dusk_rally",
     "grit",
+    "rainmaker",
+    "contrary",
     "scavenger",
     "first_strike",
     "calm_waters",
@@ -8077,7 +8147,9 @@
     "sand_swim",
     "dirt_rally",
     "sand_binder",
-    "burrower"
+    "burrower",
+    "dust_devil",
+    "momentum"
    ],
    "evYield": {
     "spe": 1
@@ -8207,6 +8279,8 @@
     "dirt_rally",
     "sand_binder",
     "burrower",
+    "dust_devil",
+    "momentum",
     "adrenaline",
     "first_strike",
     "hive_rally",
@@ -8636,7 +8710,9 @@
     "line_charge",
     "volt_rally",
     "static_cling",
-    "live_wire"
+    "live_wire",
+    "static_skin",
+    "copy_stance"
    ],
    "evYield": {
     "spe": 1
@@ -8783,6 +8859,8 @@
     "volt_rally",
     "static_cling",
     "live_wire",
+    "static_skin",
+    "copy_stance",
     "charge_sink",
     "bright_mind",
     "gale_rally",
@@ -9627,7 +9705,9 @@
     "paired_flight",
     "bright_mind",
     "pincer",
-    "first_strike"
+    "first_strike",
+    "scattershot",
+    "quick_trick"
    ],
    "evYield": {
     "spe": 1
@@ -9754,6 +9834,8 @@
     "bright_mind",
     "pincer",
     "first_strike",
+    "scattershot",
+    "quick_trick",
     "venom_rally",
     "venom_sac",
     "barbed",
@@ -9891,7 +9973,9 @@
     "wrong_way",
     "steel_core",
     "iron_rally",
-    "plated"
+    "plated",
+    "steady_hands",
+    "copy_stance"
    ],
    "evYield": {
     "atk": 1
@@ -10037,6 +10121,8 @@
     "steel_core",
     "iron_rally",
     "plated",
+    "steady_hands",
+    "copy_stance",
     "night_edge",
     "dusk_rally",
     "hard_shell",
@@ -10183,7 +10269,9 @@
     "stampede",
     "grit",
     "last_stand",
-    "scavenger"
+    "scavenger",
+    "sure_footing",
+    "slow_burn"
    ],
    "evYield": {
     "atk": 1
@@ -10318,6 +10406,8 @@
     "grit",
     "last_stand",
     "scavenger",
+    "sure_footing",
+    "slow_burn",
     "dirt_rally",
     "sand_binder",
     "brace",
@@ -10460,7 +10550,9 @@
     "crane_dance",
     "gale_rally",
     "feeding_frenzy",
-    "swoop"
+    "swoop",
+    "scout",
+    "opening_move"
    ],
    "evYield": {
     "spe": 1
@@ -10609,6 +10701,8 @@
     "gale_rally",
     "feeding_frenzy",
     "swoop",
+    "scout",
+    "opening_move",
     "brawler",
     "fight_rally",
     "grit",
@@ -10748,7 +10842,9 @@
     "owl_eyes",
     "dirt_rally",
     "sand_binder",
-    "gale_rally"
+    "gale_rally",
+    "dust_devil",
+    "lucky_star"
    ],
    "evYield": {
     "spa": 1
@@ -10881,6 +10977,8 @@
     "dirt_rally",
     "sand_binder",
     "gale_rally",
+    "dust_devil",
+    "lucky_star",
     "swoop",
     "burrower",
     "breezy",
@@ -11020,7 +11118,9 @@
     "burn_renewal",
     "kindling",
     "ember_rally",
-    "magma_core"
+    "magma_core",
+    "solar_mend",
+    "opening_move"
    ],
    "evYield": {
     "spa": 1
@@ -11162,6 +11262,8 @@
     "kindling",
     "ember_rally",
     "magma_core",
+    "solar_mend",
+    "opening_move",
     "sun_lover",
     "bright_mind",
     "adrenaline",
@@ -11465,7 +11567,9 @@
     "pit_trap",
     "dirt_rally",
     "feeding_frenzy",
-    "sand_binder"
+    "sand_binder",
+    "scout",
+    "contrary"
    ],
    "evYield": {
     "atk": 1
@@ -11607,6 +11711,8 @@
     "dirt_rally",
     "feeding_frenzy",
     "sand_binder",
+    "scout",
+    "contrary",
     "gale_rally",
     "hive_rally",
     "prey_sense",
@@ -11745,7 +11851,9 @@
     "honey_fury",
     "grit",
     "last_stand",
-    "tough_hide"
+    "tough_hide",
+    "slow_burn",
+    "wild_swing"
    ],
    "evYield": {
     "atk": 1
@@ -11882,6 +11990,8 @@
     "grit",
     "last_stand",
     "tough_hide",
+    "slow_burn",
+    "wild_swing",
     "scavenger",
     "brace",
     "unshaken",
@@ -12018,7 +12128,9 @@
     "trapdoor",
     "venom_rally",
     "venom_sac",
-    "barbed"
+    "barbed",
+    "toxic_feast",
+    "quick_trick"
    ],
    "evYield": {
     "spa": 1
@@ -12142,6 +12254,8 @@
     "venom_rally",
     "venom_sac",
     "barbed",
+    "toxic_feast",
+    "quick_trick",
     "poison_proof",
     "bright_mind",
     "prey_sense",
@@ -12276,7 +12390,9 @@
     "night_song",
     "keen_eye",
     "pincer",
-    "hive_rally"
+    "hive_rally",
+    "pressure",
+    "wild_swing"
    ],
    "evYield": {
     "spe": 1
@@ -12416,6 +12532,8 @@
     "keen_eye",
     "pincer",
     "hive_rally",
+    "pressure",
+    "wild_swing",
     "night_edge",
     "dusk_rally",
     "prey_sense",
@@ -12565,7 +12683,9 @@
     "spring_boil",
     "pixie_rally",
     "gentle_giant",
-    "steady_mind"
+    "steady_mind",
+    "warden",
+    "rearguard"
    ],
    "evYield": {
     "spa": 1
@@ -12710,6 +12830,8 @@
     "pixie_rally",
     "gentle_giant",
     "steady_mind",
+    "warden",
+    "rearguard",
     "fairy_glow",
     "dew_drink",
     "water_veil",
@@ -12849,7 +12971,9 @@
     "troop_call",
     "last_stand",
     "feeding_frenzy",
-    "tough_hide"
+    "tough_hide",
+    "blind_eye",
+    "contrary"
    ],
    "evYield": {
     "spe": 1
@@ -12990,6 +13114,8 @@
     "last_stand",
     "feeding_frenzy",
     "tough_hide",
+    "blind_eye",
+    "contrary",
     "brawler",
     "fight_rally",
     "grit",
@@ -13130,7 +13256,9 @@
     "frost_rally",
     "thick_blubber",
     "frost_proof",
-    "dew_drink"
+    "dew_drink",
+    "sure_footing",
+    "lucky_star"
    ],
    "evYield": {
     "spe": 2
@@ -13274,7 +13402,9 @@
     "current_comb",
     "photosynth",
     "steady_mind",
-    "deep_roots"
+    "deep_roots",
+    "suncaller",
+    "amplify"
    ],
    "evYield": {
     "spd": 1
@@ -13415,6 +13545,8 @@
     "photosynth",
     "steady_mind",
     "deep_roots",
+    "suncaller",
+    "amplify",
     "waxy_leaves",
     "green_rally",
     "water_veil",
@@ -13560,7 +13692,9 @@
     "lunker_gulp",
     "grit",
     "dew_drink",
-    "water_veil"
+    "water_veil",
+    "rainmaker",
+    "amplify"
    ],
    "evYield": {
     "atk": 1
@@ -13698,6 +13832,8 @@
     "grit",
     "dew_drink",
     "water_veil",
+    "rainmaker",
+    "amplify",
     "calm_waters",
     "pincer",
     "tough_hide",
@@ -14301,7 +14437,9 @@
     "choke_mat",
     "photosynth",
     "steady_mind",
-    "deep_roots"
+    "deep_roots",
+    "sun_dash",
+    "quick_trick"
    ],
    "evYield": {
     "spd": 1
@@ -14448,6 +14586,8 @@
     "photosynth",
     "steady_mind",
     "deep_roots",
+    "sun_dash",
+    "quick_trick",
     "pixie_rally",
     "gentle_giant",
     "fairy_glow",
@@ -14596,7 +14736,9 @@
     "night_wail",
     "gale_rally",
     "swoop",
-    "breezy"
+    "breezy",
+    "shadow_trap",
+    "lucky_star"
    ],
    "evYield": {
     "atk": 1
@@ -14743,6 +14885,8 @@
     "gale_rally",
     "swoop",
     "breezy",
+    "shadow_trap",
+    "lucky_star",
     "haunting",
     "grave_rally",
     "cursed_touch",
@@ -14895,6 +15039,8 @@
     "sap_mend",
     "soft_down",
     "water_veil",
+    "shed",
+    "opening_move",
     "tide_rally",
     "hive_rally",
     "whirl_eyes",
@@ -15040,7 +15186,9 @@
     "sweet_lure",
     "venom_rally",
     "photosynth",
-    "venom_sac"
+    "venom_sac",
+    "drowsy_spores",
+    "decoy"
    ],
    "evYield": {
     "spd": 1
@@ -15177,6 +15325,8 @@
     "venom_rally",
     "photosynth",
     "venom_sac",
+    "drowsy_spores",
+    "decoy",
     "barbed",
     "poison_proof",
     "steady_mind",
@@ -15316,7 +15466,9 @@
     "sap_well",
     "last_stand",
     "brace",
-    "gale_rally"
+    "gale_rally",
+    "shed",
+    "momentum"
    ],
    "evYield": {
     "spe": 1
@@ -15455,6 +15607,8 @@
     "last_stand",
     "brace",
     "gale_rally",
+    "shed",
+    "momentum",
     "photosynth",
     "swoop",
     "green_rally",
@@ -15597,7 +15751,9 @@
     "spine_fins",
     "night_edge",
     "dusk_rally",
-    "stone_body"
+    "stone_body",
+    "spite",
+    "rearguard"
    ],
    "evYield": {
     "def": 1
@@ -15745,6 +15901,8 @@
     "night_edge",
     "dusk_rally",
     "stone_body",
+    "spite",
+    "rearguard",
     "bedrock",
     "brace",
     "unshaken",
@@ -16335,7 +16493,9 @@
     "invasive",
     "night_edge",
     "dusk_rally",
-    "grit"
+    "grit",
+    "mirror_curse",
+    "wild_swing"
    ],
    "evYield": {
     "atk": 1
@@ -16468,6 +16628,8 @@
     "night_edge",
     "dusk_rally",
     "grit",
+    "mirror_curse",
+    "wild_swing",
     "venom_rally",
     "venom_sac",
     "barbed",
@@ -16610,7 +16772,9 @@
     "saw_edge",
     "photosynth",
     "waxy_leaves",
-    "feeding_frenzy"
+    "feeding_frenzy",
+    "swift_current",
+    "hit_and_run"
    ],
    "evYield": {
     "spe": 1
@@ -16752,6 +16916,8 @@
     "photosynth",
     "waxy_leaves",
     "feeding_frenzy",
+    "swift_current",
+    "hit_and_run",
     "green_rally",
     "deep_roots",
     "water_veil",
@@ -16895,7 +17061,9 @@
     "shrimp_sweep",
     "breezy",
     "gale_rally",
-    "swoop"
+    "swoop",
+    "rain_dish",
+    "quick_trick"
    ],
    "evYield": {
     "spa": 1
@@ -17034,6 +17202,8 @@
     "breezy",
     "gale_rally",
     "swoop",
+    "rain_dish",
+    "quick_trick",
     "first_strike",
     "keen_eye",
     "quick_feet",
@@ -17175,7 +17345,9 @@
     "silent_stalk",
     "night_edge",
     "dusk_rally",
-    "feeding_frenzy"
+    "feeding_frenzy",
+    "pressure",
+    "opening_move"
    ],
    "evYield": {
     "spe": 1
@@ -17311,6 +17483,8 @@
     "night_edge",
     "dusk_rally",
     "feeding_frenzy",
+    "pressure",
+    "opening_move",
     "prey_sense",
     "pincer",
     "first_strike",
@@ -17451,7 +17625,9 @@
     "rust_proof",
     "steel_core",
     "iron_rally",
-    "plated"
+    "plated",
+    "full_guard",
+    "rearguard"
    ],
    "evYield": {
     "def": 1
@@ -17592,6 +17768,8 @@
     "steel_core",
     "iron_rally",
     "plated",
+    "full_guard",
+    "rearguard",
     "hard_shell",
     "bedrock",
     "stone_body",
@@ -17732,7 +17910,9 @@
     "copycat",
     "last_stand",
     "bright_mind",
-    "scavenger"
+    "scavenger",
+    "scout",
+    "momentum"
    ],
    "evYield": {
     "spa": 1
@@ -17864,6 +18044,8 @@
     "last_stand",
     "bright_mind",
     "scavenger",
+    "scout",
+    "momentum",
     "adrenaline",
     "brace",
     "breezy",
@@ -17999,6 +18181,8 @@
     "skittish",
     "pincer",
     "pale_phantom",
+    "swift_current",
+    "blind_eye",
     "prey_sense",
     "burrower",
     "wave_dig",
@@ -18542,7 +18726,9 @@
     "tide_rally",
     "dew_drink",
     "water_veil",
-    "calm_waters"
+    "calm_waters",
+    "rain_dish",
+    "contrary"
    ],
    "evYield": {
     "spe": 2
@@ -18799,7 +18985,9 @@
     "gape_threat",
     "venom_rally",
     "venom_sac",
-    "barbed"
+    "barbed",
+    "toxic_feast",
+    "wild_swing"
    ],
    "evYield": {
     "atk": 1
@@ -18941,6 +19129,8 @@
     "venom_rally",
     "venom_sac",
     "barbed",
+    "toxic_feast",
+    "wild_swing",
     "poison_proof",
     "grit",
     "tough_hide",
@@ -19094,7 +19284,9 @@
     "nimble_paws",
     "night_edge",
     "dusk_rally",
-    "last_stand"
+    "last_stand",
+    "spite",
+    "hit_and_run"
    ],
    "evYield": {
     "spe": 1
@@ -19237,6 +19429,8 @@
     "night_edge",
     "dusk_rally",
     "last_stand",
+    "spite",
+    "hit_and_run",
     "quick_feet",
     "brace",
     "unshaken",
@@ -19375,7 +19569,9 @@
     "island_calm",
     "pixie_rally",
     "gentle_giant",
-    "fairy_glow"
+    "fairy_glow",
+    "mirror_hide",
+    "contrary"
    ],
    "evYield": {
     "spd": 1
@@ -19513,6 +19709,8 @@
     "pixie_rally",
     "gentle_giant",
     "fairy_glow",
+    "mirror_hide",
+    "contrary",
     "steady_mind",
     "last_stand",
     "scavenger",
@@ -19653,7 +19851,9 @@
     "rooster_crow",
     "brawler",
     "fight_rally",
-    "grit"
+    "grit",
+    "momentum",
+    "copy_stance"
    ],
    "evYield": {
     "spe": 1
@@ -19792,6 +19992,8 @@
     "brawler",
     "fight_rally",
     "grit",
+    "momentum",
+    "copy_stance",
     "feeding_frenzy",
     "unshaken",
     "swoop",
@@ -19934,7 +20136,9 @@
     "conch_call",
     "rock_rally",
     "hard_shell",
-    "steady_mind"
+    "steady_mind",
+    "swift_current",
+    "blind_eye"
    ],
    "evYield": {
     "spd": 1
@@ -20075,6 +20279,8 @@
     "rock_rally",
     "hard_shell",
     "steady_mind",
+    "swift_current",
+    "blind_eye",
     "waxy_leaves",
     "bedrock",
     "tide_rally",
@@ -20220,7 +20426,9 @@
     "dusk_rally",
     "prey_sense",
     "feeding_frenzy",
-    "pincer"
+    "pincer",
+    "scout",
+    "contrary"
    ],
    "evYield": {
     "spe": 2
@@ -20356,7 +20564,9 @@
     "silver_leap",
     "water_veil",
     "calm_waters",
-    "tide_rally"
+    "tide_rally",
+    "rain_dish",
+    "hit_and_run"
    ],
    "evYield": {
     "spe": 1
@@ -20490,6 +20700,8 @@
     "water_veil",
     "calm_waters",
     "tide_rally",
+    "rain_dish",
+    "hit_and_run",
     "dew_drink",
     "quick_feet",
     "keen_eye",
@@ -20626,7 +20838,9 @@
     "drowned_grip",
     "haunting",
     "grave_rally",
-    "cursed_touch"
+    "cursed_touch",
+    "decoy",
+    "quick_trick"
    ],
    "evYield": {
     "spa": 1
@@ -20768,6 +20982,8 @@
     "haunting",
     "grave_rally",
     "cursed_touch",
+    "decoy",
+    "quick_trick",
     "steady_mind",
     "bright_mind",
     "bedrock",
@@ -21212,7 +21428,9 @@
     "steady_mind",
     "unshaken",
     "tide_rally",
-    "dew_drink"
+    "dew_drink",
+    "rain_dish",
+    "amplify"
    ],
    "evYield": {
     "hp": 2
@@ -21350,7 +21568,9 @@
     "countdown",
     "volt_rally",
     "static_cling",
-    "live_wire"
+    "live_wire",
+    "static_skin",
+    "last_word"
    ],
    "evYield": {
     "spd": 1
@@ -21491,6 +21711,8 @@
     "volt_rally",
     "static_cling",
     "live_wire",
+    "static_skin",
+    "last_word",
     "charge_sink",
     "steel_core",
     "iron_rally",
@@ -21630,7 +21852,9 @@
     "orbit_speed",
     "steel_core",
     "plated",
-    "keen_eye"
+    "keen_eye",
+    "steady_hands",
+    "opening_move"
    ],
    "evYield": {
     "spe": 1
@@ -21939,7 +22163,9 @@
     "heavy_bucket",
     "iron_rally",
     "plated",
-    "steel_core"
+    "steel_core",
+    "dust_bath",
+    "slow_burn"
    ],
    "evYield": {
     "atk": 1
@@ -22082,6 +22308,8 @@
     "iron_rally",
     "plated",
     "steel_core",
+    "dust_bath",
+    "slow_burn",
     "dirt_rally",
     "sand_binder",
     "burrower",
@@ -22218,7 +22446,9 @@
     "ancient_bite",
     "haunting",
     "grave_rally",
-    "cursed_touch"
+    "cursed_touch",
+    "sure_footing",
+    "momentum"
    ],
    "evYield": {
     "atk": 1
@@ -22356,6 +22586,8 @@
     "haunting",
     "grave_rally",
     "cursed_touch",
+    "sure_footing",
+    "momentum",
     "rock_rally",
     "bedrock",
     "hard_shell",
@@ -22496,7 +22728,9 @@
     "venom_sac",
     "dirt_rally",
     "barbed",
-    "poison_proof"
+    "poison_proof",
+    "mirror_curse",
+    "pressure"
    ],
    "evYield": {
     "hp": 2
@@ -22632,7 +22866,9 @@
     "spirit_sight",
     "mind_rally",
     "echo_sense",
-    "bright_mind"
+    "bright_mind",
+    "levitate",
+    "amplify"
    ],
    "evYield": {
     "spa": 1
@@ -22775,6 +23011,8 @@
     "mind_rally",
     "echo_sense",
     "bright_mind",
+    "levitate",
+    "amplify",
     "haunting",
     "veil_entry"
    ],
@@ -22938,7 +23176,9 @@
     "lost_light",
     "mind_rally",
     "echo_sense",
-    "pixie_rally"
+    "pixie_rally",
+    "mirror_hide",
+    "slow_burn"
    ],
    "evYield": {
     "spa": 1
@@ -23098,6 +23338,8 @@
     "mind_rally",
     "echo_sense",
     "pixie_rally",
+    "mirror_hide",
+    "slow_burn",
     "gentle_giant",
     "fairy_glow",
     "bright_mind",
@@ -23240,6 +23482,8 @@
     "hive_rally",
     "scale_dust",
     "dazzle_wings",
+    "shadow_trap",
+    "last_word",
     "skittish",
     "prey_sense",
     "midnight_lamp",
@@ -23800,7 +24044,9 @@
     "fight_rally",
     "grit",
     "water_veil",
-    "calm_waters"
+    "calm_waters",
+    "spite",
+    "contrary"
    ],
    "evYield": {
     "spe": 2
@@ -24071,7 +24317,9 @@
     "grave_rally",
     "cursed_touch",
     "photosynth",
-    "green_rally"
+    "green_rally",
+    "decoy",
+    "slow_burn"
    ],
    "evYield": {
     "spa": 2
@@ -24209,7 +24457,9 @@
     "swamp_fever",
     "venom_rally",
     "venom_sac",
-    "barbed"
+    "barbed",
+    "toxic_feast",
+    "hit_and_run"
    ],
    "evYield": {
     "spe": 1
@@ -24347,6 +24597,8 @@
     "venom_rally",
     "venom_sac",
     "barbed",
+    "toxic_feast",
+    "hit_and_run",
     "poison_proof",
     "hive_rally",
     "prey_sense",
@@ -24489,7 +24741,9 @@
     "wyrm_rally",
     "feeding_frenzy",
     "unshaken",
-    "steady_mind"
+    "steady_mind",
+    "rainmaker",
+    "lucky_star"
    ],
    "evYield": {
     "spa": 2
@@ -24621,7 +24875,9 @@
     "waxy_leaves",
     "brace",
     "stone_body",
-    "bedrock"
+    "bedrock",
+    "dust_devil",
+    "copy_stance"
    ],
    "evYield": {
     "spd": 2
@@ -24751,7 +25007,9 @@
     "grave_rally",
     "cursed_touch",
     "first_strike",
-    "tough_hide"
+    "tough_hide",
+    "levitate",
+    "last_word"
    ],
    "evYield": {
     "def": 2
@@ -25542,6 +25800,7 @@
     "sap_mend",
     "sun_lover",
     "waxy_leaves",
+    "sun_dash",
     "bloom_burst",
     "deep_roots",
     "bright_mind",
@@ -25695,6 +25954,7 @@
     "dew_drink",
     "calm_waters",
     "feeding_frenzy",
+    "calm_focus",
     "brawler",
     "fight_rally",
     "grit",
@@ -25984,6 +26244,8 @@
     "steel_core",
     "plated",
     "keen_eye",
+    "steady_hands",
+    "opening_move",
     "charge_sink",
     "gale_rally",
     "iron_rally",
@@ -26139,6 +26401,8 @@
     "mind_rally",
     "echo_sense",
     "bright_mind",
+    "levitate",
+    "amplify",
     "haunting",
     "veil_entry",
     "phase_step",

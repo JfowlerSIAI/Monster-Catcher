@@ -10,7 +10,7 @@ IT = json.load(open(os.path.join(SRC, 'data', 'items.json')))
 TR = json.load(open(os.path.join(SRC, 'data', 'trainers.json')))['trainers']
 QS = json.load(open(os.path.join(SRC, 'data', 'quests.json')))['quests']
 TY = json.load(open(os.path.join(SRC, 'data', 'types.json')))
-ABILITY_HOOKS = {'entry_lower', 'switch_heal', 'hit_raise', 'ko_raise', 'absorb_type', 'stab_boost', 'sure_hit', 'pinch_stat', 'status_cure', 'full_hp_boost', 'nve_boost', 'contact_lower', 'guts', 'low_hp_boost', 'type_boost', 'night_boost', 'day_boost', 'regen', 'escape', 'contact_recoil', 'contact_poison', 'damage_taken_mult', 'no_stat_drop', 'endure_full', 'stat_mult', 'crit_up', 'status_immune', 'resist_type', 'extra_type', 'ko_heal', 'status_hit_boost', 'se_reduce', 'veil_entry', 'free_switch', 'pass_mend'}
+ABILITY_HOOKS = {'entry_lower', 'switch_heal', 'hit_raise', 'ko_raise', 'absorb_type', 'stab_boost', 'sure_hit', 'pinch_stat', 'status_cure', 'full_hp_boost', 'nve_boost', 'contact_lower', 'guts', 'low_hp_boost', 'type_boost', 'night_boost', 'day_boost', 'regen', 'escape', 'contact_recoil', 'contact_poison', 'damage_taken_mult', 'no_stat_drop', 'endure_full', 'stat_mult', 'crit_up', 'status_immune', 'resist_type', 'extra_type', 'ko_heal', 'status_hit_boost', 'se_reduce', 'veil_entry', 'free_switch', 'pass_mend', 'entry_weather', 'entry_screen', 'contact_spikes', 'entry_scout', 'contact_pivot', 'faint_guard', 'speed_boost', 'status_priority', 'first_priority', 'slow_start', 'faint_strike', 'contrary', 'amplify', 'drop_spite', 'unaware', 'bounce_drops', 'copy_rises', 'contact_status', 'status_mirror', 'poison_heal', 'no_confuse', 'max_hits', 'double_effect', 'hustle', 'pressure', 'steady', 'decoy', 'full_guard', 'levitate', 'sure_footing', 'shadow_trap', 'weather_speed', 'weather_heal'}  # v0.47 catalog
 EGGS = {'Avian', 'Mammalian', 'Reptilian', 'Mineral', 'Insectoid', 'Botanical', 'Anomalous'}
 ids = set(); types = set(TY['types'])
 for s in M['species']:
@@ -49,6 +49,9 @@ for x in M['species']:  # v0.26: evolutions keep every earlier ability and add m
     assert len(set(x['abilities'])) == len(x['abilities']) and len(x['abilities']) >= (2 if x.get('evolve') else 4) + 2, (x['name'], 'ability pool must be bigger than the roll (Rob v0.26.12: individuals differ)')
     for a in x['abilities']: assert AB[a]['hook'] in ABILITY_HOOKS, (x['name'], a, AB[a]['hook'])
     for a in x['abilities']: assert AB[a]['hook'] != 'extra_type' or len(x['types']) == 2, (x['name'], a, 'extra-type abilities only on dual-type species (Rob v0.26.7: must give a real third type)')
+# (Rob 12-14 after review: existing flat damage boosts stay, so no cap is enforced; new abilities are play-shaping)
+for x in M['species']:
+    for o, nw in (x.get('abilSwap') or {}).items(): assert o in AB and nw in x['abilities'] and o not in x['abilities'], (x['name'], 'abilSwap', o, nw)
 for k, it in IT['items'].items():  # Rob v0.26.9: specialty pods (catch + cond) cost $300
     e = it.get('effect', {})
     if e.get('kind') == 'catch' and e.get('cond'): assert it['price'] == 300, (k, 'specialty pods cost 300')

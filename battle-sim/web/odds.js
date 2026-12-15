@@ -84,7 +84,7 @@ const ODDS = (() => {
       const A = ma && useMove(a, f, 'me', ma.id), F = mf && useMove(f, a, 'foe', mf.id);
       if (ma) ma.pp--; if (mf) mf.pp--;
       if (A && F) {
-        const ps = prioOf(ma.id) - prioOf(mf.id), sa = effSpe(a, 'me'), sb = effSpe(f, 'foe');
+        const ps = prioOf(ma.id, a, 'me') - prioOf(mf.id, f, 'foe'), sa = effSpe(a, 'me'), sb = effSpe(f, 'foe');
         const meFirst = ps ? ps > 0 : sa !== sb ? sa > sb : Math.random() < .5;
         if (meFirst) { A(noop); F(noop); } else { F(noop); A(noop); }
       } else if (A) A(noop); else if (F) F(noop);

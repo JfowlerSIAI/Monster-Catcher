@@ -314,7 +314,7 @@ function updateTeam(dt) {
   const v = teamView, n = team.length;
   if (navPressed('down', dt)) { v.sel = (v.sel + 1) % n; sfx.move(); }
   else if (navPressed('up', dt)) { v.sel = (v.sel + n - 1) % n; sfx.move(); }
-  if (jp('b')) { if (v.forced) { sfx.bump(); return; } sfx.back(); if (v.moving != null) { v.moving = null; return; } closeTeam(); return; }
+  if (jp('b')) { if (v.onCancel) { const f = v.onCancel; teamView = null; menu = null; sfx.back(); return f(); } if (v.forced) { sfx.bump(); return; } sfx.back(); if (v.moving != null) { v.moving = null; return; } closeTeam(); return; }
   if (!jp('a')) return;
   sfx.ok();
   if (v.moving != null) { const a = v.moving, b = v.sel; [team[a], team[b]] = [team[b], team[a]]; v.moving = null; return; } // swap two slots
@@ -357,7 +357,7 @@ function drawTeam() {
     if (m.hp <= 0) text('FNT', 152, y + 8, '#c03028', 6, { right: true });
     else if (m.status) text(m.status.toUpperCase(), 152, y + 8, '#a040a0', 6, { right: true });
   });
-  text(teamView.forced ? 'A: choose' : teamView.moving != null ? `Swap ${nameOf(team[teamView.moving])} with?  B: cancel` : 'A: options   B: back', 80, 140, teamView.moving != null ? '#c07018' : '#7a84a0', 6, { center: true });
+  text(teamView.onCancel ? 'A: swap   B: stay in' : teamView.forced ? 'A: choose' : teamView.moving != null ? `Swap ${nameOf(team[teamView.moving])} with?  B: cancel` : 'A: options   B: back', 80, 140, teamView.moving != null ? '#c07018' : '#7a84a0', 6, { center: true });
 }
 function updateCard(dt) {
   // LEFT/RIGHT: page. UP/DOWN: move/ability cursor on MOVES (details show live). L/R: previous/next monster.
@@ -567,6 +567,7 @@ const msg = (...m) => next => say(m, next);
 // v0.26.12 (Rob): species ability list = POOL; each monster rolls abilN(id) of it (2 if it can still evolve, else 4), all active
 const abilN = id => !SPECIES[id].evolve ? 4 : DATA.species.some(s => s.evolve && s.evolve.to === id) ? 3 : 2; // v0.38.1 (Rob): every evolution adds one: 2 -> 3 -> 4 (2-stage: 2 -> 4)
 function rollAbils(id, keep, wish) {
+  const sw = SPECIES[id].abilSwap || {}; keep = keep && keep.map(a => sw[a] || a); // v0.47: abilities pulled from a pool become their planned replacement
   const pool = SPECIES[id].abilities, n = Math.min(4, Math.max(abilN(id), (keep || []).filter(a => pool.includes(a)).length)), out = []; // v0.37: never drop abilities a saved monster already has (a final that gained an evolution)
   for (const a of [wish].concat(SPECIES[id].sig || [], keep || [])) if (a && pool.includes(a) && !out.includes(a) && out.length < n) out.push(a);
   const rest = pool.filter(a => !out.includes(a));
@@ -576,12 +577,42 @@ function rollAbils(id, keep, wish) {
 const abilsOf = m => m.abils && m.abils.length ? m.abils : SPECIES[m.id].abilities.slice(0, abilN(m.id));
 function abHook(m, hook, pred) { for (const id of abilsOf(m)) { const a = ABIL[id]; if (a.hook === hook && (!pred || pred(a.params))) return Object.assign({ _n: a.name }, a.params); } return null; }
 const abName = (m, hook) => { const p = abHook(m, hook); return p ? p._n : ''; };
-const abStat = (m, k) => { let x = 1; for (const id of abilsOf(m)) { const a = ABIL[id], q = a.params; if (q.stat !== k) continue; if (a.hook === 'stat_mult' || (a.hook === 'pinch_stat' && m.hp <= maxHp(m) / 3) || (a.hook === 'guts' && m.status)) x *= q.mult; } return x; };
+const abStat = (m, k) => { let x = 1; for (const id of abilsOf(m)) { const a = ABIL[id], q = a.params;
+    if (a.hook === 'weather_speed' && k === 'spe' && typeof B !== 'undefined' && B && wxNow() === q.weather) x *= 2; // v0.47 SWIFT CURRENT / SUN DASH
+    if (a.hook === 'slow_start' && (k === 'atk' || k === 'spe') && typeof B !== 'undefined' && B && B.st) { const s = monSide(m); if (sideMon(s) === m) x *= (B.st[s].age || 0) < 3 ? .5 : 1.3; } // v0.47 SLOW BURN
+    if (q.stat !== k) continue; if (a.hook === 'stat_mult' || (a.hook === 'pinch_stat' && m.hp <= maxHp(m) / 3) || (a.hook === 'guts' && m.status)) x *= q.mult; } return x; };
 // v0.26.12 abilities: absorb_type (immune + heal), entry_lower (on entry), stage changes
 const absorbs = (m, type) => abHook(m, 'absorb_type', q => q.type === type);
-function stageStep(m, side, stat, d, why) { return n => { const st = B.st[side], nm = (side === 'foe' ? foeTag() : '') + nameOf(m), N = nm[0].toUpperCase() + nm.slice(1); if (!B || B.over || m.hp <= 0) return n(); if (d < 0 && B.sc && B.sc[side] && B.sc[side].mist) return say([`${N} is protected by the MIST!`], n); if (d < 0 && abHook(m, 'no_stat_drop')) return say([`${N}'s ${abName(m, 'no_stat_drop')} keeps its stats steady!`], n); if (d > 0 ? st[stat] >= 6 : st[stat] <= -6) return say([`${N}'s ${STAGE_NAME[stat]} can't go any ${d > 0 ? 'higher' : 'lower'}!`], n); st[stat] = Math.max(-6, Math.min(6, st[stat] + d)); say([`${why} ${d > 0 ? 'raised' : 'lowered'} ${why.startsWith(nm) ? 'its' : nm + "'s"} ${STAGE_NAME[stat]}!`], n); }; }
+// v0.47: every stat-stage change goes through here (moves, abilities, hazards), so CONTRARY / AMPLIFY / SPITE /
+// COPY STANCE / STEADY HANDS work everywhere. o.fromFoe = caused by the other side (MIST and UNSHAKEN block those);
+// o.quiet = a blocked secondary effect says nothing; o.copied = a COPY STANCE copy (never copied back).
+const tagName = (m, side) => cap((side === 'foe' ? foeTag() : '') + nameOf(m));
+function stageStep(m, side, stat, d, why, o = {}) { return n => {
+  if (!B || B.over || !m || m.hp <= 0) return n();
+  const st = B.st[side], nm = (side === 'foe' ? foeTag() : '') + nameOf(m), N = cap(nm); let q;
+  if ((q = abHook(m, 'contrary'))) d = -d;
+  if ((q = abHook(m, 'amplify'))) d *= 2;
+  if (d < 0 && o.fromFoe && B.sc && B.sc[side] && B.sc[side].mist) return o.quiet ? n() : say([`${N} is protected by the MIST!`], n);
+  if (d < 0 && o.fromFoe && abHook(m, 'no_stat_drop')) return say([`${N}'s ${abName(m, 'no_stat_drop')} keeps its stats steady!`], n);
+  if (d < 0 && stat === 'acc' && abHook(m, 'steady')) return say([`${N}'s ${abName(m, 'steady')} keeps its aim true!`], n);
+  if (d > 0 ? st[stat] >= 6 : st[stat] <= -6) return say([`${N}'s ${STAGE_NAME[stat]} can't go any ${d > 0 ? 'higher' : 'lower'}!`], n);
+  const was = st[stat]; st[stat] = Math.max(-6, Math.min(6, st[stat] + d)); const got = st[stat] - was, a = Math.abs(got);
+  const line = why ? `${why} ${got > 0 ? 'raised' : 'lowered'} ${why.startsWith(nm) ? 'its' : nm + "'s"} ${STAGE_NAME[stat]}!`
+    : `${N}'s ${STAGE_NAME[stat]} ${got > 0 ? (a >= 3 ? 'rose drastically' : a === 2 ? 'sharply rose' : 'rose') : (a >= 3 ? 'severely fell' : a === 2 ? 'harshly fell' : 'fell')}!`;
+  const after = [];
+  if (got < 0 && o.fromFoe && (q = abHook(m, 'drop_spite'))) after.push(stageStep(m, side, 'atk', 2, `${N}'s ${q._n}`));
+  if (got > 0 && !o.copied) { const os = otherSide(side), om = sideMon(os); if (om && om.hp > 0 && (q = abHook(om, 'copy_rises'))) after.push(stageStep(om, os, stat, got, `${tagName(om, os)}'s ${q._n}`, { copied: true })); }
+  say([line], () => seq(after, n)); }; }
 function entryStep(side, next) { if (!B || B.over) return next(); hazardStep(side)(() => entryAbil(side, next)); }
-function entryAbil(side, next) { if (!B || B.over) return next(); const m = sideMon(side), q = abHook(m, 'entry_lower'); if (!q || m.hp <= 0) return next(); const o = side === 'me' ? 'foe' : 'me'; stageStep(sideMon(o), o, q.stat, -1, `${side === 'foe' ? foeTag() : ''}${nameOf(m)}'s ${q._n}`)(next); }
+function entryAbil(side, next) {
+  if (!B || B.over) return next(); const m = sideMon(side); if (!m || m.hp <= 0) return next();
+  const o = otherSide(side), N = tagName(m, side), steps = []; let q;
+  if ((q = abHook(m, 'entry_lower'))) { const p = q; steps.push(n => stageStep(sideMon(o), o, p.stat, -1, `${side === 'foe' ? foeTag() : ''}${nameOf(m)}'s ${p._n}`, { fromFoe: true })(n)); }
+  if ((q = abHook(m, 'entry_weather'))) { const p = q; steps.push(n => { if (B.over || (B.wx && B.wx.kind === p.weather)) return n(); B.wx = { kind: p.weather, turns: WX_TURNS }; say([`${N}'s ${p._n}!`, WEATHER[p.weather].start], n); }); } // v0.47 RAINMAKER etc.
+  if ((q = abHook(m, 'entry_screen'))) { const p = q; steps.push(n => { const used = B.wardened || (B.wardened = new Set()), sc = scOf(side); if (used.has(m) || sc[p.screen]) return n(); used.add(m); sc[p.screen] = p.turns; say([`${N}'s ${p._n} put up a ${p.screen === 'phys' ? 'GUARD' : 'MIRROR'} WALL!`], n); }); } // v0.47 WARDEN (first time only)
+  if ((q = abHook(m, 'entry_scout'))) { const p = q; steps.push(n => { const f = sideMon(o); if (!f || f.hp <= 0 || !f.moves.length) return n(); const best = f.moves.map(x => MOVES[x.id]).reduce((a, b) => (b.power || 0) > (a.power || 0) ? b : a); say([`${N}'s ${p._n} sized up ${tagName(f, o)}!`, `Strongest move: ${best.name}. Held item: ${f.item ? ITEMS[f.item].name : 'none'}.`], n); }); } // v0.47 SCOUT
+  seq(steps, next);
+}
 function entryBoth(next) { entryStep('me', () => entryStep('foe', next)); }
 function switchHeal(m) { const q = abHook(m, 'switch_heal'); if (q && m.hp > 0) m.hp = Math.min(maxHp(m), m.hp + Math.floor(maxHp(m) * q.fraction)); }
 // types incl. ability-granted extra types (e.g. PALE PHANTOM adds Ghost): count for STAB and for matchups
@@ -605,7 +636,7 @@ function berryStep(m, side) {
 }
 // choice-style lock: the move a choice-item holder is locked into (or null)
 const lockedMove = (m, side) => heldHook(m, 'choice') && B.st[side].lock && m.moves.some(x => x.id === B.st[side].lock) ? B.st[side].lock : null;
-function effMult(type, def) { let x = 1; for (const t of monTypes(def)) { const v = TYPECHART[type][t]; if (v !== undefined) x *= v; } return x; }
+function effMult(type, def) { if (type === 'Ground' && abHook(def, 'levitate')) return 0; let x = 1; for (const t of monTypes(def)) { const v = TYPECHART[type][t]; if (v !== undefined) x *= v; } return x; }
 // The attacker must still be in when its turn comes; the target is whoever is in on the other side then
 // (a monster that switched in at the top of the turn, or after a pivot move, takes the hit).
 const sideMon = side => side === 'me' ? lead() : B.foe;
@@ -631,13 +662,16 @@ const sideTxt = side => side === 'me' ? 'your team' : 'the foe\'s team';
 const STATUS_MSG = { brn: 'was burned!', par: 'is paralyzed! It may be unable to move!', slp: 'fell asleep!', psn: 'was badly poisoned!', frb: 'got frostbite!' };
 const KIND_STATUS = { burn: 'brn', paralyze: 'par', sleep: 'slp', poison: 'psn', frostbite: 'frb' };
 const canStatus = (m, st) => m.hp > 0 && !m.status && !statusImmune(m, st) && !(st === 'frb' && wxNow() === 'sun');
-function setStatus(m, side, st) { m.status = st; if (st === 'psn') B.st[side].tox = 0; if (st === 'slp') m.slp = 1 + Math.floor(Math.random() * 3); }
+function setStatus(m, side, st, noMirror) { m.status = st; if (st === 'psn') B.st[side].tox = 0; if (st === 'slp') m.slp = 1 + Math.floor(Math.random() * 3);
+  const q = !noMirror && abHook(m, 'status_mirror'), os = otherSide(side), o = q && sideMon(os); // v0.47 MIRROR CURSE: returns extra battle lines
+  if (o && canStatus(o, st)) { setStatus(o, os, st, true); return [`${tagName(m, side)}'s ${q._n} passed it on!`, `${tagName(o, os)} ${STATUS_MSG[st]}`]; }
+  return []; }
 function statusStep(m, side, st, chance, loud) { // inflict st with chance%; loud = report failure (status moves)
   return n => {
     const N = cap((side === 'foe' ? foeTag() : '') + nameOf(m));
     if (Math.random() * 100 >= chance) return n();
     if (!canStatus(m, st)) return loud ? say([m.status === st ? `${N} is already ${STATUS_NAME[st].toLowerCase()}!` : `It doesn't affect ${N}...`], n) : n();
-    setStatus(m, side, st); say([`${N} ${STATUS_MSG[st]}`], n);
+    const x = setStatus(m, side, st); say([`${N} ${STATUS_MSG[st]}`].concat(x), n);
   };
 }
 function confuseStep(m, side, chance, loud) {
@@ -667,17 +701,19 @@ function canActStep(m, side, go, n) {
   if (m.status === 'par' && Math.random() < .25) { st.charge = null; return say([`${N} is paralyzed! It can't move!`], n); }
   conf();
 }
-const isTrapped = side => { const st = B.st[side], m = sideMon(side); if (!m || monTypes(m).includes('Ghost') || abHook(m, 'free_switch')) return false; return !!(st.trapped || st.bind); };
+const isTrapped = side => { const st = B.st[side], m = sideMon(side); if (!m || monTypes(m).includes('Ghost') || abHook(m, 'free_switch')) return false; const o = sideMon(otherSide(side)); if (o && o.hp > 0 && abHook(o, 'shadow_trap')) return true; return !!(st.trapped || st.bind); };
 // ---- hazards on entry ----
 function hazardStep(side) {
   return n => {
     if (!B || B.over) return n();
     const m = sideMon(side), sc = scOf(side), N = cap((side === 'foe' ? foeTag() : '') + nameOf(m)), steps = [];
     if (!m || m.hp <= 0) return n();
-    if (sc.rocks) steps.push(k => { const d = Math.max(1, Math.floor(maxHp(m) / 8 * effMult('Rock', m))); hpStep(() => { m.hp = Math.max(0, m.hp - d); B.shake = { side, t: .3 }; }, [`Sharp rocks dug into ${N}!`])(k); });
+    if (sc.guard) { delete sc.guard; if (Object.keys(HAZ).some(k => sc[k])) return say([`${N} is shielded from the hazards by its fallen teammate!`], n); return n(); } // v0.47 REARGUARD
+    const sure = abHook(m, 'sure_footing');
+    if (sc.rocks && !sure) steps.push(k => { const d = Math.max(1, Math.floor(maxHp(m) / 8 * effMult('Rock', m))); hpStep(() => { m.hp = Math.max(0, m.hp - d); B.shake = { side, t: .3 }; }, [`Sharp rocks dug into ${N}!`])(k); });
     if (grounded(m)) {
-      if (sc.spikes) steps.push(k => { if (m.hp <= 0) return k(); const d = Math.max(1, Math.floor(maxHp(m) * [0, 1 / 8, 1 / 6, 1 / 4][sc.spikes])); hpStep(() => { m.hp = Math.max(0, m.hp - d); B.shake = { side, t: .3 }; }, [`${N} is hurt by the spikes!`])(k); });
-      if (sc.toxic) steps.push(k => { if (m.hp <= 0) return k(); if (monTypes(m).includes('Poison')) { sc.toxic = 0; return say([`${N} absorbed the toxic barbs!`], k); } if (canStatus(m, 'psn')) { setStatus(m, side, 'psn'); return say([`${N} was badly poisoned by the toxic barbs!`], k); } k(); });
+      if (sc.spikes && !sure) steps.push(k => { if (m.hp <= 0) return k(); const d = Math.max(1, Math.floor(maxHp(m) * [0, 1 / 8, 1 / 6, 1 / 4][sc.spikes])); hpStep(() => { m.hp = Math.max(0, m.hp - d); B.shake = { side, t: .3 }; }, [`${N} is hurt by the spikes!`])(k); });
+      if (sc.toxic) steps.push(k => { if (m.hp <= 0) return k(); if (monTypes(m).includes('Poison')) { sc.toxic = 0; return say([`${N} absorbed the toxic barbs!`], k); } if (canStatus(m, 'psn')) { const x = setStatus(m, side, 'psn'); return say([`${N} was badly poisoned by the toxic barbs!`].concat(x), k); } k(); });
       if (sc.web) steps.push(k => m.hp > 0 ? stageStep(m, side, 'spe', -1, 'The sticky web')(k) : k());
     }
     seq(steps, n);
@@ -690,7 +726,7 @@ function fieldUpkeep(next) {
   if (w) {
     const W = WEATHER[w.kind];
     steps.push(n => { if (w.area) return n(); if (--w.turns <= 0) { B.wx = null; return say([W.end], n); } say([W.up], n); });
-    if (W.chip) for (const side of ['me', 'foe']) steps.push(n => { const m = sideMon(side); if (!B.wx || !m || m.hp <= 0 || !W.chip(monTypes(m)) || abHook(m, 'weather_immune')) return n(); hpStep(() => { m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(maxHp(m) / 16))); B.shake = { side, t: .3 }; }, [`${cap((side === 'foe' ? foeTag() : '') + nameOf(m))} is buffeted by the ${W.name.toLowerCase()}!`])(n); });
+    if (W.chip) for (const side of ['me', 'foe']) steps.push(n => { const m = sideMon(side); if (!B.wx || !m || m.hp <= 0 || !W.chip(monTypes(m)) || abHook(m, 'sure_footing')) return n(); hpStep(() => { m.hp = Math.max(0, m.hp - Math.max(1, Math.floor(maxHp(m) / 16))); B.shake = { side, t: .3 }; }, [`${cap((side === 'foe' ? foeTag() : '') + nameOf(m))} is buffeted by the ${W.name.toLowerCase()}!`])(n); });
   }
   for (const side of ['me', 'foe']) {
     const sc = scOf(side), st = B.st[side];
@@ -752,7 +788,8 @@ function utilScore(att, def, aSide, id) {
   }
   return 2;
 }
-const multiHits = ef => ef.hits ? ef.hits : [2, 2, 3, 3, 3, 4, 5][Math.floor(Math.random() * 7)] ; // 2-5: 2/7 two, 3/7 three, 1/7 four, 1/7 five
+const chOf = (att, c) => Math.min(100, (c == null ? 100 : c) * (att && abHook(att, 'double_effect') ? 2 : 1)); // v0.47 LUCKY STAR
+const multiHits = (ef, att) => ef.hits ? ef.hits : att && abHook(att, 'max_hits') ? 5 : [2, 2, 3, 3, 3, 4, 5][Math.floor(Math.random() * 7)] ; // 2-5: 2/7 two, 3/7 three, 1/7 four, 1/7 five
 const avgHits = ef => ef && ef.kind === 'multi' ? (ef.hits || 22 / 7) : 1;
 function useMove(att, def0, aSide, mvId0) {
   const dSide = aSide === 'me' ? 'foe' : 'me';
@@ -769,7 +806,7 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
   const mv = MOVES[mvId], S = B.st[aSide];
   {
     const def = sideMon(dSide), aName = (aSide === 'foe' ? foeTag() : '') + nameOf(att), dName = (dSide === 'foe' ? foeTag().toLowerCase() : '') + nameOf(def);
-    discoverMove(mvId);
+    discoverMove(mvId); S.moved = true;
     if (!mv.effect || mv.effect.kind !== 'protect') S.protN = 0;
     if (heldHook(att, 'choice') && !B.st[aSide].lock) B.st[aSide].lock = mvId;
     const steps = [msg(`${aName} used ${mv.name}!`)];
@@ -777,27 +814,25 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
     const selfMv = mv.effect && ['raise_self', 'heal', 'baton', 'protect', 'weather', 'screen', 'mist', 'haze', 'hazard'].includes(mv.effect.kind);
     if (!selfMv && B.st[dSide].vanish && B.st[dSide].charge) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} is out of reach!`)); return seq(steps, next); } // v0.45: two-turn vanish (CROSSING OVER)
     if (!selfMv && B.st[dSide].prot) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} protected itself!`)); return seq(steps, next); }
-    if (!selfMv && !abHook(att, 'sure_hit') && Math.random() * 100 >= mv.accuracy * ACC_STAGE(Math.max(-6, Math.min(6, B.st[aSide].acc - B.st[dSide].eva)))) { steps.push(msg('But it missed!')); return seq(steps, next); }
+    if (!selfMv && !abHook(att, 'sure_hit') && Math.random() * 100 >= mv.accuracy * (mv.category === 'physical' && abHook(att, 'hustle') ? .8 : 1) * ACC_STAGE(Math.max(-6, Math.min(6, (abHook(def, 'unaware') ? 0 : B.st[aSide].acc) - (abHook(att, 'unaware') ? 0 : B.st[dSide].eva))))) { steps.push(msg('But it missed!')); return seq(steps, next); }
     const ef = mv.effect;
     if (!selfMv && !abHook(att, 'sure_hit') && Math.random() < evadeChance(def, dSide, att, aSide)) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} dodged the attack!`)); return seq(steps, next); }
     if (mv.category === 'status') {
       steps.push(moveFx(mv, aSide, dSide));
       if (ef.kind === 'lower_foe') {
-        if (scOf(dSide).mist) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} is protected by the MIST!`));
-        else if (abHook(def, 'no_stat_drop')) steps.push(msg(`${dName}'s ${abName(def, 'no_stat_drop')} keeps its stats steady!`));
-        else if (B.st[dSide][ef.stat] <= -6) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)}'s ${STAGE_NAME[ef.stat]} can't go any lower!`));
-        else { B.st[dSide][ef.stat] = Math.max(-6, B.st[dSide][ef.stat] - ef.stages); steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)}'s ${STAGE_NAME[ef.stat]} ${ef.stages > 1 ? 'harshly fell' : 'fell'}!`)); }
+        const mh = abHook(def, 'bounce_drops'); // v0.47 MIRROR HIDE
+        if (mh && !scOf(dSide).mist) steps.push(msg(`${cap(dName)}'s ${mh._n} bounced it back!`), stageStep(att, aSide, ef.stat, -ef.stages, null, { fromFoe: true }));
+        else steps.push(stageStep(def, dSide, ef.stat, -ef.stages, null, { fromFoe: true }));
       } else if (ef.kind === 'raise_self') {
-        if (B.st[aSide][ef.stat] >= 6) steps.push(msg(`${aName}'s ${STAGE_NAME[ef.stat]} can't go any higher!`));
-        else { B.st[aSide][ef.stat] = Math.min(6, B.st[aSide][ef.stat] + ef.stages); steps.push(msg(`${aName}'s ${STAGE_NAME[ef.stat]} ${ef.stages > 1 ? 'sharply rose' : 'rose'}!`)); }
+        steps.push(stageStep(att, aSide, ef.stat, ef.stages));
       } else if (ef.kind === 'baton') {
         steps.push(batonStep(att, aSide));
       } else if (ef.kind === 'poison') {
         if (def.status || statusImmune(def, 'psn')) steps.push(msg(`It doesn't affect ${dName}...`));
-        else { def.status = 'psn'; B.st[dSide].tox = 0; steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} was badly poisoned!`)); }
+        else { const x = setStatus(def, dSide, 'psn'); steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} was badly poisoned!`, ...x)); }
       } else if (ef.kind === 'frostbite') { // v0.41 status frostbite moves (DEEP CHILL)
         if (def.status || statusImmune(def, 'frb')) steps.push(msg(`It doesn't affect ${dName}...`));
-        else { def.status = 'frb'; steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} got frostbite!`)); }
+        else { const x = setStatus(def, dSide, 'frb'); steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} got frostbite!`, ...x)); }
       } else if (ef.kind === 'heal') {
         const mx = maxHp(att); if (att.hp >= mx) steps.push(msg('Its HP is already full!'));
         else steps.push(hpStep(() => { att.hp = Math.min(mx, att.hp + Math.ceil(mx * ef.fraction)); sfx.heal(); }, [`${aName} restored HP!`]));
@@ -810,12 +845,16 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
     const crit = eff !== 0 && Math.random() < CRIT_RATE[Math.min(3, B.st[aSide].crit + (ef && ef.kind === 'high_crit' ? 1 : 0) + ((abHook(att, 'crit_up') || {}).stages || 0))];
     let dmg = eff === 0 ? 0 : Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (crit ? 1.5 : 1)); // one of 16 rolls, 85%..100%; crit x1.5
     const veil = dmg > 0 && !B.st[dSide].veilUsed && abHook(def, 'veil_entry'); if (veil) { B.st[dSide].veilUsed = true; dmg = Math.max(1, Math.floor(dmg / 2)); } // v0.45: first hit after coming in is halved
+    const fg = dmg > 0 && def.hp >= maxHp(def) && abHook(def, 'full_guard'); if (fg) dmg = Math.max(1, Math.floor(dmg / 2)); // v0.47 FULL GUARD
+    const dq = dmg > 0 && abHook(def, 'decoy'), decoy = dq && !(B.decoyed || (B.decoyed = new Set())).has(def); if (decoy) { B.decoyed.add(def); dmg = 0; } // v0.47 DECOY: first hit each battle
     const endure = dmg >= def.hp && def.hp >= maxHp(def) && def.hp > 1 ? (abHook(def, 'endure_full') ? abName(def, 'endure_full') : heldHook(def, 'survive') ? ITEMS[def.item].name : null) : null;
     const sash = endure; if (sash) { dmg = def.hp - 1; if (!abHook(def, 'endure_full')) consumeHeld(def); }
     if (crit && dmg && screenUp(dSide, mv.category)) dmg = Math.floor(dmg * 2); // crits ignore GUARD / MIRROR WALL
-    const extra = []; if (ef && ef.kind === 'multi' && eff !== 0) { const h = multiHits(ef); for (let i = 1; i < h; i++) extra.push(Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (Math.random() < CRIT_RATE[Math.min(3, B.st[aSide].crit)] ? 1.5 : 1))); }
+    const extra = []; if (ef && ef.kind === 'multi' && eff !== 0 && !decoy) { const h = multiHits(ef, att); for (let i = 1; i < h; i++) extra.push(Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (Math.random() < CRIT_RATE[Math.min(3, B.st[aSide].crit)] ? 1.5 : 1))); }
     let hitsDone = 1;
     if (veil) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)}'s ${abName(def, 'veil_entry')} softened the blow!`));
+    if (fg) steps.push(msg(`${cap(dName)}'s ${fg._n} softened the blow!`));
+    if (decoy) steps.push(msg(`${cap(dName)}'s ${dq._n} took the hit instead!`));
     if (eff !== 0) steps.push(moveFx(mv, aSide, dSide));
     steps.push(hpStep(() => { def.hp = Math.max(0, def.hp - dmg); if (dmg) { B.shake = { side: dSide, t: .4 }; sfx.hit(); } }));
     for (const x of extra) steps.push(n => def.hp > 0 && att.hp > 0 ? hpStep(() => { const d = Math.min(def.hp, x); def.hp -= d; dmg += d; hitsDone++; B.shake = { side: dSide, t: .4 }; sfx.hit(); })(n) : n());
@@ -825,27 +864,31 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
     if (eff === 0) steps.push(msg(`It doesn't affect ${dName}...`));
     else if (eff > 1) steps.push(msg("It's super effective!"));
     else if (eff < 1) steps.push(msg("It's not very effective..."));
-    if (ef && ef.kind === 'flinch' && dmg > 0) steps.push(n => { if (def.hp > 0 && !(B.acted || {})[dSide] && Math.random() * 100 < ef.chance) B.st[dSide].flinch = true; n(); }); // only if the user moved first
-    if (ef && KIND_STATUS[ef.kind] && eff !== 0) steps.push(n => def.hp > 0 ? statusStep(def, dSide, KIND_STATUS[ef.kind], ef.chance, false)(n) : n());
-    if (ef && ef.kind === 'confuse' && eff !== 0) steps.push(n => def.hp > 0 ? confuseStep(def, dSide, ef.chance, false)(n) : n());
+    if (ef && ef.kind === 'flinch' && dmg > 0) steps.push(n => { if (def.hp > 0 && !(B.acted || {})[dSide] && !abHook(def, 'no_confuse') && Math.random() * 100 < chOf(att, ef.chance)) B.st[dSide].flinch = true; n(); }); // only if the user moved first
+    if (ef && KIND_STATUS[ef.kind] && eff !== 0) steps.push(n => def.hp > 0 ? statusStep(def, dSide, KIND_STATUS[ef.kind], chOf(att, ef.chance), false)(n) : n());
+    if (ef && ef.kind === 'confuse' && eff !== 0) steps.push(n => def.hp > 0 ? confuseStep(def, dSide, chOf(att, ef.chance), false)(n) : n());
     if (ef && ef.kind === 'bind' && dmg > 0) steps.push(n => { const st = B.st[dSide]; if (def.hp > 0 && !st.bind && !monTypes(def).includes('Ghost')) { st.bind = { turns: 4 + (Math.random() < .5 ? 1 : 0) }; say([`${dName[0].toUpperCase() + dName.slice(1)} was caught in a bind!`], n); } else n(); });
-    if (ef && ef.kind === 'recharge' && eff !== 0) steps.push(n => { S.recharge = true; n(); });
+    if (ef && ef.kind === 'recharge' && eff !== 0 && !abHook(att, 'steady')) steps.push(n => { S.recharge = true; n(); }); // v0.47 STEADY HANDS: no rest
     if (ef && ef.kind === 'spin' && dmg > 0) steps.push(n => { const sc = scOf(aSide); let had = false; for (const k of Object.keys(HAZ)) if (sc[k]) { delete sc[k]; had = true; } if (S.bind || S.trapped) { S.bind = null; S.trapped = false; had = true; } if (att.hp > 0 && had) say([`${aName} cleared the way!`], n); else n(); });
     // secondary effects of damaging moves (v0.18)
     if (ef && dmg > 0 && ef.kind === 'drain') steps.push(n => { const h = Math.min(maxHp(att) - att.hp, Math.max(1, Math.floor(dmg * ef.fraction))); if (att.hp > 0 && h > 0) hpStep(() => { att.hp += h; sfx.heal(); }, [`${aName} drained some HP!`])(n); else n(); });
     if (ef && dmg > 0 && ef.kind === 'recoil') steps.push(n => { if (att.hp > 0) hpStep(() => { att.hp = Math.max(0, att.hp - Math.max(1, Math.floor(dmg * ef.fraction))); B.shake = { side: aSide, t: .3 }; }, [`${aName} is hit with recoil!`])(n); else n(); });
-    if (ef && eff !== 0 && ef.kind === 'lower_foe') steps.push(n => { const DN = dName[0].toUpperCase() + dName.slice(1); if (def.hp > 0 && !scOf(dSide).mist && Math.random() * 100 < (ef.chance == null ? 100 : ef.chance)) { if (abHook(def, 'no_stat_drop')) return say([`${DN}'s ${abName(def, 'no_stat_drop')} keeps its stats steady!`], n); if (B.st[dSide][ef.stat] <= -6) return say([`${DN}'s ${STAGE_NAME[ef.stat]} can't go any lower!`], n); B.st[dSide][ef.stat] = Math.max(-6, B.st[dSide][ef.stat] - ef.stages); say([`${DN}'s ${STAGE_NAME[ef.stat]} ${ef.stages > 1 ? 'harshly fell' : 'fell'}!`], n); } else n(); });
-    if (ef && eff !== 0 && (ef.kind === 'raise_self' || ef.kind === 'lower_self')) steps.push(n => { const up = ef.kind === 'raise_self', cur = B.st[aSide][ef.stat]; if (att.hp > 0 && Math.random() * 100 < (ef.chance == null ? 100 : ef.chance)) { if (up ? cur >= 6 : cur <= -6) return say([`${aName}'s ${STAGE_NAME[ef.stat]} can't go any ${up ? 'higher' : 'lower'}!`], n); B.st[aSide][ef.stat] = Math.max(-6, Math.min(6, cur + (up ? ef.stages : -ef.stages))); say([`${aName}'s ${STAGE_NAME[ef.stat]} ${up ? (ef.stages > 1 ? 'sharply rose' : 'rose') : (ef.stages > 1 ? 'harshly fell' : 'fell')}!`], n); } else n(); });
+    if (ef && eff !== 0 && ef.kind === 'lower_foe') steps.push(n => def.hp > 0 && Math.random() * 100 < chOf(att, ef.chance) ? stageStep(def, dSide, ef.stat, -ef.stages, null, { fromFoe: true, quiet: true })(n) : n());
+    if (ef && eff !== 0 && (ef.kind === 'raise_self' || ef.kind === 'lower_self')) steps.push(n => att.hp > 0 && Math.random() * 100 < (ef.kind === 'raise_self' ? chOf(att, ef.chance) : (ef.chance == null ? 100 : ef.chance)) ? stageStep(att, aSide, ef.stat, ef.kind === 'raise_self' ? ef.stages : -ef.stages)(n) : n());
     { const q = abHook(def, 'hit_raise', q => !q.category || q.category === mv.category); if (q && dmg > 0) steps.push(n => def.hp > 0 ? stageStep(def, dSide, q.stat, 1, `${dName[0].toUpperCase() + dName.slice(1)}'s ${q._n}`)(n) : n()); }
     if (mv.category === 'physical') {
-      steps.push(n => { const q = abHook(def, 'contact_lower'); if (q && att.hp > 0 && def.hp >= 0 && Math.random() * 100 < q.chance) stageStep(att, aSide, q.stat, -1, `${dName[0].toUpperCase() + dName.slice(1)}'s ${q._n}`)(n); else n(); });
+      steps.push(n => { const q = abHook(def, 'contact_lower'); if (q && att.hp > 0 && def.hp >= 0 && Math.random() * 100 < q.chance) stageStep(att, aSide, q.stat, -1, `${dName[0].toUpperCase() + dName.slice(1)}'s ${q._n}`, { fromFoe: true })(n); else n(); });
+      steps.push(n => { const q = abHook(def, 'contact_status'); if (q && dmg > 0 && att.hp > 0 && canStatus(att, q.status) && Math.random() * 100 < q.chance) { const x = setStatus(att, aSide, q.status); say([`${cap(dName)}'s ${q._n}!`, `${cap(aName)} ${STATUS_MSG[q.status]}`].concat(x), n); } else n(); }); // v0.47 STATIC / EMBER SKIN, DROWSY SPORES
+      steps.push(n => { const q = abHook(def, 'contact_spikes'), sc = scOf(aSide); if (q && dmg > 0 && (sc.spikes || 0) < 3) { sc.spikes = (sc.spikes || 0) + 1; say([`${cap(dName)}'s ${q._n} scattered spikes around ${sideTxt(aSide)}!`], n); } else n(); }); // v0.47 SCATTERSHOT
       steps.push(n => { const q = abHook(def, 'contact_recoil'); if (q && att.hp > 0) hpStep(() => { att.hp = Math.max(0, att.hp - Math.max(1, Math.floor(maxHp(att) * q.fraction))); B.shake = { side: aSide, t: .3 }; }, [`${aName} was hurt by ${dName}'s ${q._n}!`])(n); else n(); });
-      steps.push(n => { const q = abHook(def, 'contact_poison'); if (q && att.hp > 0 && !att.status && !statusImmune(att, 'psn') && Math.random() * 100 < q.chance) { att.status = 'psn'; B.st[aSide].tox = 0; say([`${dName}'s ${q._n} badly poisoned ${aName}!`], n); } else n(); });
+      steps.push(n => { const q = abHook(def, 'contact_poison'); if (q && att.hp > 0 && !att.status && !statusImmune(att, 'psn') && Math.random() * 100 < q.chance) { const x = setStatus(att, aSide, 'psn'); say([`${dName}'s ${q._n} badly poisoned ${aName}!`].concat(x), n); } else n(); });
     }
     steps.push(n => { const q = abHook(att, 'ko_heal'); if (q && dmg > 0 && def.hp <= 0 && att.hp > 0 && att.hp < maxHp(att)) hpStep(() => { att.hp = Math.min(maxHp(att), att.hp + Math.max(1, Math.floor(maxHp(att) * q.fraction))); sfx.heal(); }, [`${aName}'s ${q._n} restored its HP!`])(n); else n(); });
     steps.push(n => { const q = abHook(att, 'ko_raise'); if (q && dmg > 0 && def.hp <= 0 && att.hp > 0) stageStep(att, aSide, q.stat, 1, `${aName}'s ${q._n}`)(n); else n(); });
+    steps.push(n => { const q = abHook(def, 'faint_strike'); if (q && dmg > 0 && def.hp <= 0 && att.hp > 0) hpStep(() => { att.hp = Math.max(0, att.hp - Math.max(1, Math.floor(maxHp(att) / 4))); B.shake = { side: aSide, t: .3 }; }, [`${cap(dName)}'s ${q._n} struck back at ${aName}!`])(n); else n(); }); // v0.47 LAST WORD
     steps.push(berryStep(def, dSide), berryStep(att, aSide));
     if (ef && (ef.kind === 'pivot' || (ef.kind === 'charge' && ef.pivot))) steps.push(pivotStep(att, aSide));
+    else if (mv.category === 'physical' && dmg > 0 && abHook(att, 'contact_pivot')) steps.push(hitRunStep(att, aSide)); // v0.47 HIT AND RUN
     seq(steps, next);
   }
 }
@@ -857,7 +900,7 @@ function calcDamage(att, def, aSide, mvId) {
   if (mv.category === 'status') return null;
   const [ak, dk] = mv.category === 'physical' ? ['atk', 'def'] : ['spa', 'spd'];
   const w = wxNow(), wxDef = (w === 'sand' && dk === 'spd' && monTypes(def).includes('Rock')) || (w === 'snow' && dk === 'def' && monTypes(def).includes('Ice')) ? 1.5 : 1;
-  const A = statOf(att, ak) * abStat(att, ak) * STAGE(B.st[aSide][ak]), D = statOf(def, dk) * abStat(def, dk) * STAGE(B.st[dSide][dk]) * wxDef;
+  const A = statOf(att, ak) * abStat(att, ak) * STAGE(abHook(def, 'unaware') ? 0 : B.st[aSide][ak]), D = statOf(def, dk) * abStat(def, dk) * STAGE(abHook(att, 'unaware') ? 0 : B.st[dSide][dk]) * wxDef; // v0.47 BLIND EYE ignores the other side's stages
   const mods = powerMods(att, def, mvId), eff = absorbs(def, mv.type) ? 0 : effMult(mv.type, def);
   let base = Math.floor(Math.floor(Math.floor(2 * att.lv / 5 + 2) * mv.power * A / D) / 50) + 2;
   base *= mods.mult * eff; const se = eff > 1 && abHook(def, 'se_reduce'); if (se) { base *= se.mult; mods.list.push('foe ' + se._n); }
@@ -876,7 +919,8 @@ function powerMods(att, def, mvId) {
     else if (a.hook === 'day_boost' && !isNight()) add(q.mult, a.name);
     else if (a.hook === 'status_hit_boost' && def.status) add(q.mult, a.name);
     else if (a.hook === 'full_hp_boost' && def.hp >= maxHp(def)) add(q.mult, a.name);
-    else if (a.hook === 'nve_boost' && effMult(mv.type, def) < 1 && effMult(mv.type, def) > 0) add(q.mult, a.name); }
+    else if (a.hook === 'nve_boost' && effMult(mv.type, def) < 1 && effMult(mv.type, def) > 0) add(q.mult, a.name)
+    else if (a.hook === 'hustle' && mv.category === 'physical') add(q.mult, a.name); }
   if (att.status === 'frb' && mv.category === 'special') add(.5, 'FROSTBITE');
   if (att.status === 'brn' && mv.category === 'physical' && !abHook(att, 'guts')) add(.5, 'BURN');
   { const w = wxNow(); if (w === 'rain' || w === 'sun') { const up = w === 'rain' ? 'Water' : 'Fire', dn = w === 'rain' ? 'Fire' : 'Water'; if (mv.type === up) add(1.5, WEATHER[w].name); else if (mv.type === dn) add(.5, WEATHER[w].name); } }
@@ -935,11 +979,11 @@ function battleTurn(action) {
   if (action.pre) top.push(n => action.pre(n));
   if (fsw >= 0) top.push(n => { if (B.over) return; switchFoe(fsw, n, true); });
   if (action.move || action.forced) {
-    const mm = action.forced ? null : me.moves[action.move - 1]; if (mm) mm.pp--;
+    const mm = action.forced ? null : me.moves[action.move - 1]; if (mm) { mm.pp--; if (mm.pp > 0 && abHook(foe, 'pressure')) mm.pp--; } // v0.47 PRESSURE
     const myId = mm ? mm.id : B.st.me.charge || null, mine = useMove(me, foe, 'me', myId);
     if (!foeAct) moves.push(mine);
     else {
-      const ps = prioOf(myId) - prioOf(fmId), sa = effSpe(me, 'me'), sb = effSpe(foe, 'foe');
+      const ps = prioOf(myId, me, 'me') - prioOf(fmId, foe, 'foe'), sa = effSpe(me, 'me'), sb = effSpe(foe, 'foe');
       const meFirst = ps ? ps > 0 : sa !== sb ? sa > sb : Math.random() < .5;
       moves.push(...(meFirst ? [mine, foeAct] : [foeAct, mine]));
     }
@@ -964,7 +1008,7 @@ function switchFoe(i, then, withdraw) {
   say((withdraw && old.hp > 0 ? [`${trName(tr.def)} withdrew ${nameOf(old)}!`] : []).concat([`${trName(tr.def)} sent out ${nameOf(nx)}!`], B.practice ? [] : discover(nx.id), passMend(old, nx)), () => { B.dispFoe = nx.hp; entryStep('foe', then); });
 }
 // forced pick from the team screen (after a faint or a pivot move); can't be cancelled
-function pickSwitch(title, onPick) { menu = null; teamView = { sel: Math.max(1, team.findIndex((m, i) => i > 0 && m.hp > 0)), inBattle: true, forced: true, title, onPick }; }
+function pickSwitch(title, onPick, onCancel) { menu = null; teamView = { sel: Math.max(1, team.findIndex((m, i) => i > 0 && m.hp > 0)), inBattle: true, forced: !onCancel, title, onPick, onCancel }; }
 // HAND OFF (baton, v0.21): switch out; the incoming teammate keeps every stat stage (not the poison counter)
 function batonStep(att, side) {
   return n => {
@@ -974,6 +1018,16 @@ function batonStep(att, side) {
     const after = () => { Object.assign(B.st[side], keep); say([`${nameOf(sideMon(side))} took over the stat changes!`], n); };
     if (side === 'me') return pickSwitch(`Tag ${nameOf(att)} out for?`, i => switchMe(i, after, `${nameOf(att)} tagged out!`));
     switchFoe(aiPick(), after, true);
+  };
+}
+// v0.47 HIT AND RUN: after a contact hit the user may swap out. You choose (B stays in); trainers swap when the matchup is bad.
+function hitRunStep(att, side) {
+  return n => {
+    if (!B || B.over || att.hp <= 0 || sideMon(side) !== att || !bench(side).length) return n();
+    const q = abHook(att, 'contact_pivot');
+    if (side === 'me') return pickSwitch(`${q._n}: swap ${nameOf(att)} out?`, i => switchMe(i, n, `${nameOf(att)} hit and ran!`), n);
+    if (!B.trainer || matchup(att) >= 0) return n();
+    switchFoe(aiPick(), n, true);
   };
 }
 function pivotStep(att, side) {
@@ -1008,12 +1062,16 @@ function endOfTurn(next) {
   const steps = [];
   for (const [m, side] of [[lead(), 'me'], [B.foe, 'foe']]) {
     const nm = (side === 'foe' ? foeTag() : '') + nameOf(m);
-    steps.push(n => { if (m.hp > 0 && m.status === 'psn') hpStep(() => { m.hp = Math.max(0, m.hp - residual(m, side, true)); B.shake = { side, t: .3 }; }, [`${nm} is hurt by poison!`])(n); else n(); });
+    steps.push(n => { const q = abHook(m, 'poison_heal'); if (!q || m.hp <= 0 || m.status !== 'psn') return n(); if (m.hp >= maxHp(m)) return n(); hpStep(() => { m.hp = Math.min(maxHp(m), m.hp + Math.max(1, Math.floor(maxHp(m) / 8))); }, [`${nm}'s ${q._n} turned the poison into HP!`])(n); }); // v0.47 TOXIC FEAST
+    steps.push(n => { if (m.hp > 0 && m.status === 'psn' && !abHook(m, 'poison_heal')) hpStep(() => { m.hp = Math.max(0, m.hp - residual(m, side, true)); B.shake = { side, t: .3 }; }, [`${nm} is hurt by poison!`])(n); else n(); });
     steps.push(n => { if (m.hp > 0 && m.status === 'brn') hpStep(() => { m.hp = Math.max(0, m.hp - residual(m, side)); B.shake = { side, t: .3 }; }, [`${nm} is hurt by its burn!`])(n); else n(); });
     steps.push(n => { if (m.hp > 0 && m.status === 'frb') hpStep(() => { m.hp = Math.max(0, m.hp - residual(m, side)); B.shake = { side, t: .3 }; }, [`${nm} is hurt by frostbite!`])(n); else n(); });
     steps.push(n => { const q = abHook(m, 'regen'); if (q && m.hp > 0 && m.hp < maxHp(m)) hpStep(() => { m.hp = Math.min(maxHp(m), m.hp + Math.max(1, Math.floor(maxHp(m) * q.fraction))); }, [`${nm}'s ${q._n} restored a little HP.`])(n); else n(); });
     steps.push(n => { const q = heldHook(m, 'regen'); if (q && m.hp > 0 && m.hp < maxHp(m)) hpStep(() => { m.hp = Math.min(maxHp(m), m.hp + Math.max(1, Math.floor(maxHp(m) * q.fraction))); }, [`${nm} restored a little HP using its ${ITEMS[m.item].name}.`])(n); else n(); });
     steps.push(n => { const q = abHook(m, 'status_cure'); if (q && m.hp > 0 && m.status && Math.random() * 100 < q.chance) { m.status = null; B.st[side].tox = 0; say([`${nm}'s ${q._n} cured its status!`], n); } else n(); });
+    steps.push(n => { const q = abHook(m, 'weather_heal'); if (q && m.hp > 0 && m.hp < maxHp(m) && wxNow() === q.weather) hpStep(() => { m.hp = Math.min(maxHp(m), m.hp + Math.max(1, Math.floor(maxHp(m) / 16))); }, [`${nm}'s ${q._n} restored a little HP.`])(n); else n(); }); // v0.47 RAIN DISH
+    steps.push(n => { const q = abHook(m, 'speed_boost'); if (q && m.hp > 0) stageStep(m, side, 'spe', 1, `${nm}'s ${q._n}`)(n); else n(); }); // v0.47 MOMENTUM
+    steps.push(n => { const st = B.st[side]; st.age = (st.age || 0) + 1; const q = abHook(m, 'slow_start'); if (q && m.hp > 0 && st.age === 3) say([`${nm}'s ${q._n} kicked in! It's at full power!`], n); else n(); }); // v0.47 SLOW BURN
     steps.push(berryStep(m, side));
   }
   seq(steps, () => fieldUpkeep(next));
@@ -1022,6 +1080,7 @@ function checkFaint() {
   if (B.over) return;
   const foe = B.foe, me = lead();
   if (foe.hp <= 0) {
+    if (abHook(foe, 'faint_guard')) scOf('foe').guard = true; // v0.47 REARGUARD
     const steps = [waitBars, faintAnim('foe'), msg(`${foeTag()}${nameOf(foe)} fainted!`)];
     const gain = Math.floor(SPECIES[foe.id].xp * foe.lv / 7 * (B.trainer ? 1.5 : 1) * XP_MULT); // trainer monsters give 1.5x XP
     // v0.26.12 (Rob): EXP x3, split across non-fainted participants; the bench never gains EXP (no EXP share item yet)
@@ -1046,6 +1105,7 @@ function checkFaint() {
     return seq(steps, () => endBattle());
   }
   if (me.hp <= 0) {
+    if (abHook(me, 'faint_guard')) scOf('me').guard = true;
     const nxt = team.findIndex(m => m.hp > 0);
     if (nxt < 0 && B.practice) return seq([waitBars, faintAnim('me'), msg(`${nameOf(me)} fainted!`, 'BATTLE SIM: You lost the practice battle.', 'No harm done. Your team is back to how it was.')], () => endBattle());
     if (nxt < 0) return seq([waitBars, faintAnim('me'), msg(`${nameOf(me)} fainted!`, 'You have no monsters left to fight!', 'You hurried home in a panic...')], whiteout);
@@ -1262,7 +1322,10 @@ const pct = (d, hp) => hp > 0 ? Math.min(100, Math.round(d / hp * 100)) : 0;
 const koChance = (dc, hp, tgt) => { if (!dc) return 0; if (tgt && hp >= maxHp(tgt) && hp > 1 && (heldHook(tgt, 'survive') || abHook(tgt, 'endure_full'))) return 0; let k = 0; for (let r = 85; r <= 100; r++) if (dc.roll(r) >= hp) k++; return k / 16; };
 const effMark = e => e === 0 ? 'x' : e > 1 ? '+' : e < 1 ? '-' : '';
 const effCol = e => e === 0 ? '#808080' : e > 1 ? '#1f8a3a' : e < 1 ? '#c03028' : C.uiB; // Rob: green = super, red = not very, grey = none
-const prioOf = id => { const e = id && MOVES[id] && MOVES[id].effect; return !e ? 0 : e.kind === 'priority' ? 1 : e.kind === 'protect' ? 4 : e.kind === 'phaze' ? -6 : 0; };
+const prioOf = (id, m, side) => { const mv = id && MOVES[id], e = mv && mv.effect; let p = !e ? 0 : e.kind === 'priority' ? 1 : e.kind === 'protect' ? 4 : e.kind === 'phaze' ? -6 : 0;
+  if (m && mv && mv.category === 'status' && abHook(m, 'status_priority')) p++; // v0.47 QUICK TRICK
+  if (m && mv && side && B && B.st && !B.st[side].moved && abHook(m, 'first_priority')) p++; // v0.47 OPENING MOVE
+  return p; };
 const prioTxt = id => { const p = prioOf(id); return p > 0 ? '+' + p : '' + p; };
 function catIcon(cat, x, y) { // 9x7 category badge: physical burst, special rings, status dot
   g.fillStyle = cat === 'physical' ? '#c84030' : cat === 'special' ? '#4060c0' : '#808898'; g.fillRect(x, y, 9, 7);
@@ -1397,7 +1460,20 @@ function itemEffect(id, m) { // returns message, or null if it would have no eff
   return null;
 }
 // live item details under item lists (Bag, Market): description; Skill Seeds show the move and who can learn it
-const ITEM_KIND = { catch: 'CATCHING', heal: 'MEDICINE', revive: 'REVIVE', cure: 'STATUS CURE', restore: 'MEDICINE', teach: 'SKILL SEED', hold: 'HELD ITEM' };
+const ITEM_KIND = { catch: 'CATCHING', heal: 'MEDICINE', revive: 'REVIVE', cure: 'STATUS CURE', restore: 'MEDICINE', teach: 'SKILL SEED', hold: 'HELD ITEM', abil_reroll: 'ABILITY ITEM', abil_pick: 'ABILITY ITEM' };
+// v0.47 (Rob): RESHUFFLE SEED swaps one rolled ability for a random unrolled one from the species pool; KEYSTONE lets you pick it.
+// Signature abilities (species sig) can't be swapped out. Never reaches outside the species pool.
+function abilInfo(row, x, y, w) { const a = row && ABIL[row.ab]; if (!a) return; text(a.name, x, y + 10, C.uiB, 6.5); let yy = y + 21; for (const l of wrap(a.desc, w, 5).slice(0, 6)) { text(l, x, yy, C.uiB, 5); yy += 7.5; } }
+function abilItem(id, m, back) {
+  const it = ITEMS[id], pick = it.effect.kind === 'abil_pick', cur = abilsOf(m).slice(), sig = SPECIES[m.id].sig || [];
+  const spare = SPECIES[m.id].abilities.filter(a => !cur.includes(a));
+  if (!spare.length) return say([`${nameOf(m)} already has every ability it can have.`], back);
+  const swap = (i, nu) => { const old = cur[i]; cur[i] = nu; m.abils = cur; takeItem(id); sfx.levelUp(); menu = null;
+    say([`${nameOf(m)} lost ${ABIL[old].name}...`, `...and gained ${ABIL[nu].name}!`], back); };
+  openMenu({ x: 4, y: 4, w: 152, info: abilInfo, onBack: back, items: cur.map((a, i) => ({ label: `REPLACE ${ABIL[a].name}`, ab: a, disabled: sig.includes(a),
+    fn: () => pick ? openMenu({ x: 4, y: 4, w: 152, info: abilInfo, onBack: () => abilItem(id, m, back), items: spare.map(nu => ({ label: ABIL[nu].name, ab: nu, fn: () => swap(i, nu) })) })
+      : swap(i, spare[Math.floor(Math.random() * spare.length)]) })) });
+}
 // v0.26.6 (Rob): a Skill Seed also teaches any move in the species' own level-up learnset early (any level).
 const seedable = (id, mv) => SPECIES[id].teach.includes(mv) || SPECIES[id].moves.some(x => x[1] === mv);
 function canLearn(m, mv) { return m.moves.some(x => x.id === mv) ? 'LEARNED' : seedable(m.id, mv) ? 'ABLE' : 'UNABLE'; }
@@ -1442,6 +1518,7 @@ function bagMenu(inBattle) {
           if (it.use === 'battle') { say([it.desc, 'It can only be used in battle.']); return; }
           if (it.effect.kind === 'hold') { say([it.desc], () => pickMon('Give to which monster?', m => giveHeld(m, id, () => bagMenu(false)), () => bagMenu(false))); return; }
           if (it.effect.kind === 'teach') { say([it.desc], () => pickMon('Teach which monster?', m => teachItem(id, m, () => bagMenu(false)), () => bagMenu(false))); return; }
+          if (it.effect.kind === 'abil_reroll' || it.effect.kind === 'abil_pick') { say([it.desc], () => pickMon('Change which monster?', m => abilItem(id, m, () => bagMenu(false)), () => bagMenu(false))); return; }
           pickMon('Use on which monster?', m => {
             const r = itemEffect(id, m);
             if (!r) { say(['It won\'t have any effect.']); return; }
@@ -1987,6 +2064,41 @@ function abilityMechanic(id) {
     case 'se_reduce': return `Takes x${p.mult} damage from super-effective moves.`;
     case 'no_stat_drop': return "Opponents' moves can't lower its stats.";
     case 'endure_full': return 'At full HP, a hit that would knock it out leaves it at 1 HP instead. Works every time it is at full HP.';
+    case 'entry_weather': return `On entry: ${WEATHER[p.weather].name} for ${WX_TURNS} turns (unless it is already active).`;
+    case 'entry_screen': return `First time it comes in each battle: ${p.screen === 'phys' ? 'GUARD WALL' : 'MIRROR WALL'} on its side for ${p.turns} turns.`;
+    case 'contact_spikes': return 'Hit by a contact move: adds a layer of SPIKES on the attacker\'s side (max 3).';
+    case 'entry_scout': return "On entry: shows the foe's strongest move (by power) and its held item.";
+    case 'contact_pivot': return 'After landing a contact move it may swap out. You choose; press B to stay in.';
+    case 'faint_guard': return 'If it faints, the next teammate to come in skips hazard effects.';
+    case 'speed_boost': return 'SPEED +1 stage at the end of every turn.';
+    case 'status_priority': return 'Status moves get +1 priority.';
+    case 'first_priority': return 'Its first move after coming in gets +1 priority.';
+    case 'slow_start': return 'ATTACK and SPEED x0.5 for its first 3 turns in battle, then x1.3.';
+    case 'faint_strike': return 'Knocked out by an attack: the attacker loses 1/4 of its max HP.';
+    case 'contrary': return 'Every stat change on it is reversed: rises become drops, drops become rises.';
+    case 'amplify': return 'Every stat change on it is doubled.';
+    case 'drop_spite': return 'When an opponent lowers any of its stats, its ATTACK rises 2 stages.';
+    case 'unaware': return "Ignores the other side's stat stages: the foe's DEF/S. DEF and evasion when it attacks, the foe's ATK/S. ATK and accuracy when it is hit.";
+    case 'bounce_drops': return 'Status moves that lower its stats are bounced back at the user.';
+    case 'copy_rises': return "Whenever the foe's stats rise, its own rise by the same amount.";
+    case 'contact_status': return `Contact moves: ${p.chance}% chance to inflict ${STATUS_NAME[p.status]} on the attacker.`;
+    case 'status_mirror': return 'When it gets a status problem, the foe gets the same one (if it can).';
+    case 'status_cure': return `${p.chance}% chance each turn to cure its own status.`;
+    case 'poison_heal': return 'While poisoned it heals 1/8 of its max HP each turn instead of taking damage.';
+    case 'no_confuse': return "Can't flinch or be confused.";
+    case 'max_hits': return 'Multi-hit moves always hit 5 times.';
+    case 'double_effect': return 'Added effects of its moves (status, flinch, stat changes) happen twice as often.';
+    case 'hustle': return `Physical moves x${p.mult} power but x0.8 accuracy.`;
+    case 'pressure': return 'Moves used against it cost 2 PP.';
+    case 'steady': return "Its accuracy can't be lowered, and moves that need a turn of rest don't.";
+    case 'decoy': return 'The first hit it takes each battle does no damage.';
+    case 'full_guard': return 'Takes half damage while at full HP.';
+    case 'levitate': return 'Ground moves, SPIKES, TOXIC BARBS and STICKY WEB miss it.';
+    case 'sure_footing': return 'No damage from SPIKES, SHARP ROCKS, sandstorm or snowstorm.';
+    case 'shadow_trap': return "Foes that aren't Ghost type can't switch out or run.";
+    case 'weather_speed': return `SPEED x2 in ${WEATHER[p.weather].name}.`;
+    case 'weather_heal': return `Restores 1/16 of max HP each turn in ${WEATHER[p.weather].name}.`;
+    case 'full_hp_boost': return `Damage x${p.mult} against a foe at full HP.`;
     default: return '';
   }
 }
