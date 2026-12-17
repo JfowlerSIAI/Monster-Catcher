@@ -2004,7 +2004,9 @@
     "star_lens"
    ],
    "_doc_strategy": "LAUNCH: setup members Glow Charge to SpA+2, then fire high-power low-accuracy nukes (Storm Lance, Jet Stream, Arc Flare). From 2 badges the non-ace team holds STAR LENS (special Choice, never sets up, locks into one nuke). Ace holds STATIC COIL.",
-   "underLevelOk": true
+   "underLevelOk": true,
+   "beforeAlt": [{"when": {"rematch": true}, "lines": ["Back again? You've kept me holding long enough.", "Fix your little problems, and let's light this candle."]}],
+   "afterAlt": [{"lines": ["The board says two weeks.", "The board always says two weeks.", "In my business, 'two weeks' is a unit of hope."]}]
   },
   "juno": {
    "class": "LAUNCH TECH",
@@ -2120,7 +2122,8 @@
     "VEGA's team charges up before it fires. GLOW CHARGE sharply raises S. ATK.",
     "Hit them hard while they're still charging."
    ],
-   "underLevelOk": true
+   "underLevelOk": true,
+   "afterAlt": [{"lines": ["Scrubbed for weather yesterday.", "Not rain. Not wind.", "'Triboelectrification.'", "I had to look it up too.", "It means static. Fancy static."]}]
   },
   "rigel": {
    "class": "PILOT",
@@ -2237,7 +2240,9 @@
     "Some of VEGA's team hold a STAR LENS. They hit harder but get stuck on one move.",
     "Switch to something that takes that move well, and they're grounded."
    ],
-   "underLevelOk": true
+   "underLevelOk": true,
+   "beforeAlt": [{"when": {"rematch": true}, "lines": ["Throttling down for max Q...", "...and back to full power! Battle!"]}],
+   "afterAlt": [{"lines": ["I used to fly into storms on purpose,", "to measure them.", "Next to that, your team was a gentle breeze.", "Mostly."]}]
   },
   "lyra": {
    "class": "MISSION CREW",
@@ -2341,7 +2346,9 @@
     "Their biggest moves are strong but miss a lot.",
     "A bulky monster can ride out the barrage."
    ],
-   "underLevelOk": true
+   "underLevelOk": true,
+   "loseAlt": [{"when": {"chance": 0.5}, "lines": ["Abort, abort!", "My team's only at readiness level three.", "Proof of concept."]}],
+   "afterAlt": [{"lines": ["We verify things four ways:", "test, analysis, inspection, demonstration.", "That battle was a demonstration.", "Of my team losing."]}]
   },
   "wade": {
    "class": "LINE WORKER",
@@ -2465,7 +2472,10 @@
    ],
    "after": [
     "RIGLET roll along the tracks toward anything that looks like a rocket."
-   ]
+   ],
+   "beforeAlt": [{"when": {"rematch": true}, "lines": ["Hey! Hard hats past this point!", "Test like you fly, I always say.", "So this is a real battle!"]}],
+   "loseAlt": [{"when": {"chance": 0.5}, "lines": ["My nozzle's built for vacuum.", "Down here it just whistles."]}],
+   "afterAlt": [{"lines": ["Wet dress rehearsal today.", "Nobody gets wet. Nobody wears a dress.", "We fill the rocket, count down,", "stop at the last second, then go home."]}]
   },
   "ike": {
    "class": "SPACE CADET",
@@ -2495,7 +2505,8 @@
    ],
    "after": [
     "I found an EMBERITE right where a meteor hit. It was still warm!"
-   ]
+   ],
+   "afterAlt": [{"lines": ["Space starts at a hundred kilometers.", "Or at fifty miles.", "Depends who's handing out the wings.", "I'll take either."]}, {"lines": ["My teacher says beware the scientist of one study.", "So I'm battling you again tomorrow.", "And the day after. For the data."]}]
   },
   "earl": {
    "class": "ANGLER",

@@ -514,7 +514,8 @@
     "money": 1500,
     "item": "orbit_pod",
     "n": 3
-   }
+   },
+   "afterAlt": [{"lines": ["To carry more, you need more fuel.", "To carry that fuel, you need more fuel.", "My teacher calls it a tyranny.", "I call it my school backpack."]}, {"lines": ["When I grow up I'm going to fly rockets.", "Dad says most of that job is waiting.", "I'm already great at waiting."]}]
   },
   "crate_cape": {
    "type": "deliver",
@@ -571,7 +572,8 @@
     "money": 2000,
     "item": "herb_elixir",
     "n": 1
-   }
+   },
+   "toAfterAlt": [{"lines": ["After a good launch the whole crew", "eats beans and cornbread.", "Nobody remembers why.", "You don't argue with a tradition that works."]}]
   },
   "seed_peel": {
    "type": "give",
@@ -602,7 +604,8 @@
    "reward": {
     "item": "skill_chomp",
     "n": 1
-   }
+   },
+   "afterAlt": [{"lines": ["The engineers weighed my cake.", "Two kilos over the mass budget.", "They've called a review.", "I think it's an excuse to taste it."]}, {"lines": ["The launch-day cake is still ready.", "It's had time to mature.", "At this rate it'll be a fruitcake by liftoff."]}]
   },
   "show_seancat": {
    "type": "show",
@@ -718,7 +721,8 @@
     "money": 1200,
     "item": "spotlight_pod",
     "n": 3
-   }
+   },
+   "toAfterAlt": [{"lines": ["Front row at the STAGE,", "then home in time for the launch.", "Best week of my life. So far."]}]
   },
   "costume_spirit": {
    "type": "deliver",

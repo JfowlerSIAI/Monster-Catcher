@@ -339,6 +339,8 @@ function initArt() {
     angler: makeCast('player', 50, [0x9696a0, 0xcdcdd4]), tourist: makeCast('girl', 210, [0xb08830, 0xe0c060]), clerk: makeCast('girl', 270, [0x1e1e26, 0x343440]),
     pilot: makeCast('player', 225, [0x6a2418, 0x963c24]), gardener: makeCast('girl', 120, [0xa0481c, 0xd0743a]), artist: makeCast('boy', 150, [0x20606a, 0x3a9aa0]),
     watcher: makeCast('player', 330, [0xc8c8d4, 0xf4f4f8]) });
+  SPR.capeGran = makeCast('girl', 330, [0x9696a0, 0xcdcdd4]); // Cape Halcyon: grey-haired lady
+  SPR.capeSuit = makeCast('elder', 215, [0x1e1e26, 0x343440]); // Cape Halcyon: man in a dark suit
   monSprites();
 }
 // Edge "lips": in this tileset the 3x3 ring pieces belong on the grass tiles around water/paths,
@@ -1104,7 +1106,7 @@ function buildGym3() {
   return {
     name: 'CAPE HALCYON GYM', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
     signs: [], buildings: [],
-    npcs: [['boy', 2, 12, ['Gym guide here! VEGA uses ELECTRIC and FLYING types.', 'Her team hits hard and fast. Talk to the launch crew for tips, then weave through the consoles to reach her!']]],
+    npcs: [['boy', 2, 12, () => ['juno', 'rigel', 'lyra'].every(k => beaten.includes(k)) ? ['The launch director is polling the room...', 'Propulsion: GO. Guidance: GO. Crew: ...GO.', 'You are GO for VEGA!'] : ['Gym guide here! VEGA uses ELECTRIC and FLYING types.', 'Her team hits hard and fast. Talk to the launch crew for tips, then weave through the consoles to reach her!']]], // once her crew is beaten: the go poll
     exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['cape', 21, 7]; },
   };
 }
@@ -1382,9 +1384,9 @@ function buildBeachline() {
   };
 }
 // launch range events: launchTick runs every world frame, launchDraw after the world is drawn, launchNotice gives lines for notice boards
-function launchTick(dt) { }
-function launchDraw() { }
-function launchNotice() { return []; }
+function launchTick(dt) { launchStep(dt); }
+function launchDraw() { launchPaint(); }
+function launchNotice() { return launchNoticeLines(); }
 // v0.31 LAUNCH RANGE (dead end east of Cape Halcyon; real anchor: Cape Canaveral pads + Mosquito Lagoon). Opens with the
 // LIFTOFF BADGE (so gym 3's far-away species stay uncatchable until you beat Vega). Two fenced pads, crawlerway,
 // scrub fields with ledges, lagoon beach with a sandbar pocket; the lagoon glows at night.
@@ -1424,16 +1426,303 @@ function buildLaunch() {
     name: 'LAUNCH RANGE', MW: W, MH: H, map: m, route: 'launch_range', start: [1, 12], glow: true,
     signs: [
       { x: 3, y: 11, text: ['LAUNCH RANGE', 'Authorized crews only. Watch for falling debris!'] },
-      { x: 11, y: 10, text: ['PAD A', 'Gantry live. Keep clear of the tower.'] },
-      { x: 14, y: 21, text: ['PAD B', 'Scrubbed launch. The tower hums at night.'] },
+      { x: 11, y: 10, get text() { return ['PAD A', 'Gantry live. Keep clear of the tower.', 'The white cloud off the tower is the rocket breathing.', 'Super-cold oxygen sighs all day.', ...launchBoardA()]; } }, // last page: the live count
+      { x: 14, y: 21, get text() { return altLines(['PAD B', 'Scrubbed launch. The tower hums at night.'], [
+        { lines: ['PAD B', 'Scrubbed launch. The tower hums at night.', 'Scrub reason: hydrogen leak.', 'Hydrogen leaks through everything, given time.'] },
+        { lines: ['PAD B', 'Scrubbed launch. The tower hums at night.', 'Scrub reason: a JAYSKIT family', 'nested on the service arm.', 'The pad will wait.'] }], 'launch-padb'); } },
+      { x: 18, y: 14, text: ['CRAWLERWAY', 'SPEED LIMIT: 1. Strictly enforced, mostly by physics.'] },
     ],
     buildings: [],
     npcs: [
-      ['elder', 24, 14, ['The lagoon here glows at night, just like Glowwater.', 'Rockets go up, and the water lights up green below them.']],
-      ['ranger', 6, 13, ['Badge checked. Welcome to the range, crew!', 'Some of the gear out here wanders off on its own...']],
+      ['elder', 24, 14, () => launchTalk(rangeBirder) || altLines(['The lagoon here glows at night, just like Glowwater.', 'Rockets go up, and the water lights up green below them.'], [
+        { lines: ['The lagoon here glows at night, just like Glowwater.', 'Rockets go up, and the water lights up green below them.', 'The range keeps people out, so the birds moved in.', 'Best birding on the whole coast', 'is behind a launch fence.'] }], 'launch-elder')],
+      ['ranger', 6, 13, () => launchTalk('count') || altLines(['Badge checked. Welcome to the range, crew!', 'Some of the gear out here wanders off on its own...'], [
+        { lines: ['Badge checked. Welcome to the range, crew!', 'Some of the gear out here wanders off on its own...', 'Every part of a crewed rocket is built', '1.4 times stronger than it needs to be.', 'That\'s the rule. My patience is only rated at 1.0.'] },
+        { lines: ['A pair of KNOCKLET once pecked', 'two hundred holes in a rocket.', 'Launch waited a month.', 'The fix: plastic owls, balloons with big eyes,', 'and a review board, of course.'] },
+        { lines: ['Scrubbed again. Same fishing boat in the hazard area.', 'Lovely fellow. Waves back every time.', 'Never reads the notices.'] }], 'launch-ranger')],
+      ['engineer', 8, 11, () => launchTalk('crew') || altLines(['Rollout was at dawn. It rides out lying down,', 'then we stand it up on the pad. Gently.'], [
+        { when: { night: true }, lines: ['The pad lights stay on all night.', 'From the causeway it looks like a candle.'] },
+        { when: { weather: 'sand' }, lines: ['Sand in everything. The rocket is wrapped up tight.', 'I am not.'] }], 'launch-crew'), undefined, { still: true, dir: 'up' }],
+      ['beach', 13, 10, () => launchTalk(rangePhoto) || ['I set my cameras round the pad the night before.', 'They trigger on sound. The rocket takes its own picture.'], undefined, { still: true, dir: 'up' }],
+      ['artist', 26, 18, ['There\'s only so much room in the high, slow orbits.', 'Whoever got a spot first sits on it for free, forever.', 'Land is land, even up there.'], undefined, { still: true, dir: 'right' }],
+      ['picker', 30, 12, () => launchTalk(rangeAngler) || altLines(['The fishing\'s good right up to the fence.', 'Nobody else is allowed this close. More for me.'], [
+        { when: { night: true }, lines: ['Cast at night and the line glows all the way down.', 'The fish don\'t mind. I think they like it.'] }], 'launch-angler'), undefined, { still: true, dir: 'right' }],
+      ['gardener', 13, 23, () => altLines(['Every burrow on the range has a number.', 'I\'m up to 412. The tortoises were here first.'], [
+        { when: { weather: 'rain' }, lines: ['Rain brings everybody out of their burrows.', 'Tortoises, snakes, frogs. One burrow, forty guests.'] },
+        { when: { hours: [11, 15], months: [5, 6, 7, 8, 9] }, lines: ['Too hot for the tortoises at midday.', 'They\'re all home with the fan on. So to speak.'] }], 'launch-tortoise'), undefined, { still: true, dir: 'down' }],
+    ],
+    reads: [
+      { x: 8, y: 9, text: ['A camera strapped to the fence, aimed at the pad.', 'A tag: "SOUND TRIGGERED. PLEASE DON\'T CLAP."'] },
     ],
     exit(nx, ny) { if (nx < 0 && ny >= 12 && ny <= 13) return ['cape', AREAS.cape.MW - 1, ny]; },
   };
+}
+// Launch Range: what some of its people say while a launch is on (phases as in launchState)
+const rangeBirder = { flight: ['Watch the water under it!'], after: ['Every bird on the lagoon went up with it.', 'They\'re all coming back down now, complaining.'], final: ['Here it comes. The herons always know first.'] };
+const rangePhoto = { count: ['My cameras are set. They trigger on sound.', 'So nobody sneeze.'], final: ['Come on, come on...'], flight: ['YES! Click click click click!'],
+  after: ['Got it! Probably. I\'ll know when I pick up the cameras.'], scrub: ['Scrubbed. My cameras will sit out there all night.', 'Lots of lovely pictures of a rocket not going anywhere.'] };
+const rangeAngler = { count: ['They\'ll chase the boats off soon.', 'Not me. I\'m on the shore.'], flight: ['Hold your hat!'], after: ['The fish go mad after a launch. Watch this.'] };
+// ---------- launches. PAD A flies on most days at a time set by the date (the same for everyone that day); PAD B keeps its
+// board. Everything reads the clock through clockNow(). Test override: window.MC_LAUNCH = s puts a PAD A liftoff s seconds
+// from now. It is read once and cleared, and the forced count runs on game time, so it plays even with MC_DATE frozen.
+// Scenery only: no dialogs, no menus, nothing moves the player; nothing at all indoors, in battle or away from these areas.
+const launchView = { launch: 1, cape: .5, lagoon: .35, beachline: .35, beach: .15 }; // outdoor areas that see and hear a launch: loudness
+// distant views: where the light rises on screen (x, y), which way people turn, seconds before the sound arrives
+const launchFar = { cape: [124, 62, 'right', 5], lagoon: [100, 46, 'up', 7], beachline: [118, 56, 'right', 8], beach: [80, 24, 'up', 13] };
+const launchPad = { A: [156, 82], B: [316, 306] }, launchPads = ['A', 'B']; // world px on the range: rocket centre x, base y (on the pad deck)
+function launchSlot(d) { // PAD A's liftoff on the day of d, in minutes after midnight, or -1 for no launch that day
+  const r = dayRoll('padA', 100, d), t = dayRoll('padA:t', 997, d), am = r >= 16 && r < 27 && !(d.getMonth() === 6 && d.getDate() === 16);
+  return r < 16 ? -1 : am ? 400 + t % 220 : 1040 + t % 190; // 16% of days none; 11% a morning (6:40-10:19); the rest early evening (5:20-8:29 PM)
+}
+const launchScrub = d => dayRoll('padA:s', 14, d) === 0; // now and then the count stops at T-31 seconds
+const launchDay = (d, k) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + k);
+function launchFind(now) { // the launch whose day is under way: { pad, at (ms), key, scrub, dusk } from 5 h before liftoff to 2 h after
+  const ms = now.getTime(), day = launchDay(now, 0);
+  if (now.getMonth() === 6 && now.getDate() === 16) { const at = day.getTime() + 572 * 6e4; if (ms > at - 18e6 && ms < at + 72e5) return { pad: 'B', at, key: at / 6e4, scrub: false, dusk: false }; }
+  const m = launchSlot(day); if (m < 0) return null;
+  const at = day.getTime() + m * 6e4; if (ms < at - 18e6 || ms > at + 72e5) return null;
+  return { pad: 'A', at, key: at / 6e4, scrub: launchScrub(day), dusk: (m >= 1100 && m <= 1210) || m <= 425 };
+}
+function launchNext(now, after) { // the next PAD A liftoff (Date) that is not scrubbed and is later than `after` ms
+  for (let k = 0; k < 14; k++) { const d = launchDay(now, k), m = launchSlot(d); if (m >= 0 && !launchScrub(d) && d.getTime() + m * 6e4 > after) return new Date(d.getTime() + m * 6e4); }
+  return null;
+}
+// the count: the clock holds at T-9:00 for ten planned minutes, so it reads ten minutes less than the time left before T-19:00
+const launchClock = t => t < -1140 ? -t - 600 : t < -540 ? 540 : -t;
+const launch2 = n => (n < 10 ? '0' : '') + n;
+function launchHMS(s) { s = Math.max(0, Math.ceil(s)); return `${s / 3600 | 0}:${launch2((s / 60 | 0) % 60)}:${launch2(s % 60)}`; }
+function launchSpan(s) { s = Math.max(0, Math.ceil(s)); const h = s / 3600 | 0, m = Math.ceil((s % 3600) / 60);
+  return s < 60 ? `${s} seconds` : h ? `${h} hour${h > 1 ? 's' : ''}${m ? `, ${m} minute${m > 1 ? 's' : ''}` : ''}` : `${m} minute${m > 1 ? 's' : ''}`; }
+function launchWhen(d, now) { // "TONIGHT, 6:47 PM", "TOMORROW, 7:05 AM", "FRIDAY, 6:12 PM"
+  const k = Math.round((launchDay(d, 0) - launchDay(now, 0)) / 864e5), h = d.getHours(), tm = `${(h + 11) % 12 + 1}:${launch2(d.getMinutes())} ${h < 12 ? 'AM' : 'PM'}`;
+  return `${k === 0 ? (h >= 17 ? 'TONIGHT' : 'TODAY') : k === 1 ? 'TOMORROW' : ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'][d.getDay()]}, ${tm}`;
+}
+// where the day's launch stands right now, for lines and signs: { ev, t, phase, now }. phase: none, stand (rocket on the pad),
+// count (the last hour), final (last minute), flight (first 3 minutes), booster (the first stage coming home), after, scrub
+let launchEv = null, launchT = -1e9, launchSync = 0, launchShake = 0, launchSnd = 0, launchDrone = 0, launchCues = 0, launchCueKey = null;
+function launchState() {
+  const now = clockNow(); let ev = launchEv && launchEv.forced != null && time - launchEv.forced < 7200 ? launchEv : launchFind(now);
+  const t = !ev ? -1e9 : ev.forced != null ? time - ev.forced : (now.getTime() - ev.at) / 1000;
+  const phase = !ev ? 'none' : ev.scrub && t > -31 ? 'scrub' : t < -3600 ? 'stand' : t < -60 ? 'count' : t < 0 ? 'final' : t < 180 ? 'flight' : ev.pad === 'A' && t >= 420 && t < 540 ? 'booster' : 'after';
+  return { ev, t, phase, now };
+}
+// a person's word on the launch, or null when there is nothing to say (then they say their usual lines). who: a role name
+// (count, eager, crew) or { phase: lines }; hold = true leaves them their own lines during the planned hold
+function launchTalk(who, hold) {
+  const s = launchState(), t = s.t, p = s.phase, B = s.ev && s.ev.pad === 'B', P = B ? 'PAD B' : 'PAD A', left = launchSpan(launchClock(t));
+  const L = {
+    stand: { count: [`It's on the pad. Liftoff is in ${launchSpan(-t)}.`, 'They light it when the clock runs out. Not a second later.'], eager: [`The rocket's out on ${P}!`, 'You can see it from the range.'], crew: B ? ['A rocket on PAD B. In all my years.'] : ['Ours is on PAD A.', `Fueling starts in ${launchSpan(-t - 3600)}.`] },
+    count: { count: t > -1140 && t < -540 ? ['T-minus 9 minutes and holding.', 'It\'s a planned hold. Nobody panic.'] : [`T-minus ${left}.`, 'See the white cloud? It\'s fueled.'], eager: [`T-minus ${left}! I'm not blinking.`], crew: [`T-minus ${left}.`, 'I should be at my console. This is my break.'] },
+    final: { count: [`T-minus ${Math.max(1, Math.ceil(-t))}! Watch ${P}!`], eager: ['Shh! Here it comes!'], crew: ['Shh. Final count.'] },
+    flight: { count: ['LOOK! Up! There it goes!'], eager: ['It\'s GOING! It\'s really going!'], crew: [B ? 'PAD B! In all my years.' : 'Go, go, go...'] },
+    booster: { count: ['Wait for it...', 'BA-BOOM! The first stage is home.'], eager: ['Did you hear the booms? It came back down!'], crew: ['First stage is home. We fly it again next month.'] },
+    after: { count: [B ? 'PAD B went up. I don\'t know what to do with myself.' : 'Did you see it? Right on time.'], eager: ['Did you see it?! I want to do it again!'], crew: [B ? 'PAD B flew. Somebody pinch me.' : 'Did you see it? That one was ours.', 'Next one\'s already in the hangar.'] },
+    scrub: { count: ['Scrubbed at T-31 seconds.', 'They\'ll try again tomorrow. So will I.'], eager: ['They stopped the clock. Scrub.', 'I had my whole face ready.'], crew: ['Scrub. The computer saw something it didn\'t like.', 'Good. That\'s its job.'] },
+  }[p];
+  const r = typeof who === 'string' ? L && L[who] : who[p];
+  return r && !(p === 'after' && t > 3600) && !(hold && p === 'count' && t > -1140 && t < -540) ? r : null;
+}
+// the PAD A sign's last page and the Inn boards' launch notice
+function launchBoardA() {
+  const s = launchState(), t = s.t, n = s.ev && s.ev.pad === 'A' ? s.ev : null;
+  if (n && s.phase === 'scrub') { const nx = launchNext(s.now, s.now.getTime() + 36e5); return ['HOLD AT T-MINUS 0:00:31. SCRUBBED.', `NEXT TRY: ${nx ? launchWhen(nx, s.now) : 'TBD'}.`]; }
+  if (n && t < 0) return [t > -1140 && t < -540 ? 'COUNTDOWN: T-MINUS 0:09:00, HOLDING.' : `COUNTDOWN: T-MINUS ${launchHMS(launchClock(t))}.`];
+  const nx = launchNext(s.now, s.now.getTime());
+  return [n ? `LIFTOFF ${launchWhen(new Date(s.now.getTime() - t * 1000), s.now).split(', ')[1]}. NEXT: ${nx ? launchWhen(nx, s.now) : 'TBD'}.` : `NEXT LAUNCH: ${nx ? launchWhen(nx, s.now) : 'TBD'}.`];
+}
+function launchNoticeLines() {
+  const s = launchState(), n = s.ev && s.ev.pad === 'A' ? s.ev : null, nx = launchNext(s.now, s.now.getTime()), b = launchDay(s.now, 14);
+  const a = n && s.phase === 'scrub' ? `PAD A scrubbed. Next try: ${nx ? launchWhen(nx, s.now) : 'TBD'}.`
+    : n && s.t >= 0 && s.t < 7200 ? `PAD A flew at ${launchWhen(new Date(s.now.getTime() - s.t * 1000), s.now).split(', ')[1]}. Next: ${nx ? launchWhen(nx, s.now) : 'TBD'}.`
+    : `PAD A: next launch ${nx ? launchWhen(nx, s.now) : 'TBD'}.`;
+  return [a, `PAD B: no earlier than ${launchMon[b.getMonth()]} ${b.getDate()}.`];
+}
+// ----- per frame (launchTick): keep the day's launch in step, count it, sound it, turn heads. Cheap when nothing is near.
+function launchStep(dt) {
+  if (window.MC_LAUNCH != null) { const s = +window.MC_LAUNCH; window.MC_LAUNCH = null; if (s === s) launchEv = { pad: 'A', forced: time + s, key: Date.now(), scrub: false, dusk: false }; launchSync = 0; }
+  launchShake = 0;
+  const v = launchView[areaName]; if (!v || AREA.indoor) { launchSync = 0; return; }
+  if (launchEv && launchEv.forced != null) { launchT = time - launchEv.forced; if (launchT > 7200) launchEv = null; }
+  else if ((launchSync -= dt) <= 0) { launchSync = 1; const now = clockNow(); launchEv = launchFind(now); launchT = launchEv ? (now.getTime() - launchEv.at) / 1000 : -1e9; }
+  else if (launchEv) launchT += dt;
+  const ev = launchEv; if (!ev || launchT < -10 || ev.scrub) return;
+  if (launchCueKey !== ev.key) { launchCueKey = ev.key; launchCues = 0; if (ev.forced != null) ev.dusk = launchDusk(); }
+  const t = launchT, far = launchFar[areaName], [px, py] = launchPad[ev.pad];
+  const dist = far ? 0 : Math.hypot(player.x * TS + 8 - px, player.y * TS + 8 - py) / TS, ts = t - (far ? far[3] : dist / 40); // sound arrives later from far away
+  if (t >= 0 && t < 45 && flags.launch_last !== ev.key) { flags.launch_last = ev.key; flags.launch_seen = (flags.launch_seen || 0) + 1; } // witnessed: outdoors, in sight, at liftoff
+  // the rumble: a low drone and a crackle, built up and let down; a whump at ignition; the double boom when the first stage lands
+  if (ts >= -3 && ts < 45) {
+    const env = (ts < 0 ? .4 : ts < 6 ? .4 + ts * .1 : ts < 18 ? 1 : 1 - (ts - 18) / 27) * v, near = !far;
+    if (!(launchCues & 1)) { launchCues |= 1; if (ts < -1) tone(70, .7, 'sawtooth', .05 * v, 0, 38); }
+    if ((launchDrone -= dt) <= 0) { launchDrone = .4; tone(near ? 36 + Math.random() * 8 : 30 + Math.random() * 5, .6, 'sawtooth', .045 * env, 0, 27); }
+    if ((launchSnd -= dt) <= 0) { launchSnd = near ? .06 + Math.random() * .05 : .14 + Math.random() * .1; tone((near ? 60 : 45) + Math.random() * (near ? 150 : 50), .04 + Math.random() * .06, 'square', .03 * env * (.5 + Math.random() * .5)); }
+    if (near && ts > -.5 && ts < 22) launchShake = (ts < 2 ? 1 : ts < 10 ? 1.8 : 1.8 - (ts - 10) / 7) * Math.max(.35, Math.min(1, 1.3 - dist / 25));
+    else if (!near && ts > 1 && ts < 9 && v >= .5) launchShake = .6; // windows rattle in town
+  }
+  if (ev.pad === 'A' && ts >= 452 && ts < 460 && !(launchCues & 2)) { launchCues |= 2; const b = Math.min(1, v * 2); tone(52, .45, 'square', .08 * b, 0, 26); tone(52, .45, 'square', .08 * b, .3, 26); tone(110, .12, 'sawtooth', .04 * b, .02); tone(110, .12, 'sawtooth', .04 * b, .32); }
+  // people turn to look while it climbs and while the first stage comes home
+  const look = (t > -3 && t < 50) || (ev.pad === 'A' && t > 425 && t < 470), lk = t > 400 ? ev.key + .5 : ev.key;
+  if (!dialog) for (const n of npcs) {
+    if (n.trainer || n.act) continue;
+    if (look && n.lookKey !== lk) { n.lookKey = lk; if (!n.lookDir) n.lookDir = n.dir; n.dir = far ? far[2] : launchFace(px - n.x * TS - 8, py - 40 - n.y * TS); n.wait = 1e9; }
+    else if (!look && n.lookDir) { n.dir = n.lookDir; n.lookDir = null; n.wait = n.still ? 1e9 : 1 + Math.random() * 2; }
+  }
+}
+const launchFace = (dx, dy) => Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+const launchDusk = () => { const d = clockNow(), m = d.getHours() * 60 + d.getMinutes(); return (m >= 1100 && m <= 1210) || (m >= 380 && m <= 425); }; // high smoke still in sunlight after sunset (or before sunrise)
+// ----- drawing (launchDraw): the pads, the rocket, the climb and the smoke on the range; a light in the sky from farther off
+let launchArt = null;
+function launchSprites() { // built on first use: towers, pad decks and the two rockets, in the game's pixel style
+  const k = '#1b1b2a', P = { k, w: '#f4f4ee', s: '#c4c8d2', d: '#3c3c4c', g: '#8a8e9a', r: '#d0463c', y: '#f0c040', o: '#c0502e', O: '#7a2e1a', c: '#a8a8b0', C: '#6c6c78', b: '#2a2a3a' };
+  const body = (w, n) => Array(n).fill(w), A = ['...kk...', '..kwsk..', '..kwsk..', '.kwwssk.', ...body('.kwwssk.', 10), '.kddddk.', ...body('.kwwssk.', 4), '.kddddk.', '.kddddk.',
+    ...body('.kwwssk.', 10), '.kwrrsk.', '.kwrrsk.', ...body('.kwwssk.', 10), '.kggddk.', 'kgkddkgk', 'k.kddk.k', '..kkkk..'];
+  const Bb = ['....kk....', '...kwsk...', '...kwsk...', '..kwwssk..', '..kwwssk..', '..kddddk..', '..kwwssk..', '..kwwssk..', '.kwwwsssk.', '.kwwwsssk.', '.kddddddk.', ...body('.kwwwsssk.', 5),
+    '.kbbbsssk.', '.kbbbsssk.', ...body('.kwwwsssk.', 6), '.kdddddddk', ...body('.kwwwsssk.', 6), '.kwwwbbbk.', '.kwwwbbbk.', ...body('.kwwwsssk.', 12), '.kbbbsssk.', '.kbbbsssk.', ...body('.kwwwsssk.', 4),
+    'kkwwwsssk.', 'kkwwwssskk', 'k.kdddddk.', '..kd.d.dk.', '..kk.k.kk.'].map(r => r.length === 10 ? r : (r + '..........').slice(0, 10));
+  const tw = []; for (let i = 0; i < 70; i++) tw.push(['ooooooo', 'oO...Oo', 'o.O.O.o', 'o..O..o', 'o.O.O.o', 'oO...Oo'][i % 6]);
+  const tower = mk(['...k...', '...k...', '...k...', '...k...', '...k...', '..ykk..', 'kkkkkkk', ...tw, 'OOOOOOO'], P);
+  const deck = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+    x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(1, h - 3, w - 1, 3); x.fillStyle = P.C; x.fillRect(0, 0, w, h - 3); x.fillStyle = P.c; x.fillRect(1, 1, w - 2, h - 13);
+    x.fillStyle = '#b8b8c0'; for (let i = 3; i < w - 3; i += 6) x.fillRect(i, 3, 3, 1); x.fillStyle = P.k; x.fillRect((w >> 1) - 6, h - 11, 12, 8);
+    x.fillStyle = P.y; for (let i = 0; i < w; i += 4) x.fillRect(i, h - 13, 2, 2); x.fillStyle = '#4a4a56'; x.fillRect((w >> 1) - 5, h - 10, 10, 2); return c; };
+  launchArt = { A: mk(A, P), B: mk(Bb, P), tower, deckA: deck(32, 30), deckB: deck(32, 30) };
+}
+// round smoke puffs, shaded from the top left, one small canvas per radius and palette (built once): 0 = smoke, 1 = smoke in low sun
+let launchBlobs = null;
+const launchTints = [['#9ea4b2', '#c3c7d1', '#ffffff', '#e8eaf0'], ['#c07890', '#f0a8a0', '#fff4c8', '#ffd0a8']], launchBloom = ['#a8d8ff', '#ffb8e0', '#ffe6a0', '#c8f0ff'];
+function launchBlob(r, lit) {
+  if (!launchBlobs) { launchBlobs = [[], []]; for (let p = 0; p < 2; p++) for (let k = 1; k <= 14; k++) { const n = k * 2 + 2, c = document.createElement('canvas'), P = launchTints[p]; c.width = c.height = n; const x = c.getContext('2d');
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const dx = i + .5 - n / 2, dy = j + .5 - n / 2, d = Math.hypot(dx, dy); if (d > k + .2) continue;
+      x.fillStyle = d > k - .8 && dy > 0 ? P[0] : dx + dy > k * .45 ? P[1] : dx + dy < -k * .7 ? P[2] : P[3]; x.fillRect(i, j, 1, 1); }
+    launchBlobs[p].push(c); } }
+  return launchBlobs[lit ? 1 : 0][Math.max(1, Math.min(14, Math.round(r))) - 1];
+}
+function launchCloud(x, y, r, lit) { const c = launchBlob(r, lit); g.drawImage(c, Math.round(x - c.width / 2), Math.round(y - c.height / 2)); }
+// a small flat puff for distant trails: two overlapping rectangles
+function launchPuff(x, y, r, col) { const a = Math.max(1, Math.round(r)), b = Math.max(1, Math.round(r * .62)); g.fillStyle = col; g.fillRect(Math.round(x) - a, Math.round(y) - b, a * 2, b * 2); g.fillRect(Math.round(x) - b, Math.round(y) - a, b * 2, a * 2); }
+const launchRnd = (i, k) => { const h = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return h - Math.floor(h); };
+const launchZ = t => t <= 0 ? 0 : 3.2 * t * t; // height climbed, px, t seconds after liftoff
+// the people standing in front of the pad structures are drawn again over them
+function launchFront1(e, baseY, x0, x1, ox, oy) { if (!e || !e.spr || e.spr.none || e.py + 12 < baseY || e.px + 16 < x0 || e.px > x1) return;
+  g.drawImage(e.spr[e.dir][frameOf(e)], e.px - ox, e.py - oy - (e.spr.tall ? 12 : 2) - hopY(e)); }
+function launchFront(baseY, x0, x1, ox, oy) { launchFront1(buddy, baseY, x0, x1, ox, oy); for (const n of npcs) launchFront1(n, baseY, x0, x1, ox, oy); launchFront1(player, baseY, x0, x1, ox, oy); }
+function launchRange(ox, oy) {
+  if (!launchArt) launchSprites();
+  const t = launchEv ? launchT : -1e9, night = isNight();
+  for (const pad of launchPads) {
+    const [px, py] = launchPad[pad], sx = px - ox, sy = py - oy;
+    if (sx < -40 || sx > VW + 40 || sy < -10 || sy > VH + 90) continue;
+    const mine = launchEv && launchEv.pad === pad, standing = mine && (t < 0 || (launchEv.scrub && t < 10800)) && t > -18000, deck = pad === 'A' ? launchArt.deckA : launchArt.deckB;
+    g.drawImage(deck, sx - 12, sy - 16); g.drawImage(launchArt.tower, sx + 9, sy - 76);
+    if (night && Math.floor(time * 1.2) % 2) { g.fillStyle = '#ff4030'; g.fillRect(sx + 12, sy - 76, 1, 1); } // the tower's warning light
+    const R = pad === 'A' ? launchArt.A : launchArt.B, rw = R.width, rh = R.height;
+    if (standing) {
+      if (!(t > -240)) { g.fillStyle = '#7a2e1a'; g.fillRect(sx + 4, sy - rh + 14, 5, 2); } // the access arm, swung away for the last four minutes
+      g.drawImage(R, sx - (rw >> 1), sy - rh);
+      if (t > -3600 && !(launchEv.scrub && t > 1800)) for (let i = 0; i < 6; i++) { // vents: cold oxygen boiling off, carried west on the sea breeze
+        const a = (time * .45 + i / 6) % 1, vy = i % 2 ? sy - 30 : sy - 42;
+        g.globalAlpha = (1 - a) * .8; launchCloud(sx - 4 - a * 16, vy + a * 3, 1 + a * 2.5);
+      }
+      g.globalAlpha = 1;
+    }
+    launchFront(py - 2, px - 24, px + 24, ox, oy);
+    if (mine && !launchEv.scrub && t > -3 && t < 240) launchBurn(pad, sx, sy, t, R, ox, oy);
+  }
+}
+// ignition, liftoff and the smoke it leaves on the range
+function launchBurn(pad, sx, sy, t, R, ox, oy) {
+  const rw = R.width, rh = R.height, z = launchZ(t), bx = sx + Math.round(t > 6 ? (t - 6) * (t - 6) * .35 : 0), by = sy - z;
+  g.globalAlpha = 1;
+  // the ground cloud: steam rolling out of both ends of the flame trench, along the ground, then slowly up and away west
+  for (let i = 0; i < 56; i++) {
+    const te = -2.6 + i * .16, age = t - te; if (age < 0) break;
+    const side = i % 2 ? 1 : -1, sp = 14 + launchRnd(i, 2) * 22, d = sp * 2.6 * (1 - Math.exp(-age / 2.6)), lift = Math.min(18, age * .5) + launchRnd(i, 4) * 6;
+    const x = sx + 4 + side * (8 + d) - age * 1.4, y = sy + 8 + (launchRnd(i, 1) - .3) * 14 - lift, r = 2 + Math.min(9, age * 1.1) * (.6 + launchRnd(i, 3) * .5);
+    if (x < -20 || x > VW + 20 || y < -20 || y > VH + 20) continue;
+    g.globalAlpha = Math.min(1, age * 1.5) * Math.max(0, 1 - age / 180); launchCloud(x, y, r);
+  }
+  // the column it climbs out of, drifting west as it spreads
+  for (let j = 0; j < 110; j++) {
+    const te = j * .075, age = t - te; if (age < 0) break;
+    const h = launchZ(te), x = sx + (te > 6 ? (te - 6) * (te - 6) * .35 : 0) - age * (1 + h * .01) + (launchRnd(j, 5) - .5) * Math.min(9, 1.5 + age * .45), y = sy - h - 4 + (launchRnd(j, 6) - .5) * 4, r = (1.3 + Math.min(8, age * .4)) * (.6 + launchRnd(j, 7) * .8) * (h < 30 ? 1.4 : 1);
+    if (y < -20 || y > VH + 20 || x < -20 || x > VW + 20) continue;
+    g.globalAlpha = Math.max(0, 1 - age / 200) * (.6 + launchRnd(j, 8) * .4); launchCloud(x, y, r);
+  }
+  g.globalAlpha = 1;
+  if (t < 14 && by > -40) { // the rocket and its flame
+    const fl = t < 0 ? 3 + (t + 3) * 2 : 10 + Math.min(10, t * 4), f = Math.random() * 3;
+    g.drawImage(R, bx - (rw >> 1), by - rh);
+    g.fillStyle = '#e8702a'; g.fillRect(bx - 4, by, 8, Math.round(fl * .8 + f));
+    g.fillStyle = '#ffd24a'; g.fillRect(bx - 3, by, 6, Math.round(fl * .6 + f));
+    g.fillStyle = '#fffbe8'; g.fillRect(bx - 2, by, 4, Math.round(fl * .35 + f * .5));
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .35; g.fillStyle = '#ff9a40'; // glow round the flame
+    g.fillRect(bx - 12, by - 4, 24, Math.round(fl + 12)); g.fillRect(bx - 7, by - 9, 14, Math.round(fl + 22)); g.restore();
+  }
+}
+// the sky: the light climbing away, its trail, the first stage's landing burn, and at dusk the plume lit by the sun.
+// It rises from (Sx, Sy) on screen, straight up at first, then leans east (right) as it heads downrange.
+function launchPath(Sx, Sy, sz, u, o) { const k = Math.max(0, Math.min(80, u)) / 80; return o ? Sy - (Sy - 8) * (1 - (1 - k) * (1 - k)) : Sx + 38 * sz * Math.pow(k, 1.6); } // o: 0 = x, 1 = y
+function launchSky(Sx, Sy, t, sz, lit, pad, from) {
+  const T = 80, path = launchPath, dark = isNight() && !lit;
+  if (t > -3 && t < 6 && from <= 0) { const a = (t < 0 ? (t + 3) / 3 : 1 - t / 6) * .5; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#ff9a50'; // the glow of ignition over the horizon
+    g.fillRect(Math.round(Sx - 7 * sz), Sy - 1, Math.round(14 * sz), 3); g.fillRect(Math.round(Sx - 3 * sz), Sy - 3, Math.round(6 * sz), 6); g.restore(); }
+  if (t < Math.max(0, from)) return;
+  for (let k = 1; k <= 40; k++) { // the trail: thick and bright near the rocket, spreading, thinning and drifting as it ages
+    const u = t - k * 1.6; if (u < from) break; const age = t - u, x = path(Sx, Sy, sz, u, 0) - age * .06 + Math.sin(u * .19) * Math.min(5, age * .03) * sz, y = path(Sx, Sy, sz, u, 1) + age * .015, a = Math.max(0, 1 - age / 300) * Math.min(1, (u - from + .5) / 3) * (age < 20 ? .9 : .5 + .4 * Math.max(0, 1 - (age - 20) / 60));
+    if (a <= 0 || y < -8) continue; g.globalAlpha = a * (dark ? .45 : .8); const r = (.6 + Math.min(2.4, age * .025)) * sz * (1.3 - u / T * .6);
+    if (r >= 1.4) launchCloud(x, y, r, lit); else launchPuff(x, y, Math.max(.6, r), lit ? '#ffd0b0' : dark ? '#9aa0b0' : '#e8eaf0');
+  }
+  g.globalAlpha = 1;
+  if (lit && t > 30) { // high enough to catch the sun after it has set down here: a glowing bloom with ribbons trailing under it
+    const R = Math.min(24, 3 + (t - 30) * .1) * sz, jx = path(Sx, Sy, sz, 56, 0) - (t - 56) * .04, jy = Math.max(path(Sx, Sy, sz, 56, 1), R * .9 + 2) + 6, a = Math.min(1, (t - 30) / 40) * Math.max(0, Math.min(1, (620 - t) / 240));
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 4; i++) { g.globalAlpha = a * (.22 - i * .035); g.fillStyle = launchBloom[i]; const rr = R * (1 - i * .2), hh = rr * .8; // a dome, row by row
+      for (let y = 0; y < hh; y += 2) { const w = rr * Math.sqrt(1 - (y / hh) * (y / hh)) * (1 + .06 * Math.sin(time * .7 + y)); g.fillRect(Math.round(jx - w), Math.round(jy - y - 2), Math.round(w * 2), 2); } }
+    for (let i = 0; i < 6; i++) { const fx = jx - R * .7 + i * R * .28, len = R * (.5 + launchRnd(i, 3) * .9); g.globalAlpha = a * .32; g.fillStyle = i % 2 ? '#ffd0e8' : '#c0e4ff';
+      for (let s = 0; s < len; s += 2) g.fillRect(Math.round(fx + Math.sin(s * .3 + time * .5 + i) * 1.5), Math.round(jy + s), 1, 2); }
+    g.restore();
+  }
+  if (t < T) { // the light itself, shrinking as it goes
+    const x = Math.round(path(Sx, Sy, sz, t, 0)), y = Math.round(path(Sx, Sy, sz, t, 1)), fade = t > 60 ? (T - t) / 20 : 1, big = sz >= .5 && t < 45;
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .4 * fade; g.fillStyle = '#ffb060'; if (big) { g.fillRect(x - 3, y, 7, 4); g.fillRect(x - 1, y - 2, 3, 8); } else g.fillRect(x - 1, y - 1, 4, 4); g.restore();
+    g.globalAlpha = fade; g.fillStyle = '#ffd060'; g.fillRect(x - 1, y, big ? 3 : 2, big ? 5 : 2); g.fillStyle = '#ffffff'; g.fillRect(x, y, big ? 1 : 1, big ? 3 : 1); g.globalAlpha = 1;
+  }
+  if (pad === 'A' && t > 428 && t < 462) { // the first stage coming home on its landing burn, sinking out of sight
+    const k = (t - 428) / 34, x = Math.round(Sx + 22 * sz), y = Math.round(8 + (Sy - 4) * k);
+    g.globalAlpha = k > .85 ? (1 - k) / .15 : 1; g.fillStyle = '#ffd060'; g.fillRect(x - 1, y, 2, 3); g.fillStyle = '#fff6d0'; g.fillRect(x - 1, y + 1, 2, 1); g.fillStyle = '#e8702a'; g.fillRect(x - 1, y + 3, 2, 1 + (Math.random() * 2 | 0)); g.globalAlpha = 1;
+  }
+}
+function launchPaint() { g.save(); launchPaint1(); g.restore(); if (launchShake > 0) { const a = Math.round((Math.random() * 2 - 1) * launchShake), b = Math.round((Math.random() * 2 - 1) * launchShake); if (a || b) g.drawImage(buf, a, b); } } // the shake: the whole picture nudged a pixel or two
+// the Annex's countdown clock on the back wall: little amber digits, T-minus before liftoff and T-plus for the hour after
+const launchDigits = ['111101101101111', '010110010010111', '111001111100111', '111001111001111', '101101111001001', '111100111001111', '111100111101111', '111001001001001', '111101111101111', '111101111001111'];
+let launchWall = null, launchWallAt = -1;
+function launchWallClock(ox, oy) {
+  if (launchWallAt !== Math.floor(time * 4)) { launchWallAt = Math.floor(time * 4); launchWall = launchState(); } // read the clock four times a second
+  const x0 = 4 * TS - ox + 1, y0 = 2 - oy, s = launchWall, live = s.ev && s.phase !== 'scrub' && s.t < 3600 && s.t > -18000, c = live ? Math.abs(Math.ceil(s.t < 0 ? launchClock(s.t) : s.t)) : 0;
+  g.fillStyle = '#3a3a48'; g.fillRect(x0, y0, 30, 11); g.fillStyle = '#101018'; g.fillRect(x0 + 1, y0 + 1, 28, 9);
+  g.fillStyle = s.phase === 'scrub' ? '#e04040' : s.t >= 0 && live ? '#60e070' : '#ffb030';
+  const h = c / 3600 | 0, m = (c / 60 | 0) % 60, x = c % 60, d = [h % 10, -1, m / 10 | 0, m % 10, -1, x / 10 | 0, x % 10];
+  for (let i = 0, px = x0 + 2; i < 7; i++) { if (d[i] < 0) { g.fillRect(px, y0 + 4, 1, 1); g.fillRect(px, y0 + 6, 1, 1); px += 2; continue; }
+    const f = live || s.phase === 'scrub' ? launchDigits[d[i]] : '000000111000000'; for (let k = 0; k < 15; k++) if (f[k] === '1') g.fillRect(px + k % 3, y0 + 3 + (k / 3 | 0), 1, 1); px += 4; }
+}
+function launchPaint1() {
+  if (areaName === 'cape_annex') launchWallClock(lastCam[0], lastCam[1]);
+  const ev = launchEv, v = launchView[areaName]; if (!ev || !v || AREA.indoor || ev.scrub || launchT < -3 || launchT > 700) { if (areaName === 'launch') launchRange(lastCam[0], lastCam[1]); return; }
+  const t = launchT, far = launchFar[areaName], ox = lastCam[0], oy = lastCam[1];
+  if (areaName === 'launch' && isNight() && t > -1 && t < 120) { // the lagoon lights up green under a night launch
+    const k = Math.min(1, (t + 1) / 4) * Math.min(1, (120 - t) / 60); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = '#50ff90';
+    for (let y = lastCam[3]; y <= lastCam[3] + 10; y++) for (let x = lastCam[2]; x <= lastCam[2] + 11; x++) { if (tileAt(x, y) !== '~') continue;
+      for (let j = 0; j < 4; j++) { const f = launchRnd(x * 7 + j, y), tw = Math.sin(time * (2 + f * 3) + f * 30) * .5 + .5; if (tw < .35) continue;
+        g.globalAlpha = k * tw * .8; g.fillRect(x * TS - ox + Math.floor(f * 15), y * TS - oy + Math.floor(launchRnd(y * 5 + j, x) * 15), 2, 1); } }
+    g.restore(); }
+  if (far) launchSky(far[0], far[1], t, v >= .3 ? 1 : .45, ev.dusk, ev.pad, 0);
+  else { // on the range: from the moment the rocket is above the top of the screen, follow it as a light in the sky
+    const px = launchPad[ev.pad][0] - ox, sy = launchPad[ev.pad][1] - oy, from = Math.sqrt(Math.max(0, sy + 24) / 3.2);
+    launchSky(Math.max(8, Math.min(140, px)), sy > -16 ? 10 : Math.min(46, 10 + (-16 - sy) * 2.2), t, 1, ev.dusk, ev.pad, sy > -16 ? from : 0);
+    launchRange(ox, oy); // the pads and their smoke stand in front of the sky
+  }
+  if (t > -3 && t < 16) { const ts = t, a = (ts < 0 ? (ts + 3) / 3 : ts < 4 ? 1 : 1 - (ts - 4) / 12) * (far ? .07 : .14) * (.85 + Math.random() * .15);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#ffc890'; g.fillRect(0, 0, VW, VH); g.restore(); }
 }
 // v0.44 (Rob 12-14): Route 12 split in two around SPIRIT CAMP. RIVER ROAD SOUTH (Route 12, real anchor: the north-flowing
 // St. Johns). South: Cape Halcyon (x20-21). North: Spirit Camp (x12-13). South x34-35: Old Fort, across the bridge.
@@ -1847,7 +2136,44 @@ function buildFort() {
     exit(nx, ny) { if (ny < 0 && nx >= 34 && nx <= 35) return ['river', nx, AREAS.river.MH - 1]; },
   };
 }
-function roomsCape() { } // rooms inside Cape Halcyon and the Launch Range
+function roomsCape() { // rooms inside Cape Halcyon and the Launch Range
+  AREAS.cape_annex = buildRoom({ name: 'LAUNCH CONTROL ANNEX', out: ['cape', 6, 20],
+    rows: ['WWwWWWWwWW',
+           'W........W',
+           'W.dddddd.W',
+           'W........W',
+           'Wb.......W',
+           'Wb..tt..pW',
+           'W........W',
+           'WWWWmmWWWW'],
+    npcs: [
+      ['girl', 2, 3, () => launchTalk(capeWeather) || altLines(['No launch for a while, so I forecast the picnic tables.', 'Sunny. Probably.'],
+        [{ when: { months: [6, 7, 8, 9], hours: [12, 19] }, lines: ['Storm season. Every afternoon, a thunderhead.', 'Every evening, we launch behind it.'] }], 'annex-weather'), undefined, { still: true, dir: 'up' }],
+      ['engineer', 4, 3, () => launchTalk(capeEngines) || ['Between launches we study the last one.', 'Then the next one flies a little better.'], undefined, { still: true, dir: 'up' }],
+      ['ranger', 6, 3, () => launchTalk(capeRange) || ['I watch the sky and the sea lanes.', 'Today they\'re quiet. I like quiet.'], undefined, { still: true, dir: 'up' }],
+      ['elder', 7, 5, () => capeDirector(), undefined, { still: true, dir: 'left' }],
+    ],
+    reads: [
+      { x: 4, y: 0, text: () => ['THE BIG CLOCK', ...launchBoardA()] }, { x: 5, y: 0, text: () => ['THE BIG CLOCK', ...launchBoardA()] },
+      { x: 2, y: 0, text: () => capeView() }, { x: 7, y: 0, text: () => capeView() },
+      { x: 1, y: 4, text: ['Binders: LAUNCH PROCEDURES, volumes 1 to 12.', 'Volume 7 is missing. Everyone says someone else has it.'] },
+      { x: 1, y: 5, text: ['FLIGHT RULES. The thickest binder on the shelf.', 'Every rule in it is there because', 'something once went wrong.'] },
+      { x: 4, y: 5, text: ['Coffee, and a box of donuts with one left.', 'Nobody takes the last one. It has been there since Tuesday.'] }, { x: 5, y: 5, text: ['A headset, a clipboard and a cold cup of coffee.'] },
+    ] });
+  AREAS.cape_house = buildRoom({ name: 'HOUSE', out: ['cape', 11, 22],
+    rows: ['WWwWWwWW',
+           'Wb....zW',
+           'W..t...W',
+           'W.rrr..W',
+           'W......W',
+           'WWWmmWWW'],
+    npcs: [['hiker', 5, 2, () => capeHomeTalk(), undefined, { still: true }]],
+    reads: [
+      { x: 1, y: 1, text: ['A very long book with a bookmark near the end.', 'Three weeks of causeway mornings, by the look of it.'] },
+      { x: 3, y: 2, text: ['Two folded lawn chairs, a cooler and a sun hat,', 'packed and waiting by the table.'] },
+      { x: 4, y: 0, text: ['A calendar. Every morning this month is circled.', 'Inside each circle, in small letters: SCRUB.'] },
+    ] });
+}
 // v0.27 CAPE HALCYON (Space Coast town, real anchor: Titusville/Cape Canaveral). South: Glowwater Lagoon bridge.
 // North Beachline, west River Road and east Launch Range are closed for now; the gym is still being built.
 function buildCape() {
@@ -1863,6 +2189,7 @@ function buildCape() {
   for (const [a, b] of [[4, 21], [14, 22], [3, 10], [18, 18], [21, 18], [9, 15]]) m[b][a] = '*';
   for (const [a, b] of [[3, 20], [13, 15], [18, 22]]) m[b][a] = 'Y';
   fill(2, 22, 3, 2, 'T');
+  fill(24, 2, 2, 4, ',');                                   // the empty lot by the river, gone to weeds
   return {
     name: 'CAPE HALCYON', MW: W, MH: H, map: m, route: null, start: [15, 23],
     signs: [
@@ -1870,23 +2197,69 @@ function buildCape() {
       { x: 18, y: 7, text: ['CAPE HALCYON GYM', 'Leader: VEGA, the flight director. Type: ELECTRIC and FLYING'] },
       { x: 6, y: 9, text: ['INN', 'Free healing for every monster.'] },
       { x: 11, y: 9, text: ['ORBIT MARKET', 'Launch-day supplies, medicine and Skill Seeds.'] },
-      { x: 19, y: 17, text: ['LAUNCH VIEW PARK', 'On launch days the whole town stops to watch.'] },
+      { x: 19, y: 17, text: ['LAUNCH VIEW PARK', 'On launch days the whole town stops to watch.', 'ROCKET GARDEN, rear lawn.', 'Please do not water the rockets.'] },
       { x: 3, y: 11, text: ['WEST: BEACHLINE', 'Route 8 to Starlight City.'] },
       { x: 29, y: 11, text: ['EAST: LAUNCH RANGE', 'Restricted area. Crews with the LIFTOFF BADGE only.'] },
       { x: 17, y: 2, text: ['NORTH: RIVER ROAD', 'Route 12 to Prairieton.'] },
+      { x: 19, y: 16, get text() { return capeBoard(); } }, // PAD B's board: always two weeks out
+      { x: 10, y: 9, text: ['SABALIA\'S REGIONAL GEM: THE MOONSTONE', 'Chosen for the Moon.', 'None has ever been found in Sabalia. Or on the Moon.'] },
+      { x: 14, y: 10, text: ['RITA\'S LAUNCH-DAY SNACKS', 'Call ahead! Our number starts with 3-2-1,', 'like everyone\'s on the Cape.'] },
+      { x: 19, y: 23, text: ['MOON PINE', 'Grown from a seed that flew around the Moon.', 'It behaves like any other pine.'] },
+      { x: 24, y: 6, text: ['COMING SOON: LUXURY HOMES', 'The sign is faded almost white.', 'The lot is all weeds and one very old tortoise.'] },
     ],
     buildings: [
       { x: 5, y: 4, w: 5, h: 5, art: 'healHall', door: [7, 8], enter: ['center_c', 5, 7] },
       { x: 10, y: 3, w: 5, h: 6, art: 'stall', door: [12, 8], shop: 'cape_market' },
       { x: 19, y: 2, w: 5, h: 5, art: 'gymLaunch', door: [21, 6], enter: ['gym3', 5, 12] },
-      { x: 4, y: 15, w: 5, h: 5, art: 'lab', door: [6, 19], text: ['LAUNCH CONTROL ANNEX. The door is badge-locked.', 'Through the glass: screens full of countdown clocks.'] },
-      { x: 9, y: 17, w: 5, h: 5, art: 'houseGreen', door: [11, 21], text: ['It\'s locked. A note: "At the causeway for the launch!"'] },
+      { x: 4, y: 15, w: 5, h: 5, art: 'lab', door: [6, 19], get enter() { return badges.includes('liftoff') ? ['cape_annex', 4, 7] : undefined; }, get text() { return ['LAUNCH CONTROL ANNEX. The door is badge-locked.', ...capeGlass(), ...capeNote]; } }, // opens for LIFTOFF BADGE crews
+      { x: 9, y: 17, w: 5, h: 5, art: 'houseGreen', door: [11, 21], get enter() { return capeOut() ? undefined : ['cape_house', 3, 5]; }, text: ['It\'s locked. A note: "At the causeway for the launch!"', 'Under it, older notes: \'At the causeway.\'', '\'At the causeway.\' \'STILL at the causeway.\''] }, // open when they're home
     ],
     npcs: [
-      ['elder', 9, 13, ['I watched the first rockets go up from this very street.', 'Monsters still gather on the shore every launch night.']],
-      ['girl', 18, 12, ['The gym leader here trains ELECTRIC and FLYING types.', 'VEGA is back from launch season. Good luck!']],
-      ['boy', 22, 19, ['Sometimes a glowing rock falls near the launch range.', 'Grown-ups say it\'s just space junk. I don\'t think so.']],
-      ['ranger', 28, 13, ['LAUNCH RANGE is restricted.', 'Win the LIFTOFF BADGE from VEGA and you count as crew.']],
+      ['elder', 9, 13, () => launchTalk(capeOldTimer) || altLines(['I watched the first rockets go up from this very street.', 'Monsters still gather on the shore every launch night.'], [
+        { when: { date: '12-24' }, lines: ['On this night long ago, the first crew', 'flew all the way round the moon.', 'My father swore they bumped the sky and cracked it.', 'Says that\'s why the stars twinkle.'] },
+        { lines: ['There\'s a valve on PAD B with real flight heritage.', 'It first flew before you were born.', 'It\'s very proud. It refuses to be replaced.'] },
+        { lines: ['The big assembly hangar is so tall,', 'clouds form inside it on muggy days.', 'So the tour guide says.', 'I\'ve never brought an umbrella in to check.'] },
+        { when: { weather: 'rain' }, lines: ['Rain on launch day used to mean a long wait.', 'Now they fly between the showers. Show-offs.'] }], 'cape-elder')],
+      ['girl', 18, 12, () => altLines(['The gym leader here trains ELECTRIC and FLYING types.', 'VEGA is back from launch season. Good luck!'], [
+        { when: { has: 'liftoff' }, lines: ['VEGA told the whole street you never once scrubbed.', 'She doesn\'t say that about many people.'] },
+        { when: { weather: 'rain' }, lines: ['VEGA\'s team loves a thunderstorm.', 'Maybe wait for the sun before you challenge her.'] }], 'cape-girl')],
+      ['boy', 22, 19, () => launchTalk('eager') || altLines(['Sometimes a glowing rock falls near the launch range.', 'Grown-ups say it\'s just space junk. I don\'t think so.'], [
+        { when: { hours: [5, 9] }, lines: ['Did you hear the BA-BOOM this morning?', 'Two booms, right together.', 'That\'s just something coming home from space.', 'Mom slept through it.'] }], 'cape-boy')],
+      ['ranger', 28, 13, () => badges.includes('liftoff') ? capeGate() : ['LAUNCH RANGE is restricted.', 'Win the LIFTOFF BADGE from VEGA and you count as crew.']],
+      // the Annex lawn: two engineers from different shops, the county clerk, and the survey-taker passing through
+      ['capeSuit', 4, 21, capeTwice(['Our contract pays by the hour,', 'so our countdowns are very, very thorough.', 'Every step checked, reviewed, and checked again.', 'Then we break for lunch.'],
+        ['I\'m reading a pamphlet on why everything', 'costs more every single year.', 'It cost forty dollars.']), undefined, { still: true, dir: 'right' }],
+      ['engineer', 5, 21, capeTwice(['We build one, test it till it breaks,', 'and build the next one by Friday.', 'The fellow in the tie wrote a report about us.', 'It\'s still in review.'],
+        ['Two parts oxidizer to one part fuel,', 'near enough, and a dash of luck.', 'My granddad mixed his favorite drink the same way.'], 'crew'), undefined, { still: true, dir: 'left' }],
+      ['girl', 3, 16, () => altLines(['I\'ve searched every county record', 'for that THORNWILD fence.', 'No permit. No plan.', 'Just a note in the margin:', '"Ask the ranger who built it."'],
+        [{ when: { flag: 'fence' }, lines: ['The ranger at SPIRIT CAMP built that fence?', 'It\'s in the records now.', 'Forty years and one question. Not bad.'] }], 'cape-clerk'), undefined, { when: () => badges.length >= 3, still: true, dir: 'right' }],
+      ['clerk', 10, 11, ['Survey three: has a rocket ever landed in your yard?', 'Four percent said yes.', 'Two showed me. One was a heron. One was a mailbox.'], undefined, { when: () => badges.length === 2, still: true }],
+      // Launch Avenue
+      ['capeGran', 12, 14, () => altLines(['Call me MA\'AM, dear. To rhyme with "jam," not "farm."', 'I\'m not royalty. I simply like things done properly.'], [
+        { when: { night: true }, lines: ['Out after dark, dear? Mind the crowds on launch nights.', 'They park on my lawn and call it "the good spot."'] },
+        { when: { weather: 'rain' }, lines: ['A lady never runs from the rain.', 'She walks briskly and complains afterwards.'] }], 'cape-maam'), undefined, { still: true }],
+      ['keeper2', 4, 11, ['Off to STARLIGHT CITY? Their leader is SABLE.', 'Lovely name. Sable is black, you know.', 'She\'d look splendid on a field of gold.'], undefined, { when: () => !badges.includes('encore'), still: true, dir: 'left' }],
+      ['keeper', 8, 11, () => altLines(['Twelve hours on the pad. Now I sleep through the launch.', 'I always do. I hear it fine in my dreams.'], [
+        { when: { night: true }, lines: ['Night shift. The pad lights are so bright out there,', 'the moths think it\'s noon.'] },
+        { when: { months: [6, 7, 8, 9], hours: [12, 18] }, lines: ['Afternoon storms roll in every day this time of year.', 'We launch around them. Mostly.'] }], 'cape-tech')],
+      ['sailor', 25, 14, () => launchTalk(capeAngler) || altLines(['The fish go quiet before a launch.', 'Then the whole river shivers, and they bite like mad.'], [
+        { when: { night: true }, lines: ['The river glows a little at night, out by the range.', 'Stir it with your hand and it sparkles.'] },
+        { when: { weather: 'rain' }, lines: ['Rain\'s good for fishing. Bad for my sandwich.'] }], 'cape-angler'), undefined, { still: true, dir: 'down' }],
+      // LAUNCH VIEW PARK
+      ['birder', 18, 17, () => launchTalk('count', true) || ['The clock stopped at T-minus nine minutes!', 'Don\'t panic. It\'s supposed to.', 'It\'s a planned hold.', 'The clock waits. The coffee doesn\'t.'], undefined, { still: true, dir: 'right' }],
+      ['hiker', 21, 17, () => capeRegular(), undefined, { when: () => capeOut(), still: true, dir: 'right' }],
+      ['picker', 20, 21, () => launchTalk(capeVendor) || altLines(['BOILED PEANUTS! Hot and salty.', 'Yes, they\'re supposed to be soft.', 'Launch crews buy a bag before every countdown.', 'For luck, they say.'], [
+        { when: { weather: 'rain' }, lines: ['Rain or shine, the peanuts are hot.', 'The rain just adds salt.'] }], 'cape-peanuts'), undefined, { still: true, dir: 'up' }],
+      ['bugkid', 18, 20, ['Grandpa says buy land, they aren\'t making any more of it.', 'So I bought an acre of the MOON', 'from a man at the market.', 'Ten dollars! They\'ve got loads.']],
+      ['scholar', 19, 20, () => capeLandMan(), undefined, { when: () => badges.length === 3, still: true, dir: 'right' }],
+      ['elder', 22, 17, ['By imperial decree, the next rocket', 'shall carry my letter to the MOON.', 'They haven\'t written back.', 'Very busy up there, I expect.'], undefined, { when: () => badges.includes('encore') && [0, 6].includes(clockNow().getDay()), still: true, dir: 'right' }],
+      ['beach', 21, 15, () => launchTalk('eager') || ['First launch! We drove nine hours to see it.', 'The kids fell asleep in the car.', 'I\'ll wake them at T-minus one.'], undefined, { when: () => capeCrowd(), still: true, dir: 'right' }],
+      ['boy', 22, 21, () => launchTalk(capeLocal) || ['Lawn chair, cooler, bug spray. You learn.', 'Tourists bring cameras. Locals bring bug spray.'], undefined, { when: () => capeCrowd(), still: true, dir: 'right' }],
+    ],
+    reads: [ // the Annex windows, and the chalkboard leaning on the market stall
+      { x: 5, y: 19, text: () => capeWindow() },
+      { x: 7, y: 19, text: ['A note taped to the glass:', '\'Today\'s window opens 6:12 PM. Closes 6:12 PM.\'', '\'Please be punctual.\''] },
+      { x: 14, y: 8, text: ['LAUNCH ODDS (in chalk)', 'Next launch flies this month: 18%.', 'Next launch is announced as "two weeks away": 97%.'] },
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 15 && nx <= 16) return ['lagoon', nx - 5, 0];
@@ -1895,6 +2268,69 @@ function buildCape() {
       if (nx >= W && ny >= 12 && ny <= 13) return badges.includes('liftoff') ? ['launch', 0, ny] : 'LAUNCH RANGE is restricted. Crews only: show a LIFTOFF BADGE.';
     },
   };
+}
+// Cape Halcyon: the PAD B board, the green house family's hours at the causeway, the launch-day crowd, and lines that follow the launch
+const launchMon = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const capeWhy = ['Weather.', 'Upper-level winds.', 'Range fouled by a boat.', 'Minor hydrogen leak. Tightening things.', 'Awaiting a signature.', 'Signature received. Awaiting the second signature.',
+  'Review board in session.', 'Review of the review board.', 'Static. The fancy kind.', 'JAYSKIT nesting on the service arm.', 'Customer request.', 'A valve with flight heritage declined to open.', 'Ground equipment (a hose).', 'Polling the team... polling...'];
+function capeBoard() { // always fourteen days out, one reason a day; one July morning it says something else
+  const d = clockNow(), b = launchDay(d, 14), net = `NEXT LAUNCH: NO EARLIER THAN ${launchMon[b.getMonth()]} ${b.getDate()}`, h = d.getHours();
+  if (d.getMonth() === 6 && d.getDate() === 16 && h >= 9 && h <= 11) return ['PAD B', 'LIFTOFF 9:32 AM.', 'STATUS: All stations nominal.', `${net}.`];
+  const doy = Math.round((launchDay(d, 0) - new Date(d.getFullYear(), 0, 1)) / 864e5), why = capeWhy[doy % capeWhy.length];
+  return ['PAD B', net, ...(badges.length >= 8 ? ['(Revised.)'] : []), `STATUS: ${why === 'Range fouled by a boat.' && quests.parcel_beacon === 'done' ? 'Range fouled by fishing vessel REEL TIME.' : why}`];
+}
+function capeOut() { // the green house family: at the causeway every morning, and for an hour either side of a PAD A launch; home otherwise
+  const s = launchState(), h = s.now.getHours();
+  return (h >= 6 && h < 12) || (!!s.ev && s.ev.pad === 'A' && s.t > -3600 && s.t < 1800);
+}
+function capeCrowd() { const s = launchState(); return !!s.ev && s.ev.pad === 'A' && s.t > -7200 && s.t < 1800 && s.phase !== 'scrub'; } // launch-day visitors at the park
+function capeTwice(a, b, role) { let n = 0; return () => (role && launchTalk(role)) || (n++ % 2 ? b : a); } // a second talk gets the second thought
+function capeGate() { const s = launchState(), nx = launchNext(s.now, s.now.getTime() - 60000);
+  return ['Crew! Go on through.', s.phase === 'scrub' ? 'PAD A scrubbed. They\'ll stand it down tonight.' : nx ? `PAD A goes ${launchWhen(nx, s.now)}.` : 'Keep clear of the tower.']; }
+function capeGlass() { return altLines(['Through the glass: screens full of countdown clocks.'], [{ lines: ['Through the glass: someone presenting chart 47 of 112.', 'Nobody has moved in an hour.'] },
+  { lines: ['Through the glass: a review board.', 'The whiteboard says \'CONFLICT OR MISTAKE?\'', '\'MISTAKE\' is circled. It is always circled.'] }], 'cape-annex-glass'); }
+const capeNote = ['A note taped to the glass:', '\'Today\'s window opens 6:12 PM. Closes 6:12 PM.\'', '\'Please be punctual.\''];
+function capeWindow() { const s = launchState(); return s.ev && s.ev.pad === 'A' && s.t < 0 && s.t > -7200 && s.phase !== 'scrub' ? [...capeGlass(), `The biggest clock reads T-MINUS ${launchHMS(launchClock(s.t))}.`] : capeGlass(); }
+function capeRegular() { // waits every morning for PAD B
+  const d = clockNow(), mins = d.getHours() * 60 + d.getMinutes();
+  if (d.getMonth() === 6 && d.getDate() === 16 && mins >= 572 && mins < 720) return ['Did you SEE it?! Straight up, right on time!', '...I was buying peanuts. Heard it was lovely.'];
+  return (launchState().ev || {}).pad === 'A' && launchTalk(capeRegulars) || ['We\'ve driven out to the causeway', 'every morning for three weeks.', 'We have a system now.', 'Lawn chairs, a cooler, a long book. Mostly the book.'];
+}
+function capeLandMan() { // the travelling land enthusiast, three badges in
+  const d = clockNow();
+  if (d.getMonth() === 8 && d.getDate() === 2) return ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'];
+  return badges.includes('liftoff') ? ['Every time a rocket goes up, so does', 'the price of land in CAPE HALCYON.', 'The crews do all the work.', 'The folks who own the lots just watch from the porch.']
+    : ['Ah, you again! Have you got a minute to talk about land?', '...After your next badge, then. I\'ll be by the rails.'];
+}
+// what some of the town says while a launch is on; phases as in launchState
+const capeOldTimer = { flight: ['There she goes.', 'Never gets old. I\'ve tried.'], final: ['Here we go. Count it down with me.'], after: ['Did you see it? Straight up, then east over the water.', 'Same as the first ones. Faster, though.'],
+  booster: ['Hear that? The first stage, landing. Imagine.', 'In my day they fell in the ocean and that was that.'], scrub: ['Scrubbed. Good. Better a scrub than a bang.'] };
+const capeAngler = { flight: ['Here comes the shiver...'], after: ['Told you. The fish are biting now.'], final: ['Shh. The fish know.'] };
+const capeVendor = { count: ['Peanuts! Get your lucky peanuts! Countdown special!'], final: ['Quiet, everybody. Peanuts after.'], flight: ['GO! GO! ...Peanuts?'], after: ['Sold out of lucky peanuts. Worked again.'], scrub: ['Scrub! Half-price peanuts. Commiseration special.'] };
+const capeLocal = { count: ['First time? Watch the base of the pad, not the top.', 'The light comes first. The sound gets here later.'], final: ['Here it comes. Wait for the sound.'], flight: ['...and THERE\'s the sound.'],
+  after: ['Did you feel it in your chest? That\'s the good part.'], scrub: ['Scrubbed. Happens. We\'ll be back tomorrow.'] };
+const capeRegulars = { stand: ['PAD A goes up today. Very regular.', 'We\'re waiting for PAD B, though. Any day now.'], count: ['PAD A again. They\'re very good at it.', 'PAD B is the one we\'re here for. Any day now.'],
+  flight: ['Oh, that\'s lovely. Very nice.', 'Not PAD B, though.'], after: ['Lovely launch. Right on time. Again.', 'PAD B tomorrow, maybe. We\'ll be here.'] };
+const capeWeather = { stand: ['Weather is 90 percent GO.', 'The other ten percent is one cloud I don\'t trust.'], count: ['Weather is GO. Winds are light.', 'That cloud is behaving. For now.'],
+  final: ['Weather GO.'], flight: ['Clean through the clouds. Lovely.'], after: ['Weather was GO all the way up.', 'I\'ll take the credit. Nobody else wants it.'], scrub: ['Not the weather this time. For once.'] };
+const capeEngines = { stand: ['She\'s on the pad.', 'Fueling starts an hour before liftoff.'], count: ['Tanks are full. She\'s venting right on schedule.'], final: ['Engines GO.'],
+  flight: ['Pressures good... good... good.'], booster: ['First stage is down! Ha! Back in the hangar by Friday.'], after: ['Nominal. It\'s the best word we have.'],
+  scrub: ['The computer stopped the count at T-31 seconds.', 'It saw something it didn\'t like. That\'s its job.'] };
+const capeRange = { stand: ['Roads and channels close an hour before liftoff.'], count: ['Range is GO. Every road and channel is clear.'], final: ['Range GO.'],
+  flight: ['Tracking. Right down the line.'], after: ['Range is open again. Everybody can go home.'] };
+function capeDirector() { const s = launchState(), nx = launchNext(s.now, s.now.getTime());
+  return { none: ['Welcome to the floor, crew.', `Next launch: ${nx ? launchWhen(nx, s.now) : 'TBD'}. Until then, coffee.`], stand: ['Welcome to the floor, crew.', `Liftoff in ${launchSpan(-s.t)}.`],
+    count: s.t > -1140 && s.t < -540 ? ['We\'re in the planned hold at T-minus 9 minutes.', 'Stretch your legs. Not too far.'] : [`T-minus ${launchSpan(launchClock(s.t))}. Everyone at their stations.`],
+    final: ['Quiet on the floor, please.'], flight: ['Liftoff. Nice and clean.'], booster: ['The first stage is home. Well done, everyone.'], after: ['Good flight, everyone.', 'Now we write it all down.'],
+    scrub: ['We\'re scrubbed for today.', 'Safe the vehicle. We go again when it\'s ready.'] }[s.phase] || ['Welcome to the floor, crew.']; }
+function capeView() { const s = launchState(), up = s.ev && s.ev.pad === 'A' && (s.t < 0 || s.phase === 'scrub');
+  return ['Far off across the scrub: the towers on the range.', up ? 'A white rocket stands on PAD A, breathing out cold clouds.' : s.ev && s.t >= 0 && s.t < 300 ? 'A column of smoke is leaning slowly west.' : 'PAD A stands empty. They\'ll roll the next one out soon.']; }
+function capeHomeTalk() { // the green house, when the family is home from the causeway
+  const s = launchState(), d = s.now;
+  if (d.getMonth() === 6 && d.getDate() === 16 && d.getHours() >= 12) return ['PAD B went up this morning, and I missed it.', 'Same time next year, I suppose.'];
+  if (isNight()) return ['Early to bed. We like to be on the causeway by six.', 'Six in the morning. The good spots go fast.'];
+  if (s.ev && s.ev.pad === 'A' && s.t >= 1800) return ['PAD A went up on time. It always does.', 'Lovely. But it isn\'t the one we\'re waiting for.'];
+  return ['Back from the causeway. Nothing went up.', 'We\'ll go again in the morning. We always do.'];
 }
 function roomsCity() { } // rooms inside Starlight City
 // v0.46 STARLIGHT CITY (gym 4; real anchor: downtown Orlando, Lake Eola fountain, citrus heritage; the theme parks are

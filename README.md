@@ -32,6 +32,7 @@ It also runs `tools/smoketest.js` (a few seconds): it draws every area and press
 - `savetest.js`: current, older, edge-state and unreadable saves load through CONTINUE, every pause-menu screen and the PC work with them, and saving again loses nothing.
 - `talktest.js`: every NPC, sign, door, item, PC, region map and sim terminal in every area answers A and B always gets you back to walking; every quest can be started, finished and pays its reward exactly once.
 - `texttest.js`: every dialog page, menu and screen is drawn with every name and description it can show; text must stay on screen and inside its box, not overlap, and not be cut short (known layout issues are listed in the file).
+- `launchtest.js`: PAD A's launch schedule is the same all day for a date and after a reload; a forced launch (`window.MC_LAUNCH` = seconds to liftoff) plays its whole sequence in every outdoor area that can see it with no page error and the game loop running, counts once in `flags.launch_seen`, and does nothing indoors or in battle.
 
 After adding monster art: `python3 -I source/tools/build_atlas.py source` (regenerates `web/assets.js`; not run by build.sh).
 
