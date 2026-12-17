@@ -73,26 +73,33 @@ const defeated = id => beatenAt[id] != null && Date.now() - beatenAt[id] < (DATA
 const ITEMS = DATA.items;
 function loadMonsters(save) {
   if (save && save.team) {
-    ({ team, storage, seen, caught } = save);
+    ({ team, storage = [] } = save); seen = save.seen || [...new Set(team.concat(storage).map(m => m.id))]; caught = save.caught || seen.slice(); // never missing in a real save
     picked = (save.picked || []).map(k => DATA.legacyPickups[k] || k); scope = save.scope || null; scopeChain = save.scopeChain || { id: null, n: 0 }; beaten = save.beaten || []; beatenAt = save.beatenAt || {}; quests = save.quests || {}; for (const id of beaten) if (beatenAt[id] == null) beatenAt[id] = save.ts || Date.now(); movesSeen = save.movesSeen || []; badges = save.badges || [];
     if (scope) { scope = scope.f ? { f: Object.assign({ nature: null, gd: null }, scope.f) } : null; if (scope && scope.f.ab && !SPECIES[scope.f.id].abilities.includes(scope.f.ab)) scope.f.ab = null; } // v0.23: steps/rustle model -> registered target
     bag = save.bag || { seed_pod: save.pods != null ? save.pods : 10 }; money = save.money != null ? save.money : 300; // pre-v0.5 saves
     for (const old in DATA.legacyItems) if (bag[old]) { giveItem(DATA.legacyItems[old], bag[old]); delete bag[old]; } // retired items (v0.7)
-    for (const m of storage) healMon(m);
-    for (const m of team.concat(storage)) if (!m.iv) { // pre-v0.4 save: roll IVs, keep the same HP fraction
+    for (const m of team.concat(storage)) for (const k of ['ev', 'iv']) if (m[k] && (typeof m[k] !== 'object' || Array.isArray(m[k]))) { if (k === 'iv' && m.ev) m.iv = {}; else delete m[k]; } // an unusable record counts as missing; unusable IVs beside usable EVs are refilled key by key, so the EVs stay
+    const rebuilt = new Set(); // monsters whose max-HP inputs or HP were rebuilt here: only these are capped at max HP
+    for (const m of team.concat(storage)) if (!m.iv) { rebuilt.add(m); // pre-v0.4 save: roll IVs, keep the same HP fraction
       const f = m.hp / (Math.floor(SPECIES[m.id].base.hp * 2 * m.lv / 100) + m.lv + 10);
       m.iv = rollIVs(); m.ev = zeroEVs(); m.hp = m.hp > 0 ? Math.max(1, Math.round(maxHp(m) * f)) : 0;
     }
-    for (const m of team.concat(storage)) if (!m.nature) m.nature = rollNature();
+    for (const m of team.concat(storage)) { if (!NATURES[m.nature]) m.nature = rollNature(); if (!m.ev) { m.ev = zeroEVs(); rebuilt.add(m); }
+      for (const k of STATS) { for (const r of [m.iv, m.ev]) if (typeof r[k] === 'string' && r[k].trim() && Number.isFinite(+r[k])) r[k] = +r[k]; // numeric text is its number
+        if (!Number.isFinite(m.iv[k])) { m.iv[k] = Math.floor(Math.random() * 32); if (k === 'hp') rebuilt.add(m); } if (!Number.isFinite(m.ev[k])) { m.ev[k] = 0; if (k === 'hp') rebuilt.add(m); } } // fill a missing stat, keep the rest
+      if (typeof m.hp !== 'number' || !Number.isFinite(m.hp)) { m.hp = typeof m.hp === 'string' && Number.isFinite(+m.hp) ? +m.hp : maxHp(m); rebuilt.add(m); } // never coerce an object
+      if (rebuilt.has(m)) m.hp = Math.min(m.hp, maxHp(m)); if ('hpAcc' in m && !(typeof m.hpAcc === 'number' && Number.isFinite(m.hpAcc) && m.hpAcc >= 0)) m.hpAcc = 0; } // an intact old record keeps its HP, even above today's max; an accumulator that isn't a number, or is negative, would lose HP
     for (const m of team.concat(storage)) { if (m.status === 'frz') m.status = 'frb'; fixAbility(m); } // v0.12: freeze -> frostbite; ability lists changed
     if ((save.v || 0) < 5) for (const m of team.concat(storage)) { // v0.17: 6 move slots - refill with the most recent level-up moves it doesn't know
       const lv = SPECIES[m.id].moves.filter(([l]) => l <= m.lv).map(([, mv]) => mv).reverse();
       for (const mv of lv) if (m.moves.length < MAX_MOVES && !m.moves.some(x => x.id === mv)) { m.moves.push({ id: mv, pp: MOVES[mv].pp }); learnedMove(m, mv); }
     }
+    for (const m of storage) healMon(m); // after the migrations: healing needs IVs (pre-v0.4 boxes crashed here)
+    if (!team.length && storage.length) { const m = storage.shift(); delete m.box; team.push(m); } // a party emptied by hand: the first boxed monster joins
   }
   else { const m = newMon(1, 5); m.comp = true; team = [m]; storage = []; seen = [1]; caught = [1]; bag = { seed_pod: 10, herb_salve: 2 }; money = 300; picked = []; scope = null; scopeChain = { id: null, n: 0 }; beaten = []; beatenAt = {}; quests = {}; movesSeen = []; badges = []; }
   lastHealAt = Date.now();
-  if (save && save.ts) applyRegen(Math.max(0, Math.min(3600000, Date.now() - save.ts))); // healing while the app was closed
+  if (save && save.ts) applyRegen(Math.max(0, Math.min(3600000, Date.now() - save.ts)) || 0); // healing while the app was closed (none if ts isn't a time)
   buddy.spr = buddyArt();
   storage.forEach((m, i) => { if (m.box == null || m.box > 7) m.box = Math.min(7, Math.floor(i / 30)); }); // pre-v0.11: fill boxes in order
   for (const m of team.concat(storage)) { m.known = m.known || []; for (const mv of m.moves) { discoverMove(mv.id); if (!m.known.includes(mv.id)) m.known.push(mv.id); } } // backfill (pre-v0.11 saves)
