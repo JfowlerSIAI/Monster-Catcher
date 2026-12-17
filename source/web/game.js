@@ -1532,6 +1532,7 @@ function ent(x, y, spr, dir = 'down') { return { x, y, px: x * TS, py: y * TS, s
 let player, buddy, npcs = [];
 function resetWorld(save) {
   picked = ((save && save.picked) || []).map(k => DATA.legacyPickups[k] || k);
+  scopePatch = null; // a TRAILSCOPE patch from the session you left (START / CONTINUE from TITLE) is not this save's
   setArea(save && save.area && AREAS[save.area] ? save.area : 'town');
   let px = save ? save.x : 7, py = save ? save.y : 22, bx = save ? save.bx : 7, by = save ? save.by : 21;
   // map changed under an old save (v0.10 trail rebuild): move off any tile that is now solid
