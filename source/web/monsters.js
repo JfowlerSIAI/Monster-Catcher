@@ -67,6 +67,7 @@ function newMon(id, lv, gender) {
   m.hp = maxHp(m); return m;
 }
 let badges = [], team = [], storage = [], seen = [], caught = [], bag = {}, money = 0, picked = [], scope = null, scopeChain = { id: null, n: 0 }, beaten = [], beatenAt = {}, movesSeen = [], quests = {};
+let flags = {}; // shared persisted content flags, plain JSON only, namespaced keys like 'notice:day'
 const TRAINER_RESET = 24 * 3600e3; // v0.18: beaten trainers battle again 24 real hours after their defeat
 const GYM_RESET = 3600e3; // v0.26.5 (Rob): gym trainers and leaders heal and battle again 1 real hour after defeat (badge/gift still once)
 const defeated = id => beatenAt[id] != null && Date.now() - beatenAt[id] < (DATA.trainers[id] && DATA.trainers[id].gym ? GYM_RESET : TRAINER_RESET);
@@ -75,6 +76,7 @@ function loadMonsters(save) {
   if (save && save.team) {
     ({ team, storage = [] } = save); seen = save.seen || [...new Set(team.concat(storage).map(m => m.id))]; caught = save.caught || seen.slice(); // never missing in a real save
     picked = (save.picked || []).map(k => DATA.legacyPickups[k] || k); scope = save.scope || null; scopeChain = save.scopeChain || { id: null, n: 0 }; beaten = save.beaten || []; beatenAt = save.beatenAt || {}; quests = save.quests || {}; for (const id of beaten) if (beatenAt[id] == null) beatenAt[id] = save.ts || Date.now(); movesSeen = save.movesSeen || []; badges = save.badges || [];
+    flags = save.flags || {}; // saves from before flags start empty
     if (scope) { scope = scope.f ? { f: Object.assign({ nature: null, gd: null }, scope.f) } : null; if (scope && scope.f.ab && !SPECIES[scope.f.id].abilities.includes(scope.f.ab)) scope.f.ab = null; } // v0.23: steps/rustle model -> registered target
     bag = save.bag || { seed_pod: save.pods != null ? save.pods : 10 }; money = save.money != null ? save.money : 300; // pre-v0.5 saves
     for (const old in DATA.legacyItems) if (bag[old]) { giveItem(DATA.legacyItems[old], bag[old]); delete bag[old]; } // retired items (v0.7)
@@ -97,7 +99,7 @@ function loadMonsters(save) {
     for (const m of storage) healMon(m); // after the migrations: healing needs IVs (pre-v0.4 boxes crashed here)
     if (!team.length && storage.length) { const m = storage.shift(); delete m.box; team.push(m); } // a party emptied by hand: the first boxed monster joins
   }
-  else { const m = newMon(1, 5); m.comp = true; team = [m]; storage = []; seen = [1]; caught = [1]; bag = { seed_pod: 10, herb_salve: 2 }; money = 300; picked = []; scope = null; scopeChain = { id: null, n: 0 }; beaten = []; beatenAt = {}; quests = {}; movesSeen = []; badges = []; }
+  else { const m = newMon(1, 5); m.comp = true; team = [m]; storage = []; seen = [1]; caught = [1]; bag = { seed_pod: 10, herb_salve: 2 }; money = 300; picked = []; scope = null; scopeChain = { id: null, n: 0 }; beaten = []; beatenAt = {}; quests = {}; movesSeen = []; badges = []; flags = {}; }
   lastHealAt = Date.now();
   if (save && save.ts) applyRegen(Math.max(0, Math.min(3600000, Date.now() - save.ts)) || 0); // healing while the app was closed (none if ts isn't a time)
   buddy.spr = buddyArt();
@@ -113,7 +115,7 @@ function fixAbility(m) {
   const f = SPECIES[m.id].female;
   if (f == null) m.gender = null; else if (m.gender !== 'M' && m.gender !== 'F') m.gender = rollGender(m.id);
 }
-function monsterSave() { return { team, storage, seen, caught, bag, money, picked, scope, scopeChain, beaten, beatenAt, quests, movesSeen, badges, ts: Date.now() }; }
+function monsterSave() { return { team, storage, seen, caught, bag, money, picked, scope, scopeChain, beaten, beatenAt, quests, movesSeen, badges, flags, ts: Date.now() }; }
 const companion = () => team.find(m => m.comp); // v0.26.11 (Rob): follower picked from party (FOLLOW / UNFOLLOW), or none
 const companionName = () => { const c = companion(); return c ? nameOf(c) : 'MOSSLING'; };
 const FOLLOW_SPR = {}, NO_FOLLOW = { none: true };
@@ -132,7 +134,7 @@ function homeRest() {
 }
 
 // ---------- real-world clock ----------
-function clockNow() { const d = new Date(); if (window.MC_HOUR != null) d.setHours(window.MC_HOUR, 0); return d; }
+function clockNow() { const d = window.MC_DATE != null ? new Date(window.MC_DATE) : new Date(); if (window.MC_HOUR != null) d.setHours(window.MC_HOUR, 0); return d; } // tests: MC_DATE = a local date-time such as '2026-07-16T09:32:00', MC_HOUR = the hour
 function isNight(d = clockNow()) { const h = d.getHours(); return h >= 19 || h < 6; }
 function clockText() { const d = clockNow(), h = d.getHours(), mm = String(d.getMinutes()).padStart(2, '0'); return `${(h + 11) % 12 + 1}:${mm} ${h < 12 ? 'AM' : 'PM'}`; }
 function nightAmt() { // 0 = full day, 1 = full night; 2-hour dusk (18-20) and dawn (5-7) ramps
@@ -166,6 +168,36 @@ function areaWeather(name, d = clockNow()) {
   return null;
 }
 const curWeather = () => typeof areaName !== 'undefined' && scene !== 'battle' ? areaWeather(areaName) : null;
+// ---------- content helpers ----------
+// dayRoll/hourRoll: 0..n-1, the same all real day (hour) for a tag, different between tags. Weather's key hash, plus a mixer so similar tags don't give neighbouring rolls.
+function rollHash(key) { let x = 0; for (let i = 0; i < key.length; i++) x = (x * 31 + key.charCodeAt(i)) >>> 0; x = Math.imul(x ^ x >>> 16, 0x45d9f3b); x = Math.imul(x ^ x >>> 16, 0x45d9f3b); return (x ^ x >>> 16) >>> 0; }
+function dayRoll(tag, n, d = clockNow()) { return rollHash(`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}-${tag}`) % n; }
+function hourRoll(tag, n, d = clockNow()) { return rollHash(`${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}-${d.getHours()}-${tag}`) % n; }
+function dayPick(tag, arr, d) { return arr[dayRoll(tag, arr.length, d)]; }
+// cond(w): true when every key of w holds (empty or missing w: true). Keep the keys in step with COND in tools/build_data.py.
+const condIn = (v, x) => [].concat(v).includes(x);
+const COND = {
+  months: v => condIn(v, clockNow().getMonth() + 1),
+  hours: v => { const h = clockNow().getHours(), [a, b] = [].concat(v, v); return a <= b ? h >= a && h <= b : h >= a || h <= b; }, // [19, 6] wraps past midnight
+  date: v => { const d = clockNow(); return [].concat(v).some(s => { const [m, dd] = String(s).split('-').map(Number); return m === d.getMonth() + 1 && dd === d.getDate(); }); }, // '6-10'
+  dow: v => condIn(v, clockNow().getDay()), // 0 = Sunday
+  weather: v => condIn(v, typeof areaName !== 'undefined' ? areaWeather(areaName) : null), // null = clear or indoors
+  night: v => isNight() === !!v,
+  badges: v => badges.length >= v, badgesMax: v => badges.length <= v, has: v => badges.includes(v),
+  quest: v => quests[v] === 'done', questNot: v => quests[v] !== 'done',
+  flag: v => !!flags[v], flagNot: v => !flags[v],
+  chance: v => Math.random() < v,
+  seen: v => seen.length >= v,
+  rematch: (v, c) => !!c.rematch === !!v, // trainers.json alts only: beaten before
+};
+function cond(w, ctx = {}) { for (const k in w || {}) if (!COND[k] || !COND[k](w[k], ctx)) return false; return true; }
+// altLines(base, alts, tag): the first alt with a non-empty `when` that holds wins; otherwise base and the alts without `when` take turns daily (dayPick on tag).
+// An alt is { when, lines, set }; `set: 'key'` sets flags[key] = 1 when that alt is shown. Returns an array of strings.
+function altLines(base, alts, tag, ctx) {
+  const L = alts || [], some = x => x.when && Object.keys(x.when).length, a = L.find(x => some(x) && cond(x.when, ctx)) || dayPick(tag, [null].concat(L.filter(x => !some(x))));
+  if (a && a.set) flags[a.set] = 1;
+  return a ? a.lines : base;
+}
 function drawWeather(kind) {
   if (!kind) return;
   const t = performance.now() / 1000;
@@ -1105,7 +1137,7 @@ function checkFaint() {
     if (B.practice) { steps.push(msg('BATTLE SIM: You won the practice battle!', 'No XP or money in practice, but EVs earned are kept.', 'Your team is back to how it was.')); return seq(steps, () => endBattle()); }
     if (tr) {
       const t = tr.def, pay = t.pay * Math.max(...tr.team.map(m => m.lv));
-      steps.push(n => { money += pay; if (!beaten.includes(tr.id)) beaten.push(tr.id); beatenAt[tr.id] = Date.now(); sfx.save(); say([`You defeated ${trName(t)}!`, ...t.lose.map(l => `${t.name}: "${l}"`), `You got $${pay} for winning!`], n); });
+      steps.push(n => { const lose = trLines(t, tr.id, 'lose'); money += pay; if (!beaten.includes(tr.id)) beaten.push(tr.id); beatenAt[tr.id] = Date.now(); sfx.save(); say([`You defeated ${trName(t)}!`, ...lose.map(l => `${t.name}: "${l}"`), `You got $${pay} for winning!`], n); });
       if (t.badge && !badges.includes(t.badge)) steps.push(n => { badges.push(t.badge); sfx.levelUp(); const b = BADGES[t.badge];
         if (t.gift) giveItem(t.gift, 1);
         say([`You received the ${b.name} BADGE!`].concat(t.gift ? [`${t.name} also gave you a ${itemLabel(t.gift)}.`] : []), n); });
@@ -2146,15 +2178,15 @@ function questReward(q) {
   return out;
 }
 function questTalk(id) {
-  const q = DATA.quests[id], st = quests[id], L = ls => ls.map(l => `${q.npc.name}: "${l}"`);
-  if (st === 'done') return say(L(q.after));
-  if (!st) { quests[id] = 'active'; sfx.ok(); return say(L(q.ask).concat([`New quest: ${q.title}!`], q.type === 'deliver' ? ['You got the PARCEL.'] : [])); }
+  const q = DATA.quests[id], st = quests[id], L = k => altLines(q[k], q[k + 'Alt'], `q:${id}:${k}`).map(l => `${q.npc.name}: "${l}"`); // askAlt/remindAlt/thanksAlt/afterAlt
+  if (st === 'done') return say(L('after'));
+  if (!st) { quests[id] = 'active'; sfx.ok(); return say(L('ask').concat([`New quest: ${q.title}!`], q.type === 'deliver' ? ['You got the PARCEL.'] : [])); }
   const done = q.type === 'show' ? team.some(m => m.id === q.species) : q.type === 'give' ? (bag[q.item] || 0) > 0 : st === 'delivered';
-  if (!done) return say(L(q.remind));
+  if (!done) return say(L('remind'));
   if (q.type === 'give') { bag[q.item]--; if (!bag[q.item]) delete bag[q.item]; }
   const pre = q.type === 'show' ? [`You showed ${q.npc.name} your ${SPECIES[q.species].name}.`] : q.type === 'give' ? [`You handed over the ${itemLabel(q.item)}.`] : [];
   quests[id] = 'done';
-  say(pre.concat(L(q.thanks), q.type === 'deliver' ? [] : questReward(q), [`Quest complete: ${q.title}!`]));
+  say(pre.concat(L('thanks'), q.type === 'deliver' ? [] : questReward(q), [`Quest complete: ${q.title}!`]));
 }
 function questDeliver(id) {
   const q = DATA.quests[id], st = quests[id], L = ls => ls.map(l => `${q.to.name}: "${l}"`);
@@ -2307,11 +2339,13 @@ function updateTrainerEv(dt) {
     ev.phase = 'talk'; player.dir = OPP[n.dir]; trainerTalk(n);
   }
 }
+// trainers.json beforeAlt / loseAlt / afterAlt (altLines); `rematch` = beaten before this talk or win
+function trLines(t, id, k) { return altLines(t[k], t[k + 'Alt'], `tr:${id}:${k}`, { rematch: beaten.includes(id) }); }
 function trainerTalk(n) {
   const id = n.trainer, t = DATA.trainers[id];
-  if (defeated(id)) { trainerEv = null; say(t.after.map(l => `${t.name}: "${l}"`)); return; }
+  if (defeated(id)) { trainerEv = null; say(trLines(t, id, 'after').map(l => `${t.name}: "${l}"`)); return; }
   trainerEv = trainerEv || { n, phase: 'talk', t: 0 };
-  say([`${trName(t)}:`].concat(t.before.map(l => `"${l}"`)), () => {
+  say([`${trName(t)}:`].concat(trLines(t, id, 'before').map(l => `"${l}"`)), () => {
     const tt = trainerTeam(id); trainerEv = null;
     encFoe = null; sfx.encounter(); flashThen(() => startBattle(trainerMon(id, tt[0], 0, tt.length), id));
   });

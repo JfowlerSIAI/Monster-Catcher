@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validates data/*.json and writes web/data.js. Usage: python3 -I tools/build_data.py <source_dir>"""
-import sys, os, json
+import sys, os, json, re
 SRC = sys.argv[1]
 M = json.load(open(os.path.join(SRC, 'data', 'monsters.json')))
 MV = json.load(open(os.path.join(SRC, 'data', 'moves.json')))['moves']
@@ -101,6 +101,25 @@ for tid, t in TR.items():
     assert t['dir'] in ('up', 'down', 'left', 'right'), tid
     assert 1 <= len(t['team']) <= 6, tid
     for sid, lv in t['team']: assert sid in SP_IDS and 1 <= lv <= 100, (tid, sid, lv)
+# alternate lines (altLines in monsters.js): [{when, lines, set}]; `when` keys must match COND in monsters.js
+_L = lambda v: v if isinstance(v, list) else [v]
+_I = lambda lo, hi: lambda v: all(isinstance(x, int) and not isinstance(x, bool) and lo <= x <= hi for x in _L(v))
+COND = {'months': _I(1, 12), 'hours': lambda v: _I(0, 23)(v) and len(_L(v)) <= 2, 'dow': _I(0, 6), 'badges': _I(0, 8), 'badgesMax': _I(0, 8), 'seen': _I(0, 9999),
+        'date': lambda v: all(isinstance(d, str) and re.fullmatch(r'(1[0-2]|0?[1-9])-(3[01]|[12][0-9]|0?[1-9])', d) for d in _L(v)),
+        'weather': lambda v: all(w in (None, 'rain', 'sand', 'sun', 'snow') for w in _L(v)), 'night': lambda v: isinstance(v, bool), 'rematch': lambda v: isinstance(v, bool),
+        'has': lambda v: v in {t['badge'] for t in TR.values() if t.get('badge')}, 'flag': lambda v: isinstance(v, str) and v, 'flagNot': lambda v: isinstance(v, str) and v,
+        'quest': lambda v: v in QS, 'questNot': lambda v: v in QS, 'chance': lambda v: isinstance(v, (int, float)) and 0 < v <= 1}
+def check_alts(where, alts, extra=()):
+    assert isinstance(alts, list), (where, 'alts must be a list of {when, lines, set}')
+    for a in alts:
+        assert isinstance(a, dict) and set(a) <= {'when', 'lines', 'set'}, (where, 'alt keys are when, lines, set', a)
+        assert isinstance(a.get('lines'), list) and a['lines'] and all(isinstance(l, str) and l.strip() for l in a['lines']), (where, 'alt lines must be a non-empty list of non-empty strings', a)
+        w = a.get('when') or {}; assert isinstance(w, dict), (where, 'when must be an object', a)
+        for k, v in w.items(): assert k in COND and (k != 'rematch' or 'rematch' in extra) and COND[k](v), (where, 'bad when key or value', k, v)
+        assert 'set' not in a or (isinstance(a['set'], str) and a['set']), (where, 'set must be a flag key', a)
+for tid, t in TR.items():
+    for k in ('before', 'lose', 'after'):
+        if k + 'Alt' in t: check_alts((tid, k + 'Alt'), t[k + 'Alt'], ('rematch',))
 SPIDS = {sp['id'] for sp in M['species']}
 for qid, q in QS.items():
     assert q['type'] in ('show', 'give', 'deliver'), qid
@@ -109,5 +128,7 @@ for qid, q in QS.items():
     if q['type'] == 'give': assert q['item'] in IT['items'], qid
     if q['type'] == 'deliver': assert 'to' in q and 'deliverLines' in q, qid
     if 'item' in q['reward']: assert q['reward']['item'] in IT['items'], qid
+    for k in ('ask', 'remind', 'thanks', 'after'):
+        if k + 'Alt' in q: check_alts((qid, k + 'Alt'), q[k + 'Alt'])
 print('quests ok:', len(QS))
 print('trainers ok:', len(TR))

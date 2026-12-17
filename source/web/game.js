@@ -270,12 +270,60 @@ function makeIndoorTiles() {
       x.fillStyle = '#6c4420'; x.fillRect(1, 1, 14, 12); x.fillStyle = '#6fb0d8'; x.fillRect(2, 2, 12, 10); x.fillStyle = '#9ccc7a'; x.fillRect(3, 2, 8, 3); x.fillRect(8, 4, 4, 7); x.fillStyle = '#c03028'; x.fillRect(10, 8, 1, 1); x.fillStyle = '#f0c030'; x.fillRect(10, 10, 1, 1); }),
   };
 }
+// furniture, drawn in the indoor palette: b bookshelf, z bed, r rug (walkable), h stool, N notice board (wall; outdoors a post),
+// g bar-back shelf, w window (night sky after dark), d console desk. All solid except r.
+function makeFurniture() {
+  const R = (x, c, a, b, w, h) => { x.fillStyle = c; x.fillRect(a, b, w, h); }, floor = x => x.drawImage(T.in['.'], 0, 0), wall = x => x.drawImage(T.in.W, 0, 0);
+  const paper = (x, a, b, w, h, c) => { R(x, c, a, b, w, h); R(x, 'rgba(40,48,72,.35)', a + 1, b + 2, w - 2, 1); if (h > 4) R(x, 'rgba(40,48,72,.35)', a + 1, b + 4, w - 3, 1); R(x, '#e04838', a + (w >> 1), b, 1, 1); };
+  const cork = (x, a, b, w, h) => { R(x, '#6c4420', a, b, w, h); R(x, '#c8945a', a + 1, b + 1, w - 2, h - 2); R(x, '#a87440', a + 2, b + h - 3, 1, 1); R(x, '#a87440', a + w - 4, b + 2, 1, 1); R(x, '#a87440', a + w - 3, b + h - 2, 1, 1); };
+  Object.assign(T.in, {
+    b: canvasTile(x => { floor(x); R(x, '#6c4420', 1, 0, 14, 16); R(x, '#c88c50', 1, 0, 14, 1); R(x, '#3a2414', 2, 1, 12, 13);
+      const BK = ['#c04848', '#4890e8', '#f0b830', '#48a058', '#7a5ac0', '#f4ecdc', '#e07070', '#2f6e8a'];
+      [[1, 4, 0], [6, 4, 3], [11, 3, 5]].forEach(([y0, h, s]) => { for (let bx = 2, i = s; bx < 14; i++) { const w = i % 3 ? 1 : 2, hh = h - (i * 7 % 3 === 0 ? 1 : 0); if (i % 5 !== 4) R(x, BK[i % 8], bx, y0 + h - hh, Math.min(w, 14 - bx), hh); bx += w; } });
+      R(x, '#a06a38', 2, 5, 12, 1); R(x, '#a06a38', 2, 10, 12, 1); R(x, '#a06a38', 1, 14, 14, 2); R(x, '#5c3a1c', 1, 15, 14, 1); }),
+    z: canvasTile(x => { floor(x); R(x, '#6c4420', 1, 0, 14, 16); R(x, '#a06a38', 2, 0, 12, 2); R(x, '#c88c50', 2, 0, 12, 1);
+      R(x, '#f8f8f0', 3, 3, 10, 4); R(x, '#d6d6e0', 3, 6, 10, 1); R(x, '#4890e8', 2, 7, 12, 8); R(x, '#8fc4f0', 2, 7, 12, 2); R(x, '#3070c0', 2, 14, 12, 1); R(x, '#3070c0', 7, 9, 2, 5); }),
+    r: canvasTile(x => { R(x, '#3c5a98', 0, 0, 16, 16); R(x, '#5a7ac0', 0, 0, 16, 1); R(x, '#5a7ac0', 0, 8, 16, 1);
+      for (let i = 0; i < 4; i++) { R(x, '#e0b040', 7 - i, 2 + i, 2 + i * 2, 1); R(x, '#e0b040', 7 - i, 13 - i, 2 + i * 2, 1); } R(x, '#c84848', 6, 5, 4, 1); R(x, '#c84848', 5, 6, 6, 4); R(x, '#c84848', 6, 10, 4, 1); R(x, '#f0d878', 7, 7, 2, 2); }),
+    h: canvasTile(x => { floor(x); x.fillStyle = 'rgba(0,0,0,.18)'; x.beginPath(); x.ellipse(8, 14, 5, 1.6, 0, 0, 7); x.fill();
+      R(x, '#6c4420', 4, 9, 1, 5); R(x, '#6c4420', 11, 9, 1, 5); R(x, '#4a2c18', 7, 10, 2, 3); R(x, '#a06a38', 4, 11, 8, 1);
+      x.fillStyle = '#6c4420'; x.beginPath(); x.ellipse(8, 7.5, 5.5, 4, 0, 0, 7); x.fill(); x.fillStyle = '#c04848'; x.beginPath(); x.ellipse(8, 6.5, 4.5, 3, 0, 0, 7); x.fill(); R(x, '#e07070', 5, 5, 3, 1); }),
+    N: canvasTile(x => { wall(x); cork(x, 1, 1, 14, 11); paper(x, 3, 3, 4, 6, '#f8f8f0'); paper(x, 8, 2, 5, 4, '#f8e070'); paper(x, 8, 7, 4, 3, '#f8c8d8'); }),
+    g: canvasTile(x => { floor(x); R(x, '#6c4420', 0, 0, 16, 16); R(x, '#2a3444', 1, 1, 14, 9); R(x, '#46566c', 2, 1, 1, 3); R(x, '#46566c', 1, 4, 1, 2);
+      [[2, '#48a058'], [6, '#c87a28'], [10, '#c04848']].forEach(([a, c], i) => { R(x, c, a, 3 + (i & 1), 3, 3 - (i & 1)); R(x, c, a + 1, 1 + (i & 1), 1, 2); R(x, 'rgba(255,255,255,.55)', a, 4 + (i & 1), 1, 1); });
+      R(x, '#8ac8e8', 13, 4, 2, 2); R(x, '#8ac8e8', 13, 3, 1, 1);
+      R(x, '#c08a50', 1, 6, 14, 1); for (const a of [2, 6, 10]) { R(x, '#d0f0ff', a, 8, 3, 2); R(x, '#ffffff', a, 8, 1, 1); R(x, '#8aa8c0', a + 1, 9, 1, 1); }
+      R(x, '#c08a50', 0, 10, 16, 2); R(x, '#8a5a2e', 0, 12, 16, 3); R(x, '#5c3a1c', 7, 12, 1, 3); R(x, '#f0c030', 5, 13, 1, 1); R(x, '#f0c030', 9, 13, 1, 1); R(x, '#5c3a1c', 0, 15, 16, 1); }),
+    w: canvasTile(x => { wall(x); R(x, '#f4ecdc', 2, 1, 12, 11); R(x, '#9ad4f0', 3, 2, 10, 9); R(x, '#d0f0ff', 4, 3, 2, 1); R(x, '#d0f0ff', 4, 4, 1, 1); R(x, '#d0f0ff', 9, 7, 2, 1);
+      R(x, '#f4ecdc', 7, 2, 2, 9); R(x, '#f4ecdc', 3, 6, 10, 1); R(x, '#c08a50', 1, 11, 14, 2); }),
+    d: canvasTile(x => { floor(x); R(x, '#4a5060', 0, 8, 16, 7); R(x, '#8a90a0', 0, 7, 16, 2); R(x, '#3a3e4c', 0, 15, 16, 1);
+      R(x, '#283048', 2, 0, 12, 8); R(x, '#0e2a24', 3, 1, 10, 6); R(x, '#58e070', 4, 2, 5, 1); R(x, '#58e070', 4, 4, 3, 1); R(x, '#9fffc0', 8, 4, 3, 1); R(x, '#58e070', 4, 5, 6, 1); R(x, '#2a7a4a', 10, 2, 2, 1);
+      R(x, '#c8ccd8', 4, 7, 8, 1); R(x, '#e04838', 3, 11, 1, 1); R(x, '#f0b830', 5, 11, 1, 1); R(x, '#48c058', 7, 11, 1, 1); R(x, '#6a7080', 10, 10, 4, 3); }),
+  });
+  T.in.wNight = canvasTile(x => { x.drawImage(T.in.w, 0, 0); R(x, '#283868', 3, 2, 4, 4); R(x, '#283868', 9, 2, 4, 4); R(x, '#283868', 3, 7, 4, 4); R(x, '#283868', 9, 7, 4, 4); R(x, '#f8f0a0', 4, 3, 1, 1); R(x, '#f8f0a0', 11, 8, 1, 1); R(x, '#fff8d0', 10, 3, 2, 2); });
+  T.notice = canvasTile(x => { x.fillStyle = 'rgba(0,0,0,.22)'; x.beginPath(); x.ellipse(8, 14.5, 6, 1.5, 0, 0, 7); x.fill(); R(x, '#4a2c18', 3, 9, 2, 6); R(x, '#4a2c18', 11, 9, 2, 6);
+    R(x, '#4a2c18', 0, 1, 16, 10); cork(x, 1, 2, 14, 8); R(x, '#a85a3a', 0, 0, 16, 2); R(x, '#d07a50', 0, 0, 16, 1); paper(x, 3, 3, 4, 5, '#f8f8f0'); paper(x, 9, 3, 4, 4, '#f8e070'); });
+}
+function rugEdge(x, y, dx, dy) { // gold border on the sides of a rug that face something else, so any rectangle of 'r' reads as one rug
+  const e = (a, b) => tileAt(a, b) !== 'r'; g.fillStyle = '#e0b040';
+  if (e(x, y - 1)) g.fillRect(dx, dy, 16, 2); if (e(x, y + 1)) g.fillRect(dx, dy + 14, 16, 2); if (e(x - 1, y)) g.fillRect(dx, dy, 2, 16); if (e(x + 1, y)) g.fillRect(dx + 14, dy, 2, 16);
+}
 function cut(r, x = 0, y = 0, w = r[2], h = r[3]) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(atlasImg, r[0] + x, r[1] + y, w, h, 0, 0, w, h); return c; }
 // character sheets: 4 frames x 4 rows (down, right, up, left), 16x32 each; game frames 0=stand, 1/2=steps
 function makeHuman(name, filter) {
   const r = ATLAS[name], o = {};
   ['down', 'right', 'up', 'left'].forEach((d, row) => { o[d] = [0, 1, 3].map(f => tint(cut(r, f * 16, row * 32, 16, 32), filter)); });
   o.tall = true; return o;
+}
+// shared cast: makeHuman's outfit hue plus a new hair colour [dark, light]. Every sheet paints hair in the same two palette
+// slots (HAIR0), so the swap is exact. Nurse hair is itself hue-shifted by tint, so swap it only with filter 0.
+const HAIR0 = { player: [0x432e27, 0x6a4834], girl: [0x341e14, 0x54321e], boy: [0x1e1e26, 0x343440], elder: [0x9696a0, 0xcdcdd4], nurse: [0xaa4678, 0xd26ea0] };
+function makeCast(name, filter, hair) {
+  const o = makeHuman(name, filter), [a, b] = HAIR0[name];
+  for (const d of ['down', 'right', 'up', 'left']) for (const c of o[d]) { const x = c.getContext('2d'), im = x.getImageData(0, 0, c.width, c.height), p = im.data;
+    for (let i = 0; i < p.length; i += 4) { const v = p[i] << 16 | p[i + 1] << 8 | p[i + 2], k = v === a ? 0 : v === b ? 1 : -1; if (k >= 0) { p[i] = hair[k] >> 16; p[i + 1] = hair[k] >> 8 & 255; p[i + 2] = hair[k] & 255; } }
+    x.putImageData(im, 0, 0); }
+  return o;
 }
 function initArt() {
   for (const k in ATLAS) IMG[k] = cut(ATLAS[k]);
@@ -285,6 +333,12 @@ function initArt() {
     birder: makeHuman('boy', 100), beach: makeHuman('girl', 170), bugkid: makeHuman('boy', 220), ranger: makeHuman('player', 115) });
   makeScrubTiles(); makeIndoorTiles(); makeCoastArt(); makeGroveArt(); SPR.nurse = makeHuman('nurse');
   Object.assign(SPR, { sailor: makeHuman('boy', 190), hiker: makeHuman('elder', 75), keeper: makeHuman('girl', 300), keeper2: makeHuman('girl', 240), grower: makeHuman('girl', 60), picker: makeHuman('boy', 40) });
+  makeFurniture();
+  Object.assign(SPR, { // shared cast for new content: role names
+    engineer: makeCast('boy', 250, [0xb08830, 0xe0c060]), barkeep: makeCast('nurse', 0, [0x1e1e26, 0x343440]), scholar: makeCast('elder', 0, [0x341e14, 0x54321e]),
+    angler: makeCast('player', 50, [0x9696a0, 0xcdcdd4]), tourist: makeCast('girl', 210, [0xb08830, 0xe0c060]), clerk: makeCast('girl', 270, [0x1e1e26, 0x343440]),
+    pilot: makeCast('player', 225, [0x6a2418, 0x963c24]), gardener: makeCast('girl', 120, [0xa0481c, 0xd0743a]), artist: makeCast('boy', 150, [0x20606a, 0x3a9aa0]),
+    watcher: makeCast('player', 330, [0xc8c8d4, 0xf4f4f8]) });
   monSprites();
 }
 // Edge "lips": in this tileset the 3x3 ring pieces belong on the grass tiles around water/paths,
@@ -544,6 +598,7 @@ function buildBeacon() {
     },
   };
 }
+function roomsSouth() { } // rooms inside Palm Haven, Beacon Inlet and the southern routes
 // Gym 1 (Beacon Inlet, Rock): rock-lane climb. Lanes zigzag up; each gym trainer watches the lane you must cross.
 function buildGym1() {
   const m = ['WWWWWWWWWWWW', 'WRR......RRW', 'W..........W', 'WRRRR..RRRRW', 'W..........W', 'W...RRRRRRRW', 'W..........W', 'WRRRRRRR...W', 'W..........W', 'W...RRRRRRRW', 'W..........W', 'WRRRRRRR...W', 'W..........W', 'W....mm....W'].map(r => r.split(''));
@@ -626,6 +681,7 @@ function buildBeach() {
     },
   };
 }
+function roomsMid() { } // rooms inside Grovepoint and the mid-coast areas
 function buildGrove() {
   const W = 34, H = 28, m = newArea(W, H);
   fill(0, 0, W, 2, 'T'); fill(0, H - 2, W, 2, 'T'); fill(0, 0, 2, H, 'T'); fill(W - 2, 0, 2, H, 'T');
@@ -820,6 +876,7 @@ function buildRidge() {
     },
   };
 }
+function roomsNorth() { } // rooms along the Beachline, River Road, Spirit Camp and the Old Fort
 // v0.30 BEACHLINE (Route 8, real anchor: SR 528 scrub and pastures west of the Space Coast). South: Cape Halcyon.
 // North (Starlight City) closed for now. Two fenced pastures, a power-line scrub with a one-way ledge onto the
 // tortoise sandhill, a palmetto maze with a hidden pocket, and a pond loop with a ledge back to the road.
@@ -892,6 +949,10 @@ function buildBeachline() {
     },
   };
 }
+// launch range events: launchTick runs every world frame, launchDraw after the world is drawn, launchNotice gives lines for notice boards
+function launchTick(dt) { }
+function launchDraw() { }
+function launchNotice() { return []; }
 // v0.31 LAUNCH RANGE (dead end east of Cape Halcyon; real anchor: Cape Canaveral pads + Mosquito Lagoon). Opens with the
 // LIFTOFF BADGE (so gym 3's far-away species stay uncatchable until you beat Vega). Two fenced pads, crawlerway,
 // scrub fields with ledges, lagoon beach with a sandbar pocket; the lagoon glows at night.
@@ -1310,6 +1371,7 @@ function buildFort() {
     exit(nx, ny) { if (ny < 0 && nx >= 34 && nx <= 35) return ['river', nx, AREAS.river.MH - 1]; },
   };
 }
+function roomsCape() { } // rooms inside Cape Halcyon and the Launch Range
 // v0.27 CAPE HALCYON (Space Coast town, real anchor: Titusville/Cape Canaveral). South: Glowwater Lagoon bridge.
 // North Beachline, west River Road and east Launch Range are closed for now; the gym is still being built.
 function buildCape() {
@@ -1358,6 +1420,7 @@ function buildCape() {
     },
   };
 }
+function roomsCity() { } // rooms inside Starlight City
 // v0.46 STARLIGHT CITY (gym 4; real anchor: downtown Orlando, Lake Eola fountain, citrus heritage; the theme parks are
 // out of town). Rob 12-14: "more of a city feel. More stuff to buy, people, houses" + paved ground (AREA.paved).
 // Street grid: Boulevard rows 20-21 (east exit: Beachline), North Rd x10-11 (Route 10, closed), South Rd x14-15
@@ -1472,11 +1535,12 @@ function buildGym4() {
     exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['starlight', 5, 9]; },
   };
 }
+function roomsInns() { } // per-INN additions (each INN is a clone of buildCenter / buildCenter2)
 // ---------- healing center interiors (one per town; Palm Haven's Inn) ----------
 // Legend (indoor maps): . floor, W wall, C counter, Q storage PC, V battle-sim terminal, U stairs,
 // p potted plant, t table, m door mat. Stairs are warp tiles; the mat row exits to the town door.
 function buildCenter(up = 'center2', out = ['town', 24, 24]) {
-  const m = ['WWWWWWWGWWWW', 'W...n....QUW', 'W.CCCCC....W', 'W..........W', 'W..........W', 'Wp...tt...pW', 'W..........W', 'W....mm....W'].map(r => r.replace('n', '.').split(''));
+  const m = ['WWWWWWWGNWWW', 'W...n....QUW', 'W.CCCCC....W', 'W..........W', 'W..........W', 'Wp...tt...pW', 'W..........W', 'W....mm....W'].map(r => r.replace('n', '.').split('')); // N = notice board beside the wall map
   return {
     name: 'INN', indoor: true, quiet: true, MW: 12, MH: 8, map: m, route: null, start: [5, 6],
     signs: [], buildings: [],
@@ -1498,12 +1562,28 @@ function buildCenter2(down = 'center') {
     exit() { },
   };
 }
+// room builder: AREAS.key = buildRoom({ name, rows, out: [area, x, y], npcs, reads, warps, start }) after the AREAS literal.
+// rows = equal-length strings with at least one door mat 'm' on the bottom row; walking down off any of those mats returns to `out`.
+// Rooms smaller than the 10x9-tile screen are drawn centred (center: true). Throws at load, naming the room, if the rows are malformed.
+function buildRoom(o) {
+  const { rows, out, ...rest } = o, name = o.name || '(unnamed room)', no = why => { throw new Error(`buildRoom ${name}: ${why}`); };
+  if (!Array.isArray(rows) || !rows.length) no('rows must be a non-empty array of strings');
+  const W = String(rows[0]).length, H = rows.length;
+  rows.forEach((r, y) => { if (typeof r !== 'string' || r.length !== W) no(`row ${y} is ${String(r).length} wide, row 0 is ${W}`); });
+  const mats = [...rows[H - 1]].flatMap((c, x) => c === 'm' ? [x] : []);
+  if (!mats.length) no("needs a door mat 'm' on the bottom row");
+  if (!Array.isArray(out) || out.length !== 3) no('out must be [area, x, y]');
+  return Object.assign({ indoor: true, quiet: true, route: null, center: true, start: [mats[(mats.length - 1) >> 1], H - 2], signs: [], buildings: [], npcs: [], reads: [] }, rest,
+    { name, MW: W, MH: H, map: rows.map(r => r.split('')), exit(nx, ny) { if (ny >= H && mats.includes(nx)) return out.slice(); } });
+}
 const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
   center_s: buildCenter('center2_s', ['spirit', 27, 7]), center2_s: buildCenter2('center_s'),
   starlight: buildStarlight(), gym4: buildGym4(), center_sc: buildCenter('center2_sc', ['starlight', 35, 18]), center2_sc: buildCenter2('center_sc') };
+// rooms inside existing buildings: one function per region, defined beside that region's builders
+roomsSouth(); roomsMid(); roomsNorth(); roomsCity(); roomsCape(); roomsInns();
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -1518,13 +1598,16 @@ function setArea(name) {
     if (ok(x + 1, y) && ok(x, y + 1) && ok(x + 1, y + 1)) { treeQ[y][x] = 1; treeQ[y][x + 1] = 2; treeQ[y + 1][x] = 3; treeQ[y + 1][x + 1] = 4; }
     else treeQ[y][x] = 5;
   }
-  npcs = AREA.npcs.map(([spr, x, y, t, act]) => Object.assign(ent(x, y, SPR[spr]), { home: [x, y], r: act ? 0 : 2, text: [t], act, wait: act ? 1e9 : 1 + Math.random() * 2 }));
+  // optional 6th element { when, still, dir }: `when` decides presence on entry (window.MC_ALLNPCS = test override, all present); still = never wanders or turns by itself
+  npcs = AREA.npcs.filter(n => !(n[5] && n[5].when) || window.MC_ALLNPCS || n[5].when()).map(([spr, x, y, t, act, o]) => { const still = !!(o && o.still);
+    return Object.assign(ent(x, y, SPR[spr], (o && o.dir) || 'down'), { home: [x, y], r: act || still ? 0 : 2, text: [t], act, still, wait: act || still ? 1e9 : 1 + Math.random() * 2 }); });
   for (const [id, q] of Object.entries(DATA.quests || {})) for (const [who, act] of [[q.npc, 'quest:'], [q.to, 'qto:']]) if (who && who.area === name)
     npcs.push(Object.assign(ent(who.x, who.y, SPR[who.sprite], who.dir || 'down'), { home: [who.x, who.y], r: 0, text: [''], act: act + id, wait: 1e9 }));
   for (const [id, t] of Object.entries(DATA.trainers)) if (t.area === name) npcs.push(Object.assign(ent(t.x, t.y, SPR[t.sprite], t.dir), { home: [t.x, t.y], r: 0, trainer: id, text: [t.after], wait: 1e9 }));
   trainerEv = null;
 }
 const SOLID = { K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
+Object.assign(SOLID, { b: 1, z: 1, h: 1, N: 1, g: 1, w: 1, d: 1 }); // furniture (makeFurniture): r (rug) stays walkable
 
 // ---------- entities ----------
 const SPR = { moss: makeMoss() }; // humans are added by initArt()
@@ -1617,6 +1700,7 @@ addEventListener('contextmenu', e => e.preventDefault());
 
 // ---------- audio (tiny synth) ----------
 let AC = null, soundOn = localStorage.getItem('mc_sound') !== '0';
+function musicTick() { } // background music: called every frame from loop()
 function audioInit() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (AC && AC.state === 'suspended') AC.resume(); }
 function tone(f, d, type = 'square', v = .06, when = 0, f2) {
   if (!AC || !soundOn) return;
@@ -1759,6 +1843,7 @@ let card = null; // summary screen state {i, page}
 // ---------- world update ----------
 let turnT = 0, chain = false, bumpT = 0, emote = null;
 const BUDDY_LINES = ['MOSSLING wiggles its leaf happily!', 'MOSSLING nuzzles your hand.', 'MOSSLING hums a little tune.', 'MOSSLING spins around in a circle!', 'MOSSLING looks at you and smiles.'];
+function noticeBoard() { say(['NOTICE BOARD', 'Nothing is posted today.']); } // stub: A on any 'N' tile; the notice-board feature replaces this body
 function interact() {
   const [dx, dy] = DIRS[player.dir], fx = player.x + dx, fy = player.y + dy;
   if (!buddy.spr.none && buddy.x === fx && buddy.y === fy) {
@@ -1766,14 +1851,16 @@ function interact() {
     say([BUDDY_LINES[Math.floor(Math.random() * BUDDY_LINES.length)].replace('MOSSLING', companionName())]); return;
   }
   const n = npcAt(fx, fy);
-  if (n && !n.moving) { n.dir = OPP[player.dir]; if (n.trainer) { trainerTalk(n); return; } if (n.act) { centerAct(n.act); return; } n.wait = 3; say(n.text[0]); return; }
+  if (n && !n.moving) { n.dir = OPP[player.dir]; if (n.trainer) { trainerTalk(n); return; } if (n.act) { centerAct(n.act); return; } if (!n.still) n.wait = 3; say(typeof n.text[0] === 'function' ? n.text[0]() : n.text[0]); return; } // lines may be a function, called per talk
   const s = signs.find(s => s.x === fx && s.y === fy); if (s) { say(s.text); return; }
+  const rd = AREA.reads && AREA.reads.find(r => r.x === fx && r.y === fy); if (rd) { say(typeof rd.text === 'function' ? rd.text() : rd.text); return; } // readable objects: the tile stays as drawn
   const b = buildings.find(b => b.door[0] === fx && b.door[1] === fy); if (b) { if (b.enter) { sfx.ok(); warp(...b.enter, 'up'); } else if (b.home) homeRest(); else if (b.healer) healerTalk(); else if (b.shop) shopTalk(b.shop); else say(b.text); return; }
   const t = tileAt(fx, fy);
   if (t === 'C') { const n2 = npcAt(fx + dx, fy + dy); if (n2 && n2.act) { centerAct(n2.act); return; } } // talk across the counter
   if (t === 'Q') { sfx.ok(); pcOpen(); return; }
   if (t === 'G') { sfx.ok(); tcView = { map: true }; return; } // region map on the Inn wall
   if (t === 'V') { sfx.ok(); simOpen(); return; }
+  if (t === 'N') { noticeBoard(); return; } // notice board (Inn wall boards, outdoor posts)
   if (t === 'P') pickUp(fx, fy);
   else if (hiddenAt(fx, fy)) findHidden(fx, fy);
   else if (t === '~') say(['The water is clear and cool. Tiny fish dart away.']);
@@ -1848,14 +1935,14 @@ function frameOf(e) {
 // ---------- world draw ----------
 function drawWorld() {
   for (const e of [player, buddy, ...npcs]) lerpPos(e);
-  const cx = Math.max(0, Math.min(MW * TS - VW, player.px + 8 - VW / 2));
-  const cy = Math.max(0, Math.min(MH * TS - VH, player.py + 8 - VH / 2 - 4));
+  const cx = AREA.center && MW * TS < VW ? (MW * TS - VW) / 2 : Math.max(0, Math.min(MW * TS - VW, player.px + 8 - VW / 2)); // buildRoom rooms smaller than the screen sit centred
+  const cy = AREA.center && MH * TS < VH ? (MH * TS - VH) / 2 : Math.max(0, Math.min(MH * TS - VH, player.py + 8 - VH / 2 - 4));
   const ox = Math.round(cx), oy = Math.round(cy);
   const af = Math.floor(time * 2) % 2;
   const x0 = Math.floor(ox / TS), y0 = Math.floor(oy / TS);
   for (let y = y0; y <= y0 + 10; y++) for (let x = x0; x <= x0 + 11; x++) {
     const t = tileAt(x, y), dx = x * TS - ox, dy = y * TS - oy;
-    if (AREA.indoor) { if (x < 0 || y < 0 || x >= MW || y >= MH) { g.fillStyle = '#000'; g.fillRect(dx, dy, TS, TS); } else g.drawImage(T.in[t] || T.in['.'], dx, dy); continue; } // v0.26.3: nothing drawn past an indoor map's edge
+    if (AREA.indoor) { if (x < 0 || y < 0 || x >= MW || y >= MH) { g.fillStyle = '#000'; g.fillRect(dx, dy, TS, TS); } else { g.drawImage(T.in[t === 'w' && isNight() ? 'wNight' : t] || T.in['.'], dx, dy); if (t === 'r') rugEdge(x, y, dx, dy); } continue; } // v0.26.3: nothing drawn past an indoor map's edge
     if (AREA.paved && (t === '.' || t === ':')) { g.drawImage(t === ':' ? T.road : T.pave, dx, dy); continue; } // v0.46 city ground
     if (t === '~') g.drawImage(T.water[(af + x + y) & 1], dx, dy);
     else if (t === ':') g.drawImage(IMG.pathA, 16, 16, 16, 16, dx, dy, 16, 16);
@@ -1878,6 +1965,7 @@ function drawWorld() {
       if (t === '*') g.drawImage(T.flower[af], dx, dy);
       else if (t === 'S') g.drawImage(T.sign, dx, dy);
       else if (t === 'P') g.drawImage(IMG.sack, dx, dy);
+      else if (t === 'N') g.drawImage(T.notice, dx, dy); // notice board post
       else if (t === 'F') {
         const l = tileAt(x - 1, y) === 'F', r = tileAt(x + 1, y) === 'F';
         g.drawImage(!l && !r ? (tileAt(x, y - 1) === 'F' ? IMG.fenceV2 : IMG.fenceV) : !l ? IMG.fenceL : !r ? IMG.fenceR : IMG.fenceM, dx, dy);
@@ -1955,12 +2043,13 @@ function loop() {
     else if (scene === 'title' && !menu) titleMenu();
   }
   if (scene === 'world' && !fadeTo && team.length) healTick(); else lastHealAt = Date.now();
+  musicTick(); if (scene === 'world' && !fadeTo) launchTick(dt);
   // draw in layers: each layer's pixels, then its crisp text, so upper boxes cover lower text
   sc.clearRect(0, 0, scr.width, scr.height);
   g.clearRect(0, 0, VW, VH);
   if (scene === 'title') { drawTitle(); flushLayer(); if (menu) drawMenu(menu); }
   else {
-    if (scene === 'battle') drawBattle(); else { drawWorld(); if (!AREA.indoor) { drawTint(); drawWeather(curWeather()); } if (AREA.glow && isNight()) drawLagoonGlow(...lastCam); drawFlash(); drawAreaBanner(); }
+    if (scene === 'battle') drawBattle(); else { drawWorld(); if (scene === 'world') launchDraw(); if (!AREA.indoor) { drawTint(); drawWeather(curWeather()); } if (AREA.glow && isNight()) drawLagoonGlow(...lastCam); drawFlash(); drawAreaBanner(); }
     flushLayer();
     if (teamView && !card) { drawTeam(); flushLayer(); }
     if (pcView && !card) { drawPC(); flushLayer(); }

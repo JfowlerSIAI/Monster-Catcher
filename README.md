@@ -25,6 +25,13 @@ bash battle-sim/build.sh      # -> apk/battle-sim/MonsterCatcher-BattleSim-v<ver
 - `savetest.js`: current, older and edge-state saves load through CONTINUE, every pause-menu screen and the PC work with them, and saving again loses nothing; odd saves the loader recovers still load; unreadable or broken saves leave CONTINUE greyed out (or bring you back to the title) with the stored text untouched, and the next SAVE brings CONTINUE back.
 - `talktest.js`: every NPC, sign, door, item, PC, region map and sim terminal in every area answers A and B always gets you back to walking; every quest can be started, finished and pays its reward exactly once.
 - `texttest.js`: draws the game's dialog pages, menus and screens (mostly one representative state each, filled with names and descriptions from the data); text must stay on screen and inside its box, not overlap, and not be cut short, measured with Courier New's metrics on every machine. Known layout problems are listed in the file; text the game shortens itself before drawing is not checked.
+`build.sh` regenerates `web/data.js` from `data/`, runs `uicheck.py`, `maptest.js` and `shoptest.js`, and fails on any error. Set `NODE_PATH` to your Playwright `node_modules` if not at `/opt/node-tools/node_modules`.
+It also runs `tools/smoketest.js` (a few seconds): it draws every area and presses A on every NPC, sign, readable object, notice board and text door, failing on page errors or dialog text that would freeze or overflow the game. Run it alone with `node tools/smoketest.js web` from `source/`.
+
+`build.sh` also runs these game tests (headless Chromium, same `NODE_PATH`):
+- `savetest.js`: current, older, edge-state and unreadable saves load through CONTINUE, every pause-menu screen and the PC work with them, and saving again loses nothing.
+- `talktest.js`: every NPC, sign, door, item, PC, region map and sim terminal in every area answers A and B always gets you back to walking; every quest can be started, finished and pays its reward exactly once.
+- `texttest.js`: every dialog page, menu and screen is drawn with every name and description it can show; text must stay on screen and inside its box, not overlap, and not be cut short (known layout issues are listed in the file).
 
 After adding monster art: `python3 -I source/tools/build_atlas.py source` (regenerates `web/assets.js`; not run by build.sh).
 

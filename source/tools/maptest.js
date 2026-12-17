@@ -3,7 +3,7 @@
 //  (a) finds every edge connection (probes AREA.exit on all border tiles), door, spawn point
 //  (b) source + arrival tiles walkable (not solid / building / NPC / trainer), connections round-trip
 //  (c) BFS (with one-way ledge hops) from every entry to every exit; flags unreachable exits + soft-locks
-//  (d) items (sacks + hidden), signs, doors, NPCs, trainers reachable
+//  (d) items (sacks + hidden), signs, readable objects, doors, NPCs (when-gated ones forced present), trainers reachable
 //  (e) real-engine walk: spawns the player, presses the d-pad, crosses every connection both ways,
 //      and steps off every spawn point.
 // Usage: node tools/maptest.js [webDir]   -> exit 1 on any ERROR. Report also written to build/maptest-report.txt
@@ -24,6 +24,7 @@ function staticCheck() {
   const E = m => out.errors.push(m), W = m => out.warns.push(m), I = m => out.info.push(m);
   const D4 = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }, OPPD = { up: 'down', down: 'up', left: 'right', right: 'left' };
   picked = []; beaten = []; beatenAt = {}; badges = Object.keys(BADGES); // v0.31: badge-gated exits are intentional; test the fully opened world
+  window.MC_ALLNPCS = true; // every `when`-gated NPC present (static pass and engine walk), so each must be reachable and none may block a path
   const names = Object.keys(AREAS), M = {};
   const key = (x, y) => x + ',' + y;
   for (const a of names) {
@@ -42,7 +43,7 @@ function staticCheck() {
       else if (r) exits.push({ x, y, d, to: r[0], tx: r[1], ty: r[2] });
     }
     const npcList = npcs.map(n => ({ x: n.x, y: n.y, trainer: n.trainer || null }));
-    M[a] = { a, MW, MH, map: map.map(r => r.slice()), pass, why, exits, closed, npcList, signs: signs.map(s => ({ x: s.x, y: s.y })),
+    M[a] = { a, MW, MH, map: map.map(r => r.slice()), pass, why, exits, closed, npcList, signs: signs.map(s => ({ x: s.x, y: s.y })), reads: (AREA.reads || []).map(r => ({ x: r.x, y: r.y })),
       doors: buildings.filter(b => b.door).map(b => ({ x: b.door[0], y: b.door[1], art: b.art })),
       grid: [] };
     const g = M[a].grid; for (let y = 0; y < MH; y++) { g.push([]); for (let x = 0; x < MW; x++) g[y].push(pass(x, y)); }
@@ -145,6 +146,7 @@ function staticCheck() {
       if (!adjR(n.x, n.y)) E(`[d] ${a}: ${who} at (${n.x},${n.y}) unreachable`);
     }
     for (const s of m.signs) if (!adjR(s.x, s.y)) W(`[d] ${a}: sign at (${s.x},${s.y}) unreachable`);
+    for (const r of m.reads) if (!adjR(r.x, r.y)) W(`[d] ${a}: readable object at (${r.x},${r.y}) unreachable`);
     for (const d of m.doors) if (!R.has(key(d.x, d.y + 1))) E(`[d] ${a}: door of ${d.art} at (${d.x},${d.y}) - tile below it (${d.x},${d.y + 1}) unreachable (${m.why(d.x, d.y + 1)})`);
   }
   for (const k in DATA.trainers) { const t = DATA.trainers[k]; if (!AREAS[t.area]) E(`[d] trainer ${k}: unknown area '${t.area}'`); }
