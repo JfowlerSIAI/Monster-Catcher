@@ -980,7 +980,7 @@ function buildGrove() {
         { when: { night: true }, lines: ['Mom says come home when the streetlight comes on.', 'We don\'t have a streetlight. I just go when she yells.'] },
       ], 'grove-boy')],
       // the survey-taker: here until the second badge
-      ['clerk', 18, 11, ['Survey two: do the orange trees ever talk to you?', 'Four percent: yes. One percent: "only in winter."', 'I\'ve stopped asking follow-ups.'], undefined, { when: () => badges.length <= 1, still: true, dir: 'right' }],
+      ['clerk', 18, 11, ['Survey two: do the orange trees ever talk to you?', 'Four percent: yes. One percent: "only in winter."', 'I\'ve stopped asking follow-ups.'], undefined, { when: () => nellStop() === 'grove', still: true, dir: 'right' }],
       // winter people at the red house: out front by day, Nov-Apr
       ['angler', 20, 23, () => altLines(['Back for the winter!', 'Up north the snow\'s up to the windowsills.', 'Two days in the car. We stopped once, for oranges.'], [
         { when: { weather: 'rain' }, lines: ['A little rain! Bev says it beats shoveling. Bev is right.'] },
@@ -1280,7 +1280,7 @@ function buildRidge() {
       // the survey-taker: on the ridge until the fourth badge
       ['clerk', 36, 25, () => altLines(['I\'m surveying hikers on CITRUS RIDGE.', '96% say the view is lovely.', 'The other 4% say they\'re a SKINKLET.', 'I didn\'t even print that box.', 'Every survey I run, same 4%.', 'I\'m starting to think it\'s the same SKINKLET.'], [
         { when: { weather: 'rain' }, lines: ['Rain kept most people home today.', 'The 4% still turned up.', 'The other 4% say they\'re a SKINKLET.', 'I didn\'t even print that box.', 'Every survey I run, same 4%.', 'I\'m starting to think it\'s the same SKINKLET.'] },
-      ], 'ridge-nell'), undefined, { when: () => badges.length <= 3, still: true, dir: 'down' }],
+      ], 'ridge-nell'), undefined, { when: () => nellStop() === 'ridge', still: true, dir: 'down' }],
       ['grower', 43, 11, () => altLines(['Grovepoint says it\'s all a "misunderstanding."', 'Course they do. That\'s exactly what you\'d say...', '...if you were the ones taking the water.'], [
         { when: { weather: 'rain' }, lines: ['Rain! Every grower on the ridge is smiling today.', 'Even me.'] },
       ], 'ridge-water'), undefined, { still: true, dir: 'down' }],
@@ -1401,7 +1401,7 @@ function buildBeachline() {
         { when: { weather: 'rain' }, lines: ['The hawks don\'t mind the rain.', 'I mind it for them. Somebody has to.'] }], 'beachline-hawks'), undefined, { still: true, dir: 'up' }],
       ['ranger', 21, 25, () => altLines(['How many burrows on this hill?', 'I guessed 300 and wrote it down before I counted.', 'Real count: 280.', 'A made-up number on paper beats no number at all.'], [
         { lines: ['The BURROWEE here are the size of cookies.', 'Their burrows go down farther than I can see.', 'Nobody knows how far.'] }], 'beachline-count'), undefined, { still: true, dir: 'down' }],
-      ['clerk', 18, 3, ['Do you drive the BEACHLINE for the beaches?', 'Yes: 61%. For the scrub: 35%.', '"I am a SIGNIT": 4%. I didn\'t print that box either.'], undefined, { still: true, dir: 'left', when: () => badges.length === 3 }],
+      ['clerk', 18, 3, ['Do you drive the BEACHLINE for the beaches?', 'Yes: 61%. For the scrub: 35%.', '"I am a SIGNIT": 4%. I didn\'t print that box either.'], undefined, { still: true, dir: 'left', when: () => nellStop() === 'beachline' }],
       ['artist', 27, 11, () => altLines(['Out here you can see the stars.', 'In STARLIGHT CITY you can\'t see a single one. I checked.'], [
         { lines: ['The GLIMMOTH blink along with the stars. Watch a while.', '...There. Right in time.'] }], 'beachline-stars'), undefined, { still: true, dir: 'up', when: () => isNight() }],
       ['engineer', 3, 13, () => altLines(['The crew packed up last week.', 'I stayed to fetch the orange barrels.', 'The SIGNIT keep moving them. I\'ve been here a while.'], [
@@ -1426,9 +1426,11 @@ function beachDrover() {
   return dayPick('beachline-roy', L.slice(1));
 }
 
-// launch range events: launchTick runs every world frame, launchDraw after the world is drawn, launchNotice gives lines for notice boards
+// launch range events: launchTick runs every world frame, launchDraw after the world is drawn, launchGlow outdoors after the night
+// tint and the weather (what gives light stays bright), launchNotice gives lines for notice boards
 function launchTick(dt) { launchStep(dt); }
 function launchDraw() { launchPaint(); }
+function launchGlow() { launchShine(); }
 function launchNotice() { return launchNoticeLines(); }
 // v0.31 LAUNCH RANGE (dead end east of Cape Halcyon; real anchor: Cape Canaveral pads + Mosquito Lagoon). Opens with the
 // LIFTOFF BADGE (so gym 3's far-away species stay uncatchable until you beat Vega). Two fenced pads, crawlerway,
@@ -1613,7 +1615,13 @@ function launchStep(dt) {
 }
 const launchFace = (dx, dy) => Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
 const launchDusk = () => { const d = clockNow(), m = d.getHours() * 60 + d.getMinutes(); return (m >= 1100 && m <= 1210) || (m >= 380 && m <= 425); }; // high smoke still in sunlight after sunset (or before sunrise)
-// ----- drawing (launchDraw): the pads, the rocket, the climb and the smoke on the range; a light in the sky from farther off
+// ----- drawing: the pads, the rocket, the climb and the smoke on the range; a light in the sky from farther off. By day it is all
+// one pass (launchDraw). Once the night tint is on, launchDraw draws only the things (pads, towers, rockets, smoke in shadow) and
+// launchGlow, after the tint, draws what gives light (flames, the climbing light, the landing burn, the sunlit plume, warning lights,
+// the green lagoon) and the light the flames and the pad lamps throw on what is near them.
+let launchLayer = 0, launchDk = 0, launchNite = false, launchShX = 0, launchShY = 0; // layer: 0 = everything, 1 = the things, 2 = the lights; dk: how dark it is for thrown light (0-1); isNight() this frame; this frame's shake
+const launchStands = (pad, t) => !!launchEv && launchEv.pad === pad && (t < 0 || (launchEv.scrub && t < 10800)) && t > -18000; // a rocket on that pad
+const launchDrift = t => t > 6 ? (t - 6) * (t - 6) * .35 : 0; // the rocket leans east once it clears the tower, px
 let launchArt = null;
 function launchSprites() { // built on first use: towers, pad decks and the two rockets, in the game's pixel style
   const k = '#1b1b2a', P = { k, w: '#f4f4ee', s: '#c4c8d2', d: '#3c3c4c', g: '#8a8e9a', r: '#d0463c', y: '#f0c040', o: '#c0502e', O: '#7a2e1a', c: '#a8a8b0', C: '#6c6c78', b: '#2a2a3a' };
@@ -1651,15 +1659,18 @@ function launchFront1(e, baseY, x0, x1, ox, oy) { if (!e || !e.spr || e.spr.none
 function launchFront(baseY, x0, x1, ox, oy) { launchFront1(buddy, baseY, x0, x1, ox, oy); for (const n of npcs) launchFront1(n, baseY, x0, x1, ox, oy); launchFront1(player, baseY, x0, x1, ox, oy); }
 function launchRange(ox, oy) {
   if (!launchArt) launchSprites();
-  const t = launchEv ? launchT : -1e9, night = isNight();
+  const t = launchEv ? launchT : -1e9, night = launchNite, L = launchLayer;
   for (const pad of launchPads) {
     const [px, py] = launchPad[pad], sx = px - ox, sy = py - oy;
     if (sx < -40 || sx > VW + 40 || sy < -10 || sy > VH + 90) continue;
-    const mine = launchEv && launchEv.pad === pad, standing = mine && (t < 0 || (launchEv.scrub && t < 10800)) && t > -18000, deck = pad === 'A' ? launchArt.deckA : launchArt.deckB;
-    g.drawImage(deck, sx - 12, sy - 16); g.drawImage(launchArt.tower, sx + 9, sy - 76);
-    if (night && Math.floor(time * 1.2) % 2) { g.fillStyle = '#ff4030'; g.fillRect(sx + 12, sy - 76, 1, 1); } // the tower's warning light
+    const mine = launchEv && launchEv.pad === pad, standing = launchStands(pad, t), deck = pad === 'A' ? launchArt.deckA : launchArt.deckB;
+    if (L !== 2) { g.drawImage(deck, sx - 12, sy - 16); g.drawImage(launchArt.tower, sx + 9, sy - 76); }
+    if (L !== 1 && night && Math.floor(time * 1.2) % 2) { // the tower's warning light, with a little halo once it is dark
+      if (launchDk) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .4 * launchDk; g.fillStyle = '#ff4030'; g.fillRect(sx + 11, sy - 77, 3, 3); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
+      g.fillStyle = '#ff4030'; g.fillRect(sx + 12, sy - 76, 1, 1);
+    }
     const R = pad === 'A' ? launchArt.A : launchArt.B, rw = R.width, rh = R.height;
-    if (standing) {
+    if (standing && L !== 2) {
       if (!(t > -240)) { g.fillStyle = '#7a2e1a'; g.fillRect(sx + 4, sy - rh + 14, 5, 2); } // the access arm, swung away for the last four minutes
       g.drawImage(R, sx - (rw >> 1), sy - rh);
       if (t > -3600 && !(launchEv.scrub && t > 1800)) for (let i = 0; i < 6; i++) { // vents: cold oxygen boiling off, carried west on the sea breeze
@@ -1668,55 +1679,62 @@ function launchRange(ox, oy) {
       }
       g.globalAlpha = 1;
     }
-    launchFront(py - 2, px - 24, px + 24, ox, oy);
+    if (L !== 2) launchFront(py - 2, px - 24, px + 24, ox, oy);
     if (mine && !launchEv.scrub && t > -3 && t < 240) launchBurn(pad, sx, sy, t, R, ox, oy);
   }
 }
-// ignition, liftoff and the smoke it leaves on the range
+// ignition, liftoff and the smoke it leaves on the range (the smoke and the rocket are things, the flame is a light)
 function launchBurn(pad, sx, sy, t, R, ox, oy) {
-  const rw = R.width, rh = R.height, z = launchZ(t), bx = sx + Math.round(t > 6 ? (t - 6) * (t - 6) * .35 : 0), by = sy - z;
+  const rw = R.width, rh = R.height, z = launchZ(t), bx = sx + Math.round(launchDrift(t)), by = sy - z, L = launchLayer;
   g.globalAlpha = 1;
-  // the ground cloud: steam rolling out of both ends of the flame trench, along the ground, then slowly up and away west
-  for (let i = 0; i < 56; i++) {
-    const te = -2.6 + i * .16, age = t - te; if (age < 0) break;
-    const side = i % 2 ? 1 : -1, sp = 14 + launchRnd(i, 2) * 22, d = sp * 2.6 * (1 - Math.exp(-age / 2.6)), lift = Math.min(18, age * .5) + launchRnd(i, 4) * 6;
-    const x = sx + 4 + side * (8 + d) - age * 1.4, y = sy + 8 + (launchRnd(i, 1) - .3) * 14 - lift, r = 2 + Math.min(9, age * 1.1) * (.6 + launchRnd(i, 3) * .5);
-    if (x < -20 || x > VW + 20 || y < -20 || y > VH + 20) continue;
-    g.globalAlpha = Math.min(1, age * 1.5) * Math.max(0, 1 - age / 180); launchCloud(x, y, r);
+  if (L !== 2) {
+    // the ground cloud: steam rolling out of both ends of the flame trench, along the ground, then slowly up and away west
+    for (let i = 0; i < 56; i++) {
+      const te = -2.6 + i * .16, age = t - te; if (age < 0) break;
+      const side = i % 2 ? 1 : -1, sp = 14 + launchRnd(i, 2) * 22, d = sp * 2.6 * (1 - Math.exp(-age / 2.6)), lift = Math.min(18, age * .5) + launchRnd(i, 4) * 6;
+      const x = sx + 4 + side * (8 + d) - age * 1.4, y = sy + 8 + (launchRnd(i, 1) - .3) * 14 - lift, r = 2 + Math.min(9, age * 1.1) * (.6 + launchRnd(i, 3) * .5);
+      if (x < -20 || x > VW + 20 || y < -20 || y > VH + 20) continue;
+      g.globalAlpha = Math.min(1, age * 1.5) * Math.max(0, 1 - age / 180); launchCloud(x, y, r);
+    }
+    // the column it climbs out of, drifting west as it spreads
+    for (let j = 0; j < 110; j++) {
+      const te = j * .075, age = t - te; if (age < 0) break;
+      const h = launchZ(te), x = sx + launchDrift(te) - age * (1 + h * .01) + (launchRnd(j, 5) - .5) * Math.min(9, 1.5 + age * .45), y = sy - h - 4 + (launchRnd(j, 6) - .5) * 4, r = (1.3 + Math.min(8, age * .4)) * (.6 + launchRnd(j, 7) * .8) * (h < 30 ? 1.4 : 1);
+      if (y < -20 || y > VH + 20 || x < -20 || x > VW + 20) continue;
+      g.globalAlpha = Math.max(0, 1 - age / 200) * (.6 + launchRnd(j, 8) * .4); launchCloud(x, y, r);
+    }
+    g.globalAlpha = 1;
   }
-  // the column it climbs out of, drifting west as it spreads
-  for (let j = 0; j < 110; j++) {
-    const te = j * .075, age = t - te; if (age < 0) break;
-    const h = launchZ(te), x = sx + (te > 6 ? (te - 6) * (te - 6) * .35 : 0) - age * (1 + h * .01) + (launchRnd(j, 5) - .5) * Math.min(9, 1.5 + age * .45), y = sy - h - 4 + (launchRnd(j, 6) - .5) * 4, r = (1.3 + Math.min(8, age * .4)) * (.6 + launchRnd(j, 7) * .8) * (h < 30 ? 1.4 : 1);
-    if (y < -20 || y > VH + 20 || x < -20 || x > VW + 20) continue;
-    g.globalAlpha = Math.max(0, 1 - age / 200) * (.6 + launchRnd(j, 8) * .4); launchCloud(x, y, r);
-  }
-  g.globalAlpha = 1;
   if (t < 14 && by > -40) { // the rocket and its flame
-    const fl = t < 0 ? 3 + (t + 3) * 2 : 10 + Math.min(10, t * 4), f = Math.random() * 3;
-    g.drawImage(R, bx - (rw >> 1), by - rh);
-    g.fillStyle = '#e8702a'; g.fillRect(bx - 4, by, 8, Math.round(fl * .8 + f));
-    g.fillStyle = '#ffd24a'; g.fillRect(bx - 3, by, 6, Math.round(fl * .6 + f));
-    g.fillStyle = '#fffbe8'; g.fillRect(bx - 2, by, 4, Math.round(fl * .35 + f * .5));
-    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .35; g.fillStyle = '#ff9a40'; // glow round the flame
-    g.fillRect(bx - 12, by - 4, 24, Math.round(fl + 12)); g.fillRect(bx - 7, by - 9, 14, Math.round(fl + 22)); g.restore();
+    const fl = launchFlame(t), f = L === 1 ? 0 : Math.random() * 3;
+    if (L !== 2) g.drawImage(R, bx - (rw >> 1), by - rh);
+    if (L !== 1) {
+      g.fillStyle = '#e8702a'; g.fillRect(bx - 4, by, 8, Math.round(fl * .8 + f));
+      g.fillStyle = '#ffd24a'; g.fillRect(bx - 3, by, 6, Math.round(fl * .6 + f));
+      g.fillStyle = '#fffbe8'; g.fillRect(bx - 2, by, 4, Math.round(fl * .35 + f * .5));
+      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .35 * (1 - .85 * (L === 2 ? launchDk : 0)); g.fillStyle = '#ff9a40'; // glow round the flame (at night the thrown light does most of this)
+      g.fillRect(bx - 12, by - 4, 24, Math.round(fl + 12)); g.fillRect(bx - 7, by - 9, 14, Math.round(fl + 22)); g.restore();
+    }
   }
 }
+const launchFlame = t => t < 0 ? 3 + (t + 3) * 2 : 10 + Math.min(10, t * 4); // the flame's length, px
 // the sky: the light climbing away, its trail, the first stage's landing burn, and at dusk the plume lit by the sun.
 // It rises from (Sx, Sy) on screen, straight up at first, then leans east (right) as it heads downrange.
 function launchPath(Sx, Sy, sz, u, o) { const k = Math.max(0, Math.min(80, u)) / 80; return o ? Sy - (Sy - 8) * (1 - (1 - k) * (1 - k)) : Sx + 38 * sz * Math.pow(k, 1.6); } // o: 0 = x, 1 = y
 function launchSky(Sx, Sy, t, sz, lit, pad, from) {
-  const T = 80, path = launchPath, dark = isNight() && !lit;
-  if (t > -3 && t < 6 && from <= 0) { const a = (t < 0 ? (t + 3) / 3 : 1 - t / 6) * .5; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#ff9a50'; // the glow of ignition over the horizon
-    g.fillRect(Math.round(Sx - 7 * sz), Sy - 1, Math.round(14 * sz), 3); g.fillRect(Math.round(Sx - 3 * sz), Sy - 3, Math.round(6 * sz), 6); g.restore(); }
+  const T = 80, path = launchPath, dark = launchNite && !lit, sh = launchLayer !== 1, nk = launchLayer === 2 ? launchDk : 0; // sh: this pass draws the lights; nk: how dark it is round them
+  if (sh && t > -3 && t < 6 && from <= 0) { const a = (t < 0 ? (t + 3) / 3 : 1 - t / 6) * .5; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#ff9a50'; // the glow of ignition over the horizon
+    g.fillRect(Math.round(Sx - 7 * sz), Sy - 1, Math.round(14 * sz), 3); g.fillRect(Math.round(Sx - 3 * sz), Sy - 3, Math.round(6 * sz), 6);
+    if (nk) launchLamp(0, Sx, Sy, 24 * sz, 8 * sz, a * nk * 1.6, 'lighter'); // at night the whole sky over there lights up
+    g.restore(); }
   if (t < Math.max(0, from)) return;
-  for (let k = 1; k <= 40; k++) { // the trail: thick and bright near the rocket, spreading, thinning and drifting as it ages
+  if (lit ? sh : launchLayer !== 2) for (let k = 1; k <= 40; k++) { // the trail: thick and bright near the rocket, spreading, thinning and drifting as it ages (in sunlight it is a light)
     const u = t - k * 1.6; if (u < from) break; const age = t - u, x = path(Sx, Sy, sz, u, 0) - age * .06 + Math.sin(u * .19) * Math.min(5, age * .03) * sz, y = path(Sx, Sy, sz, u, 1) + age * .015, a = Math.max(0, 1 - age / 300) * Math.min(1, (u - from + .5) / 3) * (age < 20 ? .9 : .5 + .4 * Math.max(0, 1 - (age - 20) / 60));
     if (a <= 0 || y < -8) continue; g.globalAlpha = a * (dark ? .45 : .8); const r = (.6 + Math.min(2.4, age * .025)) * sz * (1.3 - u / T * .6);
     if (r >= 1.4) launchCloud(x, y, r, lit); else launchPuff(x, y, Math.max(.6, r), lit ? '#ffd0b0' : dark ? '#9aa0b0' : '#e8eaf0');
   }
   g.globalAlpha = 1;
-  if (lit && t > 30) { // high enough to catch the sun after it has set down here: a glowing bloom with ribbons trailing under it
+  if (sh && lit && t > 30) { // high enough to catch the sun after it has set down here: a glowing bloom with ribbons trailing under it
     const R = Math.min(24, 3 + (t - 30) * .1) * sz, jx = path(Sx, Sy, sz, 56, 0) - (t - 56) * .04, jy = Math.max(path(Sx, Sy, sz, 56, 1), R * .9 + 2) + 6, a = Math.min(1, (t - 30) / 40) * Math.max(0, Math.min(1, (620 - t) / 240));
     g.save(); g.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 4; i++) { g.globalAlpha = a * (.22 - i * .035); g.fillStyle = launchBloom[i]; const rr = R * (1 - i * .2), hh = rr * .8; // a dome, row by row
@@ -1725,17 +1743,60 @@ function launchSky(Sx, Sy, t, sz, lit, pad, from) {
       for (let s = 0; s < len; s += 2) g.fillRect(Math.round(fx + Math.sin(s * .3 + time * .5 + i) * 1.5), Math.round(jy + s), 1, 2); }
     g.restore();
   }
-  if (t < T) { // the light itself, shrinking as it goes
+  if (sh && t < T) { // the light itself, shrinking as it goes
     const x = Math.round(path(Sx, Sy, sz, t, 0)), y = Math.round(path(Sx, Sy, sz, t, 1)), fade = t > 60 ? (T - t) / 20 : 1, big = sz >= .5 && t < 45;
+    if (nk) { // at night: the plume just behind it lit by its own flame, and a halo
+      g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = '#ff9a40';
+      for (let k = 1; k <= 10; k++) { const u = t - k * .5; if (u < Math.max(0, from)) break; g.globalAlpha = nk * fade * (1 - k / 11) * .7; g.fillRect(Math.round(path(Sx, Sy, sz, u, 0)) - (big ? 1 : 0), Math.round(path(Sx, Sy, sz, u, 1)) + 2, big ? 3 : 1, 2); }
+      launchLamp(0, x + .5, y + 2, big ? 11 : 6, big ? 11 : 6, nk * fade * .7, 'lighter'); g.restore(); }
     g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .4 * fade; g.fillStyle = '#ffb060'; if (big) { g.fillRect(x - 3, y, 7, 4); g.fillRect(x - 1, y - 2, 3, 8); } else g.fillRect(x - 1, y - 1, 4, 4); g.restore();
     g.globalAlpha = fade; g.fillStyle = '#ffd060'; g.fillRect(x - 1, y, big ? 3 : 2, big ? 5 : 2); g.fillStyle = '#ffffff'; g.fillRect(x, y, big ? 1 : 1, big ? 3 : 1); g.globalAlpha = 1;
   }
-  if (pad === 'A' && t > 428 && t < 462) { // the first stage coming home on its landing burn, sinking out of sight
+  if (sh && pad === 'A' && t > 428 && t < 462) { // the first stage coming home on its landing burn, sinking out of sight
     const k = (t - 428) / 34, x = Math.round(Sx + 22 * sz), y = Math.round(8 + (Sy - 4) * k);
+    if (nk) { g.save(); launchLamp(0, x, y + 2, 6, 6, nk * .8 * (k > .85 ? (1 - k) / .15 : 1), 'lighter'); g.restore(); } // its glow at night
     g.globalAlpha = k > .85 ? (1 - k) / .15 : 1; g.fillStyle = '#ffd060'; g.fillRect(x - 1, y, 2, 3); g.fillStyle = '#fff6d0'; g.fillRect(x - 1, y + 1, 2, 1); g.fillStyle = '#e8702a'; g.fillRect(x - 1, y + 3, 2, 1 + (Math.random() * 2 | 0)); g.globalAlpha = 1;
   }
 }
-function launchPaint() { g.save(); launchPaint1(); g.restore(); if (launchShake > 0) { const a = Math.round((Math.random() * 2 - 1) * launchShake), b = Math.round((Math.random() * 2 - 1) * launchShake); if (a || b) g.drawImage(buf, a, b); } } // the shake: the whole picture nudged a pixel or two
+function launchPaint() { // launchDraw: everything by day, only the things once the night tint is on; then the shake, the whole picture nudged a pixel or two
+  const near = !AREA.indoor && launchView[areaName] && (areaName === 'launch' || (launchEv && !launchEv.scrub && launchT >= -3 && launchT <= 700)), n = near ? nightAmt() : 0;
+  launchNite = !!near && isNight(); launchLayer = n > 0 ? 1 : 0; launchDk = Math.max(0, Math.min(1, n * 1.5 - .5)); launchShX = launchShY = 0;
+  g.save(); launchPaint1(); g.restore();
+  if (launchShake > 0) { const a = Math.round((Math.random() * 2 - 1) * launchShake), b = Math.round((Math.random() * 2 - 1) * launchShake); if (a || b) g.drawImage(buf, a, b); launchShX = a; launchShY = b; }
+}
+function launchShine() { // launchGlow: the lights, when launchPaint left them for after the tint, nudged with the picture when it shakes
+  if (launchLayer !== 1) return; launchLayer = 2;
+  g.save(); g.translate(launchShX, launchShY); launchPaint1(); g.restore(); launchLayer = 0;
+}
+// the light thrown on what is near, after the tint: color-dodge brings back the colours the night took (and more, close in). The pad
+// lamps round a standing rocket; the flame on the deck, the tower, the ground cloud and the ground round the pad, fading as the rocket
+// climbs away; and close round the flame, the rocket's tail and the column it climbs out of
+function launchRelight(ox, oy) {
+  const k = launchDk, t = launchEv ? launchT : -1e9; if (k <= 0) return;
+  for (const pad of launchPads) {
+    const sx = launchPad[pad][0] - ox, sy = launchPad[pad][1] - oy;
+    if (sx < -130 || sx > VW + 130 || sy < -90 || sy > VH + 90) continue;
+    if (launchStands(pad, t)) { launchLamp(1, sx + 4, sy + 2, 34, 20, k * .8); launchLamp(1, sx, sy - 22, 12, 34, k * .6); }
+    if (!launchEv || launchEv.pad !== pad || launchEv.scrub || !(t > -3 && t < 60)) continue;
+    const z = launchZ(t), on = (t < 0 ? (t + 3) / 3 : 1) * (.88 + Math.random() * .12), r = 62 + Math.min(60, z * .3), by = sy - z;
+    launchFire(sx + 4, sy + 4, r, r * .62, k * on * 1.3 / (1 + z * z / 30000));
+    if (t < 14 && by > -60) launchFire(sx + launchDrift(t), by + launchFlame(t) * .4, 26, 26, k * on);
+  }
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+}
+const launchFire = (x, y, rx, ry, a) => { launchLamp(2, x, y, rx, ry, a, 'multiply'); launchLamp(0, x, y, rx, ry, a); }; // firelight: the night's blue taken out, then warm light in
+// light pools for the glow pass, built on first use: rings stepping down from the middle; 0 = a flame's warm light, 1 = the pad lamps' white,
+// 2 = the warm filter under firelight. Drawn stretched to (rx, ry) round (x, y) at strength a, with color-dodge unless op says otherwise
+let launchLamps = null;
+const launchRing = [1, .86, .72, .59, .47, .36, .26, .17, .09];
+function launchLamp(kind, x, y, rx, ry, a, op) {
+  if (!launchLamps) launchLamps = ['rgb(184,96,22)', 'rgb(132,130,96)', 'rgb(255,214,130)'].map(col => { const n = 64, c = document.createElement('canvas'); c.width = c.height = n; const cx = c.getContext('2d'); cx.fillStyle = col;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const d = Math.hypot(i + .5 - n / 2, j + .5 - n / 2) / (n / 2); if (d < 1) { cx.globalAlpha = launchRing[d * launchRing.length | 0]; cx.fillRect(i, j, 1, 1); } }
+    return c; });
+  const w = Math.round(rx) * 2, h = Math.round(ry) * 2, l = Math.round(x) - (w >> 1), tp = Math.round(y) - (h >> 1);
+  if (!(a > .01) || w < 2 || h < 2 || l > VW || tp > VH || l + w < 0 || tp + h < 0) return;
+  g.globalCompositeOperation = op || 'color-dodge'; g.globalAlpha = Math.min(1, a); g.drawImage(launchLamps[kind], l, tp, w, h);
+}
 // the Annex's countdown clock on the back wall: little amber digits, T-minus before liftoff and T-plus for the hour after
 const launchDigits = ['111101101101111', '010110010010111', '111001111100111', '111001111001111', '101101111001001', '111100111001111', '111100111101111', '111001001001001', '111101111101111', '111101111001111'];
 let launchWall = null, launchWallAt = -1;
@@ -1748,11 +1809,13 @@ function launchWallClock(ox, oy) {
   for (let i = 0, px = x0 + 2; i < 7; i++) { if (d[i] < 0) { g.fillRect(px, y0 + 4, 1, 1); g.fillRect(px, y0 + 6, 1, 1); px += 2; continue; }
     const f = live || s.phase === 'scrub' ? launchDigits[d[i]] : '000000111000000'; for (let k = 0; k < 15; k++) if (f[k] === '1') g.fillRect(px + k % 3, y0 + 3 + (k / 3 | 0), 1, 1); px += 4; }
 }
-function launchPaint1() {
-  if (areaName === 'cape_annex') launchWallClock(lastCam[0], lastCam[1]);
-  const ev = launchEv, v = launchView[areaName]; if (!ev || !v || AREA.indoor || ev.scrub || launchT < -3 || launchT > 700) { if (areaName === 'launch') launchRange(lastCam[0], lastCam[1]); return; }
-  const t = launchT, far = launchFar[areaName], ox = lastCam[0], oy = lastCam[1];
-  if (areaName === 'launch' && isNight() && t > -1 && t < 120) { // the lagoon lights up green under a night launch
+function launchPaint1() { // one pass, as launchLayer says
+  const L = launchLayer, ox = lastCam[0], oy = lastCam[1];
+  if (areaName === 'cape_annex') launchWallClock(ox, oy);
+  if (L === 2 && areaName === 'launch') launchRelight(ox, oy); // the light thrown on the range goes down first, under the lights themselves
+  const ev = launchEv, v = launchView[areaName]; if (!ev || !v || AREA.indoor || ev.scrub || launchT < -3 || launchT > 700) { if (areaName === 'launch') launchRange(ox, oy); return; }
+  const t = launchT, far = launchFar[areaName];
+  if (L !== 1 && areaName === 'launch' && launchNite && t > -1 && t < 120) { // the lagoon lights up green under a night launch
     const k = Math.min(1, (t + 1) / 4) * Math.min(1, (120 - t) / 60); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = '#50ff90';
     for (let y = lastCam[3]; y <= lastCam[3] + 10; y++) for (let x = lastCam[2]; x <= lastCam[2] + 11; x++) { if (tileAt(x, y) !== '~') continue;
       for (let j = 0; j < 4; j++) { const f = launchRnd(x * 7 + j, y), tw = Math.sin(time * (2 + f * 3) + f * 30) * .5 + .5; if (tw < .35) continue;
@@ -1764,8 +1827,8 @@ function launchPaint1() {
     launchSky(Math.max(8, Math.min(140, px)), sy > -16 ? 10 : Math.min(46, 10 + (-16 - sy) * 2.2), t, 1, ev.dusk, ev.pad, sy > -16 ? from : 0);
     launchRange(ox, oy); // the pads and their smoke stand in front of the sky
   }
-  if (t > -3 && t < 16) { const ts = t, a = (ts < 0 ? (ts + 3) / 3 : ts < 4 ? 1 : 1 - (ts - 4) / 12) * (far ? .07 : .14) * (.85 + Math.random() * .15);
-    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#ffc890'; g.fillRect(0, 0, VW, VH); g.restore(); }
+  if (L !== 1 && t > -3 && t < 16) { const ts = t, a = (ts < 0 ? (ts + 3) / 3 : ts < 4 ? 1 : 1 - (ts - 4) / 12) * (far ? .07 : .14) * (.85 + Math.random() * .15); // the flash of ignition over everything
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#ffc890'; g.fillRect(-launchShX, -launchShY, VW, VH); g.restore(); }
 }
 // v0.44 (Rob 12-14): Route 12 split in two around SPIRIT CAMP. RIVER ROAD SOUTH (Route 12, real anchor: the north-flowing
 // St. Johns). South: Cape Halcyon (x20-21). North: Spirit Camp (x12-13). South x34-35: Old Fort, across the bridge.
@@ -2083,7 +2146,7 @@ function buildBone() {
       ], 'bone-oldhand')],
       ['hiker', 34, 9, ['My family has always tipped our hats to moles.', 'Even BUCKETLING.', 'Something about a molehill and a king\'s horse, long ago.', 'We were on the mole\'s side.'], undefined, { still: true, dir: 'down' }],
       // the survey-taker, at the end of her rounds (six badges or more)
-      ['clerk', 10, 25, ['I finally surveyed the SKINKLET themselves.', '96% hissed. 4% said they were people.', 'I\'ve decided to retire.'], undefined, { when: () => badges.length >= 6, still: true, dir: 'down' }],
+      ['clerk', 10, 25, ['I finally surveyed the SKINKLET themselves.', '96% hissed. 4% said they were people.', 'I\'ve decided to retire.'], undefined, { when: () => nellStop() === 'bone', still: true, dir: 'down' }],
       ['beach', 2, 26, () => altLines(['I found a shark tooth! And another. And another.', 'This whole valley used to be ocean, Dad says.'], [
         { when: { weather: 'sand' }, lines: ['Sandstorm! Good for fossils. The wind digs for you.'] },
       ], 'bone-kid'), undefined, { when: () => !isNight(), still: true, dir: 'up' }],
@@ -2409,7 +2472,7 @@ function buildCape() {
         ['Two parts oxidizer to one part fuel,', 'near enough, and a dash of luck.', 'My granddad mixed his favorite drink the same way.'], 'crew'), undefined, { still: true, dir: 'left' }],
       ['girl', 3, 16, () => altLines(['I\'ve searched every county record', 'for that THORNWILD fence.', 'No permit. No plan.', 'Just a note in the margin:', '"Ask the ranger who built it."'],
         [{ when: { flag: 'fence' }, lines: ['The ranger at SPIRIT CAMP built that fence?', 'It\'s in the records now.', 'Forty years and one question. Not bad.'] }], 'cape-clerk'), undefined, { when: () => badges.length >= 3, still: true, dir: 'right' }],
-      ['clerk', 10, 11, ['Survey three: has a rocket ever landed in your yard?', 'Four percent said yes.', 'Two showed me. One was a heron. One was a mailbox.'], undefined, { when: () => badges.length === 2, still: true }],
+      ['clerk', 10, 11, ['Survey three: has a rocket ever landed in your yard?', 'Four percent said yes.', 'Two showed me. One was a heron. One was a mailbox.'], undefined, { when: () => nellStop() === 'cape', still: true }],
       // Launch Avenue
       ['capeGran', 12, 14, () => altLines(['Call me MA\'AM, dear. To rhyme with "jam," not "farm."', 'I\'m not royalty. I simply like things done properly.'], [
         { when: { night: true }, lines: ['Out after dark, dear? Mind the crowds on launch nights.', 'They park on my lawn and call it "the good spot."'] },
@@ -2829,7 +2892,7 @@ function buildStarlight() {
       ['gardener', 34, 35, () => altLines(['The MONARCH people and the QUEEN people', 'both claim this milkweed patch.', 'Their caterpillars share it happily.', 'Caterpillars have no sense of history.'], [
         { lines: ['The count is the third Saturday in April.', 'I mow the day before. Nobody thanks me, but they notice.'] }], 'city-park-gardener'), undefined, { still: true, dir: 'right' }],
       ['clerk', 37, 35, () => Math.random() < .04 ? ['...Hsss. Sorry. Long day.'] : cityTurn('nell', [['Survey: which butterfly should reign?', 'MONARCH 48%. QUEEN 48%.', '"I am a SKINKLET": 4%. As usual.'],
-        ['Last survey:', 'Did you answer all my other surveys honestly?', 'Ninety-six percent said yes.', 'The other four just winked.']]), undefined, { still: true, when: () => badges.length >= 4 && badges.length <= 5 }],
+        ['Last survey:', 'Did you answer all my other surveys honestly?', 'Ninety-six percent said yes.', 'The other four just winked.']]), undefined, { still: true, when: () => nellStop() === 'starlight' }],
       ['watcher', 36, 34, ['Thirty-eight. Thirty-nine.', 'Please don\'t step on the milkweed. You\'ll be counted.'], undefined, { still: true, dir: 'right', when: cityCountDay }],
       ['watcher', 41, 34, ['Thirty-nine. Agreed.', 'Write it down quickly, before anybody changes their mind.'], undefined, { still: true, dir: 'left', when: cityCountDay }],
       ['watcher', 39, 36, ['Count day is the one day we all get along.', 'Shh. Forty.'], undefined, { still: true, dir: 'up', when: cityCountDay }],
@@ -3225,6 +3288,8 @@ const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), cente
   starlight: buildStarlight(), gym4: buildGym4(), center_sc: buildCenter('center2_sc', ['starlight', 35, 18]), center2_sc: buildCenter2('center_sc') };
 // rooms inside existing buildings: one function per region, defined beside that region's builders
 roomsSouth(); roomsMid(); roomsNorth(); roomsCity(); roomsCape(); roomsInns();
+// NELL the survey-taker works one stop a day: badges decide which stops are open to her, the day picks among them
+function nellStop() { const n = badges.length; return dayPick('nell', n >= 6 ? ['bone'] : n >= 4 ? ['starlight'] : n === 3 ? ['ridge', 'beachline'] : n === 2 ? ['ridge', 'cape'] : ['grove', 'ridge']); }
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -3246,6 +3311,7 @@ function setArea(name) {
     npcs.push(Object.assign(ent(who.x, who.y, SPR[who.sprite], who.dir || 'down'), { home: [who.x, who.y], r: 0, text: [''], act: act + id, wait: 1e9 }));
   for (const [id, t] of Object.entries(DATA.trainers)) if (t.area === name) npcs.push(Object.assign(ent(t.x, t.y, SPR[t.sprite], t.dir), { home: [t.x, t.y], r: 0, trainer: id, text: [t.after], wait: 1e9 }));
   trainerEv = null;
+  journalArea(name); // field journal: a place set foot in
 }
 const SOLID = { K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
 Object.assign(SOLID, { b: 1, z: 1, h: 1, N: 1, g: 1, w: 1, d: 1 }); // furniture (makeFurniture): r (rug) stays walkable
@@ -3814,6 +3880,7 @@ const BUDDY_LINES = ['MOSSLING wiggles its leaf happily!', 'MOSSLING nuzzles you
 function noticeBoard() { innBoard(); } // A on any 'N' tile: today's notices for that town (innBoard, beside the Inn builders)
 function interact() {
   const [dx, dy] = DIRS[player.dir], fx = player.x + dx, fy = player.y + dy;
+  journalLook(); // field journal: who or what answers this press
   if (!buddy.spr.none && buddy.x === fx && buddy.y === fy) {
     buddy.dir = OPP[player.dir]; emote = { t: 1.4 }; sfx.happy();
     say([BUDDY_LINES[Math.floor(Math.random() * BUDDY_LINES.length)].replace('MOSSLING', companionName())]); return;
@@ -3845,7 +3912,7 @@ function updateWorld(dt) {
   // player
   if (player.moving) {
     player.t += dt;
-    if (player.t >= player.dur) { player.moving = false; player.px = player.x * TS; player.py = player.y * TS; chain = true; const hop = player.hop; player.hop = false; const wt = AREA.warps && AREA.warps.find(w => w.x === player.x && w.y === player.y); if (wt) { chain = false; sfx.move(); warp(wt.to, wt.tx, wt.ty, wt.dir); return; } if (checkTrainers()) return; if (wanderStep()) return; if (!hop && tileAt(player.x, player.y) === ',') { sfx.grass(); if (scopeStep() || tryEncounter()) return; } }
+    if (player.t >= player.dur) { player.moving = false; player.px = player.x * TS; player.py = player.y * TS; chain = true; journalStep(); const hop = player.hop; player.hop = false; const wt = AREA.warps && AREA.warps.find(w => w.x === player.x && w.y === player.y); if (wt) { chain = false; sfx.move(); warp(wt.to, wt.tx, wt.ty, wt.dir); return; } if (checkTrainers()) return; if (wanderStep()) return; if (!hop && tileAt(player.x, player.y) === ',') { sfx.grass(); if (scopeStep() || tryEncounter()) return; } }
   }
   if (!player.moving) {
     if (jp('start')) { sfx.ok(); pauseMenu(); return; }
@@ -4017,7 +4084,7 @@ function loop() {
   g.clearRect(0, 0, VW, VH);
   if (scene === 'title') { drawTitle(); flushLayer(); if (menu) drawMenu(menu); }
   else {
-    if (scene === 'battle') drawBattle(); else { drawWorld(); if (scene === 'world') launchDraw(); if (!AREA.indoor) { drawTint(); drawWeather(curWeather()); } if (AREA.glow && isNight()) drawLagoonGlow(...lastCam); drawFlash(); drawAreaBanner(); }
+    if (scene === 'battle') drawBattle(); else { drawWorld(); if (scene === 'world') launchDraw(); if (!AREA.indoor) { drawTint(); drawWeather(curWeather()); if (scene === 'world') launchGlow(); } if (AREA.glow && isNight()) drawLagoonGlow(...lastCam); drawFlash(); drawAreaBanner(); }
     flushLayer();
     if (teamView && !card) { drawTeam(); flushLayer(); }
     if (pcView && !card) { drawPC(); flushLayer(); }

@@ -2208,7 +2208,8 @@ function drawQuestLog() {
     text(r.goal, 12, y + 13.5, r.done ? '#9aa0b0' : C.uiB, 4.4); text(r.where, 12, y + 19, '#7a84a0', 4); });
   if (rows.length > 5) text(`${top + 1}-${Math.min(rows.length, top + 5)} of ${rows.length}`, 148, 16, '#7a84a0', 4.4, { right: true });
 }
-function updateTC() { if (tcView.map && !(jp('b') || jp('start'))) return updateRegionMap(); if (tcView.quests && (jp('up') || jp('down'))) { const n = questRows().length; tcView.top = Math.max(0, Math.min(Math.max(0, n - 5), (tcView.top || 0) + (jp('down') ? 1 : -1))); } if (jp('b') || jp('start')) { sfx.back(); const wasMap = tcView.map; tcView = null; if (!wasMap) pauseMenu(); } }
+function updateTC(dt) { if (tcView.journal) return journalUpdate(dt); if (!tcView.map && !tcView.quests && jp('a')) { sfx.ok(); tcView = { journal: true, page: 0, js: tcView.js }; return; } // A on the card: the field journal
+  if (tcView.map && !(jp('b') || jp('start'))) return updateRegionMap(); if (tcView.quests && (jp('up') || jp('down'))) { const n = questRows().length; tcView.top = Math.max(0, Math.min(Math.max(0, n - 5), (tcView.top || 0) + (jp('down') ? 1 : -1))); } if (jp('b') || jp('start')) { sfx.back(); const wasMap = tcView.map; tcView = null; if (!wasMap) pauseMenu(); } }
 // ---------- region map (v0.18): wall map in every Inn. Sabalia draft layout (design/sabalia-map.png), source px -> screen.
 // Only built places are named; the rest of the region is a faint outline of roads still to come.
 const RMAP = {
@@ -2299,6 +2300,7 @@ function drawBadge(id, x, y) { // coquina: fan shell; blossom: five-petal orange
 function drawTC() {
   if (tcView.map) return drawRegionMap();
   if (tcView.quests) return drawQuestLog();
+  if (tcView.journal) return journalDraw(); // field journal: A on the card
   box(4, 8, 152, 128); text('TRAINER CARD', 10, 21, C.uiB, 7);
   g.fillStyle = '#d8f0e0'; g.fillRect(110, 14, 40, 44); g.drawImage(SPR.player.down[0], 118, 22, 24, 36);
   const rows = [['MONEY', `$${money}`], ['INDEX', `${seen.length}`], ['TEAM', `${team.length}`], ['BADGES', `${badges.length}`]];
@@ -2309,6 +2311,200 @@ function drawTC() {
     if (id && badges.includes(id)) drawBadge(id, x + 1, y + 1); else { g.fillStyle = '#c0c4d0'; g.fillRect(x + 5, y + 5, 6, 5); }
   });
   const last = badges[badges.length - 1]; if (last) text(`${BADGES[last].name} BADGE - ${BADGES[last].leader}, ${BADGES[last].town}`, 80, 133, '#5a6070', 4.2, { center: true });
+  journalCard(); // journal title under the portrait, and the A hint
+}
+// ---------- field journal: what the player has found. START > CARD, then A; < > turns the page, B goes back to the card ----------
+// Saved in flags.journal (plain JSON, filled in as you play; saves from before it start with none):
+//   places: area keys set foot in. met / read: { area: [x * 100 + y, ...] }: people spoken to, by the tile they stand on
+//   (trainers and quest people too), and signs, readable things, door notes and notice boards read, by their tile.
+//   wx: weather walked through outdoors ('clear', 'rain', 'sun', 'sand'). glow: areas whose water was seen glowing at night.
+//   hours / seasons: bit masks of the hours (0-23) and seasons (0 = Dec-Feb ... 3 = Sep-Nov) walked in. days / day and
+//   boards / boardDay: how many different days you walked / read a notice board, and the last such day. steps. chats: talks
+//   with your partner. rainChat / lateChat: 1 once you have talked to someone in the rain / between midnight and 4 AM.
+// Counts only include places, people and things that still exist, so a save keeps loading when any of them is removed.
+// Recording happens in setArea (journalArea), the player's step (journalStep) and A in the field (journalLook): cheap,
+// and only while scene === 'world' (the battle sim never records). Opening the journal never changes the save.
+const JOURNAL_WX = ['clear', 'rain', 'sun', 'sand'];
+const JOURNAL_HOME_ART = ['houseRed', 'houseGreen', 'aptPeach', 'aptBlue', 'aptMint']; // a room behind one of these doors is a home
+const journalDay = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, journalNum = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); // 12,000
+let journalOk = null; // the flags.journal object last checked, so a step does not re-check it
+function journalLog() { // the saved record, created on first use; repairs any field that is missing or the wrong shape
+  let J = flags.journal; if (J && J === journalOk) return J;
+  if (!J || typeof J !== 'object' || Array.isArray(J)) J = flags.journal = {};
+  for (const k of ['places', 'wx', 'glow']) if (!Array.isArray(J[k])) J[k] = [];
+  for (const k of ['met', 'read']) if (!J[k] || typeof J[k] !== 'object' || Array.isArray(J[k])) J[k] = {};
+  for (const k of ['hours', 'seasons', 'days', 'boards', 'steps', 'chats']) if (typeof J[k] !== 'number') J[k] = 0;
+  return journalOk = J;
+}
+function journalArea(name) { if (scene !== 'world' || !AREAS[name]) return; const P = journalLog().places; if (!P.includes(name)) P.push(name); } // entering an area
+function journalStep() { // the player finished a step: where, when, and in what weather
+  if (scene !== 'world') return;
+  const J = journalLog(), d = clockNow(), day = journalDay(d);
+  J.steps++; if (!J.places.includes(areaName)) J.places.push(areaName);
+  J.hours |= 1 << d.getHours(); J.seasons |= 1 << Math.floor((d.getMonth() + 1) % 12 / 3);
+  if (J.day !== day) { J.day = day; J.days++; }
+  if (AREA.indoor) return;
+  const w = curWeather() || 'clear'; if (!J.wx.includes(w)) J.wx.push(w);
+  if (AREA.glow && isNight() && !J.glow.includes(areaName)) J.glow.push(areaName);
+}
+function journalNote(kind, x, y) { const J = journalLog(), L = J[kind][areaName] || (J[kind][areaName] = []), id = x * 100 + y; if (!L.includes(id)) L.push(id); }
+function journalLook() { // A in the field: note who or what answers, in the same order interact() asks
+  if (scene !== 'world' || !player) return;
+  const [dx, dy] = DIRS[player.dir], fx = player.x + dx, fy = player.y + dy, J = journalLog(), t = tileAt(fx, fy);
+  if (!buddy.spr.none && buddy.x === fx && buddy.y === fy) { J.chats++; return; }
+  const talk = n => { const h = n.home || [n.x, n.y]; journalNote('met', h[0], h[1]); if (clockNow().getHours() < 4) J.lateChat = 1; if (curWeather() === 'rain') J.rainChat = 1; };
+  const board = () => { const day = journalDay(clockNow()); if (t === 'N' && J.boardDay !== day) { J.boardDay = day; J.boards++; } };
+  const n = npcAt(fx, fy); if (n && !n.moving) return talk(n);
+  if (signs.some(s => s.x === fx && s.y === fy) || (AREA.reads && AREA.reads.some(r => r.x === fx && r.y === fy))) { journalNote('read', fx, fy); return board(); }
+  const b = buildings.find(b => b.door[0] === fx && b.door[1] === fy);
+  if (b) { if (!b.enter && !b.home && !b.healer && !b.shop) journalNote('read', fx, fy); return; } // a locked door's note
+  if (t === 'C') { const n2 = npcAt(fx + dx, fy + dy); if (n2 && n2.act) return talk(n2); } // across the counter
+  if (t === 'N') { journalNote('read', fx, fy); board(); }
+}
+let journalW = null;
+function journalWorld() { // everything there is to find, from AREAS and DATA; built once (the world does not change after load)
+  if (journalW) return journalW;
+  const people = {}, reads = {}, add = (o, a, x, y) => (o[a] || (o[a] = new Set())).add(x * 100 + y), keys = Object.keys(AREAS);
+  for (const a of keys) { const A = AREAS[a];
+    for (const n of A.npcs || []) add(people, a, n[1], n[2]);
+    for (const s of (A.signs || []).concat(A.reads || [])) add(reads, a, s.x, s.y);
+    for (const b of A.buildings || []) if (b.door && 'text' in b) add(reads, a, b.door[0], b.door[1]);
+    (A.map || []).forEach((row, y) => [...row].forEach((c, x) => { if (c === 'N') add(reads, a, x, y); })); }
+  for (const q of Object.values(DATA.quests || {})) for (const w of [q.npc, q.to]) if (w && AREAS[w.area]) add(people, w.area, w.x, w.y);
+  for (const t of Object.values(DATA.trainers)) if (AREAS[t.area]) add(people, t.area, t.x, t.y);
+  const out = a => { const A = AREAS[a]; if (!A || !A.indoor || !A.exit) return null; // the outdoor door an interior leads out to: [area, x, y]
+    for (let x = 0; x < A.MW; x++) { const e = A.exit(x, A.MH); if (Array.isArray(e)) return e; } return null; };
+  const parent = {}, up = a => { for (let i = 0, k = a; i < 4; i++) { const A = AREAS[k]; if (!A) return null; if (!A.indoor) return k; // INN 2F and the lamp room: follow the stairs
+    const e = out(k); k = e ? e[0] : A.warps && A.warps[0] ? A.warps[0].to : null; } return null; };
+  for (const a of keys) parent[a] = up(a);
+  const room = a => AREAS[a].indoor && !/^(center|gym)/.test(a);
+  const homes = keys.filter(a => { if (!room(a)) return false; const e = out(a), O = e && AREAS[e[0]];
+    const b = O && (O.buildings || []).find(b => b.door && b.door[0] === e[1] && b.door[1] === e[2] - 1); return !!b && JOURNAL_HOME_ART.includes(b.art); });
+  const outdoor = keys.filter(a => !AREAS[a].indoor), order = [];
+  for (const o of outdoor) { order.push(o); for (const a of keys) if (AREAS[a].indoor && parent[a] === o) order.push(a); }
+  for (const a of keys) if (!order.includes(a)) order.push(a);
+  return journalW = { people, reads, homes, order, parent, inns: keys.filter(a => /^center(_[a-z]+)?$/.test(a)), ends: Object.keys(RM_SPURS).filter(a => AREAS[a]) };
+}
+// milestones: [name, line, icon, test]. test(stats) gives true/false or [have, need]. hidden: shown as ??? until earned
+const JOURNAL_MILESTONES = [
+  ['OUT THE DOOR', 'Took your first steps beyond PALM HAVEN.', 'place', s => s.outside],
+  ['GETTING AROUND', 'Set foot in 20 places.', 'place', s => [s.places, 20]],
+  ['EVERY CORNER', 'Set foot in every place in SABALIA.', 'place', s => [s.places, s.placesAll]],
+  ['ROAD\'S END', 'Reached the end of every dead-end road.', 'place', s => [s.ends, s.endsAll]],
+  ['SAYING HELLO', 'Spoke with 25 people.', 'people', s => [s.met, 25]],
+  ['MAKING FRIENDS', 'Spoke with 100 people.', 'people', s => [s.met, 100]],
+  ['KNOWS EVERYONE', 'Spoke with 250 people.', 'people', s => [s.met, 250]],
+  ['READS THE SIGNS', 'Read 25 signs, notes and shelves.', 'read', s => [s.read, 25]],
+  ['BOOKISH', 'Read 100 signs, notes and shelves.', 'read', s => [s.read, 100]],
+  ['COME ON IN', 'Stepped inside 3 homes.', 'home', s => [s.homes, 3]],
+  ['EVERY DOOR', 'Stepped inside every home in SABALIA.', 'home', s => [s.homes, s.homesAll]],
+  ['FREQUENT GUEST', 'Stopped in at every INN.', 'home', s => [s.inns, s.innsAll]],
+  ['GLOWWATER BY NIGHT', 'Saw the lagoon glow at night.', 'glow', s => s.glow.includes('lagoon')],
+  ['ALL WEATHERS', 'Walked out in every kind of weather.', 'weather', s => [s.wx, JOURNAL_WX.length]],
+  ['SAW ONE GO', 'Watched a rocket lift off.', 'launch', s => [s.launches, 1]],
+  ['KEEPING UP', 'Read a notice board on 5 different days.', 'board', s => [s.boards, 5]],
+  ['A WEEK OUT', 'Went exploring on 7 different days.', 'day', s => [s.days, 7]],
+  ['NIGHT OWL', 'Had a chat with someone after midnight.', 'people', s => s.lateChat, 1],
+  ['CAUGHT IN THE RAIN', 'Stopped for a chat in the pouring rain.', 'weather', s => s.rainChat, 1],
+  ['GOOD COMPANY', 'Stopped to talk with your partner 25 times.', 'people', s => [s.chats, 25], 1],
+  ['SEEN A FEW', 'Watched five rockets lift off.', 'launch', s => [s.launches, 5], 1],
+  ['SORE FEET', 'Walked 10,000 steps.', 'step', s => [s.steps, 10000], 1],
+  ['ROUND THE CLOCK', 'Walked in SABALIA at every hour of the day.', 'day', s => [s.hours, 24], 1],
+  ['FOUR SEASONS', 'Walked in SABALIA in every season.', 'day', s => [s.seasons, 4], 1],
+];
+const JOURNAL_RANKS = [[0, 'NEWCOMER'], [3, 'DAY TRIPPER'], [6, 'EXPLORER'], [10, 'PATHFINDER'], [14, 'LOCAL'], [19, 'OLD HAND'], [JOURNAL_MILESTONES.length, 'FIXTURE']];
+function journalStats() { // read-only: never creates or repairs flags.journal
+  const W = journalWorld(), J = flags.journal && typeof flags.journal === 'object' ? flags.journal : {};
+  const arr = k => Array.isArray(J[k]) ? J[k] : [], num = k => typeof J[k] === 'number' && J[k] > 0 ? Math.floor(J[k]) : 0, obj = k => J[k] && typeof J[k] === 'object' && !Array.isArray(J[k]) ? J[k] : {};
+  const bits = m => { let n = 0; for (m >>>= 0; m; m &= m - 1) n++; return n; }, places = new Set(arr('places').filter(a => AREAS[a]));
+  const per = (o, S) => { const r = {}; for (const [a, L] of Object.entries(o)) if (S[a] && Array.isArray(L)) r[a] = new Set(L.filter(i => S[a].has(i))).size; return r; };
+  const sum = r => Object.values(r).reduce((x, y) => x + y, 0), metAt = per(obj('met'), W.people), readAt = per(obj('read'), W.reads);
+  const s = { places: places.size, placesAll: Object.keys(AREAS).length, met: sum(metAt), read: sum(readAt), metAt, readAt, visited: places,
+    homes: W.homes.filter(a => places.has(a)).length, homesAll: W.homes.length, inns: W.inns.filter(a => places.has(a)).length, innsAll: W.inns.length,
+    ends: W.ends.filter(a => places.has(a)).length, endsAll: W.ends.length, wx: new Set(arr('wx').filter(w => JOURNAL_WX.includes(w))).size, glow: arr('glow'),
+    launches: typeof flags.launch_seen === 'number' && flags.launch_seen > 0 ? Math.floor(flags.launch_seen) : 0, boards: num('boards'), days: num('days'), steps: num('steps'), chats: num('chats'),
+    hours: bits(num('hours') & 0xffffff), seasons: bits(num('seasons') & 15), lateChat: !!J.lateChat, rainChat: !!J.rainChat,
+    outside: [...places].some(a => a !== 'town' && !AREAS[a].indoor) };
+  s.prog = JOURNAL_MILESTONES.map(m => { const r = m[3](s); return Array.isArray(r) ? [Math.min(r[0], r[1]), r[1], r[1] > 0 && r[0] >= r[1]] : [0, 0, !!r]; });
+  s.got = s.prog.filter(p => p[2]).length;
+  s.rank = JOURNAL_RANKS.filter(([n]) => s.got >= n).pop()[1];
+  return s;
+}
+let journalArt = null;
+function journalIcon(k, grey) { // 9x9 icons in the trainer card's pixel style; grey for what is not found yet
+  if (!journalArt) { const R = {
+      place: ['...kkk...', '..krrrk..', '.krrwrrk.', '.krwwwrk.', '.krrwrrk.', '..krrrk..', '...krk...', '....k....', '.........'],
+      people: ['.........', '.kkkkkkk.', 'kwwwwwwwk', 'kwkwkwkwk', 'kwwwwwwwk', '.kkkkkkk.', '..kwk....', '..kk.....', '.........'],
+      read: ['.kkkkk...', '.kwwwkk..', '.kwkkwwk.', '.kwwwwwk.', '.kwkkkwk.', '.kwwwwwk.', '.kwkkkwk.', '.kwwwwwk.', '.kkkkkkk.'],
+      home: ['....k....', '...krk...', '..krrrk..', '.krrrrrk.', 'kkkkkkkkk', '.kwwwwwk.', '.kwwkwwk.', '.kwwkwwk.', '.kkkkkkk.'],
+      weather: ['.........', '...kkk...', '..kwwwk..', '.kwwwwwkk', 'kwwwwwwwk', 'kwwwwwwwk', '.kkkkkkk.', '..b..b...', '.b..b....'],
+      launch: ['....k....', '...kwk...', '...kwk...', '...kwk...', '..kkwkk..', '..kwwwk..', '.kkwwwkk.', '.k.kok.k.', '....o....'],
+      board: ['kkkkkkkkk', 'kcwwcwwck', 'kcwwcwwck', 'kcccccrck', 'kcwwwccck', 'kkkkkkkkk', '.k.....k.', '.k.....k.', '.k.....k.'],
+      day: ['....y....', '.y..y..y.', '..yyyyy..', '..yyyyy..', 'yyyyyyyyy', '..yyyyy..', '..yyyyy..', '.y..y..y.', '....y....'],
+      step: ['.kk......', 'kkkk.....', 'kkkk..kk.', '.kk..kkkk', '.....kkkk', '.kk...kk.', '.kk......', '......kk.', '......kk.'],
+      glow: ['....b....', '....b....', '.b..b..b.', '..bbbbb..', 'bbbbwbbbb', '..bbbbb..', '.b..b..b.', '....b....', '....b....'],
+      star: ['..kkkkk..', '.kyyyyyk.', 'kyyywyyyk', 'kyywwwyyk', 'kyyywyyyk', '.kyyyyyk.', '..kkkkk..', '..kr.rk..', '..kr.rk..'],
+      hidden: ['..kkkk...', '.kk..kk..', '.....kk..', '....kk...', '...kk....', '...kk....', '.........', '...kk....', '...kk....'] };
+    const P = { k: '#283048', w: '#f8f4e8', r: '#d04030', b: '#4b9be0', o: '#f09030', c: '#c89858', y: '#f0b030' }, Q = { k: '#a0a6b8', w: '#e4e6ee', r: '#b8bcc8', b: '#b8bcc8', o: '#b8bcc8', c: '#c8ccd6', y: '#c8ccd6' };
+    journalArt = {}; for (const [n, rows] of Object.entries(R)) journalArt[n] = [mk(rows, P), mk(rows, Q)]; }
+  return journalArt[k][grey ? 1 : 0];
+}
+function journalCard() { // on the trainer card: the journal title under the portrait, and how to open the journal
+  const s = tcView.js || (tcView.js = journalStats());
+  text(s.rank, 130, 66, '#c08a10', 5, { center: true });
+  text('A: JOURNAL', 130, 76, '#a0a6b8', 4.4, { center: true });
+}
+function journalUpdate(dt) {
+  const v = tcView, page = v.page || 0;
+  if (jp('left') || jp('right')) { v.page = (page + (jp('right') ? 1 : 2)) % 3; v.sel = 0; v.top = 0; sfx.move(); return; }
+  if (jp('b') || jp('start')) { sfx.back(); tcView = { js: v.js }; return; } // back to the trainer card
+  if (page === 1) { const n = journalWorld().order.length; v.sel = v.sel || 0;
+    if (navPressed('down', dt) && v.sel < n - 1) { v.sel++; sfx.move(); } else if (navPressed('up', dt) && v.sel > 0) { v.sel--; sfx.move(); }
+    v.top = Math.max(0, Math.min(v.sel - 5, n - JOURNAL_PLACE_ROWS)); }
+  if (page === 2 && (navPressed('down', dt) || navPressed('up', dt))) { const n = JOURNAL_MILESTONES.length, t = v.top || 0, u = Math.max(0, Math.min(n - 5, t + (keys.down ? 1 : -1))); if (u !== t) { v.top = u; sfx.move(); } }
+}
+const JOURNAL_PLACE_ROWS = 11;
+function journalArrows(up, down, y0, y1) { g.fillStyle = C.uiB; if (up) { g.fillRect(145, y0 + 1, 5, 1); g.fillRect(146, y0, 3, 1); } if (down) { g.fillRect(145, y1, 5, 1); g.fillRect(146, y1 + 1, 3, 1); } } // more above / below
+function journalHead(title, right) { // title row shared by the three pages, with the page dots
+  box(4, 4, 152, 136); text(title, 10, 16, C.uiB, 7);
+  const page = tcView.page || 0; text('<', 126, 15, '#a0a6b8', 5); text('>', 150, 15, '#a0a6b8', 5, { right: true });
+  for (let i = 0; i < 3; i++) { g.fillStyle = i === page ? C.uiB : '#c0c4d0'; g.fillRect(131 + i * 5, 11, 3, 3); }
+  if (right) text(right, 120, 15, '#7a84a0', 4.4, { right: true });
+}
+function journalDraw() {
+  const s = tcView.js || (tcView.js = journalStats()), page = tcView.page || 0;
+  if (page === 1) return journalPlaces(s);
+  if (page === 2) return journalMilestones(s);
+  journalHead('FIELD JOURNAL');
+  const nx = JOURNAL_RANKS.find(([n]) => n > s.got);
+  text(s.rank, 10, 26, '#c08a10', 5.5); if (nx) text(`${nx[0] - s.got} more milestone${nx[0] - s.got > 1 ? 's' : ''} for ${nx[1]}`, 150, 26, '#7a84a0', 4.4, { right: true });
+  const n = journalNum;
+  const cells = [['PLACES', 'place', s.places, s.placesAll], ['PEOPLE MET', 'people', s.met], ['HOMES VISITED', 'home', s.homes, s.homesAll], ['THINGS READ', 'read', s.read],
+    ['WEATHER', 'weather', s.wx, JOURNAL_WX.length], ['LAUNCHES SEEN', 'launch', s.launches], ['NOTICE BOARDS', 'board', s.boards, null, s.boards === 1 ? '1 day' : `${s.boards} days`],
+    ['DAYS OUT', 'day', s.days], ['STEPS', 'step', s.steps], ['MILESTONES', 'star', s.got, JOURNAL_MILESTONES.length]];
+  cells.forEach(([label, ic, v, all, shown], i) => { const x = 8 + (i % 2) * 74, y = 31 + Math.floor(i / 2) * 21, full = all != null && v >= all;
+    g.fillStyle = full ? '#d8f0e0' : '#eef0e6'; g.fillRect(x, y, 70, 19); g.drawImage(journalIcon(ic, !v), x + 3, y + 5);
+    text(label, x + 15, y + 7.5, '#7a84a0', 4.4); text(shown || (all != null ? `${n(v)}/${n(all)}` : n(v)), x + 15, y + 15.5, v ? C.uiB : '#a0a6b8', 6);
+    if (all) { g.fillStyle = '#d6dae4'; g.fillRect(x + 46, y + 12, 21, 3); g.fillStyle = full ? '#287038' : '#48b060'; g.fillRect(x + 46, y + 12, Math.round(21 * Math.min(1, v / all)), 3); } });
+}
+function journalPlaces(s) { // every place, each town followed by the rooms inside it; ??? for rooms not yet entered
+  const W = journalWorld(), L = W.order, v = tcView, sel = v.sel || 0, top = Math.max(0, Math.min(sel - 5, L.length - JOURNAL_PLACE_ROWS));
+  journalHead('PLACES', `${s.places}/${s.placesAll}`);
+  g.drawImage(journalIcon('people'), 119, 20); g.drawImage(journalIcon('read'), 139, 20);
+  for (let i = top; i < Math.min(L.length, top + JOURNAL_PLACE_ROWS); i++) { const a = L[i], A = AREAS[a], y = 38 + (i - top) * 9, been = s.visited.has(a), out = !A.indoor;
+    if (i === sel) { g.fillStyle = '#d8f0e0'; g.fillRect(8, y - 6.5, 144, 9); }
+    text(been || out ? A.name : '? ? ?', out ? 12 : 18, y, been ? C.uiB : '#a0a6b8', out ? 5 : 4.6);
+    if (been) { text(String(s.metAt[a] || 0), 127, y, '#5a6070', 4.6, { right: true }); text(String(s.readAt[a] || 0), 147, y, '#5a6070', 4.6, { right: true }); } }
+  journalArrows(top > 0, top + JOURNAL_PLACE_ROWS < L.length, 30, 134);
+}
+function journalMilestones(s) {
+  const top = tcView.top || 0, M = JOURNAL_MILESTONES;
+  journalHead('MILESTONES', `${s.got}/${M.length}`);
+  M.slice(top, top + 5).forEach((m, k) => { const i = top + k, [have, need, got] = s.prog[i], hid = m[4] && !got, y = 22 + k * 22;
+    g.fillStyle = got ? '#d8f0e0' : '#eef0e6'; g.fillRect(8, y, 144, 20); g.drawImage(journalIcon(hid ? 'hidden' : m[2], !got), 12, y + 5.5);
+    text(hid ? '? ? ?' : m[0], 26, y + 8, got ? C.uiB : '#7a84a0', 5.5); text(hid ? 'Not found yet.' : m[1], 26, y + 15.5, got ? '#5a6070' : '#9aa0b0', 4.4);
+    if (!hid && !got && need > 1) text(`${journalNum(have)}/${journalNum(need)}`, 148, y + 8, '#7a84a0', 4.4, { right: true }); });
+  journalArrows(top > 0, top + 5 < M.length, 19, 134);
 }
 // ---------- trainers (data/trainers.json) ----------
 // A trainer who hasn't been beaten spots you when you stop in their line of sight (facing direction,

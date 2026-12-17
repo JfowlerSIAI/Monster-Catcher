@@ -4,7 +4,7 @@
 // descriptions (each on the screens listed here, not on every screen that could show it): dialog pages (signs, NPCs,
 // buildings, quests, trainers, items), menus built by the game, every row (title, pause, team options, shops + BUY,
 // bag, held items, Inn, tutor, relearner, abilities, sim, catch), summary pages, Index list / entries / move log,
-// trainer card, quest log, region map, SCOPE (every encounter table, under its own day or night clock), PC, area
+// trainer card, field journal, quest log, region map, SCOPE (every encounter table, under its own day or night clock), PC, area
 // banners, and battle screens (HUD, menu, move info pages, INFO pages with every side condition and weather). It
 // records what the game draws (its own text / box / wrap / measure, at the game's 160x144 resolution) and fails when
 // a string
@@ -125,7 +125,8 @@ function scenes() {
   // dialog: every page of every line the field and quests can say (same prefixes the game adds)
   const lines = [];
   for (const [a, A] of Object.entries(AREAS)) { for (const s of A.signs || []) lines.push([`${a} sign`, s.text]); for (const b of A.buildings || []) if (b.text) lines.push([`${a} ${b.art}`, b.text]);
-    for (const n of A.npcs || []) lines.push([`${a} NPC`, typeof n[3] === 'function' ? n[3]() : n[3]]); }
+    for (const n of A.npcs || []) lines.push([`${a} NPC`, typeof n[3] === 'function' ? n[3]() : n[3]]);
+    for (const r of A.reads || []) lines.push([`${a} read`, typeof r.text === 'function' ? r.text() : r.text]); } // readable objects: array, getter or function
   for (const [id, q] of Object.entries(DATA.quests)) { const L = (who, ls) => ls.map(l => `${who.name}: "${l}"`);
     lines.push([`quest ${id}`, L(q.npc, q.ask).concat([`New quest: ${q.title}!`], L(q.npc, q.remind), L(q.npc, q.thanks), L(q.npc, q.after), q.to ? L(q.to, q.deliverLines) : [])]); }
   for (const [id, t] of Object.entries(DATA.trainers)) lines.push([`trainer ${id}`, [`${trName(t)}:`].concat(t.before.map(l => `"${l}"`), t.lose.map(l => `${t.name}: "${l}"`), t.after.map(l => `${t.name}: "${l}"`), [`${trName(t)} wants to battle!`])]);
@@ -168,6 +169,11 @@ function scenes() {
   for (const id of ids) indexLines(id).map((r, i) => r.kind ? i : null).filter(i => i != null).concat(-1).forEach(pick => S(`Index entry (${SPECIES[id].name})`, () => { base(); openIndex(); indexView.detail = { id, top: Math.max(0, pick - 4), pick }; }));
   for (let i = 0; i < MV.length; i++) S('move log', () => { base(); openIndex(); indexView.tab = 1; indexView.msel = i; });
   for (const b of Object.keys(BADGES)) S('trainer card', () => { base(); badges = Object.keys(BADGES).filter(x => x !== b).concat(b); tcView = {}; });
+  { const W = journalWorld(), part = (L, f) => L.slice(0, Math.ceil(L.length * f)), each = (o, f) => Object.fromEntries(Object.entries(o).map(([a, S]) => [a, part([...S], f)])); // field journal: empty, half, full
+    const J = f => ({ journal: { places: part(W.order, f), met: each(W.people, f), read: each(W.reads, f), wx: part(JOURNAL_WX, f), glow: f ? ['lagoon'] : [], hours: f < 1 ? 0 : 0xffffff, seasons: f < 1 ? 0 : 15,
+      days: 9999 * f, boards: 9999 * f, steps: 9999999 * f, chats: 9999 * f, lateChat: f, rainChat: f }, launch_seen: 9999 * f }), M = JOURNAL_MILESTONES.length;
+    for (const f of [0, .5, 1]) { S('trainer card', () => { base(); flags = J(f); tcView = {}; });
+      [1, W.order.length, M - 4].forEach((n, page) => { for (let i = 0; i < n; i++) S(`field journal p${page + 1}`, () => { base(); flags = J(f); tcView = { journal: true, page, sel: i, top: i }; }); }); } }
   for (const st of ['active', 'delivered', 'done']) for (let top = 0; top <= Object.keys(DATA.quests).length; top++) S(`quest log (${st})`, () => { base(); quests = Object.fromEntries(Object.keys(DATA.quests).map(k => [k, st])); tcView = { quests: true, top }; });
   for (const zoom of [false, true]) for (let i = 0; i < rmPlaces().length; i++) S('region map', () => { base(); setArea('center'); tcView = { map: true, cur: i, zoom }; });
   for (const [r, R] of Object.entries(DATA.routes)) { const a = Object.keys(AREAS).find(k => AREAS[k].route === r); if (!a) continue; // every table, not just today's

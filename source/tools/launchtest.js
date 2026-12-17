@@ -84,6 +84,41 @@ const STEPS = [-3600, -600, -61, -10, -2.5, -1, .5, 2, 5, 9, 14, 25, 45, 90, 200
       for (const [k, m] of [['notice', launchNotice()], ['PAD A sign', launchBoardA()], ['count', launchTalk('count')], ['eager', launchTalk('eager')], ['crew', launchTalk('crew')]]) if (m !== null && !ok(m)) out.push(`${k} at T${t}${scrub ? ' (scrub)' : ''}: ${JSON.stringify(m)}`); }
     launchEv = null; return out; });
   for (const m of bad) F(`text: ${m}`);
+
+  // 5. after dark (21:30) the lights are drawn by launchGlow after the night tint, so in every area that sees a launch the flame, the
+  // climbing light or the landing burn is brighter than anything under the tint can be (it keeps red below 111 and green below 126).
+  // By day the glow pass draws nothing at all; indoors and in battle it never runs.
+  await ev(() => { const o = launchGlow; window.__glowWas = o; window.__glow = { calls: 0, max: 0, changed: 0, read: 0 };
+    launchGlow = function () { const G = window.__glow, a = G.read ? g.getImageData(0, 0, VW, VH).data : null; o(); G.calls++; if (!a) return;
+      const d = g.getImageData(0, 0, VW, VH).data; for (let i = 0; i < d.length; i += 4) { G.max = Math.max(G.max, Math.min(d[i], d[i + 1])); if (d[i] !== a[i] || d[i + 1] !== a[i + 1] || d[i + 2] !== a[i + 2]) G.changed++; } }; });
+  const glowRun = async (a, hm, moments) => {
+    cur = `${a} at ${hm}`;
+    await ev(([a, hm]) => { window.MC_DATE = `2026-12-16T${hm}:00`; setArea(a); const s = a === 'launch' ? [12, 5] : AREAS[a].start; player = ent(s[0], s[1], SPR.player, 'up'); buddy = ent(s[0], s[1], buddyArt(), 'up');
+      dialog = null; menu = null; fadeTo = null; fade = 0; areaBanner = null; window.MC_LAUNCH = 3; }, [a, hm]);
+    await p.waitForTimeout(60);
+    await ev(() => { window.__glow = { calls: 0, max: 0, changed: 0, read: 1 }; });
+    for (const t of moments) { await ev(t => { launchEv.forced = time - t; }, t); await p.waitForTimeout(45); }
+    const G = await ev(() => { const G = window.__glow; G.read = 0; launchEv.forced = time - 9000; return G; }); await p.waitForTimeout(40);
+    return G;
+  };
+  for (const a of SEE) {
+    const G = await glowRun(a, '21:30', [.5, 2, 4, 14, 452]);
+    if (!G.calls) F(`${a} at night: launchGlow never ran`);
+    else if (G.max < 200) F(`${a} at night: nothing bright after the tint (brightest ${G.max}); the lights are being dimmed`);
+  }
+  for (const a of ['launch', 'cape']) { const G = await glowRun(a, '10:00', [-600, .5, 2, 14, 452]); if (G.changed) F(`${a} by day: the glow pass changed ${G.changed} pixels (it should draw nothing)`); }
+  for (const where of ['indoors', 'battle']) {
+    cur = `${where} at night`;
+    await ev(w => { window.MC_DATE = '2026-12-16T21:30:00'; window.__glow = { calls: 0, max: 0, changed: 0, read: 0 };
+      if (w === 'indoors') { setArea('center_c'); player = ent(5, 6, SPR.player, 'up'); buddy = ent(5, 6, buddyArt(), 'up'); }
+      else { setArea('launch'); player = ent(12, 5, SPR.player, 'up'); buddy = ent(12, 5, buddyArt(), 'up'); team = [newMon(1, 30)]; startBattle(newMon(150, 10)); dialog = null; B.mode = 'menu'; }
+      window.MC_LAUNCH = 1; }, where);
+    for (const t of [.5, 2, 14, 452]) { await ev(t => { if (launchEv && launchEv.forced != null) launchEv.forced = time - t; }, t); await p.waitForTimeout(30); }
+    const n = await ev(() => window.__glow.calls); if (n) F(`${where} at night: launchGlow ran ${n} times`);
+    await ev(() => { if (scene === 'battle') { B = null; scene = 'world'; } if (launchEv) launchEv.forced = time - 9000; });
+  }
+  await ev(() => { launchGlow = window.__glowWas; delete window.MC_DATE; });
+  console.log(`after dark: checked the lights in ${SEE.length} areas at 21:30, and the glow pass by day, indoors and in battle`);
   await b.close();
   const all = fails.concat(errs.map(e => 'page error: ' + e));
   for (const f of all.slice(0, 60)) console.log('FAIL ' + f);
