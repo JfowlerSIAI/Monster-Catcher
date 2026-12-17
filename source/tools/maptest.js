@@ -19,14 +19,22 @@ const webDir = path.resolve(process.argv[2] || path.join(__dirname, '..', 'web')
 const outDir = path.resolve(__dirname, '..', 'build');
 
 // ---------- static analysis (runs inside the page, against the live AREAS/SOLID/DATA) ----------
-function staticCheck() {
-  const out = { errors: [], warns: [], info: [], conns: [], spawns: [] };
+function staticCheck(original) {
+  const out = { errors: [], warns: [], info: [], conns: [], spawns: [], reach: {} };
   const E = m => out.errors.push(m), W = m => out.warns.push(m), I = m => out.info.push(m);
   const D4 = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }, OPPD = { up: 'down', down: 'up', left: 'right', right: 'left' };
   picked = []; beaten = []; beatenAt = {}; badges = Object.keys(BADGES); // v0.31: badge-gated exits are intentional; test the fully opened world
   window.MC_ALLNPCS = true; // every `when`-gated NPC present (static pass and engine walk), so each must be reachable and none may block a path
   const names = Object.keys(AREAS), M = {};
   const key = (x, y) => x + ',' + y;
+  // every destination a door's `enter` can give, over a spread of dates and hours and with everyone in, so a door that is
+  // shut while the test runs (a resident out, after dark, a weekday) still has its room's arrival checked
+  const DOOR_TIMES = []; for (const d of ['2026-01-05', '2026-03-14', '2026-04-18', '2026-06-07', '2026-07-16', '2026-09-02', '2026-10-29', '2026-11-26', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21'])
+    for (let h = 0; h < 24; h++) DOOR_TIMES.push(`${d}T${String(h).padStart(2, '0')}:30:00`);
+  const doorDests = b => { const seen = new Map(), date0 = window.MC_DATE, hour0 = window.MC_HOUR, all0 = window.MC_ALLNPCS, take = () => { const e = b.enter; if (e) seen.set(String(e), e); };
+    try { window.MC_HOUR = undefined; window.MC_ALLNPCS = false; for (const t of DOOR_TIMES) { window.MC_DATE = t; take(); } window.MC_DATE = date0; window.MC_ALLNPCS = true; take(); }
+    finally { window.MC_DATE = date0; window.MC_HOUR = hour0; window.MC_ALLNPCS = all0; }
+    return [...seen.values()]; };
   for (const a of names) {
     setArea(a);
     const pass = (x, y) => x >= 0 && y >= 0 && x < MW && y < MH && !SOLID[map[y][x]] && !inBuilding(x, y) && !npcAt(x, y);
@@ -75,7 +83,7 @@ function staticCheck() {
   for (const a of names) if (AREAS[a].start) entries[a].push({ x: AREAS[a].start[0], y: AREAS[a].start[1], label: 'save-recovery start' });
   // building doors that warp inside (b.enter) and warp tiles (AREA.warps, e.g. stairs): their arrival tiles are entries
   for (const a of names) {
-    for (const b of AREAS[a].buildings || []) if (b.enter) { const [to, tx, ty] = b.enter;
+    for (const b of AREAS[a].buildings || []) for (const [to, tx, ty] of doorDests(b)) {
       if (!M[to]) E(`[b] ${a}: door (${b.door}) enters missing area '${to}'`);
       else { entries[to].push({ x: tx, y: ty, label: `door from ${a}(${b.door})` }); if (!P(to, tx, ty)) E(`[b] ${a}: door (${b.door}) -> ${to}(${tx},${ty}) ARRIVAL not walkable (${M[to].why(tx, ty)})`); } }
     for (const w of AREAS[a].warps || []) {
@@ -150,6 +158,86 @@ function staticCheck() {
     for (const d of m.doors) if (!R.has(key(d.x, d.y + 1))) E(`[d] ${a}: door of ${d.art} at (${d.x},${d.y}) - tile below it (${d.x},${d.y + 1}) unreachable (${m.why(d.x, d.y + 1)})`);
   }
   for (const k in DATA.trainers) { const t = DATA.trainers[k]; if (!AREAS[t.area]) E(`[d] trainer ${k}: unknown area '${t.area}'`); }
+  // (p) pockets. A save keeps the player's tile, and residents are decided again on CONTINUE, so a tile walked to while a
+  // resident was away must still have a way out once they are back. Residents who stand still (fixed spot, `still`, an
+  // `act`, a quest holding them there, trainers) are obstacles; wanderers step aside. Fewer obstacles only ever open more
+  // tiles and more people only ever close more, so two passes cover every combination of who is in: tiles reachable from
+  // a way in with only the always-present residents, and the way out with every resident at once. A tile someone stands
+  // on is fine: CONTINUE moves the player off an occupied tile.
+  // A tile with no way in at all is a trap only if a save from the original game could be on it, that is, if a player could
+  // stand there in the original: tools/original-tiles.json records, tile by tile, where that was (a room the original never
+  // had, a tile that was water or wall there, a corner its own maps already walled in: none can hold an older save).
+  const couldStand = (a, x, y) => !!(original && original.areas[a] && original.areas[a][y] && original.areas[a][y][x] === '#');
+  const all0 = window.MC_ALLNPCS;
+  for (const a of names) {
+    setArea(a); const A = AREA, W0 = MW, H0 = MH, T0 = (x, y) => (x < 0 || y < 0 || x >= W0 || y >= H0) ? 'T' : map[y][x];
+    const terr = (x, y) => x >= 0 && y >= 0 && x < W0 && y < H0 && !SOLID[map[y][x]] && !inBuilding(x, y);
+    const fixed = new Set(), some = new Set();
+    for (const [, x, y, , act, o] of A.npcs || []) {
+      if (typeof questSpot === 'function' && questSpot(a, x, y)) some.add(key(x, y)); // a quest may hold them here, standing still
+      else if (act || (o && o.still)) (o && o.when ? some : fixed).add(key(x, y)); }
+    for (const q of Object.values(DATA.quests || {})) for (const who of [q.npc, q.to]) if (who && who.area === a && !who.resident) (q.needs ? some : fixed).add(key(who.x, who.y));
+    for (const t of Object.values(DATA.trainers)) if (t.area === a) fixed.add(key(t.x, t.y));
+    const everyone = new Set([...fixed, ...some]);
+    const step = block => (x, y) => { const r = [], ok = (x, y) => terr(x, y) && !block.has(key(x, y));
+      for (const d in D4) { const nx = x + D4[d][0], ny = y + D4[d][1]; if (nx < 0 || ny < 0 || nx >= W0 || ny >= H0) continue;
+        if (T0(nx, ny) === 'L') { if (d === 'down' && ok(nx, ny + 1)) r.push([nx, ny + 1]); } else if (ok(nx, ny)) r.push([nx, ny]); } return r; };
+    const spread = (nb, starts) => { const seen = new Set(), q = []; for (const [x, y] of starts) if (!seen.has(key(x, y))) { seen.add(key(x, y)); q.push([x, y]); }
+      while (q.length) { const [x, y] = q.shift(); for (const [nx, ny] of nb(x, y)) if (!seen.has(key(nx, ny))) { seen.add(key(nx, ny)); q.push([nx, ny]); } } return seen; };
+    const nbFew = step(fixed), nbAll = step(everyone), rev = {};
+    for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) if (terr(x, y) && !everyone.has(key(x, y))) for (const [nx, ny] of nbAll(x, y)) (rev[key(nx, ny)] = rev[key(nx, ny)] || []).push([x, y]);
+    const outs = M[a].exits.map(e => [e.x, e.y]).concat((A.warps || []).map(w => [w.x, w.y])).filter(([x, y]) => terr(x, y) && !everyone.has(key(x, y)));
+    const reach = spread(nbFew, entries[a].filter(s => terr(s.x, s.y) && !fixed.has(key(s.x, s.y))).map(s => [s.x, s.y]));
+    const leave = spread((x, y) => rev[key(x, y)] || [], outs), stuck = [], shut = [];
+    out.reach[a] = Array.from({ length: H0 }, (_, y) => Array.from({ length: W0 }, (_, x) => reach.has(key(x, y)) ? '#' : '.').join(''));
+    for (let y = 0; y < H0; y++) for (let x = 0; x < W0; x++) { const k = key(x, y); if (!terr(x, y) || everyone.has(k) || leave.has(k)) continue;
+      if (reach.has(k)) stuck.push(k); else if (couldStand(a, x, y)) shut.push(k); }
+    if (stuck.length) E(`[p] ${a}: (${stuck.join(') (')}) can be walked to while a resident is away, then has no way out once everyone is in (a save there is stuck)`);
+    if (shut.length) E(`[p] ${a}: (${shut.join(') (')}) has no way in or out, but a player could stand there in the original game (an older save there is stuck)`);
+    I(`${a}: pockets checked with ${fixed.size} residents always in, ${some.size} sometimes in`);
+    // (r) roads. With every still resident in, a wanderer standing anywhere it can step (within two tiles of home, never in
+    // tall grass) must not cut a way in off from an exit it otherwise reaches: a road kept to one free tile by people who
+    // never move is shut whenever a passer-by steps into the gap
+    const groups = M[a].exits.map(e => ({ x: e.x, y: e.y, g: `${e.d} to ${e.to}` })).concat((A.warps || []).map(w => ({ x: w.x, y: w.y, g: `stairs to ${w.to}` })));
+    const exitsFrom = (block, s) => { const r = spread(step(block), [s]); return new Set(groups.filter(e => r.has(key(e.x, e.y))).map(e => e.g)); };
+    const starts = [...new Map(entries[a].filter(s => terr(s.x, s.y) && !everyone.has(key(s.x, s.y))).map(s => [key(s.x, s.y), [s.x, s.y]])).values()];
+    const base = starts.map(s => exitsFrom(everyone, s)), cut = new Set();
+    // people who are never in at the same time cannot close a road together: a closing found with everyone in fails only if
+    // some date, hour and badge count has the passer-by and enough of the residents in the way present at once (presence as
+    // the game decides it, npcHere); if no sampled state does, it is reported as a warning
+    let together = null; const togetherOnce = () => together || (together = (() => { const seen = new Map(), stillTuples = (A.npcs || []).filter(([, x, y, , act, o]) =>
+      (typeof questSpot === 'function' && questSpot(a, x, y)) || act || (o && o.still)), date0 = window.MC_DATE, hour0 = window.MC_HOUR, badges0 = badges;
+      try { window.MC_ALLNPCS = false; window.MC_HOUR = undefined;
+        for (let n = 0; n <= 8; n++) { badges = BADGE_ORDER.filter(Boolean).slice(0, n).concat(['x5', 'x6', 'x7', 'x8'].slice(0, Math.max(0, n - 4)));
+          for (const t of DOOR_TIMES) { window.MC_DATE = t; const here = tu => { try { return npcHere(a, tu); } catch (e) { return false; } };
+            const inNow = new Set([...stillTuples.filter(here).map(tu => key(tu[1], tu[2])), ...Object.values(DATA.trainers).filter(tr => tr.area === a).map(tr => key(tr.x, tr.y)),
+              ...Object.entries(DATA.quests || {}).flatMap(([id, q]) => [q.npc, q.to].filter(w => w && w.area === a && !w.resident && (typeof questOpen !== 'function' || questOpen(id))).map(w => key(w.x, w.y)))]);
+            const walkers = (A.npcs || []).filter(tu => !stillTuples.includes(tu) && here(tu)).map(tu => key(tu[1], tu[2])), sig = [...inNow].sort().join(' ') + '|' + walkers.sort().join(' ');
+            if (!seen.has(sig)) seen.set(sig, { inNow, walkers: new Set(walkers) }); } } }
+      finally { window.MC_DATE = date0; window.MC_HOUR = hour0; window.MC_ALLNPCS = true; badges = badges0; }
+      return [...seen.values()]; })());
+    for (const [, hx, hy, , act, o] of A.npcs || []) { if (act || (o && o.still) || (typeof questSpot === 'function' && questSpot(a, hx, hy))) continue;
+      const near = (x, y) => Math.abs(x - hx) + Math.abs(y - hy) <= 2 && T0(x, y) !== ',';
+      for (const k of spread((x, y) => step(everyone)(x, y).filter(([nx, ny]) => near(nx, ny)), [[hx, hy]])) { const [tx, ty] = k.split(',').map(Number), block = new Set([...everyone, k]);
+        starts.forEach((s, i) => { if (key(...s) === k) return; const now = exitsFrom(block, s);
+          for (const g of base[i]) if (!now.has(g) && !cut.has(k)) { cut.add(k);
+            const real = togetherOnce().some(st => st.walkers.has(key(hx, hy)) && !st.inNow.has(key(...s)) && exitsFrom(st.inNow, s).has(g) && !exitsFrom(new Set([...st.inNow, k]), s).has(g));
+            (real ? E : W)(`[r] ${a}: with every still resident in, the passer-by from (${hx},${hy}) standing at (${tx},${ty}) shuts the way from (${s}) to the exit ${g}${real ? '' : ' (but no sampled date, hour and badge count has them all in at once)'}`); } }); } }
+  }
+  window.MC_ALLNPCS = all0;
+  // (w) a line indoors that waits on rain, sand or sun never comes up: a room's weather is always clear (null), so only a
+  // condition that allows null can hold there (ask the town's weather instead)
+  if (typeof altLines !== 'function') return out; // the original game, read only for --write-original
+  const alt0 = altLines, flags0 = JSON.stringify(flags), wet = alts => (alts || []).some(x => x && x.when && 'weather' in x.when && ![].concat(x.when.weather).includes(null));
+  let heard = null;
+  try {
+    altLines = (base, alts, tag, ctx) => { if (heard === null && wet(alts)) heard = tag; return alt0(base, alts, tag, ctx); };
+    for (const a of names) if (AREAS[a].indoor) { setArea(a);
+      for (const n of npcs) { heard = null; const t = n.text && n.text[0]; if (typeof t === 'function') try { t(); } catch (e) { }
+        if (heard !== null) E(`[w] ${a}: the resident at (${n.home}) has a line that waits on weather (${heard}) that never comes indoors`); } }
+    for (const [id, t] of Object.entries(DATA.trainers)) if (AREAS[t.area] && AREAS[t.area].indoor && ['beforeAlt', 'loseAlt', 'afterAlt'].some(k => wet(t[k]))) E(`[w] trainer ${id}: a line waits on weather that never comes indoors`);
+    for (const [id, q] of Object.entries(DATA.quests || {})) if (q.npc && AREAS[q.npc.area] && AREAS[q.npc.area].indoor && ['askAlt', 'remindAlt', 'thanksAlt', 'afterAlt'].some(k => wet(q[k]))) E(`[w] quest ${id}: a line waits on weather that never comes indoors`);
+  } finally { altLines = alt0; flags = JSON.parse(flags0); }
   return out;
 }
 
@@ -210,7 +298,13 @@ async function engineCheck(page, st) {
   const jsErr = []; page.on('pageerror', e => jsErr.push(e.message));
   await page.goto('file://' + path.join(webDir, 'index.html'));
   await page.waitForFunction(() => typeof AREAS !== 'undefined' && typeof SPR !== 'undefined' && SPR.player, null, { timeout: 15000 });
-  const st = await page.evaluate(staticCheck);
+  const ORIG_FILE = path.join(__dirname, 'original-tiles.json');
+  if (process.argv.includes('--write-original')) { // node tools/maptest.js <the original game's web dir> --write-original
+    const st0 = await page.evaluate(staticCheck, null); await browser.close();
+    fs.writeFileSync(ORIG_FILE, JSON.stringify({ _doc: 'Where a player could stand in the maps as of v0.47.1, before the rooms behind doors were added: for each area, one string per map row, # for a tile reachable from a way in, . for anything else. The map test\'s pocket check uses it to tell whether an older save could be on a tile. To cover saves from a later version too, write it again from that version: node tools/maptest.js <that version\'s web dir> --write-original.', areas: st0.reach }, null, 1) + '\n');
+    console.log(`wrote ${ORIG_FILE}: ${Object.keys(st0.reach).length} areas`); process.exit(0);
+  }
+  const st = await page.evaluate(staticCheck, JSON.parse(fs.readFileSync(ORIG_FILE, 'utf8')));
   const en = await engineCheck(page, st);
   await browser.close();
   const errors = [...st.errors, ...en.errs, ...jsErr.map(e => `[js] page error: ${e}`)];

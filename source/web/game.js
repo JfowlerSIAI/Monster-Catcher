@@ -350,6 +350,16 @@ function initArt() {
   SPR.actress = makeCast('girl', 10, [0x1e1e26, 0x343440]); // the actress in the STAGE show: rose top, black hair
   SPR.oldRanger = makeCast('player', 115, [0x9696a0, 0xcdcdd4]); // Spirit Camp's retired ranger: ranger green, grey hair
   SPR.daytripper = makeCast('boy', 300, [0xb08830, 0xe0c060]); // visitors along the river road and the lagoon: olive shirt, fair hair
+  SPR.cityTenant = makeCast('girl', 45, [0x4a2a3a, 0x6e4258]); // Starlight's Blue Heron tenant
+  SPR.cityTrumpet = makeCast('player', 195, [0xa0481c, 0xd0743a]); // Starlight's Blue Heron trumpeter
+  SPR.cityRoommate = makeCast('player', 140, [0xb08830, 0xe0c060]); // Starlight: the actress's roommate on Upper Street
+  SPR.cityGrove = makeCast('player', 25, [0xe0e0e0, 0xf8f8f8]); // Starlight: the old grower in the grove house
+  SPR.cityMint = makeCast('boy', 270, [0x3a2416, 0x5a3a24]); // Starlight: the parent at Mint Street Flats
+  SPR.cityMintKid = makeCast('girl', 30, [0x7a5a3a, 0xa88458]); // Starlight: the child at Mint Street Flats
+  SPR.cityTower = makeCast('girl', 280, [0xd8d8e0, 0xf8f8fc]); // Starlight: the top-floor resident of Lakeview Tower
+  SPR.cityParks = makeCast('player', 305, [0x7a5a3a, 0xa88458]); // Starlight: the parent in the red house on Lower Street
+  SPR.cityParksKid = makeCast('boy', 70, [0xb08830, 0xe0c060]); // Starlight: the child in the red house on Lower Street
+  SPR.citySnore = makeCast('player', 280, [0x1e1e26, 0x343440]); // Starlight: MOSSVINE's owner in the green house on Lower Street
   monSprites();
 }
 // Edge "lips": in this tileset the 3x3 ring pieces belong on the grass tiles around water/paths,
@@ -432,7 +442,7 @@ function buildTown() {
         { when: { night: true }, lines: ['The flowers close up at night.', 'Sensible of them. I should do the same.'] },
         { when: { months: [3, 4, 5], chance: 0.4 }, lines: ['Everything in this bed is blooming at once.', 'The bees can\'t decide where to start.'] },
         { when: { badges: 3, chance: 0.3 }, lines: ['Three badges? The flower bed and I are very impressed.'] },
-      ], 'town-plaza-gardener'), undefined, { still: true, dir: 'left' }],
+      ], 'town-plaza-gardener'), undefined, { still: true, dir: 'left', when: () => cond({ hours: [6, 21] }) }],
       ['scholar', 14, 3, () => { flags.town_land = 1; return altLines(['Have you got a minute to talk about land?', '...No? Quite right, you\'ve a journey ahead.', 'I\'ll catch you up.'], [
         { when: { date: '9-2' }, lines: ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'] },
       ], 'town-north-scholar'); }, undefined, { still: true, dir: 'right', when: () => !badges.length }],
@@ -459,7 +469,7 @@ function buildTown() {
 }
 // Palm Haven green house: the angler fishes the pond 5-10 and 16-18 and is home, door open, the rest of the day.
 // While you are in town the door follows whether he is standing at the pond this visit.
-function townAnglerOut() { const w = questNeed('Wes'); return w ? w.area === 'town' : cond({ hours: [5, 10] }) || cond({ hours: [16, 18] }); } // a quest waiting on him keeps him put
+function townAnglerOut() { const w = questNeed('wes'); return w ? w.area === 'town' : cond({ hours: [5, 10] }) || cond({ hours: [16, 18] }); } // a quest waiting on him keeps him put
 function townAnglerAtPond() { return areaName === 'town' ? npcs.some(n => n.home && n.home[0] === 24 && n.home[1] === 8) : townAnglerOut(); }
 // Thornwild Trail (v0.10): saw-palmetto scrub maze, 40x60. Legend: T tree/bush, Y saw palmetto, . grass,
 // , tall grass, : dirt path, ; sand, ~ water, F fence, L ledge (hop down only), * flowers.
@@ -708,28 +718,28 @@ function buildBeacon() {
         return altLines(base, [
           { when: { weather: 'rain' }, lines: base.concat(['Rain, is it? Well.', 'The rock doesn\'t say anything about rain.']) },
           { when: { badges: 4, chance: 0.5 }, lines: ['A young fellow from the city tried to buy my rock.', 'Said it beats the PRAIRIETON lab.', 'I told him it\'s not for sale.', 'Also, it\'s just a rock.'] },
-        ], 'beacon-harbor-weatherman'); }, undefined, { still: true, dir: 'right' }],
-      ['girl', 22, 2, ['We got split up at the market.', 'Neither of us had any way to call the other.', 'So we each went where the other would think to go,', 'when they\'d think to go there.', 'The lighthouse, at noon. Ten minutes, start to finish.'], undefined, { still: true, dir: 'right', when: () => cond({ hours: [11, 13] }) }],
-      ['boy', 23, 2, ['I was early. She was right on time.', 'Lunch is on whoever was late. Nobody was.'], undefined, { still: true, dir: 'left', when: () => cond({ hours: [11, 13] }) }],
+        ], 'beacon-harbor-weatherman'); }, undefined, { still: true, dir: 'right', when: () => cond({ hours: [6, 21] }) }],
+      ['girl', 23, 2, ['We got split up at the market.', 'Neither of us had any way to call the other.', 'So we each went where the other would think to go,', 'when they\'d think to go there.', 'The lighthouse, at noon. Ten minutes, start to finish.'], undefined, { still: true, dir: 'right', when: () => cond({ hours: [11, 13] }) }],
+      ['boy', 24, 2, ['I was early. She was right on time.', 'Lunch is on whoever was late. Nobody was.'], undefined, { still: true, dir: 'left', when: () => cond({ hours: [11, 13] }) }],
       ['watcher', 27, 8, () => altLines(['The MONARCHS come back every autumn.', 'We wait for them. We\'re very good at waiting.'], [
         { when: { months: 10 }, lines: ['Every October the MONARCHS gather by the light,', 'waiting for a fair wind over the water.', 'Raise your cup with me, then.', 'To the MONARCH over the water!'] },
         { when: { badges: 4, chance: 0.5 }, lines: ['Do you know,', 'the QUEEN society sent us a card this year.', 'We returned it unopened, naturally.', 'But it was very correctly addressed.'] },
         { lines: ['MONARCH SOCIETY, BEACON INLET chapter.', 'We count butterflies.', 'Mostly we count the days till autumn.'] },
-      ], 'beacon-mound-watcher'), undefined, { still: true, dir: 'down' }],
+      ], 'beacon-mound-watcher'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [7, 19] }) }],
       ['sailor', 5, 23, () => altLines(['The harbor charges every boat a mooring fee.', 'Then it splits it evenly among the whole town.', 'My share last year: twelve dollars and a fish.', 'I\'m not complaining.'], [
         { lines: ['ROOK fishes this wall every day.', 'He talks to the fish more than to people.', 'They listen better.'] },
-      ], 'beacon-wall-sailor'), undefined, { still: true, dir: 'right' }],
+      ], 'beacon-wall-sailor'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [5, 21] }) }],
       ['scholar', 11, 10, () => altLines([flags.town_land ? 'Ah, you again! Have you got a minute to talk about land?' : 'Have you got a minute to talk about land?', 'Tax windows, and people brick up their windows.', 'Tax houses, and you get fewer houses.', 'Tax land, and you get exactly as much land as before.', 'Think about it!'], [
         { when: { date: '9-2' }, lines: ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'] },
       ], 'beacon-street-scholar'), undefined, { still: true, dir: 'down', when: () => badges.length === 1 }],
       ['engineer', 3, 14, () => altLines(['The county wants the old THORNWILD fence pulled down.', 'Nobody knows what it\'s for.', 'My boss says that\'s just why we can\'t pull it down yet.', 'So here we sit.'], [
         { when: { flag: 'fence' }, lines: ['Turns out the fence holds the whole trail together.', 'Glad we asked first.'] },
         { when: { weather: 'rain' }, lines: ['Rain day. We sit in the truck instead of out here.', 'Very different kind of sitting.'] },
-      ], 'beacon-road-crew'), undefined, { still: true, dir: 'up', when: () => badges.length >= 1 }],
+      ], 'beacon-road-crew'), undefined, { still: true, dir: 'up', when: () => cond({ hours: [7, 18] }) && (() => badges.length >= 1)() }],
       ['artist', 19, 10, () => altLines(['Five minutes of sea air, then back behind the counter.', 'Everyone buys SEED PODS.', 'The TIDE PEARL just sits on its shelf, looking expensive.'], [
         { when: { badges: 4 }, lines: ['A gentleman paid me with an IMPERIAL NOTE last week.', 'Fifty cents.', 'I framed it. It\'s worth more on the wall.'] },
         { when: { weather: 'rain' }, lines: ['Rainy days, folks come in just to stand under the roof.', 'I count it as business.'] },
-      ], 'beacon-market-clerk'), undefined, { still: true, dir: 'down' }],
+      ], 'beacon-market-clerk'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [8, 19] }) }],
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 15 && nx <= 16) return ['gate', nx - 6, 0];
@@ -742,7 +752,7 @@ function buildBeacon() {
 function beaconBoatHome() { return cond({ hours: [19, 4] }); }
 // harbor tide board: two highs and two lows a day, each about 50 minutes later than the day before
 function beaconTides() {
-  const d = clockNow(), day = Math.floor((d - new Date(d.getFullYear(), 0, 1)) / 864e5), hi = (day * 50 + 250) % 745;
+  const d = clockNow(), day = (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 864e5, hi = (day * 50 + 250) % 745;
   const t = m => { m = Math.round(m) % 1440; const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return `${h % 12 || 12}:${mm} ${h < 12 ? 'AM' : 'PM'}`; };
   return ['HARBOR TIDES', `HIGH: ${t(hi)} and ${t(hi + 745)}.`, `LOW: ${t(hi + 372)} and ${t(hi + 1117)}.`];
 }
@@ -762,7 +772,7 @@ function roomsSouth() { // rooms inside Palm Haven, Beacon Inlet and the souther
     reads: [
       { x: 1, y: 1, text: ['TACKLE SHELF', 'Hooks sorted by size.', 'Lures sorted by how lucky they feel.'] },
       { x: 2, y: 1, text: ['TACKLE SHELF', 'A tin labeled "GOOD WORMS."', 'Another labeled "OTHER WORMS."'] },
-      { x: 5, y: 1, get text() { return ['FISHING LOG', dayPick('town-green-log', ['Tuesday: one sunfish. Put it back. It seemed relieved.', 'Wednesday: nothing. Lovely morning, though.', 'Friday: the big one got away again. Third Friday running.', 'Saturday: offered a Driplet a worm. Declined again.', 'Sunday: did not fish. Thought about fishing.'])]; } },
+      { x: 5, y: 1, get text() { return ['FISHING LOG', dayPick('town-green-log', ['Tuesday: one sunfish. Put it back. It seemed relieved.', 'Wednesday: nothing. Lovely morning, though.', 'Friday: the big one got away again. Third Friday running.', 'Saturday: offered a Driplet a worm. Declined again.', 'Sunday: dawn and dusk. Dreamed of fish in between.'])]; } },
       { x: 1, y: 3, text: ['A neatly made bed.', 'A floppy fishing hat hangs on the bedpost.'] },
       { x: 3, y: 0, get text() { return isNight() ? ['The window looks out toward the pond.', 'Dark now. The fish have the pond to themselves.'] : ['The window looks out toward the pond.', 'He can check the water without leaving the house.']; } },
       { x: 4, y: 0, get text() { return isNight() ? ['The window looks out toward the pond.', 'Dark now. The fish have the pond to themselves.'] : ['The window looks out toward the pond.', 'He can check the water without leaving the house.']; } },
@@ -963,7 +973,7 @@ function buildGrove() {
       { x: 19, y: 17, w: 5, h: 5, art: 'houseRed', door: [21, 21], // a winter house: open on winter evenings, shut up for the summer
         get enter() { return groveRedOpen() ? ['grove_red', 3, 5] : undefined; },
         get text() { const t = ['Nobody\'s home. A basket of oranges sits by the door.'];
-          return cond({ months: [3, 4, 5, 6, 7, 8, 9, 10] }) ? (questNeed('Vern') ? t : t.concat(['A note: "Gone north till November.', 'Please water the hibiscus. V & B."']))
+          return cond({ months: [3, 4, 5, 6, 7, 8, 9, 10] }) ? (questNeed('vern') ? t : t.concat(['A note: "Gone north till November.', 'Please water the hibiscus. V & B."']))
             : cond({ hours: [7, 18] }) ? t.concat(['From the porch, a man calls out:', '"Door sticks. Come by after supper!"']) : t; } },
       { x: 24, y: 17, w: 5, h: 5, art: 'houseGreen', door: [26, 21], // open except while she is out picking (6:00-11:59)
         get enter() { return groveGreenHome() ? ['grove_green', 3, 5] : undefined; }, text: ['It\'s locked. A note: "Picking in the grove. Back by noon."'] },
@@ -988,7 +998,7 @@ function buildGrove() {
         { when: { night: true }, lines: ['Mom says come home when the streetlight comes on.', 'We don\'t have a streetlight. I just go when she yells.'] },
       ], 'grove-boy')],
       // the survey-taker: here until the second badge
-      ['clerk', 18, 11, ['Survey two: do the orange trees ever talk to you?', 'Four percent: yes. One percent: "only in winter."', 'I\'ve stopped asking follow-ups.'], undefined, { when: () => nellStop() === 'grove', still: true, dir: 'right' }],
+      ['clerk', 18, 11, ['Survey two: do the orange trees ever talk to you?', 'Four percent: yes. One percent: "only in winter."', 'I\'ve stopped asking follow-ups.'], undefined, { when: () => cond({ hours: [9, 17] }) && (() => nellStop() === 'grove')(), still: true, dir: 'right' }],
       // winter people at the red house: out front by day, Nov-Feb
       ['angler', 20, 23, () => altLines(['Back for the winter!', 'Up north the snow\'s up to the windowsills.', 'Two days in the car. We stopped once, for oranges.'], [
         { when: { weather: 'rain' }, lines: ['A little rain! Bev says it beats shoveling.', 'Bev is right.'] },
@@ -1001,27 +1011,27 @@ function buildGrove() {
       ], 'grove-picker'), undefined, { when: () => !groveGreenHome() }],
       // the reef boat captain, on the shore by the dock
       ['sailor', 28, 12, () => altLines(['See the keys out past the bridges?', 'Every one has declared itself a country at least once.', 'Most of them surrendered the same afternoon,', 'and asked for foreign aid.'], [
-        { when: { flagNot: 'grove_capt', has: 'blossom' }, set: 'grove_capt', lines: ['Speed, bonnie boat, like a bird on the wing...', 'Oh! Just humming.', 'The REEF boat leaves whenever you\'re ready.'] },
-        { when: { flagNot: 'grove_capt' }, set: 'grove_capt', lines: ['Speed, bonnie boat, like a bird on the wing...', 'Oh! Just humming.', 'Earn CLEM\'s BLOSSOM BADGE and I\'ll run you out to the REEF.'] },
+        { when: { flagNot: 'grove_capt', has: 'blossom' }, set: 'grove_capt', lines: ['Hm-hm-hm, bonnie boat, hm-hm...', 'Oh! Just an old rowing song.', 'About a prince on the run, rowed over the sea to safety.', 'The REEF boat leaves whenever you\'re ready.'] },
+        { when: { flagNot: 'grove_capt' }, set: 'grove_capt', lines: ['Hm-hm-hm, bonnie boat, hm-hm...', 'Oh! Just an old rowing song.', 'About a prince on the run, rowed over the sea to safety.', 'Earn CLEM\'s BLOSSOM BADGE and I\'ll run you out to the REEF.'] },
         { when: { night: true }, lines: ['Night crossing? The wake glows all the way out.', 'Lean over the side and you\'ll see.'] },
         { when: { weather: 'rain' }, lines: ['Little rain never stopped a boat.', 'Wreck divers like it. Fewer tourists.'] },
       ], 'grove-captain'), undefined, { still: true, dir: 'down' }],
       ['keeper', 24, 16, () => altLines(['I\'m from a little colony across the bay.', 'Nobody owns a lot. We lease them from the colony.', 'The founders said it had a fair hope of working.', 'It did, so the name stuck.'],
         [{ lines: ['The ferry from the colony gets in at seven.', 'I shop the market and sit here till it goes back.'] }], 'grove-ferry'), undefined, { when: () => cond({ hours: [6, 20] }), still: true, dir: 'up' }],
-      ['grower', 23, 11, ['My grove\'s worth twice what I paid for it.', 'Did I grow better oranges? No.', 'They built a boat dock.'], undefined, { still: true, dir: 'right' }],
+      ['grower', 23, 11, ['My grove\'s worth twice what I paid for it.', 'Did I grow better oranges? No.', 'They built a boat dock.'], undefined, { still: true, dir: 'right', when: () => cond({ hours: [7, 19] }) }],
       // a visitor who travels town to town: here while the player holds exactly two badges
       ['scholar', 24, 11, () => altLines(['You hear that? The dock made her rich.', 'Now: who paid for the dock?'], [
         { when: { date: '9-2' }, lines: ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'] },
       ], 'grove-visitor'), undefined, { when: () => badges.length === 2, still: true, dir: 'left' }],
       ['girl', 27, 12, () => altLines(['Nobody ever argues with my uncle about his land ideas.', 'They just never stay long enough to hear them.'],
-        [{ lines: ['I\'m minding the fruit stand while my uncle has lunch.', 'He has lunch for a long time.'] }], 'grove-niece')],
+        [{ lines: ['I\'m minding the fruit stand while my uncle has lunch.', 'He has lunch for a long time.'] }], 'grove-niece'), undefined, { when: () => cond({ hours: [8, 18] }) }],
       ['watcher', 14, 16, () => altLines(['Why pine for a MONARCH that flies off every winter?', 'The QUEEN stays in Sabalia all year round.', 'Some of us value loyalty.'], [
         { when: { weather: 'rain' }, lines: ['No butterflies in the rain.', 'They hang under the leaves and wait.', 'So do I. Under the INN roof.'] },
       ], 'grove-butterflies'), undefined, { when: () => cond({ hours: [7, 19] }) }],
       ['keeper2', 15, 8, ['White blossoms on a cream field. Metal on metal!', 'It\'s lovely.', 'It\'s also against every rule of heraldry.', 'Don\'t tell CLEM I said so.'], undefined, { when: () => cond({ hours: [6, 20] }), still: true, dir: 'left' }],
       ['grower', 2, 12, () => altLines(['The ridge growers aren\'t bad folks.', 'They\'ve just got the water numbers wrong.', 'We ought to sit down together with a good map.', 'It\'s all a misunderstanding.'], [
         { when: { weather: 'rain' }, lines: ['Rain! Nobody\'s arguing about water today.', 'Give it till Thursday.'] },
-      ], 'grove-water'), undefined, { still: true, dir: 'down' }],
+      ], 'grove-water'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [7, 19] }) }],
       ['picker', 26, 16, () => altLines(['Oranges go out on the morning boat.', 'Empty crates come back on the evening one. Every day.'], [
         { when: { months: [12, 1, 2, 3] }, lines: ['Busiest time of year. Every crate on the coast is full.'] },
         { when: { weather: 'rain' }, lines: ['Wet crates weigh double. My back knows.'] },
@@ -1053,7 +1063,7 @@ function buildGrove() {
 }
 // Grovepoint houses: the green house is open except 6:00-11:59 (its owner is out picking); the red house is a winter
 // house, open Nov-Feb after dark and shut Mar-Oct. Rooms are registered in roomsMid().
-function groveGreenHome() { return !!questNeed('Rosa') || !cond({ hours: [6, 11] }); } // home all day while a quest waits on her
+function groveGreenHome() { return !!questNeed('rosa') || !cond({ hours: [6, 11] }); } // home all day while a quest waits on her
 function groveRedOpen() { return cond({ months: [11, 12, 1, 2], night: true }); }
 function buildGroveGreen() {
   return buildRoom({ name: 'GREEN HOUSE', out: ['grove', 26, 22],
@@ -1200,25 +1210,25 @@ function buildLagoon() {
       ], 'lagoon-boy')],
       ['sailor', 7, 13, () => altLines(['Everyone says buy land, they aren\'t making any more of it.', 'Then what do they think my dredge does all day?'], [
         { when: { night: true }, lines: ['Dredge is off for the night.', 'Too many little lights in the water.', 'Feels rude to churn them up.'] },
-      ], 'lagoon-dredge'), undefined, { still: true, dir: 'down' }],
-      ['hiker', 14, 21, ['Glowing water? I\'ll want a proper study.', 'Controls. A second lagoon to compare.', 'CAPTAIN LOU says his tour is the best on the coast.', 'Well, obviously. Everyone knows that.'], undefined, { still: true, dir: 'right' }],
+      ], 'lagoon-dredge'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [6, 22] }) }],
+      ['hiker', 14, 21, ['Glowing water? I\'ll want a proper study.', 'Controls. A second lagoon to compare.', 'CAPTAIN LOU says his tour is the best on the coast.', 'Well, obviously. Everyone knows that.'], undefined, { still: true, dir: 'right', when: () => cond({ hours: [7, 20] }) }],
       ['daytripper', 14, 23, () => altLines(['First night tour!', 'CAPTAIN LOU says keep your hands in the boat.', 'Then he says stir the water with your hand. I\'m confused.'], [
         { when: { weather: 'rain' }, lines: ['Rain on a glow tour. Every drop lights up when it lands!'] },
         { when: { quest: 'crate_lagoon', chance: 0.5 }, lines: ['CAPTAIN LOU handed out oranges on the boat.', 'Real GROVEPOINT oranges! I ate three.'] },
-      ], 'lagoon-tourist'), undefined, { when: () => isNight(), still: true, dir: 'up' }],
+      ], 'lagoon-tourist'), undefined, { when: () => cond({ hours: [19, 23] }) && (() => isNight())(), still: true, dir: 'up' }],
       ['watcher', 16, 8, () => altLines(['For a hundred years they called the VICEROY a copycat.', 'A harmless pretender.', 'Then someone finally checked with the birds.', 'Every bit as bitter as the real thing!'], [
         { when: { night: true }, lines: ['Butterflies roost at night. So should I, really.', 'But the VICEROY SOCIETY never misses a glow.'] },
-      ], 'lagoon-butterflies'), undefined, { still: true, dir: 'right' }],
+      ], 'lagoon-butterflies'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [7, 22] }) }],
       ['keeper2', 6, 6, () => altLines(['I paint the lagoon every day. It never sits still.', 'The water, I mean. The ROOTWADE never move.'], [
         { when: { night: true }, lines: ['You can\'t paint the glow. I\'ve tried.', 'It just looks like blue paint.'] },
         { when: { weather: 'rain' }, lines: ['Rain makes the colors run. Today I\'m painting the rain.'] },
-      ], 'lagoon-artist')],
+      ], 'lagoon-artist'), undefined, { when: () => cond({ hours: [7, 21] }) }],
       ['beach', 8, 39, () => altLines(['I\'m counting MANAWEE. Four so far.', 'One of them might be a log.'], [
         { when: { night: true }, lines: ['Mom says I can stay till the glow comes up. Then bed.'] },
-      ], 'lagoon-counter')],
+      ], 'lagoon-counter'), undefined, { when: () => cond({ hours: [7, 21] }) }],
       ['bugkid', 13, 18, () => altLines(['ROOTWADE walk on their roots! I tried it.', 'I fell in.'], [
         { when: { weather: 'sun' }, lines: ['Too hot! Even the POUCHBILL are just floating.'] },
-      ], 'lagoon-bugkid')],
+      ], 'lagoon-bugkid'), undefined, { when: () => cond({ hours: [8, 19] }) }],
     ],
     reads: [
       { x: 14, y: 3, text: ['LAGOON FISH FARMERS: MINUTES', 'Motion: everyone buys a water filter. Agreed by all.', 'Order of who buys first: no agreement.', 'Lagoon a little greener than last year: noted.', 'Others should go first: agreed by all.', 'Coffee: fine.', 'Hold the same meeting next year: carried.'] },
@@ -1287,32 +1297,32 @@ function buildRidge() {
         { when: { night: true }, lines: ['At night the GLIMMOTH come out over the rows.', 'I counted nine from my porch. Then I fell asleep.'] },
         { when: { weather: 'rain' }, lines: ['RINDLET love puddles. They roll right through them.', 'Then they roll into me. Muddy!'] },
       ], 'ridge-bugkid')],
-      // the survey-taker: on the ridge until the fourth badge
+      // the survey-taker: on the ridge until the third badge
       ['clerk', 36, 25, () => altLines(['I\'m surveying hikers on CITRUS RIDGE.', '96% say the view is lovely.', 'The other 4% say they\'re a SKINKLET.', 'I didn\'t even print that box.', 'Every survey I run, same 4%.', 'I\'m starting to think it\'s the same SKINKLET.'], [
         { when: { weather: 'rain' }, lines: ['Rain kept most people home today.', 'The 4% still turned up.', 'They all say they\'re a SKINKLET.', 'I didn\'t even print that box.', 'Every survey I run, same 4%.', 'I\'m starting to think it\'s the same SKINKLET.'] },
-      ], 'ridge-nell'), undefined, { when: () => nellStop() === 'ridge', still: true, dir: 'down' }],
+      ], 'ridge-nell'), undefined, { when: () => cond({ hours: [9, 17] }) && (() => nellStop() === 'ridge')(), still: true, dir: 'down' }],
       ['grower', 43, 11, () => altLines(['Grovepoint says it\'s all a "misunderstanding."', 'Course they do. That\'s exactly what you\'d say,', 'if you were the ones taking the water.'], [
         { when: { weather: 'rain' }, lines: ['Rain! Every grower on the ridge is smiling today.', 'Even me.'] },
-      ], 'ridge-water'), undefined, { still: true, dir: 'down' }],
+      ], 'ridge-water'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [7, 19] }) }],
       ['elder', 30, 17, () => altLines(['My grandfather planted these rows dead straight.', 'They looked grand on the county map.', 'First crop was a marvel. The second never did as well.', 'Trees don\'t read maps.'], [
         { when: { months: [12, 1, 2, 3], chance: 0.5 }, lines: ['Harvest time. The whole ridge smells like a juice stand.'] },
-      ], 'ridge-rows')],
+      ], 'ridge-rows'), undefined, { when: () => cond({ hours: [7, 19] }) }],
       ['watcher', 26, 3, () => altLines(['Look at the hind wing.', 'A VICEROY has a black line across it. A MONARCH, none.', 'So the pretender is the only one with the line.', 'Make of that what you will.'],
-        [{ lines: ['The butterflies come up the ridge in the morning.', 'The sun reaches the hilltop first. They know it.'] }], 'ridge-wings')],
+        [{ lines: ['The butterflies come up the ridge in the morning.', 'The sun reaches the hilltop first. They know it.'] }], 'ridge-wings'), undefined, { when: () => cond({ hours: [7, 19] }) }],
       ['grower', 32, 4, () => altLines(['Listen at a hive in spring. A new queen toots,', 'and queens still in their cells quack back.', 'Rival claimants, every one.', 'Only one of them gets the throne.'], [
         { when: { months: [3, 4], chance: 0.5 }, lines: ['Hear that? Spring. The hives are fit to burst.'] },
-      ], 'ridge-hives'), undefined, { still: true, dir: 'left' }],
+      ], 'ridge-hives'), undefined, { still: true, dir: 'left', when: () => cond({ hours: [7, 19] }) }],
       ['hiker', 17, 3, () => altLines(['A runaway prince once hid in this oak from the soldiers,', 'or so they say.', 'My cousin in GROVEPOINT swears it was her oak.', 'That prince got around.'],
-        [{ lines: ['Best shade on the ridge, under this oak.', 'The pickers eat lunch here. I come early for a spot.'] }], 'ridge-oak'), undefined, { still: true, dir: 'right' }],
+        [{ lines: ['Best shade on the ridge, under this oak.', 'The pickers eat lunch here. I come early for a spot.'] }], 'ridge-oak'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [7, 19] }) }],
       ['picker', 18, 15, () => altLines(['Break time.', 'Sit in the shade between the rows. The ridge goes quiet.'], [
         { when: { weather: 'sun' }, lines: ['Hot one. Even the SKINKLET are diving under the sand.'] },
         { when: { quest: 'crate_cape', chance: 0.4 }, lines: ['JUNE\'s juice made it all the way to the Cape?', 'She\'ll be telling us about it for a month.'] },
         { when: { months: [12, 1, 2] }, lines: ['Peak season. IDA picks twice as fast as me.', 'Don\'t tell her I said that.'] },
         { when: { months: [6, 7, 8, 9] }, lines: ['Summer is slow on the ridge. Hot, and nothing to pick.', 'We mend ladders and nap.'] },
-      ], 'ridge-picker')],
+      ], 'ridge-picker'), undefined, { when: () => cond({ hours: [6, 18] }) }],
       ['engineer', 5, 15, () => altLines(['The BIGWATER road washed out clean.', 'We\'re waiting on gravel. And trucks. And weather.'], [
         { when: { weather: 'rain' }, lines: ['Rain again. This is how it washed out the first time.'] },
-      ], 'ridge-crew'), undefined, { still: true, dir: 'left' }],
+      ], 'ridge-crew'), undefined, { still: true, dir: 'left', when: () => cond({ hours: [7, 18] }) }],
     ],
     reads: [
       { x: 26, y: 11, text: ['A ribbon is tied round this tree. A tag: "MINE. - IDA"'] },
@@ -1402,18 +1412,18 @@ function buildBeachline() {
         { when: { dow: [0, 6], hours: [7, 11] }, lines: ['Here they come!', 'Half of STARLIGHT CITY, off to the beaches.', 'Tonight they\'ll all drive back, pink as shrimp.'] }], 'beachline-girl')],
       ['boy', 31, 12, () => altLines(['The ospreys here nest on top of the power poles!', 'When a storm rolls in, their feathers stand straight up.'], [
         { when: { weather: 'rain' }, lines: ['Look up at the poles! Feathers up, every one.', 'I told you. Nobody ever believes me.'] }], 'beachline-boy')],
-      ['elder', 27, 42, () => altLines(['BEACHLINE? Bah.', 'When they built this road it was the BEE LINE.', 'Straight as a bee flies, out to the coast.', 'Then they renamed it for the tourists.'], [
-        { lines: ['I used to count the cars. A dozen a day, back then.', 'Now I count the gaps between them. Fewer every year.'] }], 'beachline-oldtimer'), undefined, { still: true, dir: 'left' }],
-      ['drover', 14, 8, beachDrover, undefined, { still: true, when: () => (flags.roy_c && flags.roy_m && flags.roy_i) || badges.length >= 5 }],
-      ['grower', 14, 10, () => altLines(['See those cows way out there?', 'So far off they look like mice.', 'Fella told me that pasture\'s worth a thousand an acre now.', 'Same cows. Same grass.'], [
-        { when: { weather: 'rain' }, lines: ['Rain\'s good for the grass, and the cows know it.', 'Look at \'em out there. Happy as anything.'] }], 'beachline-fence'), undefined, { still: true, dir: 'left' }],
+      ['elder', 18, 39, () => altLines(['BEACHLINE? Bah.', 'When they built this road it was the BEE LINE.', 'Straight as a bee flies, out to the coast.', 'Then they renamed it for the tourists.'], [
+        { lines: ['I used to count the cars. A dozen a day, back then.', 'Now I count the gaps between them. Fewer every year.'] }], 'beachline-oldtimer'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [7, 19] }) }],
+      ['drover', 14, 8, beachDrover, undefined, { still: true, when: () => cond({ hours: [6, 20] }) && (() => [flags.roy_c, flags.roy_m, flags.roy_i].filter(Boolean).length >= 2 || badges.length >= Object.keys(BADGES).length)() }],
+      ['grower', 14, 10, () => altLines(['See those cows way out there?', 'From here they look about the size of mice.', 'Fella told me that pasture\'s worth a thousand an acre now.', 'Same cows. Same grass.'], [
+        { when: { weather: 'rain' }, lines: ['Rain\'s good for the grass, and the cows know it.', 'Look at \'em out there. Happy as anything.'] }], 'beachline-fence'), undefined, { still: true, dir: 'left', when: () => cond({ hours: [7, 19] }) }],
       ['keeper2', 7, 8, () => altLines(['My mare SORREL won\'t set hoof in a field with molehills.', 'Smart girl. Her kind learned that lesson a long time ago.'], [
-        { when: { night: true }, lines: ['SORREL\'s asleep on her feet out there.', 'I\'m about to do the same.'] }], 'beachline-mare'), undefined, { still: true, dir: 'right' }],
+        { when: { night: true }, lines: ['SORREL\'s asleep on her feet out there.', 'I\'m about to do the same.'] }], 'beachline-mare'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [6, 21] }) }],
       ['hiker', 31, 7, () => altLines(['When I was ten, some grown-ups crowned me king.', 'It was a mix-up. A big one.', 'After that I turned the spit in a big kitchen.', 'Now I keep the hawks. Much nicer.'], [
-        { when: { weather: 'rain' }, lines: ['The hawks don\'t mind the rain.', 'I mind it for them. Somebody has to.'] }], 'beachline-hawks'), undefined, { still: true, dir: 'up' }],
+        { when: { weather: 'rain' }, lines: ['The hawks don\'t mind the rain.', 'I mind it for them. Somebody has to.'] }], 'beachline-hawks'), undefined, { still: true, dir: 'up', when: () => cond({ hours: [7, 19] }) }],
       ['ranger', 21, 25, () => altLines(['How many burrows on this hill?', 'I guessed 300 and wrote it down before I counted.', 'Real count: 280.', 'A made-up number on paper beats no number at all.'], [
-        { lines: ['The BURROWEE here are the size of cookies.', 'Their burrows go down farther than I can see.', 'Nobody knows how far.'] }], 'beachline-count'), undefined, { still: true, dir: 'down' }],
-      ['clerk', 18, 3, ['Do you drive the BEACHLINE for the beaches?', 'Yes: 61%. For the scrub: 35%.', '"I am a SIGNIT": 4%. I didn\'t print that box either.'], undefined, { still: true, dir: 'left', when: () => nellStop() === 'beachline' }],
+        { lines: ['The BURROWEE here are the size of cookies.', 'Their burrows go down farther than I can see.', 'Nobody knows how far.'] }], 'beachline-count'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [7, 19] }) }],
+      ['clerk', 18, 3, ['Do you drive the BEACHLINE for the beaches?', 'Yes: 61%. For the scrub: 35%.', '"I am a SIGNIT": 4%. I didn\'t print that box either.'], undefined, { still: true, dir: 'left', when: () => cond({ hours: [9, 17] }) && (() => nellStop() === 'beachline')() }],
       ['artist', 27, 11, () => altLines(['Out here you can see the stars.', 'In STARLIGHT CITY you can\'t see a single one. I checked.'], [
         { lines: ['Out here the stars come right down to the scrub.', 'Watch the horizon. Sometimes one moves. That\'s a rocket.'] }], 'beachline-stars'), undefined, { still: true, dir: 'up', when: () => isNight() }],
       ['engineer', 3, 13, () => altLines(['The crew packed up last week.', 'I stayed to fetch the orange barrels.', 'The SIGNIT keep moving them. I\'ve been here a while.'], [
@@ -1428,11 +1438,11 @@ function buildBeachline() {
 // the ranch hand at the PALMETTO RANCH gate: a new line on each of the first talks, then they take turns daily
 function beachDrover() {
   const L = [
-    ['My foot is on my native heath, and my name is...', '...well. Call me ROY.'],
+    ['There\'s a fellow in a book who puts it best:', 'his foot on his native heath, and his name his own.', 'Mine? Well. Call me ROY.'],
     ['Folk call me ROY. In the old tongue it only means \'red.\'', 'Can\'t imagine why they picked it.'],
     ['Long arms? Aye.', 'I can tie my boot laces standing up straight.', 'Handy for a drover. Handier for the top shelf.'],
     ['Up north the old cattle were black, you know.', 'Only the drovers were red.', 'In the old days, a drover kept your herd safe,', 'for a small fee.', 'Odd how herds went missing when nobody paid it.'],
-  ], s = flags.beachline_roy || 0;
+  ], s = flagCount('beachline_roy');
   flags.roy = 1;
   if (s < L.length) { flags.beachline_roy = s + 1; return L[s]; }
   return dayPick('beachline-roy', L.slice(1));
@@ -1483,30 +1493,30 @@ function buildLaunch() {
     name: 'LAUNCH RANGE', MW: W, MH: H, map: m, route: 'launch_range', start: [1, 12], glow: true,
     signs: [
       { x: 3, y: 11, text: ['LAUNCH RANGE', 'Authorized crews only. Watch for falling debris!'] },
-      { x: 11, y: 10, get text() { return ['PAD A', 'Gantry live. Keep clear of the tower.', 'The white cloud off the tower is the rocket breathing.', 'Super-cold oxygen sighs all day.', ...launchBoardA()]; } }, // last page: the live count
+      { x: 11, y: 10, get text() { return ['PAD A', 'Gantry live. Keep clear of the tower.', 'The white cloud off the tower is the rocket breathing.', 'Super-cold oxygen sighs all day.', ...launchBoardA(), ...(launchPadUp() ? [launchBestView] : [])]; } }, // last page: the live count
       { x: 14, y: 21, get text() { return altLines(['PAD B', 'Scrubbed launch. The tower hums at night.'], [
         { lines: ['PAD B', 'Scrubbed launch. The tower hums at night.', 'Scrub reason: hydrogen leak.', 'Hydrogen leaks through everything, given time.'] },
-        { lines: ['PAD B', 'Scrubbed launch. The tower hums at night.', 'Scrub reason: a JAYSKIT family', 'nested on the service arm.', 'The pad will wait.'] }], 'launch-padb'); } },
+        { lines: ['PAD B', 'Scrubbed launch. The tower hums at night.', 'Scrub reason: a JAYSKIT family', 'nested on the service arm.', 'The pad will wait.'] }], 'launch-padb').concat(launchPadBSign()); } }, // its one morning is pasted over it
       { x: 18, y: 14, text: ['CRAWLERWAY', 'SPEED LIMIT: 1. Strictly enforced, mostly by physics.'] },
     ],
     buildings: [],
     npcs: [
       ['elder', 24, 14, () => launchTalk(rangeBirder) || altLines(['The lagoon here glows at night, just like Glowwater.', 'Rockets go up, and the water lights up green below them.'], [
         { lines: ['The lagoon here glows at night, just like Glowwater.', 'Rockets go up, and the water lights up green below them.', 'The range keeps people out, so the birds moved in.', 'Best birding on the whole coast', 'is behind a launch fence.'] }], 'launch-elder')],
-      ['ranger', 6, 13, () => launchTalk('count') || altLines(['Badge checked. Welcome to the range, crew!', 'Some of the gear out here wanders off on its own...'], [
+      ['ranger', 6, 13, () => rangeCount() || altLines(['Badge checked. Welcome to the range, crew!', 'Some of the gear out here wanders off on its own...'], [
         { lines: ['Badge checked. Welcome to the range, crew!', 'Some of the gear out here wanders off on its own...', 'Every part of a crewed rocket is built', '1.4 times stronger than it needs to be.', 'That\'s the rule. My patience is only rated at 1.0.'] },
         { lines: ['A pair of KNOCKLET once pecked', 'two hundred holes in a rocket.', 'Launch waited a month.', 'The fix: plastic owls, balloons with big eyes,', 'and a review board, of course.'] },
         { lines: ['Scrubbed again. Same fishing boat in the hazard area.', 'Lovely fellow. Waves back every time.', 'Never reads the notices.'] }], 'launch-ranger')],
       ['engineer', 8, 11, () => launchTalk('crew') || altLines(['Rollout was at dawn. It rides out lying down,', 'then we stand it up on the pad. Gently.'], [
-        { when: { night: true }, lines: ['The pad lights stay on all night.', 'From the causeway it looks like a candle.'] },
-        { when: { weather: 'sand' }, lines: ['Sand in everything. The rocket is wrapped up tight.', 'I am not.'] }], 'launch-crew'), undefined, { still: true, dir: 'up' }],
-      ['beach', 13, 10, () => launchTalk(rangePhoto) || ['I set my cameras round the pad the night before.', 'They trigger on sound. The rocket takes its own picture.'], undefined, { still: true, dir: 'up' }],
-      ['artist', 26, 18, ['There\'s only so much room in the high, slow orbits.', 'Whoever got a spot first sits on it for free, forever.', 'Land is land, even up there.'], undefined, { still: true, dir: 'right' }],
+        { when: { night: true }, lines: ['With a rocket on the pad, the lights stay on all night.', 'From the causeway it looks like a candle.'] },
+        { when: { weather: 'sand' }, lines: ['Sand in everything. The rocket is wrapped up tight.', 'I am not.'] }], 'launch-crew'), undefined, { still: true, dir: 'up', when: () => cond({ hours: [6, 21] }) }],
+      ['beach', 13, 10, () => launchTalk(rangePhoto) || ['I set my cameras round the pad the night before.', 'They trigger on sound. The rocket takes its own picture.'], undefined, { still: true, dir: 'up', when: () => cond({ hours: [7, 21] }) }],
+      ['artist', 26, 18, ['There\'s only so much room in the high, slow orbits.', 'Whoever got a spot first sits on it for free, forever.', 'Land is land, even up there.'], undefined, { still: true, dir: 'right', when: () => cond({ hours: [8, 18] }) }],
       ['picker', 30, 12, () => launchTalk(rangeAngler) || altLines(['The fishing\'s good right up to the fence.', 'Nobody else is allowed this close. More for me.'], [
         { when: { night: true }, lines: ['Cast at night and the line glows all the way down.', 'The fish don\'t mind. I think they like it.'] }], 'launch-angler'), undefined, { still: true, dir: 'right' }],
       ['gardener', 13, 23, () => altLines(['Every burrow on the range has a number.', 'I\'m up to 412. The tortoises were here first.'], [
         { when: { weather: 'rain' }, lines: ['Rain brings everybody out of their burrows.', 'Tortoises, snakes, frogs. One burrow, a whole crowd.'] },
-        { when: { hours: [11, 15], months: [5, 6, 7, 8, 9] }, lines: ['Too hot for the tortoises at midday.', 'They\'re all home with the fan on. So to speak.'] }], 'launch-tortoise'), undefined, { still: true, dir: 'down' }],
+        { when: { hours: [11, 15], months: [5, 6, 7, 8, 9] }, lines: ['Too hot for the tortoises at midday.', 'They\'re all home with the fan on. So to speak.'] }], 'launch-tortoise'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [7, 18] }) }],
     ],
     reads: [
       { x: 8, y: 9, text: ['A camera strapped to the fence, aimed at the pad.', 'A tag: "SOUND TRIGGERED. PLEASE DON\'T CLAP."'] },
@@ -1515,6 +1525,9 @@ function buildLaunch() {
   };
 }
 // Launch Range: what some of its people say while a launch is on (phases as in launchState)
+const launchBestView = 'BEST VIEW: THREE STEPS IN THROUGH THE PAD GATE.', rangeSpot = ['Best view is three steps in through the pad gate.', 'No closer. The tower means it.']; // the climb is above the screen from the sign and the road
+function launchPadUp() { const s = launchState(); return !!s.ev && s.ev.pad === 'A' && s.t < 0 && s.phase !== 'scrub'; } // PAD A's rocket waiting on the pad
+function rangeCount() { const l = launchTalk('count'); return l && launchPadUp() ? l.concat(rangeSpot) : l; } // the count, and where to stand to see it
 const rangeBirder = { flight: ['Watch the water under it!'], after: ['Every bird on the lagoon went up with it.', 'They\'re all coming back down now, complaining.'], final: ['Here it comes. The herons always know first.'] };
 const rangePhoto = { count: ['My cameras are set. They trigger on sound.', 'So nobody sneeze.'], final: ['Come on, come on...'], flight: ['YES! Click click click click!'],
   after: ['Got it! Probably. I\'ll know when I pick up the cameras.'], scrub: ['Scrubbed. My cameras will sit out there all night.', 'Lots of lovely pictures of a rocket not going anywhere.'] };
@@ -1533,25 +1546,30 @@ function launchSlot(d) { // PAD A's liftoff on the day of d, in minutes after mi
 }
 const launchScrub = d => dayRoll('padA:s', 14, d) === 0; // now and then the count stops at T-31 seconds
 const launchDay = (d, k) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + k);
+const launchAt = (d, m) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, m); // m minutes after local midnight on d's date, by the calendar (right on the days the clocks change)
+const launchSerial = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; // a day number for d's local date: differences count calendar days
+function launchPadB(d) { const m = d.getHours() * 60 + d.getMinutes(); return d.getMonth() !== 6 || d.getDate() !== 16 ? null : m >= 540 && m < 572 ? 'today' : m >= 572 && m < 720 ? 'flew' : null; } // PAD B's one morning, as every board tells it
+function launchAgain() { const n = clockNow(), x = launchNext(n, n.getTime() + 36e5), k = x ? launchSerial(x) - launchSerial(n) : -1; // when a scrubbed launch tries again, in words
+  return k === 1 ? 'tomorrow' : k > 1 ? `on ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][x.getDay()]}` : 'another day'; }
 function launchFind(now) { // the launch whose day is under way: { pad, at (ms), key, scrub, dusk } from 5 h before liftoff to 2 h after
   const ms = now.getTime(), day = launchDay(now, 0);
-  if (now.getMonth() === 6 && now.getDate() === 16) { const at = day.getTime() + 572 * 6e4; if (ms > at - 18e6 && ms < at + 72e5) return { pad: 'B', at, key: at / 6e4, scrub: false, dusk: false }; }
+  if (now.getMonth() === 6 && now.getDate() === 16) { const at = launchAt(day, 572).getTime(); if (ms >= at - 1920e3 && ms < at + 72e5) return { pad: 'B', at, key: at / 6e4, scrub: false, dusk: false }; }
   const m = launchSlot(day); if (m < 0) return null;
-  const at = day.getTime() + m * 6e4; if (ms < at - 18e6 || ms > at + 72e5) return null;
+  const at = launchAt(day, m).getTime(); if (ms < at - 18e6 || ms > at + 72e5) return null;
   return { pad: 'A', at, key: at / 6e4, scrub: launchScrub(day), dusk: (m >= 1100 && m <= 1210) || m <= 425 };
 }
-function launchNext(now, after) { // the next PAD A liftoff (Date) that is not scrubbed and is later than `after` ms
-  for (let k = 0; k < 14; k++) { const d = launchDay(now, k), m = launchSlot(d); if (m >= 0 && !launchScrub(d) && d.getTime() + m * 6e4 > after) return new Date(d.getTime() + m * 6e4); }
+function launchNext(now, after) { // the next PAD A attempt (Date) later than `after` ms: a day that will scrub still counts until its count stops at T-31 s
+  for (let k = 0; k < 14; k++) { const d = launchDay(now, k), m = launchSlot(d), a = m >= 0 && launchAt(d, m).getTime(); if (m >= 0 && a > after && !(launchScrub(d) && now.getTime() >= a - 31e3)) return launchAt(d, m); }
   return null;
 }
 // the count: the clock holds at T-9:00 for ten planned minutes, so it reads ten minutes less than the time left before T-19:00
 const launchClock = t => t < -1140 ? -t - 600 : t < -540 ? 540 : -t;
 const launch2 = n => (n < 10 ? '0' : '') + n;
 function launchHMS(s) { s = Math.max(0, Math.ceil(s)); return `${s / 3600 | 0}:${launch2((s / 60 | 0) % 60)}:${launch2(s % 60)}`; }
-function launchSpan(s) { s = Math.max(0, Math.ceil(s)); const h = s / 3600 | 0, m = Math.ceil((s % 3600) / 60);
+function launchSpan(s) { s = Math.max(0, Math.ceil(s)); const mt = Math.ceil(s / 60), h = mt / 60 | 0, m = mt % 60; // minutes rounded up first, then split
   return s < 60 ? `${s} seconds` : h ? `${h} hour${h > 1 ? 's' : ''}${m ? `, ${m} minute${m > 1 ? 's' : ''}` : ''}` : `${m} minute${m > 1 ? 's' : ''}`; }
 function launchWhen(d, now) { // "TONIGHT, 6:47 PM", "TOMORROW, 7:05 AM", "FRIDAY, 6:12 PM"
-  const k = Math.round((launchDay(d, 0) - launchDay(now, 0)) / 864e5), h = d.getHours(), tm = `${(h + 11) % 12 + 1}:${launch2(d.getMinutes())} ${h < 12 ? 'AM' : 'PM'}`;
+  const k = launchSerial(d) - launchSerial(now), h = d.getHours(), tm = `${(h + 11) % 12 + 1}:${launch2(d.getMinutes())} ${h < 12 ? 'AM' : 'PM'}`;
   return `${k === 0 ? (h >= 17 ? 'TONIGHT' : 'TODAY') : k === 1 ? 'TOMORROW' : ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'][d.getDay()]}, ${tm}`;
 }
 // where the day's launch stands right now, for lines and signs: { ev, t, phase, now }. phase: none, stand (rocket on the pad),
@@ -1560,7 +1578,7 @@ let launchEv = null, launchT = -1e9, launchSync = 0, launchShake = 0, launchSnd 
 function launchState() {
   const now = clockNow(); let ev = launchEv && launchEv.forced != null && time - launchEv.forced < 7200 ? launchEv : launchFind(now);
   const t = !ev ? -1e9 : ev.forced != null ? time - ev.forced : (now.getTime() - ev.at) / 1000;
-  const phase = !ev ? 'none' : ev.scrub && t > -31 ? 'scrub' : t < -3600 ? 'stand' : t < -60 ? 'count' : t < 0 ? 'final' : t < 180 ? 'flight' : ev.pad === 'A' && t >= 420 && t < 540 ? 'booster' : 'after';
+  const phase = !ev ? 'none' : ev.scrub && t >= -31 ? 'scrub' : t < -3600 ? 'stand' : t < -60 ? 'count' : t < 0 ? 'final' : t < 180 ? 'flight' : ev.pad === 'A' && t >= 420 && t < 540 ? 'booster' : 'after';
   return { ev, t, phase, now };
 }
 // a person's word on the launch, or null when there is nothing to say (then they say their usual lines). who: a role name
@@ -1574,7 +1592,7 @@ function launchTalk(who, hold) {
     flight: { count: ['LOOK! Up! There it goes!'], eager: ['It\'s GOING! It\'s really going!'], crew: [B ? 'PAD B! In all my years.' : 'Go, go, go...'] },
     booster: { count: ['Wait for it...', 'BA-BOOM! The first stage is home.'], eager: ['Did you hear the booms? It came back down!'], crew: ['First stage is home. We fly it again next month.'] },
     after: { count: [B ? 'PAD B went up. I don\'t know what to do with myself.' : 'Did you see it? Right on time.'], eager: ['Did you see it?! I want to do it again!'], crew: [B ? 'PAD B flew. Somebody pinch me.' : 'Did you see it? That one was ours.', 'Next one\'s already in the hangar.'] },
-    scrub: { count: ['Scrubbed at T-31 seconds.', 'They\'ll try again tomorrow. So will I.'], eager: ['They stopped the clock. Scrub.', 'I had my whole face ready.'], crew: ['Scrub. The computer saw something it didn\'t like.', 'Good. That\'s its job.'] },
+    scrub: { count: ['Scrubbed at T-31 seconds.', `They'll try again ${launchAgain()}. So will I.`], eager: ['They stopped the clock. Scrub.', 'I had my whole face ready.'], crew: ['Scrub. The computer saw something it didn\'t like.', 'Good. That\'s its job.'] },
   }[p];
   const r = typeof who === 'string' ? L && L[who] : who[p];
   return r && !(p === 'after' && t > 3600) && !(hold && p === 'count' && t > -1140 && t < -540) ? r : null;
@@ -1587,26 +1605,30 @@ function launchBoardA() {
   const nx = launchNext(s.now, s.now.getTime());
   return [n ? `LIFTOFF ${launchWhen(new Date(s.now.getTime() - t * 1000), s.now).split(', ')[1]}. NEXT: ${nx ? launchWhen(nx, s.now) : 'TBD'}.` : `NEXT LAUNCH: ${nx ? launchWhen(nx, s.now) : 'TBD'}.`];
 }
+function launchPadBSign() { const s = launchState(), pb = launchPadB(s.now);
+  return !pb ? [] : ['Pasted over it this morning:', 'LIFTOFF 9:32 AM.', pb === 'flew' ? 'STATUS: All stations nominal.' : `COUNTDOWN: T-MINUS ${launchHMS(launchClock(Math.min(-1, s.t)))}.`]; }
 function launchNoticeLines() {
   const s = launchState(), n = s.ev && s.ev.pad === 'A' ? s.ev : null, nx = launchNext(s.now, s.now.getTime()), b = launchDay(s.now, 14);
   const a = n && s.phase === 'scrub' ? `PAD A scrubbed. Next try: ${nx ? launchWhen(nx, s.now) : 'TBD'}.`
     : n && s.t >= 0 && s.t < 7200 ? `PAD A flew at ${launchWhen(new Date(s.now.getTime() - s.t * 1000), s.now).split(', ')[1]}. Next: ${nx ? launchWhen(nx, s.now) : 'TBD'}.`
     : `PAD A: next launch ${nx ? launchWhen(nx, s.now) : 'TBD'}.`;
-  return [a, `PAD B: no earlier than ${launchMon[b.getMonth()]} ${b.getDate()}.`];
+  const pb = launchPadB(s.now), net = `no earlier than ${launchMon[b.getMonth()]} ${b.getDate()}.`;
+  return [a, pb === 'today' ? 'PAD B: LIFTOFF 9:32 AM TODAY.' : pb === 'flew' ? `PAD B flew at 9:32 AM. Next: ${net}` : `PAD B: ${net}`];
 }
 // ----- per frame (launchTick): keep the day's launch in step, count it, sound it, turn heads. Cheap when nothing is near.
 function launchStep(dt) {
   if (window.MC_LAUNCH != null) { const s = +window.MC_LAUNCH; window.MC_LAUNCH = null; if (s === s) launchEv = { pad: 'A', forced: time + s, key: Date.now(), scrub: false, dusk: false }; launchSync = 0; }
   launchShake = 0;
+  const ms = performance.now(); if (ms - launchMs > 1000 || areaName !== launchIn) launchSync = 0; launchMs = ms; launchIn = areaName; // after a pause or in a new area, read the clock again now
   const v = launchView[areaName]; if (!v || AREA.indoor) { launchSync = 0; return; }
   if (launchEv && launchEv.forced != null) { launchT = time - launchEv.forced; if (launchT > 7200) launchEv = null; }
   else if ((launchSync -= dt) <= 0) { launchSync = 1; const now = clockNow(); launchEv = launchFind(now); launchT = launchEv ? (now.getTime() - launchEv.at) / 1000 : -1e9; }
   else if (launchEv) launchT += dt;
-  const ev = launchEv; if (!ev || launchT < -10 || ev.scrub) return;
+  const ev = launchEv; if (!ev || launchT < -10 || ev.scrub) { launchUnwatch(); return; }
   if (launchCueKey !== ev.key) { launchCueKey = ev.key; launchCues = 0; if (ev.forced != null) ev.dusk = launchDusk(); }
   const t = launchT, far = launchFar[areaName], [px, py] = launchPad[ev.pad];
   const dist = far ? 0 : Math.hypot(player.x * TS + 8 - px, player.y * TS + 8 - py) / TS, ts = t - (far ? far[3] : dist / 40); // sound arrives later from far away
-  if (t >= 0 && t < 45 && flags.launch_last !== ev.key) { flags.launch_last = ev.key; flags.launch_seen = (flags.launch_seen || 0) + 1; } // witnessed: outdoors, in sight, at liftoff
+  if (t >= 0 && t < 80 && flags.launch_last !== ev.key && launchClear() && launchTrue(ev)) { const fresh = journalLaunch(ev); flags.launch_last = ev.key; if (fresh || ev.forced != null) flags.launch_seen = flagCount('launch_seen') + 1; } // witnessed: outdoors, in sight, while the rocket or its light is still climbing
   // the rumble: a low drone and a crackle, built up and let down; a whump at ignition; the double boom when the first stage lands
   if (ts >= -3 && ts < 45) {
     const env = (ts < 0 ? .4 : ts < 6 ? .4 + ts * .1 : ts < 18 ? 1 : 1 - (ts - 18) / 27) * v, near = !far;
@@ -1619,11 +1641,23 @@ function launchStep(dt) {
   if (ev.pad === 'A' && ts >= 452 && ts < 460 && !(launchCues & 2)) { launchCues |= 2; const b = Math.min(1, v * 2); tone(52, .45, 'square', .08 * b, 0, 26); tone(52, .45, 'square', .08 * b, .3, 26); tone(110, .12, 'sawtooth', .04 * b, .02); tone(110, .12, 'sawtooth', .04 * b, .32); }
   // people turn to look while it climbs and while the first stage comes home
   const look = (t > -3 && t < 50) || (ev.pad === 'A' && t > 425 && t < 470), lk = t > 400 ? ev.key + .5 : ev.key;
-  if (!dialog) for (const n of npcs) {
-    if (n.trainer || n.act) continue;
-    if (look && n.lookKey !== lk) { n.lookKey = lk; if (!n.lookDir) n.lookDir = n.dir; n.dir = far ? far[2] : launchFace(px - n.x * TS - 8, py - 40 - n.y * TS); n.wait = 1e9; }
-    else if (!look && n.lookDir) { n.dir = n.lookDir; n.lookDir = null; n.wait = n.still ? 1e9 : 1 + Math.random() * 2; }
+  if (!look) launchUnwatch();
+  else if (!dialog) for (const n of npcs) {
+    if (n.trainer || n.act || n.lookKey === lk) continue;
+    n.lookKey = lk; if (!n.lookDir) n.lookDir = n.dir; n.dir = far ? far[2] : launchFace(px - n.x * TS - 8, py - 40 - n.y * TS); n.wait = 1e9; launchWatching = true;
   }
+}
+let launchMs = 0, launchIn = null, launchWatching = false; // the page clock and the area at the last tick; whether anyone is turned to watch
+function launchUnwatch() { // everyone turned to watch gets their way of facing and their walk back (not mid-conversation)
+  if (!launchWatching || dialog) return; launchWatching = false;
+  for (const n of npcs) if (n.lookDir) { n.dir = n.lookDir; n.lookDir = null; n.wait = n.still ? 1e9 : 1 + Math.random() * 2; }
+}
+function launchClear() { // the sky can be seen: the page is showing and nothing covers the world (a dialog box at the foot of the screen does not)
+  return !document.hidden && !menu && !card && !tcView && !indexView && !scopeView && !pcView && !teamView && !fadeTo && !(fade > 0) && !(encFlash > 0); // the flash before a battle covers it too
+}
+function launchTrue(ev) { // before counting a launch as seen, ask the clock itself: a count cached across a pause or a clock change can be wrong
+  if (ev.forced != null) return true;
+  const t = (clockNow().getTime() - ev.at) / 1000; if (t >= 0 && t < 80) return true; launchSync = 0; return false;
 }
 const launchFace = (dx, dy) => Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
 const launchDusk = () => { const d = clockNow(), m = d.getHours() * 60 + d.getMinutes(); return (m >= 1100 && m <= 1210) || (m >= 380 && m <= 425); }; // high smoke still in sunlight after sunset (or before sunrise)
@@ -1664,6 +1698,9 @@ function launchCloud(x, y, r, lit) { const c = launchBlob(r, lit); g.drawImage(c
 // a small flat puff for distant trails: two overlapping rectangles
 function launchPuff(x, y, r, col) { const a = Math.max(1, Math.round(r)), b = Math.max(1, Math.round(r * .62)); g.fillStyle = col; g.fillRect(Math.round(x) - a, Math.round(y) - b, a * 2, b * 2); g.fillRect(Math.round(x) - b, Math.round(y) - a, b * 2, a * 2); }
 const launchRnd = (i, k) => { const h = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return h - Math.floor(h); };
+let launchK = null; // each smoke particle's fixed numbers, worked out once: 4 for each of the 56 ground-cloud puffs, then 4 for each of the 110 column puffs
+function launchConsts() { launchK = new Float32Array(56 * 4 + 110 * 4); for (let i = 0; i < 56; i++) for (let k = 0; k < 4; k++) launchK[i * 4 + k] = launchRnd(i, k + 1); for (let j = 0; j < 110; j++) for (let k = 0; k < 4; k++) launchK[224 + j * 4 + k] = launchRnd(j, k + 5); }
+const launchHash = (a, b) => { let h = Math.imul(a, 73856093) ^ Math.imul(b, 19349663); h = Math.imul(h ^ h >>> 13, 0x5bd1e995); return ((h ^ h >>> 15) >>> 0) / 4294967296; }; // a fixed 0-1 number for a pair of whole numbers, without trigonometry
 const launchZ = t => t <= 0 ? 0 : 3.2 * t * t; // height climbed, px, t seconds after liftoff
 // the people standing in front of the pad structures are drawn again over them
 function launchFront1(e, baseY, x0, x1, ox, oy) { if (!e || !e.spr || e.spr.none || e.py + 12 < baseY || e.px + 16 < x0 || e.px > x1) return;
@@ -1697,23 +1734,24 @@ function launchRange(ox, oy) {
 }
 // ignition, liftoff and the smoke it leaves on the range (the smoke and the rocket are things, the flame is a light)
 function launchBurn(pad, sx, sy, t, R, ox, oy) {
-  const rw = R.width, rh = R.height, z = launchZ(t), bx = sx + Math.round(launchDrift(t)), by = sy - z, L = launchLayer;
+  const rw = R.width, rh = R.height, z = launchZ(t), bx = sx + Math.round(launchDrift(t)), by = sy - z, L = launchLayer, K = launchK || (launchConsts(), launchK);
   g.globalAlpha = 1;
   if (L !== 2) {
     // the ground cloud: steam rolling out of both ends of the flame trench, along the ground, then slowly up and away west
     for (let i = 0; i < 56; i++) {
       const te = -2.6 + i * .16, age = t - te; if (age < 0) break;
-      const side = i % 2 ? 1 : -1, sp = 14 + launchRnd(i, 2) * 22, d = sp * 2.6 * (1 - Math.exp(-age / 2.6)), lift = Math.min(18, age * .5) + launchRnd(i, 4) * 6;
-      const x = sx + 4 + side * (8 + d) - age * 1.4, y = sy + 8 + (launchRnd(i, 1) - .3) * 14 - lift, r = 2 + Math.min(9, age * 1.1) * (.6 + launchRnd(i, 3) * .5);
-      if (x < -20 || x > VW + 20 || y < -20 || y > VH + 20) continue;
+      const y = sy + 8 + (K[i * 4] - .3) * 14 - Math.min(18, age * .5) - K[i * 4 + 3] * 6; if (y < -20 || y > VH + 20) continue;
+      const side = i % 2 ? 1 : -1, d = (14 + K[i * 4 + 1] * 22) * 2.6 * (1 - Math.exp(-age / 2.6)), x = sx + 4 + side * (8 + d) - age * 1.4, r = 2 + Math.min(9, age * 1.1) * (.6 + K[i * 4 + 2] * .5);
+      if (x < -20 || x > VW + 20) continue;
       g.globalAlpha = Math.min(1, age * 1.5) * Math.max(0, 1 - age / 180); launchCloud(x, y, r);
     }
     // the column it climbs out of, drifting west as it spreads
     for (let j = 0; j < 110; j++) {
       const te = j * .075, age = t - te; if (age < 0) break;
-      const h = launchZ(te), x = sx + launchDrift(te) - age * (1 + h * .01) + (launchRnd(j, 5) - .5) * Math.min(9, 1.5 + age * .45), y = sy - h - 4 + (launchRnd(j, 6) - .5) * 4, r = (1.3 + Math.min(8, age * .4)) * (.6 + launchRnd(j, 7) * .8) * (h < 30 ? 1.4 : 1);
-      if (y < -20 || y > VH + 20 || x < -20 || x > VW + 20) continue;
-      g.globalAlpha = Math.max(0, 1 - age / 200) * (.6 + launchRnd(j, 8) * .4); launchCloud(x, y, r);
+      const c = 224 + j * 4, h = launchZ(te), y = sy - h - 4 + (K[c + 1] - .5) * 4; if (y < -20 || y > VH + 20) continue;
+      const x = sx + launchDrift(te) - age * (1 + h * .01) + (K[c] - .5) * Math.min(9, 1.5 + age * .45), r = (1.3 + Math.min(8, age * .4)) * (.6 + K[c + 2] * .8) * (h < 30 ? 1.4 : 1);
+      if (x < -20 || x > VW + 20) continue;
+      g.globalAlpha = Math.max(0, 1 - age / 200) * (.6 + K[c + 3] * .4); launchCloud(x, y, r);
     }
     g.globalAlpha = 1;
   }
@@ -1732,6 +1770,8 @@ function launchBurn(pad, sx, sy, t, R, ox, oy) {
 const launchFlame = t => t < 0 ? 3 + (t + 3) * 2 : 10 + Math.min(10, t * 4); // the flame's length, px
 // the sky: the light climbing away, its trail, the first stage's landing burn, and at dusk the plume lit by the sun.
 // It rises from (Sx, Sy) on screen, straight up at first, then leans east (right) as it heads downrange.
+const launchSinT = Array.from({ length: 64 }, (_, i) => Math.sin(i * Math.PI / 32)), launchSin = a => launchSinT[Math.round(a * 10.186) & 63]; // a sine read from a 64-step table
+const launchWob = y => launchSin(time * .7 + y); // the bloom's rows ripple slowly
 function launchPath(Sx, Sy, sz, u, o) { const k = Math.max(0, Math.min(80, u)) / 80; return o ? Sy - (Sy - 8) * (1 - (1 - k) * (1 - k)) : Sx + 38 * sz * Math.pow(k, 1.6); } // o: 0 = x, 1 = y
 function launchSky(Sx, Sy, t, sz, lit, pad, from) {
   const T = 80, path = launchPath, dark = launchNite && !lit, sh = launchLayer !== 1, nk = launchLayer === 2 ? launchDk : 0; // sh: this pass draws the lights; nk: how dark it is round them
@@ -1750,9 +1790,9 @@ function launchSky(Sx, Sy, t, sz, lit, pad, from) {
     const R = Math.min(24, 3 + (t - 30) * .1) * sz, jx = path(Sx, Sy, sz, 56, 0) - (t - 56) * .04, jy = Math.max(path(Sx, Sy, sz, 56, 1), R * .9 + 2) + 6, a = Math.min(1, (t - 30) / 40) * Math.max(0, Math.min(1, (620 - t) / 240));
     g.save(); g.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 4; i++) { g.globalAlpha = a * (.22 - i * .035); g.fillStyle = launchBloom[i]; const rr = R * (1 - i * .2), hh = rr * .8; // a dome, row by row
-      for (let y = 0; y < hh; y += 2) { const w = rr * Math.sqrt(1 - (y / hh) * (y / hh)) * (1 + .06 * Math.sin(time * .7 + y)); g.fillRect(Math.round(jx - w), Math.round(jy - y - 2), Math.round(w * 2), 2); } }
+      for (let y = 0; y < hh; y += 2) { const w = rr * Math.sqrt(1 - (y / hh) * (y / hh)) * (1 + .06 * launchWob(y)); g.fillRect(Math.round(jx - w), Math.round(jy - y - 2), Math.round(w * 2), 2); } }
     for (let i = 0; i < 6; i++) { const fx = jx - R * .7 + i * R * .28, len = R * (.5 + launchRnd(i, 3) * .9); g.globalAlpha = a * .32; g.fillStyle = i % 2 ? '#ffd0e8' : '#c0e4ff';
-      for (let s = 0; s < len; s += 2) g.fillRect(Math.round(fx + Math.sin(s * .3 + time * .5 + i) * 1.5), Math.round(jy + s), 1, 2); }
+      for (let s = 0; s < len; s += 2) g.fillRect(Math.round(fx + launchSin(s * .3 + time * .5 + i) * 1.5), Math.round(jy + s), 1, 2); }
     g.restore();
   }
   if (sh && t < T) { // the light itself, shrinking as it goes
@@ -1830,8 +1870,8 @@ function launchPaint1() { // one pass, as launchLayer says
   if (L !== 1 && areaName === 'launch' && launchNite && t > -1 && t < 120) { // the lagoon lights up green under a night launch
     const k = Math.min(1, (t + 1) / 4) * Math.min(1, (120 - t) / 60); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = '#50ff90';
     for (let y = lastCam[3]; y <= lastCam[3] + 10; y++) for (let x = lastCam[2]; x <= lastCam[2] + 11; x++) { if (tileAt(x, y) !== '~') continue;
-      for (let j = 0; j < 4; j++) { const f = launchRnd(x * 7 + j, y), tw = Math.sin(time * (2 + f * 3) + f * 30) * .5 + .5; if (tw < .35) continue;
-        g.globalAlpha = k * tw * .8; g.fillRect(x * TS - ox + Math.floor(f * 15), y * TS - oy + Math.floor(launchRnd(y * 5 + j, x) * 15), 2, 1); } }
+      for (let j = 0; j < 4; j++) { const f = launchHash(x * 7 + j, y), tw = launchSin(time * (2 + f * 3) + f * 30) * .5 + .5; if (tw < .35) continue;
+        g.globalAlpha = k * tw * .8; g.fillRect(x * TS - ox + Math.floor(f * 15), y * TS - oy + Math.floor(launchHash(y * 5 + j, x) * 15), 2, 1); } }
     g.restore(); }
   if (far) launchSky(far[0], far[1], t, v >= .3 ? 1 : .45, ev.dusk, ev.pad, 0);
   else { // on the range: from the moment the rocket is above the top of the screen, follow it as a light in the sky
@@ -1928,7 +1968,7 @@ function buildRiver() {
       ['girl', 23, 24, () => altLines(['At low water you can cross on the sandbar.', 'Watch your step, the gators like it too!'], [
         { when: { hours: [7, 10], weather: null, chance: 0.5 }, lines: ['The gators sun on the sandbar in the morning.', 'By noon it\'s too hot even for them. They slide back in.'] }], 'river-girl')],
       ['ranger', 35, 46, () => altLines(['The old fort is just south of the bridge.', 'The east bank path loops back north over the sandbar.'], [
-        { when: { night: true }, lines: ['The fort locks up at dusk.', 'You can still hear the drills from here, every night.'] }], 'river-ranger')],
+        { when: { night: true }, lines: ['The fort storeroom locks up at dusk.', 'You can still hear the drills from here, every night.'] }], 'river-ranger')],
       ['sailor', 33, 20, () => altLines(['Every morning I toast a clam shell on the fire,', 'and fish wherever the cracks point.', 'Silly? Maybe.', 'But the bass have never once guessed where I\'d be.'], [
         { lines: ['Caught nothing yesterday. Nothing the day before.', 'The bass are getting nervous. I can tell.'] }], 'river-shell'), undefined, { still: true, dir: 'left', when: () => cond({ hours: [5, 17] }) }],
       ['gardener', 25, 28, () => altLines(['Pulled a whole basket of FLOATBLOOM out this morning.', 'By lunch the river had sent another basket.', 'It\'s a friendly sort of war.'], [
@@ -2015,12 +2055,12 @@ function buildRiverN() {
       ['hiker', 8, 29, () => altLines(['Bass bite best at dawn. My brother says dusk.', 'We\'ve argued about it for twenty years.'], [
         { when: { hours: [5, 7] }, lines: ['Dawn! Hear that splash? Write it down!'] }], 'rivern-dawn'), undefined, { still: true, dir: 'down' }],
       ['elder', 7, 29, () => altLines(['Dusk. Always dusk.', 'So now we\'re writing it up together,', 'and each of us checks the other\'s numbers.', 'Loser buys the bait. That\'s the whole prize.'], [
-        { when: { hours: [17, 19] }, lines: ['Dusk! There goes one. Put it in the report.'] }], 'rivern-dusk'), undefined, { still: true, dir: 'down' }],
+        { when: { hours: [17, 19] }, lines: ['Dusk! There goes one. Put it in the report.'] }], 'rivern-dusk'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [6, 21] }) }],
       ['engineer', 8, 5, ['Road\'s closed. We\'re waiting on a part.', 'It\'s coming from PRAIRIETON. By this road.'], undefined, { still: true, dir: 'left', when: () => cond({ hours: [7, 16], dow: [1, 2, 3, 4, 5] }) }],
       ['boy', 20, 33, ['The creek\'s cold, even in summer.', 'It comes up out of the ground somewhere upstream.'], undefined, { when: () => cond({ months: [5, 6, 7, 8, 9], hours: [9, 18] }) }],
       ['birder', 30, 6, ['That GULLOFT has been riding the marsh wind', 'since breakfast. Hasn\'t flapped once.', 'I\'m starting to take it personally.'], undefined, { still: true, dir: 'up', when: () => cond({ hours: [7, 18] }) }],
       ['grower', 46, 10, () => altLines(['I live past the loop. Sixty years I\'ve walked this road.', 'The marsh changes every year. The road never does.'], [
-        { when: { months: [3, 4, 5] }, lines: ['Spring. The SNAPLING cross this road to the marsh.', 'I stop the traffic for them. Both cars.'] }], 'rivern-road'), undefined, { still: true, dir: 'left' }],
+        { when: { months: [3, 4, 5] }, lines: ['Spring. The SNAPLING cross this road to the marsh.', 'I stop the traffic for them. Both cars.'] }], 'rivern-road'), undefined, { still: true, dir: 'left', when: () => cond({ hours: [6, 20] }) }],
       ['daytripper', 46, 38, () => altLines(['Is SPIRIT CAMP close? I came a long way for a reading.', '...No, don\'t tell me. I want it to be a surprise.'], [
         { when: { night: true }, lines: ['Camping out tonight. I could ask the way...', '...but then it wouldn\'t be a surprise.'] }], 'rivern-daytripper'), undefined, { still: true, dir: 'up', when: () => cond({ hours: [8, 18] }) }],
     ],
@@ -2084,15 +2124,15 @@ function buildReef() {
         { when: { weather: 'rain' }, lines: ['Weather like this sank the fleet.', 'Three hundred years on, the sea still hasn\'t settled.'] },
         { when: { night: true }, lines: ['Hear that? No? Wait for the fog. Then you\'ll hear it.'] },
       ], 'reef-elder')],
-      ['sailor', 11, 15, () => altLines(['LAND HO!'], [{ when: { night: true }, lines: ['LAND HO! ...Sorry. Habit. We landed hours ago.'] }], 'reef-deckhand'), undefined, { still: true, dir: 'right' }],
-      ['hiker', 12, 15, ['Improved or unimproved?'], undefined, { still: true, dir: 'left' }],
-      ['pilot', 20, 1, ['Out in the KEYS, every island makes its own rules.', 'Don\'t like yours? Walk one bridge over.', 'That\'s about all the government there is.'], undefined, { still: true, dir: 'down' }],
+      ['sailor', 11, 15, () => altLines(['LAND HO!'], [{ when: { night: true }, lines: ['LAND HO! ...Sorry. Habit. We landed hours ago.'] }], 'reef-deckhand'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [7, 20] }) }],
+      ['hiker', 12, 15, ['Improved or unimproved?'], undefined, { still: true, dir: 'left', when: () => cond({ hours: [7, 20] }) }],
+      ['pilot', 20, 1, ['Out in the KEYS, every island makes its own rules.', 'Don\'t like yours? Walk one bridge over.', 'That\'s about all the government there is.'], undefined, { still: true, dir: 'down', when: () => cond({ hours: [7, 20] }) }],
       ['birder', 31, 6, () => altLines(['GULLIT follow every boat out here.', 'They can tell which ones have sandwiches.'], [
         { when: { weather: 'rain' }, lines: ['Rain. The GULLIT have all gone quiet.', 'Even they take a day off.'] },
-      ], 'reef-gulls')],
+      ], 'reef-gulls'), undefined, { when: () => cond({ hours: [7, 19] }) }],
       ['beach', 26, 24, () => altLines(['Wreck diving is mostly waiting.', 'For the tide, for the light, for the COINCLAW to move.'], [
         { when: { night: true }, lines: ['No diving at night. The BILGEWISP get curious.'] },
-      ], 'reef-diver'), undefined, { still: true, dir: 'left' }],
+      ], 'reef-diver'), undefined, { still: true, dir: 'left', when: () => cond({ hours: [6, 21] }) }],
     ],
     reads: [
       { x: 13, y: 2, text: ['A cannon, crusted over with coral.', 'A BEAKFIN is nibbling at the muzzle.'] },
@@ -2156,10 +2196,11 @@ function buildBone() {
       ], 'bone-ranger')],
       ['elder', 22, 15, () => altLines(['They dug a fortune out of this valley.', 'Funny thing is, the valley was worth that fortune.', 'Before anyone lifted a shovel.'], [
         { when: { weather: 'sand' }, lines: ['Dust like this, every day, my whole working life.', 'I don\'t miss the dust. I miss the noise, a little.'] },
-      ], 'bone-oldhand')],
-      ['hiker', 34, 9, ['My family has always tipped our hats to moles.', 'Even BUCKETLING.', 'Something about a molehill and a king\'s horse, long ago.', 'We were on the mole\'s side.'], undefined, { still: true, dir: 'down' }],
-      // the survey-taker, at the end of her rounds (six badges or more)
-      ['clerk', 10, 25, ['I finally surveyed the SKINKLET themselves.', '96% hissed. 4% said they were people.', 'I\'ve decided to retire.'], undefined, { when: () => nellStop() === 'bone', still: true, dir: 'down' }],
+      ], 'bone-oldhand'), undefined, { when: () => cond({ hours: [7, 19] }) }],
+      ['hiker', 34, 9, ['My family has always tipped our hats to moles.', 'Even BUCKETLING.', 'Something about a molehill and a king\'s horse, long ago.', 'We were on the mole\'s side.'], undefined, { still: true, dir: 'down', when: () => cond({ hours: [7, 19] }) }],
+      // the survey-taker, at the end of her rounds (once you hold every badge)
+      ['clerk', 10, 25, () => quests.show_skinklet === 'done' ? ['I finally surveyed the SKINKLET themselves.', '96% hissed. 4% said they were people.', 'I\'ve decided to retire.']
+        : ['Surveying the pits today. Mostly dust.', 'The SKINKLET won\'t stop for a clipboard. Not yet.'], undefined, { when: () => cond({ hours: [9, 17] }) && (() => nellStop() === 'bone')(), still: true, dir: 'down' }],
       ['beach', 2, 26, () => altLines(['I found a shark tooth! And another. And another.', 'This whole valley used to be ocean, Dad says.'], [
         { when: { weather: 'sand' }, lines: ['Sandstorm! Good for fossils. The wind digs for you.'] },
       ], 'bone-kid'), undefined, { when: () => !isNight(), still: true, dir: 'up' }],
@@ -2240,11 +2281,11 @@ function buildSpirit() {
       ['birder', 24, 13, () => altLines(['I\'m a researcher from PRAIRIETON.', 'I test the mediums here with the very best methods.', 'If my best methods ever prove the mediums right,', 'I\'ll know my methods are broken.', 'They\'re my control group. Please don\'t tell them.'], [
         { lines: ['The pond lights came on at 9:42 last night.', 'I wrote it down. I write everything down.'] }], 'spirit-research'), undefined, { still: true, dir: 'left' }],
       ['hiker', 18, 3, ['Hm? No, I\'m not looking at a spirit.', 'I\'m the county land assessor.', 'I\'m picturing that lot with no cottage on it,', 'and pricing the bare ground.', 'Once you see it, you see it everywhere.', 'Like the cat hidden in a puzzle picture.'], undefined, { still: true, dir: 'up', when: () => cond({ hours: [9, 16], dow: [1, 2, 3, 4, 5] }) }],
-      ['oldRanger', 30, 6, spiritOldRanger, undefined, { still: true, dir: 'down', when: () => badges.length >= 3 }],
+      ['oldRanger', 30, 6, spiritOldRanger, undefined, { still: true, dir: 'down', when: () => cond({ hours: [6, 22] }) && (() => badges.length >= 3)() }],
       ['daytripper', 20, 18, ['I\'m not following the light.', 'I\'m only walking the same way it is.'], undefined, { still: true, dir: 'up', when: () => isNight() }],
       ['gardener', 20, 21, () => altLines(['The oaks drop leaves all year, so I sweep all year.', 'Some days I think we\'re both just being polite.'], [
         { when: { weather: 'rain' }, lines: ['No sweeping in the rain.', 'The oaks win today.'] }], 'spirit-sweep'), undefined, { when: () => cond({ hours: [7, 17] }) }],
-      ['bugkid', 32, 21, ['My SEANKIT stares at that corner all day.', 'I asked it what\'s there.', 'It looked at me like I should know.'], undefined, { still: true, dir: 'right' }],
+      ['bugkid', 32, 21, ['My SEANKIT stares at that corner all day.', 'I asked it what\'s there.', 'It looked at me like I should know.'], undefined, { still: true, dir: 'right', when: () => cond({ hours: [7, 20] }) }],
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 12 && nx <= 13) return ['river', nx, 0];
@@ -2253,7 +2294,7 @@ function buildSpirit() {
   };
 }
 // the red house is a reading room: its medium is at home 9:00-18:59 (door open), at the seance circle 19:00-22:59, asleep otherwise
-function spiritParlourOpen() { return !!questNeed('Hester') || cond({ hours: [9, 18] }); }
+function spiritParlourOpen() { return !!questNeed('hester') || cond({ hours: [9, 18] }); }
 function spiritHester(home) {
   const monday = { when: { dow: 1, chance: 0.5 }, lines: ['It\'s Monday. Prophecy\'s half price.'] };
   if (!home) return altLines(['Last year I gave a hundred readings,', 'and said how sure I was of each one.', 'Of the ones I called seven in ten, seven in ten came true.', 'The spirits aren\'t always right.', 'But they are very well calibrated.'], [monday,
@@ -2272,7 +2313,7 @@ function spiritParlour() {
            'W..hth.W',
            'Wp.....W',
            'WWWmWWWW'],
-    npcs: [['medium', 6, 2, () => spiritHester(true), undefined, { still: true, dir: 'down' }]],
+    npcs: [['medium', 6, 2, () => spiritHester(true), undefined, { still: true, dir: 'down', when: spiritParlourOpen }]], // in during reading hours, like her door
     reads: [
       { x: 2, y: 0, text: ['A cushion on the window seat.', 'There\'s a round dent in the middle. It\'s warm.'] },
       { x: 5, y: 0, text: () => altLines(['LAST YEAR\'S PREDICTIONS', 'Each one has a number beside it, and a tick or a cross.'], [
@@ -2347,7 +2388,7 @@ function buildFort() {
         { lines: ['I tried to take a chip of the wall home once.', 'A COQUILL took it back. Fair enough.'] }], 'fort-boy')],
       ['elder', 17, 12, ['Everyone calls that a "crest."', 'A crest is only the bit on top of the helmet!', 'I come every Saturday to tell people.', 'Nobody has thanked me yet.'], undefined, { still: true, dir: 'up', when: () => cond({ dow: 6, hours: [8, 17] }) }],
       ['watcher', 36, 9, () => altLines(['Don\'t call it the MONARCH in front of me.', 'It was named for the wrong king, they say.', 'In our society we call it the WANDERER.', 'One day the proper name will come back.'], [
-        { when: { weather: 'rain' }, lines: ['No butterflies in the rain.', 'They have more sense than I do.'] }], 'fort-dunes'), undefined, { still: true, dir: 'down' }],
+        { when: { weather: 'rain' }, lines: ['No butterflies in the rain.', 'They have more sense than I do.'] }], 'fort-dunes'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [7, 19] }) }],
       ['daytripper', 24, 3, () => altLines(['The guide says cannonballs just sank into these walls.', 'I threw a pebble at the wall.', 'It bounced. I\'m a little let down.'], [
         { when: { weather: 'rain' }, lines: ['We came all this way and it\'s raining.', 'The walls don\'t seem to mind. They\'ve seen worse.'] }], 'fort-tourist'), undefined, { when: () => cond({ hours: [8, 17] }) }],
       ['picker', 21, 14, ['We\'re on a school trip!', 'Teacher says the walls are made of shells.', 'I licked one to check. It\'s shells.'], undefined, { when: () => cond({ hours: [9, 14], dow: [1, 2, 3, 4, 5] }) }],
@@ -2399,7 +2440,7 @@ function roomsCape() { // rooms inside Cape Halcyon and the Launch Range
            'W........W',
            'WWWWmmWWWW'],
     npcs: [
-      ['girl', 2, 3, () => launchTalk(capeWeather) || altLines(['No launch for a while, so I forecast the picnic tables.', 'Sunny, with a chance of sandwiches.'],
+      ['girl', 2, 3, () => launchTalk(capeWeather) || altLines(['Between launches, I forecast the picnic tables.', 'Sunny, with a chance of sandwiches.'],
         [{ when: { months: [6, 7, 8, 9], hours: [12, 19] }, lines: ['Storm season. Every afternoon, a thunderhead.', 'Every evening, we launch behind it.'] }], 'annex-weather'), undefined, { still: true, dir: 'up' }],
       ['engineer', 4, 3, () => launchTalk(capeEngines) || ['Between launches we study the last one.', 'Then the next one flies a little better.'], undefined, { still: true, dir: 'up' }],
       ['ranger', 6, 3, () => launchTalk(capeRange) || ['I watch the sky and the sea lanes.', 'Today they\'re quiet. I like quiet.'], undefined, { still: true, dir: 'up' }],
@@ -2454,6 +2495,7 @@ function buildCape() {
       { x: 29, y: 11, text: ['EAST: LAUNCH RANGE', 'Restricted area. Crews with the LIFTOFF BADGE only.'] },
       { x: 17, y: 2, text: ['NORTH: RIVER ROAD', 'Route 12 to Prairieton.'] },
       { x: 19, y: 16, get text() { return capeBoard(); } }, // PAD B's board: always two weeks out
+      { x: 18, y: 16, get text() { return ['PAD A', ...launchBoardA()]; } }, // beside it, PAD A's own times, as on the range
       { x: 10, y: 9, text: ['SABALIA\'S REGIONAL GEM: THE MOONSTONE', 'Chosen for the Moon.', 'None has ever been found in Sabalia. Or on the Moon.'] },
       { x: 14, y: 10, text: ['RITA\'S LAUNCH-DAY SNACKS', 'Call ahead! Our number starts with 3-2-1,', 'like everyone\'s on the Cape.'] },
       { x: 19, y: 23, text: ['MOON PINE', 'Grown from a seed that flew around the Moon.', 'It behaves like any other pine.'] },
@@ -2463,12 +2505,12 @@ function buildCape() {
       { x: 5, y: 4, w: 5, h: 5, art: 'healHall', door: [7, 8], enter: ['center_c', 5, 7] },
       { x: 10, y: 3, w: 5, h: 6, art: 'stall', door: [12, 8], shop: 'cape_market' },
       { x: 19, y: 2, w: 5, h: 5, art: 'gymLaunch', door: [21, 6], enter: ['gym3', 5, 12] },
-      { x: 4, y: 15, w: 5, h: 5, art: 'lab', door: [6, 19], get enter() { return badges.includes('liftoff') || questNeed('Amos') ? ['cape_annex', 4, 7] : undefined; }, get text() { return ['LAUNCH CONTROL ANNEX. The door is badge-locked.', ...capeGlass(), ...capeNote]; } }, // opens for LIFTOFF BADGE crews, and for anyone carrying something for the director
+      { x: 4, y: 15, w: 5, h: 5, art: 'lab', door: [6, 19], get enter() { return badges.includes('liftoff') || quests.letter_moon === 'active' ? ['cape_annex', 4, 7] : undefined; }, get text() { return ['LAUNCH CONTROL ANNEX. The door is badge-locked.', ...capeGlass(), ...capeNote]; } }, // opens for LIFTOFF BADGE crews, and for anyone carrying something for the director
       { x: 9, y: 17, w: 5, h: 5, art: 'houseGreen', door: [11, 21], get enter() { return capeOut() ? undefined : ['cape_house', 3, 5]; }, text: ['It\'s locked. A note: "At the causeway for the launch!"', 'Under it, older notes: \'At the causeway.\'', '\'At the causeway.\' \'STILL at the causeway.\''] }, // open when they're home
     ],
     npcs: [
       ['elder', 9, 13, () => (!cond({ date: '12-24' }) && launchTalk(capeOldTimer)) || altLines(['I watched the first rockets go up from this very street.', 'Monsters still gather on the shore every launch night.'], [
-        { when: { date: '12-24' }, lines: ['On this night long ago,', 'the first crew flew all the way round the moon.', 'My father swore they bumped the sky and cracked it.', 'Says that\'s why the stars twinkle.'] },
+        { when: { date: '12-24' }, lines: capeOldNight },
         { lines: ['There\'s a valve on PAD B with real flight heritage.', 'It first flew before you were born.', 'It\'s very proud. It refuses to be replaced.'] },
         { lines: ['The big assembly hangar is so tall,', 'clouds form inside it on muggy days.', 'So the tour guide says.', 'I\'ve never brought an umbrella in to check.'] },
         { when: { weather: 'rain' }, lines: ['Rain on launch day used to mean a long wait.', 'Now they fly between the showers. Show-offs.'] }], 'cape-elder')],
@@ -2480,29 +2522,29 @@ function buildCape() {
       ['ranger', 28, 13, () => badges.includes('liftoff') ? capeGate() : ['LAUNCH RANGE is restricted.', 'Win the LIFTOFF BADGE from VEGA and you count as crew.']],
       // the Annex lawn: two engineers from different shops, the county clerk, and the survey-taker passing through
       ['capeSuit', 4, 21, capeTwice(['Our contract pays by the hour,', 'so our countdowns are very, very thorough.', 'Every step checked, reviewed, and checked again.', 'Then we break for lunch.'],
-        ['I\'m reading a pamphlet on why everything', 'costs more every single year.', 'It cost forty dollars.']), undefined, { still: true, dir: 'right' }],
+        ['I\'m reading a pamphlet on why everything', 'costs more every single year.', 'It cost forty dollars.']), undefined, { still: true, dir: 'right', when: () => cond({ hours: [7, 21] }) }],
       ['engineer', 5, 21, capeTwice(['We build one, test it till it breaks,', 'and build the next one by Friday.', 'The fellow in the tie wrote a report about us.', 'It\'s still in review.'],
-        ['Two parts oxidizer to one part fuel,', 'near enough, and a dash of luck.', 'My granddad mixed his favorite drink the same way.'], capeShop), undefined, { still: true, dir: 'left' }],
+        ['Two parts oxidizer to one part fuel,', 'near enough, and a dash of luck.', 'My granddad mixed his favorite drink the same way.'], capeShop), undefined, { still: true, dir: 'left', when: () => cond({ hours: [7, 21] }) }],
       ['girl', 3, 16, () => altLines(['I\'ve searched every county record', 'for that THORNWILD fence.', 'No permit. No plan.', 'Just a note in the margin:', '"Ask the ranger who built it."'],
-        [{ when: { flag: 'fence' }, lines: ['The ranger at SPIRIT CAMP built that fence?', 'It\'s in the records now.', 'All it ever needed was somebody to ask.'] }], 'cape-clerk'), undefined, { when: () => badges.length >= 3, still: true, dir: 'right' }],
-      ['clerk', 10, 11, ['Survey three: has a rocket ever landed in your yard?', 'Four percent said yes.', 'Two showed me. One was a heron. One was a mailbox.'], undefined, { when: () => nellStop() === 'cape', still: true }],
+        [{ when: { flag: 'fence' }, lines: ['The ranger at SPIRIT CAMP built that fence?', 'It\'s in the records now.', 'All it ever needed was somebody to ask.'] }], 'cape-clerk'), undefined, { when: () => cond({ hours: [8, 17] }) && (() => badges.length >= 3)(), still: true, dir: 'right' }],
+      ['clerk', 10, 11, ['Survey three: has a rocket ever landed in your yard?', 'Four percent said yes.', 'Two showed me. One was a heron. One was a mailbox.'], undefined, { when: () => cond({ hours: [9, 17] }) && (() => nellStop() === 'cape')(), still: true }],
       // Launch Avenue
       ['capeGran', 12, 14, () => altLines(['Call me MA\'AM, dear. To rhyme with "jam," not "farm."', 'I\'m not royalty. I simply like things done properly.'], [
         { when: { night: true }, lines: ['Out after dark, dear? Mind the crowds on launch nights.', 'They park on my lawn and call it "the good spot."'] },
-        { when: { weather: 'rain' }, lines: ['A lady never runs from the rain.', 'She walks briskly and complains afterwards.'] }], 'cape-maam'), undefined, { still: true }],
+        { when: { weather: 'rain' }, lines: ['A lady never runs from the rain.', 'She walks briskly and complains afterwards.'] }], 'cape-maam'), undefined, { still: true, when: () => cond({ hours: [7, 21] }) }],
       ['keeper2', 4, 11, ['Off to STARLIGHT CITY? Their leader is SABLE.', 'Lovely name. Sable is black, you know.', 'She\'d look splendid on a field of gold.'], undefined, { when: () => !badges.includes('encore'), still: true, dir: 'left' }],
       ['keeper', 8, 11, () => altLines(['Twelve hours on the pad. Now I sleep through the launch.', 'I always do. I hear it fine in my dreams.'], [
         { when: { night: true }, lines: ['Night shift. The pad lights are so bright out there,', 'the moths think it\'s noon.'] },
         { when: { months: [6, 7, 8, 9], hours: [12, 18] }, lines: ['Afternoon storms roll in every day this time of year.', 'We launch in the gaps. There are always gaps.'] }], 'cape-tech')],
-      ['sailor', 25, 14, () => launchTalk(capeAngler) || altLines(['The fish go quiet before a launch.', 'Then the whole river shivers, and they bite like mad.'], [
+      ['sailor', 24, 14, () => launchTalk(capeAngler) || altLines(['The fish go quiet before a launch.', 'Then the whole river shivers, and they bite like mad.'], [
         { when: { night: true }, lines: ['The river glows a little at night, out by the range.', 'Stir it with your hand and it sparkles.'] },
         { when: { weather: 'rain' }, lines: ['Rain\'s good for fishing. Bad for my sandwich.'] }], 'cape-angler'), undefined, { still: true, dir: 'down' }],
       // LAUNCH VIEW PARK
-      ['birder', 18, 17, () => launchTalk(capeBench, true) || ['The clock stopped at T-minus nine minutes!', 'Don\'t panic. It\'s supposed to.', 'It\'s a planned hold.', 'The clock waits. The coffee doesn\'t.'], undefined, { still: true, dir: 'right' }],
+      ['birder', 18, 17, () => launchTalk(capeBench, true) || ['The clock stopped at T-minus nine minutes!', 'Don\'t panic. It\'s supposed to.', 'It\'s a planned hold.', 'The clock waits. The coffee doesn\'t.'], undefined, { still: true, dir: 'right', when: () => cond({ hours: [7, 21] }) }],
       ['causeway', 21, 17, () => capeRegular(), undefined, { when: () => capeOut(), still: true, dir: 'right' }],
       ['picker', 20, 21, () => launchTalk(capeVendor) || altLines(['BOILED PEANUTS! Hot and salty.', 'Yes, they\'re supposed to be soft.', 'Launch crews buy a bag before every countdown.', 'For luck, they say.'], [
-        { when: { weather: 'rain' }, lines: ['Rain or shine, the peanuts are hot.', 'The rain just adds salt.'] }], 'cape-peanuts'), undefined, { still: true, dir: 'up' }],
-      ['bugkid', 18, 20, ['Grandpa says buy land, they aren\'t making any more of it.', 'So I bought an acre of the MOON,', 'from a man at the market.', 'Ten dollars! They\'ve got loads.']],
+        { when: { weather: 'rain' }, lines: ['Rain or shine, the peanuts are hot.', 'The rain just adds salt.'] }], 'cape-peanuts'), undefined, { still: true, dir: 'up', when: () => cond({ hours: [8, 21] }) }],
+      ['bugkid', 18, 20, ['Grandpa says buy land, they aren\'t making any more of it.', 'So I bought an acre of the MOON,', 'from a man at the market.', 'Ten dollars! They\'ve got loads.'], undefined, { when: () => cond({ hours: [8, 19] }) }],
       ['scholar', 19, 20, () => capeLandMan(), undefined, { when: () => badges.length === 3, still: true, dir: 'right' }],
       ['elder', 22, 17, ['By imperial decree, the next rocket', 'shall carry my letter to the MOON.', 'They haven\'t written back.', 'Very busy up there, I expect.'], undefined, { when: () => badges.includes('encore') && quests.letter_moon === 'done' && [0, 6].includes(clockNow().getDay()), still: true, dir: 'right' }],
       ['beach', 21, 15, () => launchTalk(capeVisitor) || ['First launch! We drove nine hours to see it.', 'The kids fell asleep in the car.', 'I\'ll wake them at T-minus one.'], undefined, { when: () => capeCrowd(), still: true, dir: 'right' }],
@@ -2510,7 +2552,7 @@ function buildCape() {
     ],
     reads: [ // the Annex windows, and the chalkboard leaning on the market stall
       { x: 5, y: 19, text: () => capeWindow() },
-      { x: 7, y: 19, text: ['A note taped to the glass:', '\'Today\'s window opens 6:12 PM. Closes 6:12 PM.\'', '\'Please be punctual.\''] },
+      { x: 7, y: 19, text: () => capeNoteLines() },
       { x: 14, y: 8, text: ['LAUNCH ODDS (in chalk)', 'Next launch flies this month: 18%.', 'Next launch is announced as "two weeks away": 97%.'] },
     ],
     exit(nx, ny) {
@@ -2526,10 +2568,10 @@ const launchMon = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP'
 const capeWhy = ['Weather.', 'Upper-level winds.', 'Range fouled by a boat.', 'Minor hydrogen leak. Tightening things.', 'Awaiting a signature.', 'Signature received. Awaiting the second.',
   'Review board in session.', 'Review of the review board.', 'Static. The fancy kind.', 'JAYSKIT nesting on the service arm.', 'Customer request.', 'A valve with flight heritage declined to open.', 'Ground equipment (a hose).', 'Polling the team... polling...'];
 function capeBoard() { // always fourteen days out, one reason a day; one July morning it says something else
-  const d = clockNow(), b = launchDay(d, 14), net = `NEXT LAUNCH: NO EARLIER THAN ${launchMon[b.getMonth()]} ${b.getDate()}`, h = d.getHours();
-  if (d.getMonth() === 6 && d.getDate() === 16 && h >= 9 && h <= 11) return ['PAD B', 'LIFTOFF 9:32 AM.', 'STATUS: All stations nominal.'].concat(h * 60 + d.getMinutes() >= 572 ? [`${net}.`] : []); // the next date goes up once it has flown
-  const doy = Math.round((launchDay(d, 0) - new Date(d.getFullYear(), 0, 1)) / 864e5), why = capeWhy[doy % capeWhy.length];
-  return ['PAD B', net, ...(badges.length >= 8 ? ['(Revised.)'] : []), `STATUS: ${why === 'Range fouled by a boat.' && quests.parcel_beacon === 'done' ? 'Range fouled by fishing vessel REEL TIME.' : why}`];
+  const d = clockNow(), b = launchDay(d, 14), net = `NEXT LAUNCH: NO EARLIER THAN ${launchMon[b.getMonth()]} ${b.getDate()}`;
+  if (launchPadB(d)) return ['PAD B', 'LIFTOFF 9:32 AM.', 'STATUS: All stations nominal.'].concat(launchPadB(d) === 'flew' ? [`${net}.`] : []); // the next date goes up once it has flown
+  const doy = launchSerial(d) - launchSerial(new Date(d.getFullYear(), 0, 1)), why = capeWhy[doy % capeWhy.length];
+  return ['PAD B', net, ...(Object.keys(BADGES).every(b => badges.includes(b)) ? ['(Revised.)'] : []), `STATUS: ${why === 'Range fouled by a boat.' && quests.parcel_beacon === 'done' ? 'Range fouled by fishing vessel REEL TIME.' : why}`];
 }
 function capeOut() { // the green house family: at the causeway every morning, and for an hour either side of a PAD A launch; home otherwise
   const s = launchState(), h = s.now.getHours();
@@ -2541,11 +2583,17 @@ function capeGate() { const s = launchState(), nx = launchNext(s.now, s.now.getT
   return ['Crew! Go on through.', s.phase === 'scrub' ? 'PAD A scrubbed. They\'ll stand it down tonight.' : nx ? `PAD A goes ${launchWhen(nx, s.now)}.` : 'Keep clear of the tower.']; }
 function capeGlass() { return altLines(['Through the glass: screens full of countdown clocks.'], [{ lines: ['Through the glass: someone presenting chart 47 of 112.', 'Nobody has moved in an hour.'] },
   { lines: ['Through the glass: a review board.', 'The whiteboard says \'CONFLICT OR MISTAKE?\'', '\'MISTAKE\' is circled. It is always circled.'] }], 'cape-annex-glass'); }
-const capeNote = ['A note taped to the glass:', '\'Today\'s window opens 6:12 PM. Closes 6:12 PM.\'', '\'Please be punctual.\''];
+const capeOldNight = ['On this night long ago,', 'the first crew flew all the way round the moon.', 'My father swore they bumped the sky and cracked it.', 'Says that\'s why the stars twinkle.']; // the old-timer's one night of the year
+function capeNoteLines() { const d = clockNow(), m = launchSlot(d), tm = m < 0 ? '' : launchWhen(launchAt(d, m), d).split(', ')[1]; // today's window, or the old note on a day with none
+  const gone = m >= 0 && launchScrub(d) && d.getTime() >= launchAt(d, m).getTime() - 31e3; // once today's count has scrubbed, the note is out of date
+  return m < 0 ? capeNoteOld : [gone ? 'A note taped to the glass, now stamped SCRUBBED:' : 'A note taped to the glass:', `'Today's window opens ${tm}. Closes ${tm}.'`, '\'Please be punctual.\'']; }
+const capeNoteOld = ['An old note, still taped to the glass:', '\'Today\'s window opens 6:12 PM. Closes 6:12 PM.\'', '\'Please be punctual.\'']; // on a day with no launch
+const capeNote = { *[Symbol.iterator]() { yield* capeNoteLines(); } }; // spread into the Annex door's text, read fresh each time
 function capeWindow() { const s = launchState(); return s.ev && s.ev.pad === 'A' && s.t < 0 && s.t > -7200 && s.phase !== 'scrub' ? [...capeGlass(), `The biggest clock reads T-MINUS ${launchHMS(launchClock(s.t))}.`] : capeGlass(); }
+const capeRegularCheer = ['Did you SEE it?! Straight up, right on time!', '...I was buying peanuts. Heard it was lovely.']; // the morning PAD B flies
 function capeRegular() { // waits every morning for PAD B
   const d = clockNow(), mins = d.getHours() * 60 + d.getMinutes();
-  if (d.getMonth() === 6 && d.getDate() === 16 && mins >= 572 && mins < 720) return ['Did you SEE it?! Straight up, right on time!', '...I was buying peanuts. Heard it was lovely.'];
+  if (d.getMonth() === 6 && d.getDate() === 16 && mins >= 572 && mins < 720) return capeRegularCheer;
   return (launchState().ev || {}).pad === 'A' && launchTalk(capeRegulars) || ['We\'ve driven out to the causeway,', 'every morning for three weeks.', 'We have a system now.', 'Lawn chairs, a cooler, a long book. Mostly the book.'];
 }
 function capeLandMan() { // the travelling land enthusiast, three badges in
@@ -2560,7 +2608,7 @@ const capeOldTimer = { flight: ['There she goes.', 'Never gets old. I\'ve tried.
 const capeAngler = { flight: ['Here comes the shiver...'], after: ['Told you. The fish are biting now.'], final: ['Shh. The fish know.'] };
 const capeVendor = { count: ['Peanuts! Get your lucky peanuts! Countdown special!'], final: ['Quiet, everybody. Peanuts after.'], flight: ['GO! GO! ...Peanuts?'], after: ['Sold out of lucky peanuts. Worked again.'], scrub: ['Scrub! Half-price peanuts. Commiseration special.'] };
 const capeLocal = { count: ['First time? Watch the base of the pad, not the top.', 'The light comes first. The sound gets here later.'], final: ['Here it comes. Wait for the sound.'], flight: ['...and THERE\'s the sound.'],
-  after: ['Did you feel it in your chest? That\'s the good part.'], scrub: ['Scrubbed. Happens. We\'ll be back tomorrow.'] };
+  after: ['Did you feel it in your chest? That\'s the good part.'], get scrub() { return [`Scrubbed. Happens. We'll be back ${launchAgain()}.`]; } };
 const capeRegulars = { stand: ['PAD A goes up today. Very regular.', 'We\'re waiting for PAD B, though. Any day now.'], count: ['PAD A again. They\'re very good at it.', 'PAD B is the one we\'re here for. Any day now.'],
   flight: ['Oh, that\'s lovely. Very nice.', 'Not PAD B, though.'], after: ['Lovely launch. Right on time. Again.', 'PAD B tomorrow, maybe. We\'ll be here.'] };
 const capeWeather = { stand: ['Weather is 90 percent GO.', 'The other ten percent is one cloud I don\'t trust.'], count: ['Weather is GO. Winds are light.', 'That cloud is behaving. For now.'],
@@ -2568,7 +2616,7 @@ const capeWeather = { stand: ['Weather is 90 percent GO.', 'The other ten percen
 const capeVisitor = { stand: ['There it is, on the pad. We can see it from here!', 'The kids want to know if it has a bathroom.'], count: ['How long now? Somebody wake the kids!'], final: ['Kids! KIDS! Wake up!'],
   flight: ['Look at it go! Kids, are you seeing this?'], booster: ['What was that boom? Is that supposed to happen?'], after: ['Nine hours in the car for that.', 'Worth every mile.'], scrub: ['Scrubbed? After nine hours in the car?', 'Well. We\'ll stay another night.'] };
 const capeBench = { stand: ['It\'s on the pad. I come early for my bench.', 'Best seat in the park. I\'ve tried them all.'], count: ['Getting close. Hear how the whole park goes quiet?'], final: ['Here we go. I always count along.'],
-  flight: ['Up she goes! Clean off the pad!'], booster: ['There\'s the double boom. The first stage, home again.'], after: ['Right on time. I knew it would be.'], scrub: ['Scrubbed. I\'ll be on this bench again tomorrow.'] };
+  flight: ['Up she goes! Clean off the pad!'], booster: ['There\'s the double boom. The first stage, home again.'], after: ['Right on time. I knew it would be.'], get scrub() { return [`Scrubbed. I'll be on this bench again ${launchAgain()}.`]; } };
 const capeShop = { stand: ['The rocket on the pad? We built its engines.', 'I check on them like a parent at a school play.'], count: ['It\'s fueled. I can\'t watch. I\'m watching.'], final: ['Come on, come on, come on...'],
   flight: ['YES! Those are OUR engines!'], booster: ['First stage is home. Flying again by Friday.'], after: ['Did you see that? Our engines did that.'], scrub: ['Scrub. Fine. We take it apart and find out why.', 'Honestly, that\'s my favorite part.'] };
 const capeEngines = { stand: ['She\'s on the pad.', 'Fueling starts an hour before liftoff.'], count: ['Tanks are full. She\'s venting right on schedule.'], final: ['Engines GO.'],
@@ -2583,78 +2631,84 @@ function capeDirector() { const s = launchState(), nx = launchNext(s.now, s.now.
     scrub: ['We\'re scrubbed for today.', 'Safe the vehicle. We go again when it\'s ready.'] }[s.phase] || ['Welcome to the floor, crew.']; }
 function capeView() { const s = launchState(), up = s.ev && s.ev.pad === 'A' && (s.t < 0 || s.phase === 'scrub');
   return ['Far off across the scrub: the towers on the range.', up ? 'A white rocket stands on PAD A, breathing out cold clouds.' : s.ev && s.t >= 0 && s.t < 300 ? 'A column of smoke is leaning slowly west.' : 'PAD A stands empty. They\'ll roll the next one out soon.']; }
+const capeHomeFlown = ['PAD A went up on time. It always does.', 'Lovely. But it isn\'t the one we\'re waiting for.']; // home after a launch that went
 function capeHomeTalk() { // the green house, when the family is home from the causeway
   const s = launchState(), d = s.now;
   if (d.getMonth() === 6 && d.getDate() === 16 && d.getHours() >= 12) return ['PAD B went up this morning, and I missed it.', 'Same time next year, I suppose.'];
   if (isNight()) return ['Early to bed. We like to be on the causeway by six.', 'Six in the morning. The good spots go fast.'];
-  if (s.ev && s.ev.pad === 'A' && s.t >= 1800) return ['PAD A went up on time. It always does.', 'Lovely. But it isn\'t the one we\'re waiting for.'];
+  if (s.ev && s.ev.pad === 'A' && !s.ev.scrub && s.t >= 1800) return capeHomeFlown;
   return ['Back from the causeway. Nothing went up.', 'We\'ll go again in the morning. We always do.'];
 }
 function roomsCity() { // rooms inside Starlight City (their doors open at the hours set in buildStarlight)
   const hr = () => clockNow().getHours(), dow = () => clockNow().getDay();
   AREAS.city_heron = buildRoom({ name: 'BLUE HERON APARTMENTS', out: ['starlight', 35, 9],
     rows: ['WWwWWNWWwW',
-           'Wbb......W',
-           'W........W',
-           'W..rrrr..W',
-           'W..rrrr..W',
-           'Wp......pW',
+           'Wbbbb....W',
+           'W....rr..W',
+           'Wh...rr.CW',
+           'Wh...rr.CW',
+           'Wp...rr.pW',
            'WWWWmmWWWW'],
-    npcs: [['girl', 6, 2, () => altLines(['Forty flats here, and I know maybe three people.', 'One of them plays the trumpet. Everybody knows him.'], [
-        { when: { hours: [7, 9] }, lines: ['Off to work. Have you seen a black umbrella?', 'Never mind. Everybody\'s umbrella is black.'] },
-        { when: { weather: 'rain' }, lines: ['Half the building is down here waiting out the rain.', 'It\'s the most I ever see my neighbors.'] }], 'city-heron-tenant')],
-      ['artist', 7, 4, () => altLines(['I practice at night.', 'The stairwell has the best echo in the city.', 'Nobody has complained in writing. Out loud, yes.'], [
+    npcs: [['cityTenant', 6, 2, () => !cond({ hours: [7, 9] }) && cityRain() ? ['Half the building is down here waiting out the rain.', 'It\'s the most I ever see my neighbors.']
+        : altLines(['Forty flats here, and I know maybe three people.', 'One of them plays the trumpet. Everybody knows him.'], [
+        { when: { hours: [7, 9] }, lines: ['Off to work. Have you seen a black umbrella?', 'Never mind. Everybody\'s umbrella is black.'] }], 'city-heron-tenant')],
+      ['cityTrumpet', 7, 4, () => altLines(['I practice at night.', 'The stairwell has the best echo in the city.', 'Nobody has complained in writing. Out loud, yes.'], [
         { lines: ['When SABLE reappears, somebody plays a fanfare.', 'That\'s me. Back row, quietly, exactly on time.'] }], 'city-heron-trumpet'), undefined, { dir: 'left', when: () => hr() >= 10 && hr() <= 18 }]],
     reads: [{ x: 1, y: 1, text: ['MAILBOXES', 'Forty little doors.', 'A note on one: "Sorry about the trumpet. - 4B"'] },
       { x: 2, y: 1, text: ['MAILBOXES', 'Catalogs, mostly.', 'A postcard from the theme parks, to "EVERYONE."'] },
+      { x: 3, y: 1, text: ['MAILBOXES', 'A parcel for 2C has waited here all week.', 'Somebody has drawn a face on it.'] },
+      { x: 4, y: 1, text: ['MAILBOXES', 'The same flyer in every box:', '"LOST: BLACK UMBRELLA."'] },
+      { x: 8, y: 3, text: ['The super\'s desk: a bell, a fern, and a sign.', '"Back in five minutes."'] },
       { x: 5, y: 0, text: () => ['TENANTS\' BOARD'].concat(dayPick('city-heron-board', [['Lost: one umbrella, black.', 'Found: eleven umbrellas, black.'], ['Quiet hours start at ten.', 'This means you, 4B.'],
         ['Free to a good home: one fern. It tried its best.'], ['Whoever keeps fixing the lobby clock: thank you.']])) },
       { x: 8, y: 0, text: () => isNight() ? ['Out the window, far off, the fountain changes color.'] : ['Out the window: Upper Street.', 'A lot of umbrellas go by.'] }] });
-  AREAS.city_stagehome = buildRoom({ name: 'APARTMENT', out: ['starlight', 41, 9],
+  AREAS.city_stagehome = buildRoom({ name: 'UPPER STREET FLATS', out: ['starlight', 41, 9],
     rows: ['WWwWWWWwWW',
-           'Wbz....zbW',
+           'Wz.bb...zW',
            'W........W',
-           'W.t...rr.W',
-           'W.h...rr.W',
-           'Wp.......W',
+           'W.rrrr.t.W',
+           'W.rrrr.h.W',
+           'W.......pW',
            'WWWWmmWWWW'],
-    npcs: [['actress', 4, 2, () => altLines(['I\'m the one who vanishes in SABLE\'s show.', 'Rehearsal tonight. I still don\'t know how I do it.'], [
+    npcs: [['actress', 3, 3, () => altLines(['I\'m the one who vanishes in SABLE\'s show.', 'Rehearsal tonight. I still don\'t know how I do it.'], [
         { when: { hours: [7, 10] }, lines: ['Mornings are for sleeping. Shows end late.', '...Why are you in my kitchen?'] }], 'city-actress')],
-      ['keeper2', 7, 4, ['She leaves a note on the door every night:', '"Rehearsal tonight. Don\'t wait up!"', 'I never do. I\'m asleep by nine.'], undefined, { still: true, dir: 'left' }]],
-    reads: [{ x: 2, y: 3, text: ['A script, full of crossings-out.', 'The last page just says: "SHE VANISHES. (HOW? ASK SABLE.)"'] },
-      { x: 1, y: 1, text: ['Old STAGE programs, every one signed.', 'One is signed only with a question mark.'] },
-      { x: 8, y: 1, text: ['Books on stagecraft. One is called LEAVING A ROOM.', 'There is no second chapter.'] }] });
+      ['cityRoommate', 6, 4, ['She leaves a note on the door every night:', '"Rehearsal tonight. Don\'t wait up!"', 'I never do. I\'m asleep by nine.'], undefined, { still: true, dir: 'left' }]],
+    reads: [{ x: 7, y: 3, text: ['A script, full of crossings-out.', 'The last page just says: "SHE VANISHES. (HOW? ASK SABLE.)"'] },
+      { x: 3, y: 1, text: ['Old STAGE programs, every one signed.', 'One is signed only with a question mark.'] },
+      { x: 4, y: 1, text: ['Books on stagecraft. One is called LEAVING A ROOM.', 'There is no second chapter.'] }] });
   AREAS.city_grovehouse = buildRoom({ name: 'GROVE HOUSE', out: ['starlight', 5, 18],
-    rows: ['WWwWWNWwWW',
-           'Wbb...O.zW',
+    rows: ['WWwWNWWwWW',
+           'Wbb...OO.W',
            'W........W',
-           'W.tt..rr.W',
-           'W.hh..rr.W',
+           'Wt......zW',
+           'Wh..rrr..W',
            'Wp.......W',
            'WWWWmmWWWW'],
-    npcs: [['hiker', 6, 3, () => altLines(['My father planted the groves. The city came later.', 'It grew right up to the porch. I didn\'t go anywhere.'], [
+    npcs: [['cityGrove', 5, 3, () => !cond({ months: [12, 1, 2] }) && cityRain() ? ['Hear that? The trees out back are drinking.', 'Best sound in the city, and nobody downtown can hear it.']
+        : altLines(['My father planted the groves. The city came later.', 'It grew right up to the porch. I didn\'t go anywhere.'], [
         { when: { months: [12, 1, 2] }, lines: ['Fruit\'s in! Take one from the bowl.', 'The old tree out back is still the sweetest in town.'] },
-        { when: { weather: 'rain' }, lines: ['Hear that? The trees out back are drinking.', 'Best sound in the city, and nobody downtown can hear it.'] },
         { lines: ['People knock every week, wanting to buy.', 'I give each of them an orange and close the door. Politely.'] }], 'city-grove-man')]],
     reads: [{ x: 1, y: 1, text: ['Grove ledgers, one for every year.', 'Every crate and every cold night, in pencil.'] },
       { x: 2, y: 1, text: ['On the shelf, a photo of the groves before the city.', 'In one corner, a tiny red house.'] },
-      { x: 5, y: 0, text: ['Letters pinned to the board, all from buyers.', 'Each one is answered in the same red pen: "NO."'] },
+      { x: 4, y: 0, text: ['Letters pinned to the board, all from buyers.', 'Each one is answered in the same red pen: "NO."'] },
       { x: 6, y: 1, text: ['A little orange tree in a pot.', 'Grown from a seed of the old grove.', 'It has two oranges and a lot of opinions.'] },
-      { x: 2, y: 3, text: ['A bowl of oranges, and a note:', '"Help yourself. To the oranges."'] }] });
+      { x: 7, y: 1, text: ['Another little orange tree.', 'No oranges yet. It is taking its time.'] },
+      { x: 1, y: 3, text: ['A bowl of oranges, and a note:', '"Help yourself. To the oranges."'] }] });
   AREAS.city_mint = buildRoom({ name: 'MINT STREET FLATS', out: ['starlight', 10, 28],
     rows: ['WWwWWWWwWW',
-           'Wgg.z.z.bW',
+           'Wgg.zzz.bW',
            'W........W',
-           'W..tt....W',
-           'W..hh..rrW',
+           'W..ttt...W',
+           'W..hhh.rrW',
            'Wp.....rrW',
            'WWWWmmWWWW'],
-    npcs: [['birder', 5, 2, () => altLines(['Three kids, two rooms, one balcony.', 'You can tell which balcony is ours. It has the most socks.'], [
-        { when: { weather: 'rain' }, lines: ['Rain! Every balcony on MINT STREET at once:', '"LAUNDRY IN!"', 'Then it stops, and we hang it all back out.'] },
+    npcs: [['cityMint', 5, 2, () => cityRain() ? ['Rain! Every balcony on MINT STREET at once:', '"LAUNDRY IN!"', 'Then it stops, and we hang it all back out.']
+        : altLines(['Three kids, two rooms, one balcony.', 'You can tell which balcony is ours. It has the most socks.'], [
         { when: { hours: [18, 21] }, lines: ['Dinner\'s at seven. Everybody\'s welcome.', 'Bring a chair. We ran out of chairs years ago.'] }], 'city-mint-parent')],
-      ['girl', 7, 4, () => altLines(['From our balcony you can see the STAGE sign.', 'I count the flickers till I fall asleep.'], [
+      ['cityMintKid', 7, 4, () => altLines(['From our balcony you can see the STAGE sign.', 'I count the flickers till I fall asleep.'], [
         { when: { has: 'encore', chance: 0.5 }, lines: ['You\'re the one who beat SABLE!', 'Can you do a trick? Vanish a sock. We have lots.'] }], 'city-mint-kid')]],
     reads: [{ x: 1, y: 1, text: ['Dishes, stacked by size. Somebody here has a system.'] },
+      { x: 3, y: 3, text: ['The table is set for five.', 'There are three stools.'] },
       { x: 7, y: 0, text: () => areaWeather('starlight') === 'rain' ? ['Laundry on the balcony line, getting a second rinse.'] : ['Laundry on the balcony line. Mostly socks.'] },
       { x: 8, y: 1, text: ['Picture books, a cookbook,', 'and a library book that is very, very late.'] }] });
   AREAS.city_tower = buildRoom({ name: 'LAKEVIEW TOWER', out: ['starlight', 41, 29],
@@ -2667,40 +2721,43 @@ function roomsCity() { // rooms inside Starlight City (their doors open at the h
            'WWWWWmmWWWWW'],
     npcs: [['pilot', 7, 2, () => altLines(['The STAGE champion! Of course you may come in.', 'The residents all want to ask you about SABLE.'], [
         { when: { hours: [0, 5] }, lines: ['Late night, champion? The lobby\'s yours.', 'I nod at everyone.', 'You\'re the first I\'ve let in at this hour.'] }], 'city-doorman'), undefined, { still: true, dir: 'left' }],
-      ['keeper2', 3, 4, () => altLines(['I\'ve lived on the top floor since the tower went up.', 'Every night at nine I watch the fountain.', 'Every night it ends on blue.'], [
-        { when: { weather: 'rain' }, lines: ['From up top you can watch the storms walk in over the lake.', 'They always come at three. Set your clock by them.'] }], 'city-tower-resident')]],
+      ['cityTower', 3, 4, () => cityRain() ? ['From up top you can watch the storms walk in over the lake.', 'They always come at three. Set your clock by them.']
+        : ['I\'ve lived on the top floor since the tower went up.', 'Every night at nine I watch the fountain.', 'Every night it ends on blue.']]],
     reads: [{ x: 5, y: 1, text: ['The guest book. Everyone signs it, even residents.', 'Your name is already in it.', 'The doorman wrote it in, in advance.'] },
       { x: 8, y: 0, text: () => isNight() ? ['Far below, LAKE LUMA.', 'The fountain cycles through every color.'] : ['Far below, LAKE LUMA, small as a stamp.'] }] });
-  AREAS.city_parkhouse = buildRoom({ name: 'HOUSE', out: ['starlight', 19, 37],
-    rows: ['WWwWWNWwWW',
-           'Wb.zz...bW',
+  AREAS.city_parkhouse = buildRoom({ name: 'RED HOUSE ON LOWER STREET', out: ['starlight', 19, 37],
+    rows: ['WWwWNWWwWW',
+           'Wbb..zz.bW',
            'W........W',
-           'W.tt..rr.W',
-           'W.hh..rr.W',
-           'Wp.......W',
+           'Wddd.....W',
+           'W........W',
+           'Whhh....pW',
            'WWWWmmWWWW'],
-    npcs: [['grower', 6, 2, () => hr() >= 22 || hr() <= 5 ? ['Shh. He only just fell asleep.', 'He rides the big one in his dreams. Every night.']
+    npcs: [['cityParks', 6, 2, () => hr() >= 22 || hr() <= 5 ? ['Shh. He only just fell asleep.', 'He rides the big one in his dreams. Every night.']
         : dow() === 1 ? ['Back from the theme parks!', 'We got home at two in the morning.', 'I need a vacation from our vacation.']
         : dow() === 5 ? ['Packing the car. Snacks, hats, more snacks.', 'The highway south is closed, so we go the long way.', 'Six hours. Worth it.']
         : ['We go to the theme parks every weekend.', 'Somebody has to. The rides get lonely.'], undefined, { when: () => dow() >= 1 && dow() <= 5 }],
-      ['boy', 7, 4, () => hr() >= 21 || hr() <= 6 ? ['Zzz... the big one... again...'] : [['I rode the big one four times!', 'I only screamed for three of them.'], ['Four more sleeps till the parks!'],
-        ['Three more sleeps!'], ['Two more sleeps!'], ['TOMORROW! I\'m already wearing my hat.']][dow() - 1] || ['Theme parks!'], undefined, { when: () => dow() >= 1 && dow() <= 5 }]],
+      ['cityParksKid', 1, 4, () => hr() >= 21 || hr() <= 6 ? ['Zzz... the big one... again...'] : [['I rode the big one four times!', 'I only screamed for three of them.'], ['Four more sleeps till the parks!'],
+        ['Three more sleeps!'], ['Two more sleeps!'], ['TOMORROW! I\'m already wearing my hat.']][dow() - 1] || ['Theme parks!'], undefined, { still: true, dir: 'up', when: () => dow() >= 1 && dow() <= 5 }]],
     reads: [{ x: 1, y: 1, text: ['Souvenirs: snow globes, a giant foam hand,', 'and a photo of the whole family screaming on a ride.'] },
-      { x: 5, y: 0, text: ['A calendar. Every Saturday and Sunday is circled.', 'Mondays are circled too, more faintly, with a note: "naps."'] },
+      { x: 2, y: 1, text: ['More souvenirs: a hat with a propeller,', 'and a mug that says "I SURVIVED THE BIG ONE."'] },
+      { x: 2, y: 3, text: ['A screen playing ride videos from the theme parks.', 'It is paused at the very top of the big drop.'] },
+      { x: 4, y: 0, text: ['A calendar. Every Saturday and Sunday is circled.', 'Mondays are circled too, more faintly, with a note: "naps."'] },
       { x: 8, y: 1, text: ['Maps of the theme parks,', 'folded the wrong way so often they have new creases.'] }] });
-  AREAS.city_snorehouse = buildRoom({ name: 'HOUSE', out: ['starlight', 25, 37],
+  AREAS.city_snorehouse = buildRoom({ name: 'GREEN HOUSE ON LOWER STREET', out: ['starlight', 25, 37],
     rows: ['WWwWWWWwWW',
-           'Wb......bW',
+           'Wbb.p.p.zW',
            'W........W',
-           'W..rrrr..W',
+           'W..rrrr.pW',
            'W..rrrr..W',
            'Wp......pW',
            'WWWWmmWWWW'],
-    npcs: [['birder', 2, 2, () => altLines(['He sleeps all day and snores all night. Loudly.', 'The neighbors bring earplugs when they visit. As a gift.'], [
+    npcs: [['citySnore', 2, 2, () => altLines(['He sleeps all day and snores all night. Loudly.', 'The neighbors bring earplugs when they visit. As a gift.'], [
         { lines: ['Wake him? I tried once. He rolled over onto my foot.', 'We\'re both happier this way.'] }], 'city-snore-owner')],
       ['vine', 5, 3, ['MOSSVINE is fast asleep on the rug.', 'Its vine twitches. It must be dreaming about swinging.'], undefined, { still: true }]],
     reads: [{ x: 1, y: 1, text: ['A drawer full of earplugs. The label says: "GUESTS."'] },
-      { x: 8, y: 1, text: ['Books on monster care. One is called SLEEPING THROUGH IT.', 'The bookmark is on page one.'] }] });
+      { x: 4, y: 1, text: ['Every plant in the house is a little nibbled.', 'Nobody has ever seen it happen.'] },
+      { x: 2, y: 1, text: ['Books on monster care. One is called SLEEPING THROUGH IT.', 'The bookmark is on page one.'] }] });
 }
 // v0.46 STARLIGHT CITY (gym 4; real anchor: downtown Orlando, Lake Eola fountain, citrus heritage; the theme parks are
 // out of town). Rob 12-14: "more of a city feel. More stuff to buy, people, houses" + paved ground (AREA.paved).
@@ -2750,8 +2807,8 @@ function buildStarlight() {
     'TTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   ];
   const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
-  // the fenced lot between the DEPT. STORE and Center Ave: fence round a weedy strip, its owner's chair in the gateway (26,17)
-  for (let y = 13; y <= 17; y++) for (let x = 25; x <= 28; x++) if (m[y][x] === '.') m[y][x] = x === 25 || x === 28 || y === 13 || (y === 17 && x !== 26) ? 'F' : ','; // the palms at (28,13), (28,17) are its corner posts
+  // the fenced lot between the DEPT. STORE and Center Ave: fence round a strip gone to palmetto scrub, its owner's chair in the gateway (26,17)
+  for (let y = 13; y <= 17; y++) for (let x = 25; x <= 28; x++) if (m[y][x] === '.' && !(x === 26 && y === 17)) m[y][x] = x === 25 || x === 28 || y === 13 || y === 17 ? 'F' : 'Y'; // the palms at (28,13), (28,17) are its corner posts
   m[8][2] = 'N'; m[18][33] = 'N'; m[18][43] = 'N'; // boards on posts: STAGE BOARD, the decree board by the INN, the odds board by the market
   const B = (art, x, y, w, h, o) => Object.assign({ x, y, w, h, art, door: [x + (w >> 1), y + h - 1] }, o);
   const home = (...t) => ({ text: t });
@@ -2770,15 +2827,15 @@ function buildStarlight() {
       { x: 29, y: 19, text: ['LUMA DEPT. STORE', 'Five floors of everything. Medicine, gear and Skill Seeds.', 'Serving the city since 1894.'] },
       { x: 16, y: 28, text: ['CORNER CAFE', 'Berries, snacks and a cold drink for the road.', 'Readers\' meetup here, first Sunday.', 'Look for the table arguing politely.'] },
       { x: 29, y: 28, text: ['SKILL SEED SHOP  |  CITY GIFTS', 'Rare Skill Seeds next door to held items for your team.'] },
-      { x: 27, y: 17, get text() { const n = badges.length; return n >= 7 ? ['PARKING $5', 'Future site of something.'] : ['LOT 1879 - FOR SALE',
-        n >= 6 ? 'Prime downtown land. Price: ask again tomorrow.' : n >= 5 ? 'Prime downtown land. Price on request. Price rising.' : 'Prime downtown land. Price on request.']; } },
-      { x: 4, y: 37, text: ['LOWER GROVE', 'Held in trust for the whole city since the old days.', 'You are welcome hither.'] },
+      { x: 27, y: 17, get text() { const n = badges.length; return n >= Object.keys(BADGES).length ? ['PARKING $5', 'Future site of something.'] : ['LOT 1879 - FOR SALE',
+        n >= 3 ? 'Prime downtown land. Price on request. Price rising.' : 'Prime downtown land. Price on request.']; } },
+      { x: 10, y: 34, text: ['LOWER GROVE', 'Held in trust for the whole city since the old days.', 'You are welcome hither.'] },
     ],
     reads: [
       { x: 2, y: 8, text: () => ['STAGE BOARD', 'Nightly at 8: SABLE, THE ILLUSIONIST.', 'No two shows alike.'].concat(dayPick('city-stage-board', [['Opening act: a juggler from GROVEPOINT.', 'Oranges, mostly.'],
         ['Opening act: a GOSSIPET that does impressions.', 'Some of them are rude.'], ['Opening act: the STAGE choir, singing in rounds.'], ['Opening act: none.', 'SABLE says the empty stage is the act.'],
         ['Opening act: a pianist who plays with the lights off.']])) },
-      { x: 33, y: 18, text: () => ['IMPERIAL DECREE', 'A bridge shall be built over the water to NEON BAY.', 'At once. By order of the Emperor.'].concat(badges.length >= 5
+      { x: 33, y: 18, text: () => ['IMPERIAL DECREE', 'A bridge shall be built over the water to NEON BAY.', 'At once. By order of the Emperor.'].concat(badges.length >= 3
         ? ['IMPERIAL DECREE', 'Whoever calls this city "STAR CITY"', 'shall pay the Imperial Treasury twenty-five dollars.'] : []) },
       { x: 43, y: 18, text: ['ODDS BOARD (in chalk)', 'ROUTE 10 opens this year: 30%.', 'ROUTE 9 opens first: 55%.', 'PRAIRIETON road fixed by spring: 12%. (Was 40%.)',
         'Hurricane this season: 6%.', 'BEACON INLET\'s weatherman bets "no" every year.', 'He\'s up.'] },
@@ -2842,18 +2899,18 @@ function buildStarlight() {
       ['boy', 44, 28, () => altLines(['Ever wonder why it\'s called STARLIGHT? The city lights glow all night.', 'You can\'t see a single real star!'], [
         { when: { months: [6, 7, 8, 9] }, lines: ['Forecast for tomorrow: hot, with storms after two.', 'The day after: same.', 'I could record it once and take the summer off.'] }], 'city-east-boy')],
       // Lot 1879: the owner sits in his gateway; the leaflet man (4+ badges) and his neighbour (5+) stand outside the fence
-      ['elder', 26, 17, () => altLines(['They opened the BEACHLINE, and my lot doubled in value.', 'I was napping at the time.', 'Build on it? Why would I?', 'The city makes it worth more every year.', 'And I just sit here.'], [
-        { when: { badges: 8 }, lines: ['I hear the city may tax the land next year,', 'instead of the buildings.', '...I may have to build something.', 'You don\'t know any builders, do you?'] },
-        { when: { badges: 7 }, lines: ['I let folks park on it now. Covers the tax.', 'The tax is practically nothing.'] },
-        { when: { badges: 6 }, lines: ['Somebody offered to build homes on my lot.', 'Homes! I said no.', 'In ten years it\'ll be worth twice as much,', 'and I\'ll have done exactly this.'] },
-        { when: { badges: 5 }, lines: ['Roads get built. The lake gets lights.', 'Water comes in from miles away.', 'And all the while I sit right here in this chair.', 'It\'s a wonderful system.'] }], 'city-lot-owner'), undefined, { still: true, when: () => hr() >= 9 && hr() <= 14 }],
+      ['elder', 26, 17, () => { if (badges.length >= Object.keys(BADGES).length) { flags.city_lot_built = 1; // with every badge: his last word on the lot
+          return ['I let folks park on it now. Covers the tax.', 'The tax is practically nothing.', 'But I hear the city may tax the land next year,', 'instead of the buildings.', '...I may have to build something.', 'You don\'t know any builders, do you?']; }
+        return cityTurn('city-lot-owner', [['They opened the BEACHLINE, and my lot doubled in value.', 'I was napping at the time.', 'Build on it? Why would I?', 'The city makes it worth more every year.', 'And I just sit here.'],
+          ['Roads get built. The lake gets lights.', 'Water comes in from miles away.', 'And all the while I sit right here in this chair.', 'It\'s a wonderful system.'],
+          ['Somebody offered to build homes on my lot.', 'Homes! I said no.', 'In ten years it\'ll be worth twice as much,', 'and I\'ll have done exactly this.']]); }, undefined, { still: true, when: () => hr() >= 9 && hr() <= 14 }],
       ['scholar', 28, 18, () => altLines(cityTurn('lot-leaflets', [
-        ['Ah, you again! Have you got a minute to talk about land?', 'That fellow hasn\'t lifted a finger in twenty years.', 'The city built the roads, the lake, the lights.', 'His empty lot soaked it all up.', 'Tax the land, not the buildings!', 'Then see how long it stays empty.'],
+        ['Ah, you again! Have you got a minute to talk about land?', 'That fellow hasn\'t lifted a finger in twenty years.', 'The city built the roads, the fountain, the lights.', 'His empty lot soaked it all up.', 'Tax the land, not the buildings!', 'Then see how long it stays empty.'],
         ['You\'ve walked half of Sabalia now. Did you notice?', 'Everywhere a new road opened, the land along it got dearer.', 'Not the houses. The land.', '...You did notice. I can tell.', 'Once you see the cat, you can\'t unsee it.']]), [
         { when: { date: '9-2' }, lines: ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'] },
-        { when: { badges: 8 }, lines: ['Did you hear? He\'s building! Twelve flats and a bakery!', 'I\'m not crying. It\'s the wind off the lake.'] }], 'city-lot-leaflets'), undefined, { still: true, dir: 'left', when: () => badges.length >= 4 && hr() >= 11 && hr() <= 17 && ([1, 3, 5, 6].includes(dow()) || cond({ date: '9-2' })) }],
+        { when: { flag: 'city_lot_built' }, lines: ['Did you hear? He\'s building! Twelve flats and a bakery!', 'I\'m not crying. It\'s the wind off the lake.'] }], 'city-lot-leaflets'), undefined, { still: true, dir: 'left', when: () => badges.length >= 4 && hr() >= 11 && hr() <= 17 && ([1, 3, 5, 6].includes(dow()) || cond({ date: '9-2' })) }],
       ['hiker', 25, 18, ['Land belongs to the rightful king, if you ask me.', 'The man with the leaflets calls back:', '"Land belongs to everyone, if you ask ME."', 'Together: "Well. It certainly doesn\'t belong to HIM."'],
-        undefined, { still: true, dir: 'right', when: () => badges.length >= 5 && hr() >= 12 && hr() <= 14 && ([1, 3, 5, 6].includes(dow()) || cond({ date: '9-2' })) }],
+        undefined, { still: true, dir: 'right', when: () => badges.length >= 4 && hr() >= 12 && hr() <= 14 && ([1, 3, 5, 6].includes(dow()) || cond({ date: '9-2' })) }],
       // Upper Street: the EMPEROR strolls (weekends at CAPE HALCYON once you hold the ENCORE BADGE and his letter has gone)
       ['elder', 20, 11, () => cityTurn('emperor', [['I am the EMPEROR of SABALIA and PROTECTOR of the KEYS.', 'You may bow if you like. Most people wave.', 'I find I prefer the waving.'],
         ['I once tried to buy up every orange in Sabalia.', 'Then more boats came in.', 'Lost my whole fortune in a week.', 'So I became Emperor instead. Much steadier work.']]), undefined,
@@ -2881,12 +2938,12 @@ function buildStarlight() {
         { when: { weather: 'rain' }, lines: ['Wipe your feet if you go in.', 'Every flat in the building tracks in the rain.'] }], 'city-landlady'),
         undefined, { still: true, when: () => hr() >= 8 && hr() <= 18 }],
       // Center Ave: the morning rush, and the night watchman
-      ['birder', 31, 12, ['Can\'t talk! The DEPT. STORE opens at nine.', 'I have the keys, so it opens when I get there.'], undefined, { when: () => weekday() && hr() >= 7 && hr() <= 8 }],
+      ['birder', 31, 12, ['Can\'t talk! My shift at the DEPT. STORE starts soon.', 'Hats and umbrellas, third floor. My son tells everyone.'], undefined, { when: () => weekday() && hr() >= 7 && hr() <= 8 }],
       ['ranger', 31, 15, ['Quiet shift. Just me, the fountain,', 'and a trumpet somewhere up in the BLUE HERON.', 'Some nights I think he\'s getting better. Some nights.'], undefined, { still: true, dir: 'left', when: () => hr() <= 4 }],
       ['engineer', 12, 21, () => altLines(['Morning. Best hour in the city.', 'Nobody out yet but me and the FLUFFINCH.'], [
         { when: { weather: 'rain' }, lines: ['Rain does half my job for me.', 'Then it leaves the other half in the gutters.'] }], 'city-sweeper'), undefined, { when: () => hr() >= 5 && hr() <= 7 }],
       // the odds board and the man who reads it
-      ['sailor', 44, 18, () => altLines(['I\'ve bet against the PRAIRIETON road every season.', 'Paid for my apartment.'], [
+      ['sailor', 44, 18, () => altLines(['I\'ve bet against the PRAIRIETON road every season.', 'Never been wrong yet. The prize is being right.'], [
         { lines: ['They chalk the board fresh every Monday.', 'Chalk is cheap. That\'s why the numbers move so much.'] }], 'city-odds-sailor'), undefined, { still: true, when: () => [1, 4, 6].includes(dow()) && hr() >= 12 && hr() <= 17 }],
       ['angler', 43, 22, ['Heading home next week. Same traffic as coming down.', 'We wave at the same people both ways.'], undefined, { still: true, dir: 'right', when: () => cond({ months: [3, 4], hours: [9, 17] }) }],
       ['artist', 39, 22, ['I don\'t sell land.', 'I sell a paper saying you may buy the land.', 'You sell the paper to the next fellow, for more.', 'Everybody wins. Until Tuesday.'], undefined,
@@ -2905,7 +2962,7 @@ function buildStarlight() {
       // MINT STREET FLATS: the owner out front
       ['hiker', 12, 28, () => altLines(['Add a floor to my building and my tax goes up.', 'So I didn\'t.', 'The empty lot next door pays almost nothing.', 'Guess which kind the city gets more of.'], [
         { when: { weather: 'rain' }, lines: ['Rain on wash day. I hold the door,', 'and the whole building runs past me with baskets.'] }], 'city-mint-owner'), undefined, { still: true, when: () => hr() >= 7 && hr() <= 9 }],
-      // the flower park: the butterfly count (third Saturday in April), the milkweed patch, and NELL's last stop (4-5 badges)
+      // the flower park: the butterfly count (third Saturday in April), the milkweed patch, and one of NELL's stops (from three badges)
       ['girl', 40, 35, () => cityCountDay() ? ['It\'s count day! All three societies, one park.', 'So far they agree on every number. It\'s a little eerie.']
         : ['Once a year, all three butterfly societies', 'meet in this park to count butterflies together.', 'They always agree on the count.', 'It\'s the only thing they agree on.'], undefined, { when: () => [0, 6].includes(dow()) && hr() >= 9 && hr() <= 16 }],
       ['gardener', 34, 35, () => altLines(['The MONARCH people and the QUEEN people', 'both claim this milkweed patch.', 'Their caterpillars share it happily.', 'Caterpillars have no sense of history.'], [
@@ -2928,6 +2985,7 @@ function buildStarlight() {
 }
 // Starlight City helpers. cityDoor: a home that opens only while open() holds (b.text shows otherwise); MC_ALLNPCS (the map test) opens them all.
 // cityTurn: a character's line sets taken in turn, one per talk.
+function cityRain() { return areaWeather('starlight') === 'rain'; } // for people indoors: the weather in the street (a room's own is always clear)
 function cityDoor(b, to, open) { return Object.defineProperty(b, 'enter', { get: () => window.MC_ALLNPCS || open() ? to : undefined }); }
 const cityTalks = {};
 function cityTurn(tag, sets) { const n = cityTalks[tag] = (cityTalks[tag] || 0) + 1; return sets[(n - 1) % sets.length]; }
@@ -2949,7 +3007,8 @@ function buildGym4() {
   };
 }
 function roomsInns() { // per-INN additions (each INN is a clone of buildCenter / buildCenter2); the text tables are in INNS, after buildCenter2
-  const sit = (dir, when) => ({ still: true, dir, when }), keep = (k, base, alts) => ['barkeep', 1, 1, () => innLines(base, alts, 'inn-keep:' + k), undefined, sit('down')];
+  const sit = (dir, when) => ({ still: true, dir, when }), keep = (k, base, alts) => ['barkeep', 1, 1, () => { const had = allFour(), L = innLines(base, alts, 'inn-keep:' + k); // the keeper who gives the last piece sends you home
+    return !had && allFour() && !flags.rcp ? L.concat(["That's all four. Tell the old lady at PALM HAVEN's INN."]) : L; }, undefined, sit('down')];
   const piece = (k, said) => ({ when: { flagNot: 'rcp_' + k }, lines: said, set: 'rcp_' + k }); // each keeper's quarter of the old card, said once on first meeting, then in rotation
   for (const [k, I] of Object.entries(INNS)) { const A = AREAS[k], U = AREAS[I.up], view = () => I.win[isNight() ? 1 : 0];
     for (const [x, y, c] of I.tiles || []) A.map[y][x] = c;
@@ -3011,7 +3070,7 @@ function roomsInns() { // per-INN additions (each INN is a clone of buildCenter 
   AREAS.center_c.npcs.push(
     keep('center_c', ["Welcome to CAPE HALCYON. I'm OZZIE.", 'Launch crews eat here, so the kitchen runs on a countdown.'], [
       piece('c', ["Welcome to CAPE HALCYON. I'm OZZIE. I keep the bar.", 'Our piece of the old card says:', "'Two dashes of bitter, for luck.'", 'The launch crews love that part.']), INN_JAN25,
-      { ok: innRain('cape'), lines: ['Rain at the Cape. Nobody launches in this.', 'So everybody comes in here instead.'] },
+      { ok: innRain('cape'), lines: ['Rain at the Cape. The rockets go up anyway.', 'Everybody else comes in here instead.'] },
       { when: { has: 'liftoff', chance: .4 }, lines: ['LIFTOFF BADGE! The range will let you in now.', 'Wave at the crews. They like that.'] },
       { lines: ["Ours says: 'Two dashes of bitter, for luck.'", 'The launch crews love that part.'] },
       { lines: ['On launch nights this room empties in ten seconds flat.', 'Then it fills right back up, and everybody talks at once.'] },
@@ -3019,7 +3078,7 @@ function roomsInns() { // per-INN additions (each INN is a clone of buildCenter 
     ['engineer', 5, 4, () => innLines(['Off shift. I promised myself I would not talk about work.', '...Did you see the tower lights? Sorry. Off shift.'], [
       { when: { hours: [5, 8] }, lines: ['Breakfast, then a twelve-hour shift.', 'I asked for soup. Apparently it is too early for soup.'] }], 'inn-c-eng'), undefined, sit('down')]);
   AREAS.center_c.reads.push({ x: 5, y: 2, text: ['A binder left on the counter, open to one page:', "'3.2.1 The INN shall heal all monsters.", "Verification method: TBD.'"] },
-    { x: 10, y: 5, text: ['A monitor shows the pad camera, live.', 'Nothing is happening, very slowly.'] });
+    { x: 10, y: 5, text: () => { const s = launchState(); return ['A monitor shows the pad camera, live.', s.ev && s.ev.pad === 'A' && !s.ev.scrub && s.t >= 0 && s.t < 3600 ? 'Smoke drifting off an empty pad.' : 'Nothing is happening, very slowly.']; } });
   AREAS.center2_c.reads.push({ x: 10, y: 5, text: () => ['A monitor shows the weather over the pads.'].concat(innForecast('launch')) });
   AREAS.center2_c.npcs.push(
     ['elder', 5, 4, ['My friend and I both believe this:', 'the throne of Sabalia should be restored.'], undefined, sit('down')],
@@ -3033,7 +3092,7 @@ function roomsInns() { // per-INN additions (each INN is a clone of buildCenter 
       { lines: ['Most guests come for a reading. Some, for the quiet.', 'A few come for the pie. Those are my favorites.'] },
       { lines: ["If the lights flicker upstairs, it's the wiring.", 'Probably. The electrician left in a hurry.'] },
       { lines: ['At dusk the SEANKIT sit on the sills and watch the road.', "I don't know what they're waiting for. They don't say."] }]),
-    ['keeper', 4, 7, ['Off again? Better loved you couldn\'t be.', 'Will you not come back again?'], undefined, sit('right')],
+    ['keeper', 4, 7, ['Off again? The camp won\'t be the same without you.', 'You will come back again, won\'t you?'], undefined, sit('right')],
     ['gardener', 9, 4, () => innLines(['I came for one reading. That was three summers ago.', 'The INN gives me a discount now. And the good chair.'], [
       { when: { night: true, chance: .5 }, lines: ['Shh. Listen.', '...No, nothing. I just like asking people to listen.'] }], 'inn-s-guest'), undefined, sit('left')],
     ['tourist', 6, 4, () => innLines(["Vern and Bev, remember us? We're halfbacks now!"], [
@@ -3191,7 +3250,7 @@ const INNS = {
       ['A crossword book, all filled in, in two different hands.', 'One of the hands is very faint.'],
       ['HOUSEPLANTS FOR SHADY ROOMS. It has been well used.']],
     board: [
-      { t: 'READINGS', x: ['Readings daily at the cottages. Walk-ins welcome.', 'HESTER sees callers from nine until five.'] },
+      { t: 'READINGS', x: ['Readings daily at the cottages. Walk-ins welcome.', 'HESTER sees callers from nine until seven.'] },
       { t: 'QUIET BY THE POND', x: ['Please keep your voice low near SPIRIT POND.', 'Readings are in progress most afternoons.'] },
       { t: 'LOST: ONE GLOVE', x: ['Lost: one glove, left hand, brown wool.', 'Please leave it at the INN desk.'] },
       { t: 'FOUND ON THE PORCH', x: ['Found on the porch: a strong feeling.', 'Claim it at the desk. Please describe the feeling.'] },
@@ -3305,10 +3364,11 @@ const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), cente
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
   center_s: buildCenter('center2_s', ['spirit', 27, 7]), center2_s: buildCenter2('center_s'),
   starlight: buildStarlight(), gym4: buildGym4(), center_sc: buildCenter('center2_sc', ['starlight', 35, 18]), center2_sc: buildCenter2('center_sc') };
+const OLD_AREAS = new Set(Object.keys(AREAS)); // the areas every earlier build has (saveGame: a save names one of them for those builds)
 // rooms inside existing buildings: one function per region, defined beside that region's builders
 roomsSouth(); roomsMid(); roomsNorth(); roomsCity(); roomsCape(); roomsInns();
 // NELL the survey-taker works one stop a day: badges decide which stops are open to her, the day picks among them
-function nellStop() { const n = badges.length; return dayPick('nell', n >= 6 ? (quests.show_skinklet === 'done' ? ['bone'] : ['bone', 'starlight']) : n >= 4 ? ['starlight'] : n === 3 ? ['ridge', 'beachline'] : n === 2 ? ['ridge', 'cape'] : ['grove', 'ridge']); }
+function nellStop() { const n = badges.length; return dayPick('nell', n >= Object.keys(BADGES).length ? (quests.show_skinklet === 'done' ? ['bone'] : ['bone', 'starlight']) : n >= 3 ? ['beachline', 'starlight'] : n === 2 ? ['ridge', 'cape'] : ['grove', 'ridge']); }
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -3326,13 +3386,7 @@ function setArea(name) {
   // optional 6th element { when, still, dir }: `when` decides presence on entry (npcHere; window.MC_ALLNPCS = test override, all present); still = never wanders or turns by itself
   npcs = AREA.npcs.filter(n => npcHere(name, n)).map(([spr, x, y, t, act, o]) => { const still = !!(o && o.still);
     return Object.assign(ent(x, y, SPR[spr], (o && o.dir) || 'down'), { home: [x, y], r: act || still ? 0 : 2, text: [t], act, still, wait: act || still ? 1e9 : 1 + Math.random() * 2 }); });
-  // quest people (questOpen: a quest with `needs` opens once that one's goal is met). `resident`: the person already standing on that
-  // tile takes the quest on, keeping their own hours (absent now = absent for the quest) and their own lines (see questTalk)
-  for (const [id, q] of Object.entries(DATA.quests || {})) for (const [who, act] of [[q.npc, 'quest:'], [q.to, 'qto:']]) if (who && who.area === name && questOpen(id)) {
-    const r = who.resident && npcs.find(n => !n.act && n.home[0] === who.x && n.home[1] === who.y);
-    if (r) Object.assign(r, { act: act + id, own: r.text[0], r: 0, still: true, wait: 1e9 });
-    else if (!who.resident) npcs.push(Object.assign(ent(who.x, who.y, SPR[who.sprite], who.dir || 'down'), { home: [who.x, who.y], r: 0, text: [''], act: act + id, wait: 1e9 }));
-  }
+  questPeople(name); // quest people (quests.json), beside questTalk
   for (const [id, t] of Object.entries(DATA.trainers)) if (t.area === name) npcs.push(Object.assign(ent(t.x, t.y, SPR[t.sprite], t.dir), { home: [t.x, t.y], r: 0, trainer: id, text: [t.after], wait: 1e9 }));
   trainerEv = null;
   journalArea(name); // field journal: a place set foot in
@@ -3347,15 +3401,16 @@ let player, buddy, npcs = [];
 function resetWorld(save) {
   picked = ((save && save.picked) || []).map(k => DATA.legacyPickups[k] || k);
   scopePatch = null; // a TRAILSCOPE patch from the session you left (START / CONTINUE from TITLE) is not this save's
-  setArea(save && save.area && AREAS[save.area] ? save.area : 'town');
-  let px = save ? save.x : 7, py = save ? save.y : 22, bx = save ? save.bx : 7, by = save ? save.by : 21;
+  buddy = ent(0, 0, SPR.moss); loadMonsters(save); // the save's badges, quests and flags first: who is about in the area and the journal's note read them
+  const at = save && save.room && AREAS[save.room.area] ? save.room : save; // saved in a room earlier builds lack: its real place (saveGame)
+  setArea(at && at.area && AREAS[at.area] ? at.area : 'town');
+  let px = at ? at.x : 7, py = at ? at.y : 22, bx = at ? at.bx : 7, by = at ? at.by : 21;
   // map changed under an old save (v0.10 trail rebuild): move off any tile that is now solid
   const bad = (x, y) => !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= MW || y >= MH || SOLID[map[y][x]] || inBuilding(x, y) || npcs.some(n => n.x === x && n.y === y); // missing / text coordinates too
   if (save && (bad(px, py) || (save.v < 4 && save.area === 'trail'))) { if (bad(px, py)) [px, py] = AREA.start; bx = px; by = py + 1; }
   if (save && (bad(bx, by) || Math.abs(bx - px) + Math.abs(by - py) !== 1)) { bx = px; by = py; }
-  player = ent(px, py, SPR.player, save && DIRS[save.dir] ? save.dir : 'down');
-  buddy = ent(bx, by, SPR.moss, player.dir); // art set by loadMonsters -> buddyArt()
-  loadMonsters(save);
+  player = ent(px, py, SPR.player, at && DIRS[at.dir] ? at.dir : 'down');
+  buddy = ent(bx, by, buddy.spr, player.dir); // art set by loadMonsters -> buddyArt()
 }
 function warp(name, x, y, dirOverride) {
   const d = dirOverride || player.dir;
@@ -3437,25 +3492,27 @@ let AC = null, soundOn = localStorage.getItem('mc_sound') !== '0';
 // track changes. Music has its own voices and gain nodes (tone() and the sound effects are untouched): one gain per
 // playing track ("lane") into one music bus. SOUND or MUSIC off fades the lane out and stops all music work. Nothing
 // here runs at load, and none of it runs without an AudioContext (the battle sim's tools load this file with none).
-let musicOn = localStorage.getItem('mc_music') !== '0';
-const MUS = { ac: null, bus: null, wave: null, vib: null, live: false, err: null, n: 0, nb: 0, dlg: null, ak: null, at: null, night: false, nt: 0,
+let musicOn = true; try { musicOn = localStorage.getItem('mc_music') !== '0'; } catch (e) { } // storage can refuse (full or unavailable): music stays on
+const MUS = { ac: null, bus: null, wave: null, vib: null, live: false, err: null, sim: false, hidden: false, n: 0, nb: 0, cue: null, ak: null, at: null, night: false, nt: 0,
   bg: { key: null, T: null, pos: 0, next: 0, lane: null, dip: false }, jg: { T: null, pos: 0, next: 0, lane: null, end: 0 },
   old: [null, null, null, null, null, null, null, null], oldT: [0, 0, 0, 0, 0, 0, 0, 0], ring: new Array(64).fill(null), ringT: new Float64Array(64), ringL: new Array(64).fill(null), ri: 0 };
 const MUS_AHEAD = .2, MUS_LEVEL = .5; // seconds scheduled ahead of the audio clock; music bus level (the sound effects stay on top)
 function musicTick() { // background music: called every frame from loop()
-  if (!AC || MUS.err) return;
-  try { musTick(); } catch (e) { MUS.err = e; try { musStop(); } catch (e2) { } } // a music fault must never stop the game loop
+  const cue = MUS.cue; MUS.cue = null; // a cue raised this frame is played now or never (not saved up while music is off)
+  if (scene === 'simidle') MUS.sim = true; // the battle-sim app shows its own scene from its first frame: it keeps the silence it always had
+  if (!AC || MUS.err || MUS.sim) return;
+  try { musTick(cue); } catch (e) { MUS.err = e; try { musStop(); } catch (e2) { } } // a music fault must never stop the game loop
 }
-function musTick() {
+function musTick(cue) {
   if (!soundOn || !musicOn) { if (MUS.live) musStop(); return; } // off: silence once, then no work
+  if (MUS.hidden) return; // page hidden: the bus is muted (musVisible); on return the track carries on from where it was
   if (MUS.ac !== AC) musSetup();
   const now = AC.currentTime, J = MUS.jg, P = MUS.bg;
-  if (!MUS.live) { MUS.live = true; MUS.nb = badges.length; MUS.dlg = dialog; } else musCues(now);
+  if (!MUS.live) { MUS.live = true; MUS.nb = badges.length; } else musCues(now, cue);
   for (let i = 0; i < 8; i++) if (MUS.old[i] && now > MUS.oldT[i]) { MUS.old[i].disconnect(); MUS.old[i] = null; }
   if (J.end) { // a jingle has the floor; the track it interrupted waits and picks up where it was
-    if (J.T) musFill(J, now);
-    if (now < J.end) return;
-    J.end = 0; musRetire(J.lane, now); J.lane = null;
+    if (now < J.end) { if (J.T) musFill(J, now); return; } // checked first: a jingle whose time passed (page paused) is not caught up late
+    J.end = 0; J.T = null; musRetire(J.lane, now); J.lane = null;
   }
   const want = musicWant();
   if (want !== P.key) musPlay(P, want, now);
@@ -3465,6 +3522,10 @@ function musTick() {
   if (dip !== P.dip) { P.dip = dip; P.lane.gain.setTargetAtTime(dip ? .3 : 1, now, .08); }
   musFill(P, now);
 }
+// page hidden (the app went to the background): mute the music bus at once; shown again, bring it back. Only music:
+// the sound effects do not go through this bus.
+function musVisible() { MUS.hidden = document.hidden === true; if (MUS.bus) MUS.bus.gain.setTargetAtTime(MUS.hidden ? 0 : MUS_LEVEL, MUS.ac.currentTime, MUS.hidden ? .02 : .1); }
+document.addEventListener('visibilitychange', musVisible);
 // what should play now: read from the game state, never pushed by battle code
 function musicWant() {
   if (scene === 'title') return 'title';
@@ -3472,7 +3533,7 @@ function musicWant() {
     if (!B || !B.foe) return null;
     if (B.over && B.pod) return 'victory'; // caught
     if (B.foe.hp <= 0 && B.gone && B.gone.foe && !(B.trainer && musAlive(B.trainer.team))) return 'victory';
-    if (!musAlive(team)) return null; // lost: quiet until home
+    if (B.over || !musAlive(team)) return null; // over and not won (whiteout heals the team at once), or lost: quiet until home
     return B.trainer ? (B.trainer.def && B.trainer.def.leader ? 'leader' : 'trainer') : 'wild';
   }
   if (scene !== 'world' || !AREA || encFlash > 0) return null; // the encounter flash has its own jingle; 'simidle' and the rest: silent
@@ -3484,10 +3545,12 @@ function musicWant() {
   return MUS.at;
 }
 function musAlive(list) { if (!list) return false; for (let i = 0; i < list.length; i++) if (list[i] && list[i].hp > 0) return true; return false; }
-// moments the game marks with a sound effect and no music: a badge in battle, healing at the Inn
-function musCues(now) {
+// moments the game marks with a sound effect and no music: a badge in battle (seen in the badge list), healing at the
+// Inn (raised by the heal itself with musicCue, never read from the words on screen)
+function musicCue(key) { MUS.cue = key; } // called where the moment happens; harmless with no audio, music off or in the battle sim
+function musCues(now, cue) {
   if (badges.length !== MUS.nb) { const up = badges.length > MUS.nb; MUS.nb = badges.length; if (up && scene === 'battle') musJingle('badge', now, .7); } // after sfx.levelUp
-  if (dialog !== MUS.dlg) { MUS.dlg = dialog; if (dialog && scene === 'world' && dialog.pages && dialog.pages[0] && dialog.pages[0][0] === 'Your team is fully healed!') musJingle('heal', now, .45); } // after sfx.save
+  if (cue === 'heal') musJingle('heal', now, .45); // after sfx.save
 }
 function musJingle(key, now, delay) {
   const T = musTrack(key), J = MUS.jg, P = MUS.bg; if (!T) return;
@@ -3594,15 +3657,17 @@ function musChord(s) {
 }
 function musDeg(c, d) { return { 1: 0, 2: 2, 3: c.q[1], 4: 5, 5: c.q[2], 6: 9, 7: c.x, 8: 12, 9: 14, 10: c.q[1] + 12, 12: c.q[2] + 12 }[d]; }
 function musTokens(s) { let p; do { p = s; s = s.replace(/\(([^()]*)\)\*(\d+)/g, (_, a, n) => (' ' + a + ' ').repeat(+n)); } while (s !== p); return s.split(/\s+/).filter(Boolean); }
-function musTrack(key) { const T = MUSIC_TRACKS[key]; return T ? (T._v ? T : musParse(T)) : null; }
-// parse a track once into per-step tables (never throws: problems become rests and are listed in T._bad for the test)
+function musTrack(key) { const T = MUSIC_TRACKS[key]; if (!T) return null; if (!T._v) musParse(T); return T._ok ? T : null; } // a score with any problem is never played
+// parse a track once into per-step tables (never throws; problems are listed in T._bad for the test, and such a track stays silent)
 function musParse(T) {
-  const bad = [], step = T.step || 2, bar = T.bar || step * 4, chords = [];
+  const bad = [], whole = n => Number.isInteger(n) && n > 0, step = T.step == null ? 2 : T.step, bar = T.bar == null ? step * 4 : T.bar, chords = [];
+  if (!(T.bpm > 0 && T.bpm < 1000) || !whole(step) || !whole(bar) || !(T.loop == null || Number.isInteger(T.loop) && T.loop >= 0)) // checked before anything is parsed
+    return Object.assign(T, { _v: [], _len: 0, _dt: 0, _sw: 0, _loop: 0, _ok: false, _bad: ['track: needs a positive tempo, whole positive step and bar, and a whole loop step from 0'] });
   let L = 0;
   for (const tk of musTokens(T.ch || '')) {
     if (tk === '|') { if (L % bar) bad.push(`chords: bar line at step ${L}`); continue; }
     const [nm, n] = tk.split(':'), len = n ? +n : bar, c = musChord(nm);
-    if (!c || !(len > 0)) bad.push(`chords: bad chord ${tk}`); chords.push({ at: L, len, c: c || musChord('C') }); L += len;
+    if (!c || !whole(len)) { bad.push(`chords: bad chord ${tk}`); continue; } chords.push({ at: L, len, c }); L += len;
   }
   const V = (T.v || []).map(([ins, vol, src], vi) => {
     const I = MUS_INS[ins], ev = [], toks = musTokens(src || ''), who = `voice ${vi + 1} (${ins})`; let pos = 0;
@@ -3611,7 +3676,8 @@ function musParse(T) {
     if (toks[0] && toks[0][0] === '@') { // chord-pattern voice
       const base = musMidi(toks[0].slice(1)), pat = toks.slice(1).filter(t => t !== '|').map(t => { const m = /^(\d+|r|-)([',]*)(?::(\d+))?$/.exec(t);
         if (!m || (/\d/.test(m[1]) && musDeg({ q: [0, 4, 7], x: 12 }, +m[1]) == null)) { bad.push(`${who}: bad pattern step ${t}`); return { k: 'r', len: 1 }; }
-        return { k: m[1], o: 12 * ((m[2].match(/'/g) || []).length - (m[2].match(/,/g) || []).length), len: m[3] ? +m[3] : 1 }; });
+        const len = m[3] ? +m[3] : 1; if (!whole(len)) { bad.push(`${who}: zero-length pattern step ${t}`); return { k: 'r', len: 1 }; }
+        return { k: m[1], o: 12 * ((m[2].match(/'/g) || []).length - (m[2].match(/,/g) || []).length), len }; });
       if (base < 0 || !pat.length) bad.push(`${who}: pattern needs @<lowest root> and steps`);
       else if (!chords.length) bad.push(`${who}: pattern voice in a track with no chords`);
       else for (const ch of chords) for (let k = 0, i = 0; k < ch.len; k += pat[i % pat.length].len, i++) {
@@ -3624,7 +3690,7 @@ function musParse(T) {
     } else for (const tk of toks) {
       if (tk === '|') { if (pos % bar) bad.push(`${who}: bar line at step ${pos} (bars are ${bar})`); continue; }
       const [s, n] = tk.split(':'), len = n ? +n : 1;
-      if (!(len > 0)) { bad.push(`${who}: bad length ${tk}`); continue; }
+      if (!whole(len)) { bad.push(`${who}: bad length ${tk}`); continue; }
       if (s === '-') { if (ev.length) ev[ev.length - 1].d += len; else bad.push(`${who}: tie with nothing before it`); }
       else if (s !== 'r') { const m = I && I.drum ? -1 : musMidi(s), f = I && I.drum ? MUS_DRUM[s] || 0 : m < 0 ? 0 : 440 * Math.pow(2, (m - 69) / 12);
         if (f) add(pos, len, f); else bad.push(`${who}: bad note ${tk}`); }
@@ -3637,7 +3703,8 @@ function musParse(T) {
   if (!L) L = Math.max(1, ...V.map(v => v.L));
   for (const [i, v] of V.entries()) if (L % v.L || (T.loop || 0) % v.L && v.L !== L) bad.push(`voice ${i + 1}: ${v.L} steps does not fit the track's ${L}${T.loop ? ` (loop at ${T.loop})` : ''}`);
   if (L % bar) bad.push(`track: ${L} steps is not whole bars of ${bar}`);
-  Object.assign(T, { _v: V, _len: L, _dt: 60 / T.bpm / step, _sw: (T.sw || 0) * 60 / T.bpm / step, _loop: T.loop || 0, _bad: bad });
+  if ((T.loop || 0) >= L) bad.push(`track: loop at step ${T.loop} is not inside its ${L} steps`);
+  Object.assign(T, { _v: V, _len: L, _dt: 60 / T.bpm / step, _sw: (T.sw || 0) * 60 / T.bpm / step, _loop: T.loop || 0, _bad: bad, _ok: !bad.length });
   return T;
 }
 // ---- which track where ----
@@ -3870,7 +3937,18 @@ function goScene(s, fn) { fadeTo = { s, fn, t: 0 }; }
 let saveBad = false;
 function hasSave() { try { const s = JSON.parse(localStorage.getItem('mc_save')); return !saveBad && !!s && Array.isArray(s.team) && (s.team.length > 0 || Array.isArray(s.storage) && s.storage.length > 0); } catch (e) { return false; } }
 function playable() { drawWorld(); for (const m of team.concat(storage)) for (const k of STATS) if (!Number.isFinite(maxHp(m) + statOf(m, k))) throw new Error(`no stats for #${m.id}`); }
-function saveGame() { localStorage.setItem('mc_save', JSON.stringify(Object.assign({ v: 5, area: areaName, x: player.x, y: player.y, dir: player.dir, bx: buddy.x, by: buddy.y }, monsterSave()))); saveBad = false; }
+// A save made in an area that earlier builds lack (a new room) names, in the old position fields, where its door lets out into
+// an area they have, so CONTINUE there wakes outside the door; `room` keeps the real place, which this build reads (resetWorld).
+function oldPlace(a, seen = new Set([a])) { // [area, x, y] of the first way out that reaches an older area, through other new rooms if need be
+  const A = AREAS[a], hops = (A.warps || []).map(w => [w.to, w.tx, w.ty]);
+  for (let y = 0; y < A.MH; y++) for (let x = 0; x < A.MW; x++) for (const [dx, dy] of Object.values(DIRS)) { const nx = x + dx, ny = y + dy;
+    if (nx < 0 || ny < 0 || nx >= A.MW || ny >= A.MH) { const to = A.exit(nx, ny); if (Array.isArray(to)) hops.unshift(to); } }
+  for (const h of hops) if (OLD_AREAS.has(h[0])) return h.slice(0, 3);
+  for (const [to] of hops) if (AREAS[to] && !seen.has(to)) { seen.add(to); const p = oldPlace(to, seen); if (p) return p; }
+  return null;
+}
+function saveGame() { const at = { area: areaName, x: player.x, y: player.y, dir: player.dir, bx: buddy.x, by: buddy.y }, [area, x, y] = OLD_AREAS.has(areaName) ? [] : oldPlace(areaName) || ['town', 7, 22];
+  localStorage.setItem('mc_save', JSON.stringify(Object.assign({ v: 5 }, area ? { area, x, y, dir: 'down', bx: x, by: y, room: at } : at, monsterSave()))); saveBad = false; }
 function titleMenu() {
   openMenu({
     x: 44, y: 88, w: 72, i: hasSave() ? 1 : 0, items: [ // v0.26.11 (Rob): cursor starts on CONTINUE when a save exists
@@ -3891,7 +3969,7 @@ function pauseMenu() {
       { label: 'SCOPE', fn: () => { menu = null; openScope(); } },
       { label: 'SAVE', fn: () => { menu = null; saveGame(); sfx.save(); say(['Game saved!']); } },
       { label: 'SOUND:' + (soundOn ? 'ON' : 'OFF'), fn: () => { soundOn = !soundOn; localStorage.setItem('mc_sound', soundOn ? '1' : '0'); menu.items[menu.i].label = 'SOUND:' + (soundOn ? 'ON' : 'OFF'); } },
-      { label: 'MUSIC:' + (musicOn ? 'ON' : 'OFF'), fn: () => { musicOn = !musicOn; localStorage.setItem('mc_music', musicOn ? '1' : '0'); menu.items[menu.i].label = 'MUSIC:' + (musicOn ? 'ON' : 'OFF'); } },
+      { label: 'MUSIC:' + (musicOn ? 'ON' : 'OFF'), fn: () => { musicOn = !musicOn; try { localStorage.setItem('mc_music', musicOn ? '1' : '0'); } catch (e) { } menu.items[menu.i].label = 'MUSIC:' + (musicOn ? 'ON' : 'OFF'); } },
       { label: 'TITLE', fn: () => { menu = null; goScene('title', titleMenu); } },
     ]
   });
@@ -3904,7 +3982,8 @@ const BUDDY_LINES = ['MOSSLING wiggles its leaf happily!', 'MOSSLING nuzzles you
 function noticeBoard() { innBoard(); } // A on any 'N' tile: today's notices for that town (innBoard, beside the Inn builders)
 function interact() {
   const [dx, dy] = DIRS[player.dir], fx = player.x + dx, fy = player.y + dy;
-  journalLook(); // field journal: who or what answers this press
+  const b = buildings.find(b => b.door[0] === fx && b.door[1] === fy), to = b && b.enter; // a timed door is asked once: the journal, the choice and the warp all use this answer
+  journalLook(to); // field journal: who or what answers this press
   if (!buddy.spr.none && buddy.x === fx && buddy.y === fy) {
     buddy.dir = OPP[player.dir]; emote = { t: 1.4 }; sfx.happy();
     say([BUDDY_LINES[Math.floor(Math.random() * BUDDY_LINES.length)].replace('MOSSLING', companionName())]); return;
@@ -3913,7 +3992,7 @@ function interact() {
   if (n && !n.moving) { n.dir = OPP[player.dir]; if (n.trainer) { trainerTalk(n); return; } if (n.act) { centerAct(n.act); return; } if (!n.still) n.wait = 3; say(typeof n.text[0] === 'function' ? n.text[0]() : n.text[0]); return; } // lines may be a function, called per talk
   const s = signs.find(s => s.x === fx && s.y === fy); if (s) { say(s.text); return; }
   const rd = AREA.reads && AREA.reads.find(r => r.x === fx && r.y === fy); if (rd) { say(typeof rd.text === 'function' ? rd.text() : rd.text); return; } // readable objects: the tile stays as drawn
-  const b = buildings.find(b => b.door[0] === fx && b.door[1] === fy); if (b) { if (b.enter) { sfx.ok(); warp(...b.enter, 'up'); } else if (b.home) homeRest(); else if (b.healer) healerTalk(); else if (b.shop) shopTalk(b.shop); else say(b.text); return; }
+  if (b) { if (to) { sfx.ok(); warp(...to, 'up'); } else if (b.home) homeRest(); else if (b.healer) healerTalk(); else if (b.shop) shopTalk(b.shop); else say(b.text); return; }
   const t = tileAt(fx, fy);
   if (t === 'C') { const n2 = npcAt(fx + dx, fy + dy); if (n2 && n2.act) { centerAct(n2.act); return; } } // talk across the counter
   if (t === 'Q') { sfx.ok(); pcOpen(); return; }
@@ -3949,9 +4028,10 @@ function updateWorld(dt) {
       const [dx, dy] = DIRS[d], nx = player.x + dx, ny = player.y + dy;
       player.dir = d;
       const ex = (nx < 0 || ny < 0 || nx >= MW || ny >= MH) && AREA.exit(nx, ny);
+      const door = d === 'up' && buildings.find(b => b.door[0] === nx && b.door[1] === ny), to = door && door.enter; // asked once, only for the door walked into
       if (typeof ex === 'string') { chain = false; say([ex]); }
       else if (ex) { chain = false; warp(...ex); }
-      else if (d === 'up' && buildings.find(b => b.enter && b.door[0] === nx && b.door[1] === ny)) { chain = false; sfx.ok(); warp(...buildings.find(b => b.door[0] === nx && b.door[1] === ny).enter, 'up'); } // walk into a doorway
+      else if (to) { chain = false; sfx.ok(); warp(...to, 'up'); } // walk into a doorway
       else if (tileAt(nx, ny) === 'L' && d === 'down' && !blocked(nx, ny + 1, player)) { // hop down a ledge
         const ox = player.x, oy = player.y;
         startMove(player, d, dur * 2); player.y += 1; player.hop = true; sfx.hop();
@@ -3999,9 +4079,10 @@ function drawWorld() {
   const ox = Math.round(cx), oy = Math.round(cy);
   const af = Math.floor(time * 2) % 2;
   const x0 = Math.floor(ox / TS), y0 = Math.floor(oy / TS);
+  let night = null; // windows: the clock is asked once a frame, at the first window
   for (let y = y0; y <= y0 + 10; y++) for (let x = x0; x <= x0 + 11; x++) {
     const t = tileAt(x, y), dx = x * TS - ox, dy = y * TS - oy;
-    if (AREA.indoor) { if (x < 0 || y < 0 || x >= MW || y >= MH) { g.fillStyle = '#000'; g.fillRect(dx, dy, TS, TS); } else { g.drawImage(T.in[t === 'w' && isNight() ? 'wNight' : t] || T.in['.'], dx, dy); if (t === 'r') rugEdge(x, y, dx, dy); } continue; } // v0.26.3: nothing drawn past an indoor map's edge
+    if (AREA.indoor) { if (x < 0 || y < 0 || x >= MW || y >= MH) { g.fillStyle = '#000'; g.fillRect(dx, dy, TS, TS); } else { g.drawImage(T.in[t === 'w' && (night === null ? (night = isNight()) : night) ? 'wNight' : t] || T.in['.'], dx, dy); if (t === 'r') rugEdge(x, y, dx, dy); } continue; } // v0.26.3: nothing drawn past an indoor map's edge
     if (AREA.paved && (t === '.' || t === ':')) { g.drawImage(t === ':' ? T.road : T.pave, dx, dy); continue; } // v0.46 city ground
     if (t === '~') g.drawImage(T.water[(af + x + y) & 1], dx, dy);
     else if (t === ':') g.drawImage(IMG.pathA, 16, 16, 16, 16, dx, dy, 16, 16);
@@ -4035,7 +4116,8 @@ function drawWorld() {
   drawScopeRustle(ox, oy);
   drawWanderers(ox, oy);
   for (const b of buildings) g.drawImage(b.img, b.x * TS - ox, b.y * TS - oy);
-  const ents = [...(buddy.spr.none ? [] : [buddy]), ...npcs, player].sort((a, b) => a.py - b.py);
+  const onScreen = e => e.px - ox > -TS && e.px - ox < VW && e.py - oy > -2 * TS && e.py - oy < VH + 2 * TS; // nothing of a sprite this far off screen would show
+  const ents = [...(buddy.spr.none ? [] : [buddy]), ...npcs, player].filter(onScreen).sort((a, b) => a.py - b.py);
   for (const e of ents) {
     const f = frameOf(e);
     let bob = 0;

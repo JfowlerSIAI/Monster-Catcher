@@ -5,6 +5,9 @@
 //     onto its tile must work (it threw: no target registered)
 //  2. the TRAILSCOPE list on its last row as the clock crosses into the hour where that route's table is shorter, then A
 //     (the cursor pointed past the end and threw). The route is picked from the data at run time; no shrinking table fails.
+//  3. every door that opens by the clock, at an hour it closes, with the hour turning at each point of an A press or a
+//     step up into it (the door was looked at twice and the second, closed answer threw)
+//  4. what a frame costs: a room's windows ask the clock once, and no person is drawn far off the screen
 // The game loop runs on a test-driven clock (requestAnimationFrame stepped by the test, as in savetest.js) and seeded
 // random rolls, so every key press lands on a known frame and nothing waits on wall time.
 // Usage: node tools/worldtest.js [webDir]   -> exit 1 on any failure.
@@ -106,7 +109,50 @@ function helpers() {
     return done();
   });
 
+  // 3. a door that opens by the clock, closing between two looks at it: A in front of it, and walking up into it, as the
+  //    hour turns at any point of the press. It must either warp or show its note (it read the door twice and threw).
+  await run('timed door as the hour turns', () => {
+    const { bad, ok } = __T(); const e0 = __errs.length, done = () => { delete window.MC_DATE; return { bad, errs: __errs.slice(e0) }; };
+    const at = (d, h, m) => `${d}T${String(h).padStart(2, '0')}:${m}`, days = ['2026-01-14', '2026-01-17', '2026-07-15', '2026-07-18']; // weekday and weekend, winter and summer
+    const doors = []; // [area, building, last open instant, first closed instant]: every door with a clock in it, at an hour it closes
+    for (const a of Object.keys(AREAS)) for (const bd of AREAS[a].buildings || []) { const g = Object.getOwnPropertyDescriptor(bd, 'enter'); if (!g || !g.get) continue;
+      resetWorld(null); setArea(a); let hit = null;
+      for (const d of days) for (let h = 0; h < 23 && !hit; h++) { window.MC_DATE = at(d, h, '59:59'); const o = bd.enter; window.MC_DATE = at(d, h + 1, '00:00'); if (o && !bd.enter) hit = [a, bd, at(d, h, '59:59'), at(d, h + 1, '00:00')]; }
+      if (hit) doors.push(hit); }
+    if (!ok(doors.length, 'no door closes at an hour boundary, so this check guards nothing')) return done();
+    for (const [a, bd, t0, t1] of doors) for (let k = 1; k <= 8; k++) for (const how of ['A', 'walk up']) {
+      window.MC_DATE = t0; resetWorld(null); scene = 'world'; dialog = menu = fadeTo = trainerEv = null; encFlash = 0; setArea(a);
+      const [x, y] = [bd.door[0], bd.door[1] + 1]; npcs = npcs.filter(m => m.x !== x || m.y !== y); player = ent(x, y, SPR.player, 'up'); buddy = ent(x, y, buddyArt(), 'up');
+      let n = 0; Object.defineProperty(window, 'MC_DATE', { configurable: true, get: () => n++ < k ? t0 : t1 }); // the hour turns after k looks at the clock
+      let e = null; try { if (how === 'A') interact(); else { keys.up = 1; chain = true; turnT = 0; updateWorld(1 / 60); } } catch (x) { e = x.message; } keys.up = 0;
+      ok(!e, `${a} door ${bd.door} (${how}, hour turns after ${k} clock reads): threw ${e}`);
+      ok(e || fadeTo || (how === 'A' ? dialog : !player.moving), `${a} door ${bd.door} (${how}, after ${k} reads): neither warped nor ${how === 'A' ? 'showed its note' : 'stopped at the door'}`);
+      delete window.MC_DATE; fadeTo = dialog = null; }
+    return done();
+  });
+
+  // 4. a frame does no work for what it does not show: a room's windows ask the clock once, and no person is drawn far off
+  //    the screen (both used to grow with the number of windows and people in the area)
+  await run('frame cost', () => {
+    const { bad, ok } = __T(); const e0 = __errs.length, done = () => { delete window.MC_DATE; window.MC_ALLNPCS = false; return { bad, errs: __errs.slice(e0) }; };
+    window.MC_DATE = '2026-07-15T15:00:00'; window.MC_ALLNPCS = true; resetWorld(null); scene = 'world'; dialog = menu = fadeTo = null;
+    const most = (f, keep) => Object.keys(AREAS).filter(keep).map(a => [a, f(a)]).sort((x, y) => y[1] - x[1])[0] || [null, 0];
+    const [room, wins] = most(a => AREAS[a].map.flat().filter(c => c === 'w').length, a => AREAS[a].indoor);
+    if (ok(wins >= 2, 'no room has two windows, so the clock part guards nothing')) {
+      setArea(room); const [x, y] = AREA.start; player = ent(x, y, SPR.player, 'down'); buddy = ent(x, y, buddyArt(), 'down');
+      let n = 0; const N0 = isNight; isNight = (...a) => { n++; return N0(...a); }; drawWorld(); isNight = N0;
+      ok(n <= 1, `${room}: one frame asked the clock ${n} times for its ${wins} windows`); }
+    const [town, folk] = most(a => { setArea(a); return npcs.length; }, a => !AREAS[a].indoor);
+    if (ok(folk >= 10, 'no area has ten people, so the drawing part guards nothing')) {
+      setArea(town); const [x, y] = AREA.start; player = ent(x, y, SPR.player, 'down'); buddy = ent(x, y, buddyArt(), 'down');
+      const frames = new Set(); for (const e of [player, buddy, ...npcs]) if (e.spr) for (const d of Object.keys(DIRS)) for (const f of e.spr[d] || []) frames.add(f);
+      const far = [], D0 = g.drawImage; g.drawImage = function (img, dx, dy) { if (frames.has(img) && arguments.length === 3 && (dx < -2 * TS || dx > VW + TS || dy < -3 * TS || dy > VH + 2 * TS)) far.push(`${dx},${dy}`); return D0.apply(this, arguments); };
+      try { drawWorld(); } finally { g.drawImage = D0; }
+      ok(!far.length, `${town}: ${far.length} of ${folk} people drawn far off the screen (at ${far.slice(0, 3).join(' ')}...)`); }
+    return done();
+  });
+
   await b.close();
-  console.log(fails.length ? `WORLDTEST FAILED (${fails.length})\n` + fails.join('\n') : 'WORLDTEST PASSED (2 checks)');
+  console.log(fails.length ? `WORLDTEST FAILED (${fails.length})\n` + fails.join('\n') : 'WORLDTEST PASSED (4 checks)');
   process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error('WORLDTEST ERROR:', e); process.exit(2); });

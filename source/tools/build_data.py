@@ -104,7 +104,8 @@ for tid, t in TR.items():
 # alternate lines (altLines in monsters.js): [{when, lines, set}]; `when` keys must match COND in monsters.js
 _L = lambda v: v if isinstance(v, list) else [v]
 _I = lambda lo, hi: lambda v: all(isinstance(x, int) and not isinstance(x, bool) and lo <= x <= hi for x in _L(v))
-COND = {'months': _I(1, 12), 'hours': lambda v: _I(0, 23)(v) and len(_L(v)) <= 2, 'dow': _I(0, 6), 'badges': _I(0, 8), 'badgesMax': _I(0, 8), 'seen': _I(0, 9999),
+NB = lambda: len({t['badge'] for t in TR.values() if t.get('badge')})  # badges the trainers award; needing more can never hold (an upper limit above it always does, which is harmless)
+COND = {'months': _I(1, 12), 'hours': lambda v: _I(0, 23)(v) and len(_L(v)) <= 2, 'dow': _I(0, 6), 'badges': lambda v: _I(0, NB())(v), 'badgesMax': _I(0, 8), 'allBadges': lambda v: isinstance(v, bool), 'seen': _I(0, 9999),
         'date': lambda v: all(isinstance(d, str) and re.fullmatch(r'(1[0-2]|0?[1-9])-(3[01]|[12][0-9]|0?[1-9])', d) for d in _L(v)),
         'weather': lambda v: all(w in (None, 'rain', 'sand', 'sun', 'snow') for w in _L(v)), 'night': lambda v: isinstance(v, bool), 'rematch': lambda v: isinstance(v, bool),
         'has': lambda v: v in {t['badge'] for t in TR.values() if t.get('badge')}, 'flag': lambda v: isinstance(v, str) and v, 'flagNot': lambda v: isinstance(v, str) and v,
@@ -121,10 +122,10 @@ for tid, t in TR.items():
     for k in ('before', 'lose', 'after'):
         if k + 'Alt' in t: check_alts((tid, k + 'Alt'), t[k + 'Alt'], ('rematch',))
 SPIDS = {sp['id'] for sp in M['species']}
-GAME_JS = ''.join(open(os.path.join(SRC, 'web', f)).read() for f in ('game.js', 'monsters.js')) + json.dumps([TR, QS])
-WITNESS = {'flag': lambda v: isinstance(v, str) and re.search(r"flags\.%s = |flags\['%s'\] = |set: '%s'|\"set\": \"%s\"" % ((re.escape(v),) * 4), GAME_JS),  # a flag the game sets
+WITNESS_FLAGS = {'launch_seen'}  # flags the game counts that a witness quest may wait on (launch_seen: launches watched, set in game.js)
+WITNESS = {'flag': lambda v: v in WITNESS_FLAGS,
            'seen': lambda v: isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= len(SPIDS)}
-tiles = {}
+tiles, persons = {}, {}
 for qid, q in QS.items():
     assert q['type'] in ('show', 'give', 'deliver', 'witness'), qid
     for k in ('title', 'npc', 'ask', 'remind', 'thanks', 'after', 'reward'): assert k in q, (qid, k)
@@ -133,7 +134,7 @@ for qid, q in QS.items():
     if q['type'] == 'deliver': assert 'to' in q and 'deliverLines' in q, qid
     if 'parcel' in q: assert q['type'] == 'deliver' and isinstance(q['parcel'], str) and re.fullmatch(r"[A-Z][A-Z' ]{2,15}", q['parcel']), (qid, 'parcel: what the deliver quest hands over, in caps, 3-16 characters')
     if q['type'] == 'witness':  # done once `when` holds: something the game counts
-        w = q.get('when'); assert isinstance(w, dict) and w and all(k in WITNESS and WITNESS[k](v) for k, v in w.items()), (qid, 'witness `when` takes flag (a flag the game sets) and/or seen (an Index count)', w)
+        w = q.get('when'); assert isinstance(w, dict) and w and all(k in WITNESS and WITNESS[k](v) for k, v in w.items()), (qid, 'witness `when` takes flag (one of WITNESS_FLAGS) and/or seen (an Index count)', w)
         assert isinstance(q.get('goal'), str) and re.fullmatch(r'[ -~]{3,30}', q['goal']), (qid, 'witness needs a `goal` for the quest log, up to 30 characters')
     else: assert 'when' not in q and 'goal' not in q, (qid, 'when and goal are for witness quests')
     if 'needs' in q:  # opens once that quest is done (a delivery: delivered)
@@ -145,6 +146,8 @@ for qid, q in QS.items():
         for k in ('area', 'x', 'y', 'sprite', 'name'): assert k in who, (qid, 'quest person needs', k)
         assert who.get('dir', 'down') in ('up', 'down', 'left', 'right') and who.get('resident', False) in (True, False), (qid, who['name'])
         assert len(who['name']) <= 14, (qid, who['name'], 'quest log fits names up to 14 characters')
+        if 'person' in who:  # one person across roles (and their spots in QUEST_ALSO, monsters.js); a shared name alone is two people
+            assert isinstance(who['person'], str) and re.fullmatch(r'[a-z]+', who['person']) and persons.setdefault(who['person'], who['name']) == who['name'], (qid, who['name'], 'person: a lowercase id, the same name on every role')
         t = (who['area'], who['x'], who['y']); assert t not in tiles, (qid, 'stands on the same tile as', tiles.get(t)); tiles[t] = qid
     assert len(q['title']) <= 28, (qid, 'quest log fits titles up to 28 characters')
     if 'item' in q['reward']: assert q['reward']['item'] in IT['items'], qid

@@ -68,6 +68,7 @@ function newMon(id, lv, gender) {
 }
 let badges = [], team = [], storage = [], seen = [], caught = [], bag = {}, money = 0, picked = [], scope = null, scopeChain = { id: null, n: 0 }, beaten = [], beatenAt = {}, movesSeen = [], quests = {};
 let flags = {}; // shared persisted content flags, plain JSON only, namespaced keys like 'notice:day'
+const flagCount = k => Number.isInteger(flags[k]) && flags[k] > 0 ? flags[k] : 0; // a flag the game counts with (a line number, launches seen): a whole number from 0, whatever a damaged save holds
 const TRAINER_RESET = 24 * 3600e3; // v0.18: beaten trainers battle again 24 real hours after their defeat
 const GYM_RESET = 3600e3; // v0.26.5 (Rob): gym trainers and leaders heal and battle again 1 real hour after defeat (badge/gift still once)
 const defeated = id => beatenAt[id] != null && Date.now() - beatenAt[id] < (DATA.trainers[id] && DATA.trainers[id].gym ? GYM_RESET : TRAINER_RESET);
@@ -76,7 +77,8 @@ function loadMonsters(save) {
   if (save && save.team) {
     ({ team, storage = [] } = save); seen = save.seen || [...new Set(team.concat(storage).map(m => m.id))]; caught = save.caught || seen.slice(); // never missing in a real save
     picked = (save.picked || []).map(k => DATA.legacyPickups[k] || k); scope = save.scope || null; scopeChain = save.scopeChain || { id: null, n: 0 }; beaten = save.beaten || []; beatenAt = save.beatenAt || {}; quests = save.quests || {}; for (const id of beaten) if (beatenAt[id] == null) beatenAt[id] = save.ts || Date.now(); movesSeen = save.movesSeen || []; badges = save.badges || [];
-    flags = save.flags || {}; // saves from before flags start empty
+    flags = save.flags && typeof save.flags === 'object' && !Array.isArray(save.flags) ? save.flags : {}; // saves from before flags start empty; a damaged value (a number, a list) too
+    for (const k of Object.keys(flags)) if (k !== 'journal' && typeof flags[k] !== 'string' && !Number.isFinite(flags[k])) { if (flags[k]) flags[k] = 1; else delete flags[k]; } // the game writes numbers (1 = done, counts) and text; anything else set reads as 1, unset is dropped (the journal checks its own)
     if (scope) { scope = scope.f ? { f: Object.assign({ nature: null, gd: null }, scope.f) } : null; if (scope && scope.f.ab && !SPECIES[scope.f.id].abilities.includes(scope.f.ab)) scope.f.ab = null; } // v0.23: steps/rustle model -> registered target
     bag = save.bag || { seed_pod: save.pods != null ? save.pods : 10 }; money = save.money != null ? save.money : 300; // pre-v0.5 saves
     for (const old in DATA.legacyItems) if (bag[old]) { giveItem(DATA.legacyItems[old], bag[old]); delete bag[old]; } // retired items (v0.7)
@@ -105,6 +107,7 @@ function loadMonsters(save) {
   buddy.spr = buddyArt();
   storage.forEach((m, i) => { if (m.box == null || m.box > 7) m.box = Math.min(7, Math.floor(i / 30)); }); // pre-v0.11: fill boxes in order
   for (const m of team.concat(storage)) { m.known = m.known || []; for (const mv of m.moves) { discoverMove(mv.id); if (!m.known.includes(mv.id)) m.known.push(mv.id); } } // backfill (pre-v0.11 saves)
+  journalCheck(); // a damaged field journal is mended here, inside the guarded load, before any frame uses it
 }
 // v0.12: species have 1-3 abilities. A saved ability the species no longer has keeps its slot (index) or falls back to the first.
 function abilityList(id) { return SPECIES[id].abilities; }
@@ -184,6 +187,7 @@ const COND = {
   weather: v => condIn(v, typeof areaName !== 'undefined' ? areaWeather(areaName) : null), // null = clear or indoors
   night: v => isNight() === !!v,
   badges: v => badges.length >= v, badgesMax: v => badges.length <= v, has: v => badges.includes(v),
+  allBadges: v => (badges.length >= Object.keys(BADGES).length) === !!v, // true: holds every badge in BADGES, however many there are
   quest: v => quests[v] === 'done', questNot: v => quests[v] !== 'done',
   flag: v => !!flags[v], flagNot: v => !flags[v],
   chance: v => Math.random() < v,
@@ -1608,7 +1612,7 @@ function healerTalk() { say(['Nurse: "Heal your team?"'], healerMenu); }
 function healerMenu() {
   openMenu({
     x: 84, y: 40, w: 72, onBack: () => { menu = null; }, items: [
-      { label: 'HEAL', fn: () => { menu = null; healAll(); sfx.save(); say(['Your team is fully healed!']); } },
+      { label: 'HEAL', fn: () => { menu = null; healAll(); sfx.save(); musicCue('heal'); say(['Your team is fully healed!']); } },
     ]
   });
 }
@@ -2181,49 +2185,65 @@ function questReward(q) {
 function questOpen(id) { const n = DATA.quests[id].needs; return !n || quests[n] === 'done' || quests[n] === 'delivered'; }
 // A resident quest person who is needed is always in: while a quest under way waits on them (the recipient while a parcel is
 // carried, otherwise the giver), they stand at its spot at every hour, and at none of the other spots where they turn up.
-// Their spots: their quest spots in quests.json (by name), and QUEST_ALSO.
-const QUEST_ALSO = { Rosa: ['grove:4,6'], Vern: ['grove_red:5,3', 'starlight:43,22', 'center_s:5,4'], Hester: ['spirit:12,13'], Emperor: ['cape:22,17'],
-  Nell: ['grove:18,11', 'ridge:36,25', 'cape:10,11', 'beachline:18,3', 'bone:10,25'], Fenn: ['trail:28,17', 'gate:28,28'] };
+// Who is who: a quest role is only itself, unless it has a `person` id in quests.json; then it is one person with every role of
+// that id and with that id's spots in QUEST_ALSO. A shared name means nothing.
+const QUEST_ALSO = { rosa: ['grove:4,6'], vern: ['grove_red:5,3', 'starlight:43,22', 'center_s:5,4'], hester: ['spirit:12,13'], emperor: ['cape:22,17'],
+  nell: ['grove:18,11', 'ridge:36,25', 'cape:10,11', 'beachline:18,3', 'bone:10,25'], fenn: ['trail:28,17', 'gate:28,28'] };
+const questSame = (w, p) => typeof p === 'string' ? w.person === p : w === p || (!!p.person && w.person === p.person); // p: a role, or a person id
 function questWaits(id) { const q = DATA.quests[id], st = quests[id]; return !st || st === 'done' ? null : q.type === 'deliver' && st === 'active' ? q.to : q.npc; }
-function questNeed(name) { let g = null; for (const id in DATA.quests) { const w = questWaits(id); if (w && w.name === name) { if (w === DATA.quests[id].to) return w; g = g || w; } } return g; } // a parcel in hand first
+function questWaitingOn(p) { let g = null; for (const id in DATA.quests) { const w = questWaits(id); if (w && questSame(w, p)) { if (w === DATA.quests[id].to) return id; g = g || id; } } return g; } // a parcel in hand first
+function questNeed(p) { const id = questWaitingOn(p); return id ? questWaits(id) : null; }
+// someone finished with this quest whom another quest under way waits on takes that one up here, in the same visit
+function questElse(who, id) { const o = questWaitingOn(who); return o && o !== id ? (questWaits(o) === DATA.quests[o].to ? questDeliver(o) : questTalk(o), true) : false; }
 let questSpots = null;
 function questSpot(area, x, y) {
-  if (!questSpots) { questSpots = {}; for (const q of Object.values(DATA.quests)) for (const w of [q.npc, q.to]) if (w && w.resident) questSpots[`${w.area}:${w.x},${w.y}`] = w.name;
-    for (const [name, list] of Object.entries(QUEST_ALSO)) for (const k of list) questSpots[k] = name; }
+  if (!questSpots) { questSpots = {}; for (const q of Object.values(DATA.quests)) for (const w of [q.npc, q.to]) if (w && w.resident) questSpots[`${w.area}:${w.x},${w.y}`] = w;
+    for (const [id, list] of Object.entries(QUEST_ALSO)) for (const k of list) questSpots[k] = id; }
   return questSpots[`${area}:${x},${y}`];
 }
 // is this area NPC tuple in right now: its own `when` (window.MC_ALLNPCS: everyone), unless a quest is waiting on them
 function npcHere(area, n) { const p = questSpot(area, n[1], n[2]), w = p && questNeed(p); if (w) return w.area === area && w.x === n[1] && w.y === n[2];
   return !(n[5] && n[5].when) || window.MC_ALLNPCS || n[5].when(); }
+// quest people for area `name`: setArea, and again (mid = true) whenever a quest changes state, so a quest that opens shows at
+// once. `resident`: the person already standing on that tile takes the quest on, keeping their own hours (npcHere) and lines.
+function questPeople(name, mid) {
+  for (const [id, q] of Object.entries(DATA.quests || {})) for (const [who, act] of [[q.npc, 'quest:'], [q.to, 'qto:']]) if (who && who.area === name && questOpen(id) && !npcs.some(n => n.act === act + id)) {
+    const r = who.resident && npcs.find(n => !n.act && n.home[0] === who.x && n.home[1] === who.y);
+    if (r) Object.assign(r, { act: act + id, own: r.text[0], r: 0, still: true, wait: 1e9 });
+    else if (!who.resident && !(mid && player.x === who.x && player.y === who.y)) // not on top of the player
+      npcs.push(Object.assign(ent(who.x, who.y, SPR[who.sprite], who.dir || 'down'), { home: [who.x, who.y], r: 0, text: [''], act: act + id, wait: 1e9 }));
+  }
+}
 // a resident who took a quest on in setArea: their own lines come first when they offer it (or before there is a parcel for
 // them), and take turns with the quest's lines once they are done with it
 function questOwn(act, turn) { const n = npcs.find(n => n.act === act && n.own); if (!n || (turn && (n.turn = !n.turn))) return null; return typeof n.own === 'function' ? n.own() : n.own; }
 function questTalk(id) {
   const q = DATA.quests[id], st = quests[id], L = k => altLines(q[k], q[k + 'Alt'], `q:${id}:${k}`).map(l => `${q.npc.name}: "${l}"`); // askAlt/remindAlt/thanksAlt/afterAlt
-  if (st === 'done') return say(questOwn('quest:' + id, true) || L('after'));
+  if (st === 'done') return questElse(q.npc, id) || say(questOwn('quest:' + id, true) || L('after'));
   if (!st) { quests[id] = 'active'; sfx.ok(); return say((questOwn('quest:' + id) || []).concat(L('ask'), [`New quest: ${q.title}!`], q.type === 'deliver' ? [`You got the ${q.parcel || 'PARCEL'}.`] : [])); }
   // witness: done once `when` holds (cond keys flag / seen: something the game counts)
   const done = q.type === 'show' ? team.some(m => m.id === q.species) : q.type === 'give' ? (bag[q.item] || 0) > 0 : q.type === 'witness' ? cond(q.when) : st === 'delivered';
   if (!done) return say(L('remind'));
   if (q.type === 'give') { bag[q.item]--; if (!bag[q.item]) delete bag[q.item]; }
   const pre = q.type === 'show' ? [`You showed ${q.npc.name} your ${SPECIES[q.species].name}.`] : q.type === 'give' ? [`You handed over the ${itemLabel(q.item)}.`] : [];
-  quests[id] = 'done';
+  quests[id] = 'done'; questPeople(areaName, true);
   say(pre.concat(L('thanks'), q.type === 'deliver' ? [] : questReward(q), [`Quest complete: ${q.title}!`]));
 }
 function questDeliver(id) {
   const q = DATA.quests[id], st = quests[id], L = ls => ls.map(l => `${q.to.name}: "${l}"`);
-  if (st === 'active') { quests[id] = 'delivered'; return say([`You handed ${q.to.name} the ${q.parcel || 'PARCEL'}.`].concat(L(q.deliverLines), questReward(q), [`Tell ${q.npc.name} it arrived.`])); }
-  if (st === 'delivered' || st === 'done') return say(questOwn('qto:' + id, true) || L(altLines([`Thanks again for the ${(q.parcel || 'PARCEL').toLowerCase()}.`], q.toAfterAlt, `q:${id}:toAfter`))); // toAfterAlt: the recipient's lines once delivered
+  if (st === 'active') { quests[id] = 'delivered'; questPeople(areaName, true); return say([`You handed ${q.to.name} the ${q.parcel || 'PARCEL'}.`].concat(L(q.deliverLines), questReward(q), [`Tell ${q.npc.name} it arrived.`])); }
+  if (st === 'delivered' || st === 'done') return questElse(q.to, id) || say(questOwn('qto:' + id, true) || L(altLines([`Thanks again for the ${(q.parcel || 'PARCEL').toLowerCase()}.`], q.toAfterAlt, `q:${id}:toAfter`))); // toAfterAlt: the recipient's lines once delivered
   say(questOwn('qto:' + id) || L(['Nice day for fishing.']));
 }
 function questRows() { return Object.entries(DATA.quests).filter(([id]) => quests[id]).map(([id, q]) => {
   const st = quests[id], who = st === 'active' && q.type === 'deliver' ? q.to : q.npc;
   const goal = st === 'done' ? 'Complete' : q.type === 'show' ? `Show a ${SPECIES[q.species].name}` : q.type === 'give' ? `Bring ${itemLabel(q.item)}` : q.type === 'witness' ? q.goal
     : st === 'delivered' ? `Tell ${q.npc.name} it arrived` : `Take the ${q.parcel || 'PARCEL'} to ${q.to.name}`;
-  return { title: q.title, goal, where: `${who.name}, ${AREAS[who.area].name}`, done: st === 'done' }; }); }
+  const A = AREAS[who.area], out = A.indoor && A.start && A.exit && A.exit(A.start[0], A.MH); // a room: name the place outside too (two towns have a GREEN HOUSE)
+  return { title: q.title, goal, where: `${who.name}, ${A.name}${Array.isArray(out) && AREAS[out[0]] ? ', ' + AREAS[out[0]].name : ''}`, done: st === 'done' }; }); }
 function drawQuestLog() {
   box(4, 4, 152, 136); text('QUESTS', 10, 16, C.uiB, 7);
-  const rows = questRows().sort((a, b) => a.done - b.done), top = tcView.top || 0;
+  const rows = tcView.rows || (tcView.rows = questRows().sort((a, b) => a.done - b.done)), top = tcView.top || 0; // built once per opening
   if (!rows.length) { text('No quests yet. Talk to people in town!', 10, 32, '#7a84a0', 5); return; }
   rows.slice(top, top + 5).forEach((r, i) => { const y = 22 + i * 23;
     g.fillStyle = r.done ? '#eef0e6' : '#d8f0e0'; g.fillRect(8, y, 144, 21);
@@ -2342,14 +2362,23 @@ function drawTC() {
 //   (trainers and quest people too), and signs, readable things, door notes and notice boards read, by their tile.
 //   wx: weather walked through outdoors ('clear', 'rain', 'sun', 'sand'). glow: areas whose water was seen glowing at night.
 //   hours / seasons: bit masks of the hours (0-23) and seasons (0 = Dec-Feb ... 3 = Sep-Nov) walked in. days / day and
-//   boards / boardDay: how many different days you walked / read a notice board, and the last such day. steps. chats: talks
-//   with your partner. rainChat / lateChat: 1 once you have talked to someone in the rain / between midnight and 4 AM.
+//   boards / boardDay: how many different days you walked / read a notice board, and the last such day. launches: different
+//   launches seen at liftoff (one per date and pad). dayList / boardList / launchList: the dates (calendar day numbers; a
+//   launch is day * 2, + 1 for PAD B) behind those counts, the JOURNAL_KEEP latest of each, so a clock set back never counts
+//   a date twice: a date already listed, or (once the list is full) earlier than all of them, does not count. steps. chats:
+//   talks with your partner. rainChat / lateChat: 1 once you have talked to someone in the rain / between midnight and 4 AM.
 // Counts only include places, people and things that still exist, so a save keeps loading when any of them is removed.
 // Recording happens in setArea (journalArea), the player's step (journalStep) and A in the field (journalLook): cheap,
 // and only while scene === 'world' (the battle sim never records). Opening the journal never changes the save.
 const JOURNAL_WX = ['clear', 'rain', 'sun', 'sand'];
 const JOURNAL_HOME_ART = ['houseRed', 'houseGreen', 'aptPeach', 'aptBlue', 'aptMint']; // a room behind one of these doors is a home
 const journalDay = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, journalNum = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); // 12,000
+const JOURNAL_KEEP = 16, journalSerial = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); // calendar day number, the same all local day
+const journalSerials = s => { const m = /^(\d+)-(\d+)-(\d+)$/.exec(s); return m ? [journalSerial(new Date(+m[1], m[2] - 1, +m[3]))] : []; }; // a saved 'Y-M-D' as a list
+function journalOnce(L, key) { // true the first time key is seen; L keeps the JOURNAL_KEEP largest keys, and once full a key below all of them counts as seen
+  if (L.includes(key) || (L.length >= JOURNAL_KEEP && key < Math.min(...L))) return false;
+  L.push(key); L.sort((a, b) => a - b); if (L.length > JOURNAL_KEEP) L.shift(); return true;
+}
 let journalOk = null; // the flags.journal object last checked, so a step does not re-check it
 function journalLog() { // the saved record, created on first use; repairs any field that is missing or the wrong shape
   let J = flags.journal; if (J && J === journalOk) return J;
@@ -2357,7 +2386,20 @@ function journalLog() { // the saved record, created on first use; repairs any f
   for (const k of ['places', 'wx', 'glow']) if (!Array.isArray(J[k])) J[k] = [];
   for (const k of ['met', 'read']) if (!J[k] || typeof J[k] !== 'object' || Array.isArray(J[k])) J[k] = {};
   for (const k of ['hours', 'seasons', 'days', 'boards', 'steps', 'chats']) if (typeof J[k] !== 'number') J[k] = 0;
+  if (!Array.isArray(J.dayList)) J.dayList = journalSerials(J.day); if (!Array.isArray(J.boardList)) J.boardList = journalSerials(J.boardDay); // a journal kept before the lists: its last date is listed
+  if (!Array.isArray(J.launchList)) J.launchList = []; if (typeof J.launches !== 'number') J.launches = typeof flags.launch_seen === 'number' && flags.launch_seen > 0 ? Math.floor(flags.launch_seen) : 0; // ...and the launches it showed
   return journalOk = J;
+}
+function journalCheck() { // on load: anything in the journal of the wrong shape is mended (an area's list dropped); a healthy journal is left exactly as it is
+  if (!flags || typeof flags !== 'object' || !('journal' in flags)) return;
+  const J = flags.journal; if (!J || typeof J !== 'object' || Array.isArray(J)) { delete flags.journal; return; }
+  for (const k of ['places', 'wx', 'glow', 'dayList', 'boardList', 'launchList']) if (k in J && !Array.isArray(J[k])) J[k] = [];
+  for (const k of ['places', 'wx', 'glow']) if (k in J && J[k].some(v => typeof v !== 'string')) J[k] = J[k].filter(v => typeof v === 'string'); // names only
+  for (const k of ['dayList', 'boardList', 'launchList']) if (k in J) { const L = [...new Set(J[k].filter(Number.isInteger))].sort((a, b) => a - b).slice(-JOURNAL_KEEP); // whole numbers, once each, in order, the latest JOURNAL_KEEP
+    if (L.length !== J[k].length || L.some((v, i) => v !== J[k][i])) J[k] = L; }
+  for (const k of ['met', 'read']) if (k in J) { const o = J[k]; if (!o || typeof o !== 'object' || Array.isArray(o)) J[k] = {}; else for (const a of Object.keys(o)) if (!Array.isArray(o[a])) delete o[a]; }
+  for (const k of ['hours', 'seasons', 'days', 'boards', 'steps', 'chats', 'launches']) if (k in J && !(Number.isFinite(J[k]) && J[k] >= 0)) J[k] = 0; // counters: a number, zero or more
+  for (const k of ['day', 'boardDay']) if (k in J && typeof J[k] !== 'string') delete J[k];
 }
 function journalArea(name) { if (scene !== 'world' || !AREAS[name]) return; const P = journalLog().places; if (!P.includes(name)) P.push(name); } // entering an area
 function journalStep() { // the player finished a step: where, when, and in what weather
@@ -2365,22 +2407,26 @@ function journalStep() { // the player finished a step: where, when, and in what
   const J = journalLog(), d = clockNow(), day = journalDay(d);
   J.steps++; if (!J.places.includes(areaName)) J.places.push(areaName);
   J.hours |= 1 << d.getHours(); J.seasons |= 1 << Math.floor((d.getMonth() + 1) % 12 / 3);
-  if (J.day !== day) { J.day = day; J.days++; }
+  if (J.day !== day) { J.day = day; if (journalOnce(J.dayList, journalSerial(d))) J.days++; }
   if (AREA.indoor) return;
   const w = curWeather() || 'clear'; if (!J.wx.includes(w)) J.wx.push(w);
   if (AREA.glow && isNight() && !J.glow.includes(areaName)) J.glow.push(areaName);
 }
+function journalLaunch(ev) { // a launch seen at liftoff (called before launch_seen counts it): once for each date and pad. True when newly counted
+  if (scene !== 'world' || !ev) return false; const J = journalLog();
+  const fresh = journalOnce(J.launchList, journalSerial(ev.at != null ? new Date(ev.at) : clockNow()) * 2 + (ev.pad === 'B' ? 1 : 0)); if (fresh) J.launches++; return fresh;
+}
 function journalNote(kind, x, y) { const J = journalLog(), L = J[kind][areaName] || (J[kind][areaName] = []), id = x * 100 + y; if (!L.includes(id)) L.push(id); }
-function journalLook() { // A in the field: note who or what answers, in the same order interact() asks
+function journalLook(to) { // A in the field: note who or what answers, in the same order interact() asks; `to` = the faced door's destination as interact() read it
   if (scene !== 'world' || !player) return;
   const [dx, dy] = DIRS[player.dir], fx = player.x + dx, fy = player.y + dy, J = journalLog(), t = tileAt(fx, fy);
   if (!buddy.spr.none && buddy.x === fx && buddy.y === fy) { J.chats++; return; }
   const talk = n => { const h = n.home || [n.x, n.y]; journalNote('met', h[0], h[1]); if (clockNow().getHours() < 4) J.lateChat = 1; if (curWeather() === 'rain') J.rainChat = 1; };
-  const board = () => { const day = journalDay(clockNow()); if (t === 'N' && J.boardDay !== day) { J.boardDay = day; J.boards++; } };
+  const board = () => { const d = clockNow(), day = journalDay(d); if (t === 'N' && J.boardDay !== day) { J.boardDay = day; if (journalOnce(J.boardList, journalSerial(d))) J.boards++; } };
   const n = npcAt(fx, fy); if (n && !n.moving) return talk(n);
   if (signs.some(s => s.x === fx && s.y === fy) || (AREA.reads && AREA.reads.some(r => r.x === fx && r.y === fy))) { journalNote('read', fx, fy); return board(); }
   const b = buildings.find(b => b.door[0] === fx && b.door[1] === fy);
-  if (b) { if (!b.enter && !b.home && !b.healer && !b.shop) journalNote('read', fx, fy); return; } // a locked door's note
+  if (b) { if (!to && !b.home && !b.healer && !b.shop) journalNote('read', fx, fy); return; } // a locked door's note
   if (t === 'C') { const n2 = npcAt(fx + dx, fy + dy); if (n2 && n2.act) return talk(n2); } // across the counter
   if (t === 'N') { journalNote('read', fx, fy); board(); }
 }
@@ -2439,13 +2485,14 @@ const JOURNAL_RANKS = [[0, 'NEWCOMER'], [3, 'DAY TRIPPER'], [6, 'EXPLORER'], [10
 function journalStats() { // read-only: never creates or repairs flags.journal
   const W = journalWorld(), J = flags.journal && typeof flags.journal === 'object' ? flags.journal : {};
   const arr = k => Array.isArray(J[k]) ? J[k] : [], num = k => typeof J[k] === 'number' && J[k] > 0 ? Math.floor(J[k]) : 0, obj = k => J[k] && typeof J[k] === 'object' && !Array.isArray(J[k]) ? J[k] : {};
-  const bits = m => { let n = 0; for (m >>>= 0; m; m &= m - 1) n++; return n; }, places = new Set(arr('places').filter(a => AREAS[a]));
-  const per = (o, S) => { const r = {}; for (const [a, L] of Object.entries(o)) if (S[a] && Array.isArray(L)) r[a] = new Set(L.filter(i => S[a].has(i))).size; return r; };
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k); // only names the catalogue or AREAS really holds, never one every object inherits
+  const bits = m => { let n = 0; for (m >>>= 0; m; m &= m - 1) n++; return n; }, places = new Set(arr('places').filter(a => typeof a === 'string' && own(AREAS, a)));
+  const per = (o, S) => { const r = {}; for (const [a, L] of Object.entries(o)) if (own(S, a) && Array.isArray(L)) r[a] = new Set(L.filter(i => S[a].has(i))).size; return r; };
   const sum = r => Object.values(r).reduce((x, y) => x + y, 0), metAt = per(obj('met'), W.people), readAt = per(obj('read'), W.reads);
   const s = { places: places.size, placesAll: Object.keys(AREAS).length, met: sum(metAt), read: sum(readAt), metAt, readAt, visited: places,
     homes: W.homes.filter(a => places.has(a)).length, homesAll: W.homes.length, inns: W.inns.filter(a => places.has(a)).length, innsAll: W.inns.length,
     ends: W.ends.filter(a => places.has(a)).length, endsAll: W.ends.length, wx: new Set(arr('wx').filter(w => JOURNAL_WX.includes(w))).size, glow: arr('glow'),
-    launches: typeof flags.launch_seen === 'number' && flags.launch_seen > 0 ? Math.floor(flags.launch_seen) : 0, boards: num('boards'), days: num('days'), steps: num('steps'), chats: num('chats'),
+    launches: typeof J.launches === 'number' ? num('launches') : typeof flags.launch_seen === 'number' && flags.launch_seen > 0 ? Math.floor(flags.launch_seen) : 0, boards: num('boards'), days: num('days'), steps: num('steps'), chats: num('chats'),
     hours: bits(num('hours') & 0xffffff), seasons: bits(num('seasons') & 15), lateChat: !!J.lateChat, rainChat: !!J.rainChat,
     outside: [...places].some(a => a !== 'town' && !AREAS[a].indoor) };
   s.prog = JOURNAL_MILESTONES.map(m => { const r = m[3](s); return Array.isArray(r) ? [Math.min(r[0], r[1]), r[1], r[1] > 0 && r[0] >= r[1]] : [0, 0, !!r]; });

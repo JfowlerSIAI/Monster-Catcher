@@ -1846,8 +1846,8 @@
       "rematch": true
      },
      "lines": [
-      "Back on the ridge!",
-      "My foot is on my native heath, and my name is GUS!",
+      "Back on the ridge, my native heath!",
+      "GUS doesn't lose twice up here.",
       "...Battle!"
      ]
     }
@@ -2005,7 +2005,7 @@
    ],
    "_doc_strategy": "LAUNCH: setup members Glow Charge to SpA+2, then fire high-power low-accuracy nukes (Storm Lance, Jet Stream, Arc Flare). From 2 badges the non-ace team holds STAR LENS (special Choice, never sets up, locks into one nuke). Ace holds STATIC COIL.",
    "underLevelOk": true,
-   "beforeAlt": [{"when": {"rematch": true}, "lines": ["Back again? You've kept me holding long enough.", "Fix your little problems, and let's light this candle."]}],
+   "beforeAlt": [{"when": {"rematch": true}, "lines": ["Back again? You've kept me holding long enough.", "No more holds. Let's light this candle."]}],
    "afterAlt": [{"lines": ["The board says two weeks.", "The board always says two weeks.", "In my business, 'two weeks' is a unit of hope."]}]
   },
   "juno": {
@@ -2769,9 +2769,8 @@
       "rematch": true
      },
      "lines": [
-      "The good old rule, the simple plan:",
-      "they should take who have the power...",
-      "...and they should keep who can!",
+      "Back again? Out here we keep the good old rule.",
+      "Grab what you can carry. Keep what you can hold.",
       "Every doubloon on this bar is MINE!"
      ]
     }
@@ -3041,8 +3040,7 @@
     },
     {
      "lines": [
-      "Some say you won. Some say I won.",
-      "And some say nobody won at all.",
+      "Some say you won that one. I'd call it a draw.",
       "My ancestor watched a whole battle",
       "from a hill once, and never picked a side.",
       "Clever man."

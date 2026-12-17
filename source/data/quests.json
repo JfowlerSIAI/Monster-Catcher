@@ -1,5 +1,6 @@
 {
- "_doc": "QUESTS (v0.20). id = permanent save key. type: show (have `species` in your team), give (hand over `item` from the bag), deliver (take a parcel from npc to `to`). npc/to: {area, x, y, sprite, name, dir}. Lines: ask (first talk, quest starts), remind (talk while active), thanks (completing), after (talk once done). reward: {money, item, n}. witness: done once `when` holds (keys flag: a flag the game sets, seen: an Index count), with `goal` for the quest log. Optional: needs (a quest id: this one opens once that one is done, or for a delivery, delivered), parcel (deliver: what is handed over, in caps; default PARCEL), npc/to resident: true (the person already standing on that tile takes the quest on: same hours, own lines first).",
+ "_doc": "QUESTS (v0.20). id = permanent save key. type: show (have `species` in your team), give (hand over `item` from the bag), deliver (take a parcel from npc to `to`). npc/to: {area, x, y, sprite, name, dir}. Lines: ask (first talk, quest starts), remind (talk while active), thanks (completing), after (talk once done). reward: {money, item, n}.",
+ "_doc_fields": "Also: witness quests are done once `when` holds (keys flag: one of WITNESS_FLAGS in tools/build_data.py, seen: an Index count), with `goal` for the quest log. Optional: needs (a quest id: this one opens once that one is done, or for a delivery, delivered), parcel (deliver: what is handed over, in caps; default PARCEL), npc/to resident: true (the person already standing on that tile takes the quest on: same hours, own lines first, and always there while the quest waits on them), npc/to person: an id that makes roles one person (and links their other spots in QUEST_ALSO, monsters.js); a shared name alone does not.",
  "quests": {
   "show_glimmoth": {
    "type": "show",
@@ -34,48 +35,20 @@
    "afterAlt": [
     {
      "when": {
-      "badges": 1,
-      "badgesMax": 1,
-      "chance": 0.75
+      "allBadges": true,
+      "chance": 0.25
      },
      "lines": [
-      "I'm doing a school report!",
-      "It's on the region's official symbols.",
-      "The official tree is the SABAL PALM.",
-      "The whole region's named after it."
-     ]
-    },
-    {
-     "when": {
-      "badges": 2,
-      "badgesMax": 2,
-      "chance": 0.75
-     },
-     "lines": [
-      "The official drink is orange juice.",
-      "The official pie is lime.",
-      "Grandpa says it took the grown-ups",
-      "eighteen years to agree on that pie."
-     ]
-    },
-    {
-     "when": {
-      "badges": 3,
-      "badgesMax": 3,
-      "chance": 0.75
-     },
-     "lines": [
-      "The official gem is the moonstone.",
-      "There's a sign about it at the Cape.",
-      "I copied the sign into my report.",
-      "Teacher says that counts as research."
+      "I got an A!",
+      "Next year I have to do the official reptiles.",
+      "There are two. One's a gator, one's a sea turtle.",
+      "Both bite."
      ]
     },
     {
      "when": {
       "badges": 4,
-      "badgesMax": 4,
-      "chance": 0.75
+      "chance": 0.3
      },
      "lines": [
       "There's an official SOIL.",
@@ -86,14 +59,39 @@
     },
     {
      "when": {
-      "badges": 5,
-      "chance": 0.75
+      "badges": 3,
+      "chance": 0.35
      },
      "lines": [
-      "I got an A!",
-      "Next year I have to do the official reptiles.",
-      "There are two. One's a gator, one's a sea turtle.",
-      "Both bite."
+      "The official gem is the moonstone.",
+      "There's a sign about it at the Cape.",
+      "I copied the sign into my report.",
+      "Teacher says that counts as research."
+     ]
+    },
+    {
+     "when": {
+      "badges": 2,
+      "chance": 0.45
+     },
+     "lines": [
+      "The official drink is orange juice.",
+      "The official pie is lime.",
+      "Grandpa says it took the grown-ups",
+      "eighteen years to agree on that pie."
+     ]
+    },
+    {
+     "when": {
+      "badges": 1,
+      "badgesMax": 3,
+      "chance": 0.7
+     },
+     "lines": [
+      "I'm doing a school report!",
+      "It's on the region's official symbols.",
+      "The official tree is the SABAL PALM.",
+      "The whole region's named after it."
      ]
     }
    ]
@@ -944,7 +942,8 @@
     "sprite": "pondFisher",
     "name": "Wes",
     "dir": "down",
-    "resident": true
+    "resident": true,
+    "person": "wes"
    },
    "to": {
     "area": "river_n",
@@ -1012,7 +1011,8 @@
     "sprite": "pondFisher",
     "name": "Wes",
     "dir": "up",
-    "resident": true
+    "resident": true,
+    "person": "wes"
    },
    "ask": [
     "We read your friend's log. Every page.",
@@ -1074,7 +1074,8 @@
     "sprite": "grovePicker",
     "name": "Rosa",
     "dir": "down",
-    "resident": true
+    "resident": true,
+    "person": "rosa"
    },
    "ask": [
     "Oranges for lunch since I was twelve.",
@@ -1123,7 +1124,8 @@
     "sprite": "angler",
     "name": "Vern",
     "dir": "up",
-    "resident": true
+    "resident": true,
+    "person": "vern"
    },
    "ask": [
     "Every winter they tell us the lagoon glows rainbow.",
@@ -1276,7 +1278,8 @@
     "sprite": "medium",
     "name": "Hester",
     "dir": "down",
-    "resident": true
+    "resident": true,
+    "person": "hester"
    },
    "to": {
     "area": "river_n",
@@ -1387,7 +1390,8 @@
     "sprite": "elder",
     "name": "Emperor",
     "dir": "down",
-    "resident": true
+    "resident": true,
+    "person": "emperor"
    },
    "to": {
     "area": "cape_annex",
@@ -1424,8 +1428,8 @@
    "toAfterAlt": [
     {
      "lines": [
-      "The EMPEROR's letter flew on the next launch.",
-      "We gave it a window seat."
+      "The EMPEROR's letter has a seat booked.",
+      "Window side. He was very particular."
      ]
     }
    ],
@@ -1446,7 +1450,8 @@
     "sprite": "clerk",
     "name": "Nell",
     "dir": "down",
-    "resident": true
+    "resident": true,
+    "person": "nell"
    },
    "ask": [
     "Just once, I'd like to ask a SKINKLET myself.",
@@ -1496,7 +1501,7 @@
     "area": "city_tower",
     "x": 3,
     "y": 4,
-    "sprite": "keeper2",
+    "sprite": "cityTower",
     "name": "Mavis",
     "dir": "down",
     "resident": true
@@ -1541,7 +1546,8 @@
     "sprite": "labTech",
     "name": "Fenn",
     "dir": "down",
-    "resident": true
+    "resident": true,
+    "person": "fenn"
    },
    "ask": [
     "You're the one who helped our intern count?",
