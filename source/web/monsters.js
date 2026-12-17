@@ -1844,6 +1844,7 @@ function drawGender(x, y, gd) {
 function updateScope(dt) {
   const v = scopeView, tbl = routeTable();
   if (!tbl) { scopeView = null; return; }
+  if (v.sel >= tbl.length) v.sel = tbl.length - 1; // the table can shrink under the cursor (day <-> night, new month)
   if (v.setup) return updateScopeSetup(dt);
   if (navPressed('down', dt)) { v.sel = (v.sel + 1) % tbl.length; sfx.move(); }
   else if (navPressed('up', dt)) { v.sel = (v.sel + tbl.length - 1) % tbl.length; sfx.move(); }
