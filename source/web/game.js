@@ -325,7 +325,7 @@ function buildTown() {
   fill(11, 3, 2, 2, 'T'); fill(19, 22, 2, 2, 'T'); fill(2, 2, 1, 3, 'T'); fill(28, 9, 2, 2, 'T');
   for (const [a, b] of [[3, 8], [4, 9], [11, 13], [11, 14], [20, 10], [21, 11], [9, 15], [10, 16], [26, 19], [27, 18], [4, 16], [3, 24], [12, 20], [13, 19], [18, 6], [19, 7], [27, 11]]) m[b][a] = '*';
   return {
-    name: 'PALM HAVEN', MW: W, MH: H, map: m, route: null,
+    name: 'PALM HAVEN', MW: W, MH: H, map: m, route: null, start: [7, 22], // save recovery = the new-game spawn
     signs: [
       { x: 11, y: 10, text: ['PALM HAVEN', 'A quiet town where little things grow.'] },
       { x: 17, y: 3, text: ['NORTH: Thornwild Trail', 'Wild monsters roam the tall grass. Bring a partner!'] },
