@@ -325,7 +325,7 @@ function buildTown() {
   fill(11, 3, 2, 2, 'T'); fill(19, 22, 2, 2, 'T'); fill(2, 2, 1, 3, 'T'); fill(28, 9, 2, 2, 'T');
   for (const [a, b] of [[3, 8], [4, 9], [11, 13], [11, 14], [20, 10], [21, 11], [9, 15], [10, 16], [26, 19], [27, 18], [4, 16], [3, 24], [12, 20], [13, 19], [18, 6], [19, 7], [27, 11]]) m[b][a] = '*';
   return {
-    name: 'PALM HAVEN', MW: W, MH: H, map: m, route: null,
+    name: 'PALM HAVEN', MW: W, MH: H, map: m, route: null, start: [7, 22], // save recovery = the new-game spawn
     signs: [
       { x: 11, y: 10, text: ['PALM HAVEN', 'A quiet town where little things grow.'] },
       { x: 17, y: 3, text: ['NORTH: Thornwild Trail', 'Wild monsters roam the tall grass. Bring a partner!'] },
@@ -1532,13 +1532,14 @@ function ent(x, y, spr, dir = 'down') { return { x, y, px: x * TS, py: y * TS, s
 let player, buddy, npcs = [];
 function resetWorld(save) {
   picked = ((save && save.picked) || []).map(k => DATA.legacyPickups[k] || k);
+  scopePatch = null; // a TRAILSCOPE patch from the session you left (START / CONTINUE from TITLE) is not this save's
   setArea(save && save.area && AREAS[save.area] ? save.area : 'town');
   let px = save ? save.x : 7, py = save ? save.y : 22, bx = save ? save.bx : 7, by = save ? save.by : 21;
   // map changed under an old save (v0.10 trail rebuild): move off any tile that is now solid
-  const bad = (x, y) => x < 0 || y < 0 || x >= MW || y >= MH || SOLID[map[y][x]] || inBuilding(x, y) || npcs.some(n => n.x === x && n.y === y);
+  const bad = (x, y) => !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= MW || y >= MH || SOLID[map[y][x]] || inBuilding(x, y) || npcs.some(n => n.x === x && n.y === y); // missing / text coordinates too
   if (save && (bad(px, py) || (save.v < 4 && save.area === 'trail'))) { if (bad(px, py)) [px, py] = AREA.start; bx = px; by = py + 1; }
   if (save && (bad(bx, by) || Math.abs(bx - px) + Math.abs(by - py) !== 1)) { bx = px; by = py; }
-  player = ent(px, py, SPR.player, save ? save.dir : 'down');
+  player = ent(px, py, SPR.player, save && DIRS[save.dir] ? save.dir : 'down');
   buddy = ent(bx, by, SPR.moss, player.dir); // art set by loadMonsters -> buddyArt()
   loadMonsters(save);
 }
@@ -1720,13 +1721,20 @@ function drawMenu(m) {
 // ---------- scenes ----------
 let scene = 'title', fade = 1, fadeTo = null, time = 0;
 function goScene(s, fn) { fadeTo = { s, fn, t: 0 }; }
-function hasSave() { try { return !!localStorage.getItem('mc_save'); } catch (e) { return false; } }
-function saveGame() { localStorage.setItem('mc_save', JSON.stringify(Object.assign({ v: 5, area: areaName, x: player.x, y: player.y, dir: player.dir, bx: buddy.x, by: buddy.y }, monsterSave()))); }
+// CONTINUE is offered for any save that parses to an object with a team (or, if the team is empty, monsters in the
+// boxes; the first one joins). Loading it either reaches a world
+// that has drawn a frame and worked out every monster's stats (all that runs before the player can press anything),
+// or throws, and the player is back on the title with CONTINUE greyed out until the next SAVE; the stored text is never
+// touched. (Unreadable or broken saves used to freeze the game here.)
+let saveBad = false;
+function hasSave() { try { const s = JSON.parse(localStorage.getItem('mc_save')); return !saveBad && !!s && Array.isArray(s.team) && (s.team.length > 0 || Array.isArray(s.storage) && s.storage.length > 0); } catch (e) { return false; } }
+function playable() { drawWorld(); for (const m of team.concat(storage)) for (const k of STATS) if (!Number.isFinite(maxHp(m) + statOf(m, k))) throw new Error(`no stats for #${m.id}`); }
+function saveGame() { localStorage.setItem('mc_save', JSON.stringify(Object.assign({ v: 5, area: areaName, x: player.x, y: player.y, dir: player.dir, bx: buddy.x, by: buddy.y }, monsterSave()))); saveBad = false; }
 function titleMenu() {
   openMenu({
     x: 44, y: 88, w: 72, i: hasSave() ? 1 : 0, items: [ // v0.26.11 (Rob): cursor starts on CONTINUE when a save exists
       { label: 'START', fn: () => { menu = null; goScene('world', () => { resetWorld(null); say(['Welcome to PALM HAVEN!', 'Your partner MOSSLING is right behind you.', 'Mom packed 10 SEED PODS and $300 for the ACORN MARKET. Thornwild Trail is north of town!']); }); } },
-      { label: 'CONTINUE', disabled: !hasSave(), fn: () => { menu = null; goScene('world', () => { resetWorld(JSON.parse(localStorage.getItem('mc_save'))); }); } },
+      { label: 'CONTINUE', disabled: !hasSave(), fn: () => { menu = null; goScene('world', () => { try { resetWorld(JSON.parse(localStorage.getItem('mc_save'))); playable(); } catch (e) { console.error('CONTINUE: save would not load', e); saveBad = true; scene = 'title'; } }); } },
       { label: 'ABOUT', fn: () => { say(['MONSTER CATCHER v0.11 prototype.', 'D-pad: walk. A: talk / check. B: hold to run. START: menu. Day and night follow your real clock.', 'MOSSLING, monsters and places are original. Tile and character art: CC0 by ArMM1998 (see CREDITS).'], () => { }); } },
     ]
   });
@@ -1919,7 +1927,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.47.1', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.47.2', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

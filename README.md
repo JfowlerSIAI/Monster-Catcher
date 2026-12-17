@@ -17,7 +17,14 @@ bash source/build.sh          # -> source/build/MonsterCatcher.apk, copied to ap
 bash battle-sim/build.sh      # -> apk/battle-sim/MonsterCatcher-BattleSim-v<version>.apk (run source build first)
 ```
 
-`build.sh` regenerates `web/data.js` from `data/`, runs `uicheck.py`, `maptest.js` and `shoptest.js`, and fails on any error. Set `NODE_PATH` to your Playwright `node_modules` if not at `/opt/node-tools/node_modules`.
+`build.sh` regenerates `web/data.js` from `data/`, runs `uicheck.py` and then these tests in headless Chromium, and fails on any error. Set `NODE_PATH` to your Playwright `node_modules` if not at `/opt/node-tools/node_modules`.
+- `maptest.js`: every warp, edge and spawn is walkable and reachable, walked in the real engine (report: `build/maptest-report.txt`).
+- `shoptest.js`: every shop item at $0 and at one item's price, and every back-out tab, without a freeze.
+- `worldtest.js`: replays overworld situations that once froze the game (a TRAILSCOPE patch carried into a new game, the SCOPE list as day turns to night).
+- `mechtest.js`: battle mechanics played through the real engine, plus battle-sim rollouts.
+- `savetest.js`: current, older and edge-state saves load through CONTINUE, every pause-menu screen and the PC work with them, and saving again loses nothing; odd saves the loader recovers still load; unreadable or broken saves leave CONTINUE greyed out (or bring you back to the title) with the stored text untouched, and the next SAVE brings CONTINUE back.
+- `talktest.js`: every NPC, sign, door, item, PC, region map and sim terminal in every area answers A and B always gets you back to walking; every quest can be started, finished and pays its reward exactly once.
+- `texttest.js`: draws the game's dialog pages, menus and screens (mostly one representative state each, filled with names and descriptions from the data); text must stay on screen and inside its box, not overlap, and not be cut short, measured with Courier New's metrics on every machine. Known layout problems are listed in the file; text the game shortens itself before drawing is not checked.
 
 After adding monster art: `python3 -I source/tools/build_atlas.py source` (regenerates `web/assets.js`; not run by build.sh).
 

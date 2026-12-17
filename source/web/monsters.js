@@ -73,26 +73,33 @@ const defeated = id => beatenAt[id] != null && Date.now() - beatenAt[id] < (DATA
 const ITEMS = DATA.items;
 function loadMonsters(save) {
   if (save && save.team) {
-    ({ team, storage, seen, caught } = save);
+    ({ team, storage = [] } = save); seen = save.seen || [...new Set(team.concat(storage).map(m => m.id))]; caught = save.caught || seen.slice(); // never missing in a real save
     picked = (save.picked || []).map(k => DATA.legacyPickups[k] || k); scope = save.scope || null; scopeChain = save.scopeChain || { id: null, n: 0 }; beaten = save.beaten || []; beatenAt = save.beatenAt || {}; quests = save.quests || {}; for (const id of beaten) if (beatenAt[id] == null) beatenAt[id] = save.ts || Date.now(); movesSeen = save.movesSeen || []; badges = save.badges || [];
     if (scope) { scope = scope.f ? { f: Object.assign({ nature: null, gd: null }, scope.f) } : null; if (scope && scope.f.ab && !SPECIES[scope.f.id].abilities.includes(scope.f.ab)) scope.f.ab = null; } // v0.23: steps/rustle model -> registered target
     bag = save.bag || { seed_pod: save.pods != null ? save.pods : 10 }; money = save.money != null ? save.money : 300; // pre-v0.5 saves
     for (const old in DATA.legacyItems) if (bag[old]) { giveItem(DATA.legacyItems[old], bag[old]); delete bag[old]; } // retired items (v0.7)
-    for (const m of storage) healMon(m);
-    for (const m of team.concat(storage)) if (!m.iv) { // pre-v0.4 save: roll IVs, keep the same HP fraction
+    for (const m of team.concat(storage)) for (const k of ['ev', 'iv']) if (m[k] && (typeof m[k] !== 'object' || Array.isArray(m[k]))) { if (k === 'iv' && m.ev) m.iv = {}; else delete m[k]; } // an unusable record counts as missing; unusable IVs beside usable EVs are refilled key by key, so the EVs stay
+    const rebuilt = new Set(); // monsters whose max-HP inputs or HP were rebuilt here: only these are capped at max HP
+    for (const m of team.concat(storage)) if (!m.iv) { rebuilt.add(m); // pre-v0.4 save: roll IVs, keep the same HP fraction
       const f = m.hp / (Math.floor(SPECIES[m.id].base.hp * 2 * m.lv / 100) + m.lv + 10);
       m.iv = rollIVs(); m.ev = zeroEVs(); m.hp = m.hp > 0 ? Math.max(1, Math.round(maxHp(m) * f)) : 0;
     }
-    for (const m of team.concat(storage)) if (!m.nature) m.nature = rollNature();
+    for (const m of team.concat(storage)) { if (!NATURES[m.nature]) m.nature = rollNature(); if (!m.ev) { m.ev = zeroEVs(); rebuilt.add(m); }
+      for (const k of STATS) { for (const r of [m.iv, m.ev]) if (typeof r[k] === 'string' && r[k].trim() && Number.isFinite(+r[k])) r[k] = +r[k]; // numeric text is its number
+        if (!Number.isFinite(m.iv[k])) { m.iv[k] = Math.floor(Math.random() * 32); if (k === 'hp') rebuilt.add(m); } if (!Number.isFinite(m.ev[k])) { m.ev[k] = 0; if (k === 'hp') rebuilt.add(m); } } // fill a missing stat, keep the rest
+      if (typeof m.hp !== 'number' || !Number.isFinite(m.hp)) { m.hp = typeof m.hp === 'string' && Number.isFinite(+m.hp) ? +m.hp : maxHp(m); rebuilt.add(m); } // never coerce an object
+      if (rebuilt.has(m)) m.hp = Math.min(m.hp, maxHp(m)); if ('hpAcc' in m && !(typeof m.hpAcc === 'number' && Number.isFinite(m.hpAcc) && m.hpAcc >= 0)) m.hpAcc = 0; } // an intact old record keeps its HP, even above today's max; an accumulator that isn't a number, or is negative, would lose HP
     for (const m of team.concat(storage)) { if (m.status === 'frz') m.status = 'frb'; fixAbility(m); } // v0.12: freeze -> frostbite; ability lists changed
     if ((save.v || 0) < 5) for (const m of team.concat(storage)) { // v0.17: 6 move slots - refill with the most recent level-up moves it doesn't know
       const lv = SPECIES[m.id].moves.filter(([l]) => l <= m.lv).map(([, mv]) => mv).reverse();
       for (const mv of lv) if (m.moves.length < MAX_MOVES && !m.moves.some(x => x.id === mv)) { m.moves.push({ id: mv, pp: MOVES[mv].pp }); learnedMove(m, mv); }
     }
+    for (const m of storage) healMon(m); // after the migrations: healing needs IVs (pre-v0.4 boxes crashed here)
+    if (!team.length && storage.length) { const m = storage.shift(); delete m.box; team.push(m); } // a party emptied by hand: the first boxed monster joins
   }
   else { const m = newMon(1, 5); m.comp = true; team = [m]; storage = []; seen = [1]; caught = [1]; bag = { seed_pod: 10, herb_salve: 2 }; money = 300; picked = []; scope = null; scopeChain = { id: null, n: 0 }; beaten = []; beatenAt = {}; quests = {}; movesSeen = []; badges = []; }
   lastHealAt = Date.now();
-  if (save && save.ts) applyRegen(Math.max(0, Math.min(3600000, Date.now() - save.ts))); // healing while the app was closed
+  if (save && save.ts) applyRegen(Math.max(0, Math.min(3600000, Date.now() - save.ts)) || 0); // healing while the app was closed (none if ts isn't a time)
   buddy.spr = buddyArt();
   storage.forEach((m, i) => { if (m.box == null || m.box > 7) m.box = Math.min(7, Math.floor(i / 30)); }); // pre-v0.11: fill boxes in order
   for (const m of team.concat(storage)) { m.known = m.known || []; for (const mv of m.moves) { discoverMove(mv.id); if (!m.known.includes(mv.id)) m.known.push(mv.id); } } // backfill (pre-v0.11 saves)
@@ -797,7 +804,7 @@ function useMove(att, def0, aSide, mvId0) {
     if (!B || B.over || att.hp <= 0 || sideMon(aSide) !== att) return next();
     const S = B.st[aSide], aName = (aSide === 'foe' ? foeTag() : '') + nameOf(att);
     if (!B.acted) B.acted = {}; B.acted[aSide] = true;
-    if (S.flinch) { S.flinch = false; S.charge = null; return say([`${aName[0].toUpperCase() + aName.slice(1)} flinched and couldn't move!`], next); } // v0.26.13
+    if (S.flinch) { S.flinch = false; S.charge = null; S.recharge = false; return say([`${aName[0].toUpperCase() + aName.slice(1)} flinched and couldn't move!`], next); } // v0.26.13
     // v0.43: recharge / sleep / paralysis / confusion may stop the move; a charged two-turn move fires whatever was picked
     canActStep(att, aSide, () => { const rel = S.charge && MOVES[S.charge] ? S.charge : null; S.charge = null; S.vanish = false; const id = rel || mvId0; if (!id || !MOVES[id]) return next(); useMoveNow(att, aSide, dSide, id, !!rel, next); }, next);
   };
@@ -812,6 +819,7 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
     const steps = [msg(`${aName} used ${mv.name}!`)];
     if (mv.effect && mv.effect.kind === 'charge' && !released && !(mv.effect.sun && wxNow() === 'sun')) { S.charge = mvId; S.vanish = !!mv.effect.vanish; steps.push(msg(`${aName[0].toUpperCase() + aName.slice(1)} ${S.vanish ? 'slipped beyond the veil!' : 'is gathering power!'}`)); return seq(steps, next); }
     const selfMv = mv.effect && ['raise_self', 'heal', 'baton', 'protect', 'weather', 'screen', 'mist', 'haze', 'hazard'].includes(mv.effect.kind);
+    if (def.hp <= 0 && !(selfMv && mv.category === 'status')) { steps.push(msg('But it failed!')); return seq(steps, next); } // the target already fainted this turn (recoil, confusion, hazards); only own-side status moves still work
     if (!selfMv && B.st[dSide].vanish && B.st[dSide].charge) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} is out of reach!`)); return seq(steps, next); } // v0.45: two-turn vanish (CROSSING OVER)
     if (!selfMv && B.st[dSide].prot) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} protected itself!`)); return seq(steps, next); }
     if (!selfMv && !abHook(att, 'sure_hit') && Math.random() * 100 >= mv.accuracy * (mv.category === 'physical' && abHook(att, 'hustle') ? .8 : 1) * ACC_STAGE(Math.max(-6, Math.min(6, (abHook(def, 'unaware') ? 0 : B.st[aSide].acc) - (abHook(att, 'unaware') ? 0 : B.st[dSide].eva))))) { steps.push(msg('But it missed!')); return seq(steps, next); }
@@ -831,7 +839,7 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
         if (def.status || statusImmune(def, 'psn')) steps.push(msg(`It doesn't affect ${dName}...`));
         else { const x = setStatus(def, dSide, 'psn'); steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} was badly poisoned!`, ...x)); }
       } else if (ef.kind === 'frostbite') { // v0.41 status frostbite moves (DEEP CHILL)
-        if (def.status || statusImmune(def, 'frb')) steps.push(msg(`It doesn't affect ${dName}...`));
+        if (!canStatus(def, 'frb')) steps.push(msg(`It doesn't affect ${dName}...`));
         else { const x = setStatus(def, dSide, 'frb'); steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} got frostbite!`, ...x)); }
       } else if (ef.kind === 'heal') {
         const mx = maxHp(att); if (att.hp >= mx) steps.push(msg('Its HP is already full!'));
@@ -847,9 +855,9 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
     const veil = dmg > 0 && !B.st[dSide].veilUsed && abHook(def, 'veil_entry'); if (veil) { B.st[dSide].veilUsed = true; dmg = Math.max(1, Math.floor(dmg / 2)); } // v0.45: first hit after coming in is halved
     const fg = dmg > 0 && def.hp >= maxHp(def) && abHook(def, 'full_guard'); if (fg) dmg = Math.max(1, Math.floor(dmg / 2)); // v0.47 FULL GUARD
     const dq = dmg > 0 && abHook(def, 'decoy'), decoy = dq && !(B.decoyed || (B.decoyed = new Set())).has(def); if (decoy) { B.decoyed.add(def); dmg = 0; } // v0.47 DECOY: first hit each battle
+    if (crit && dmg && screenUp(dSide, mv.category)) dmg = Math.floor(dmg * 2); // crits ignore GUARD / MIRROR WALL
     const endure = dmg >= def.hp && def.hp >= maxHp(def) && def.hp > 1 ? (abHook(def, 'endure_full') ? abName(def, 'endure_full') : heldHook(def, 'survive') ? ITEMS[def.item].name : null) : null;
     const sash = endure; if (sash) { dmg = def.hp - 1; if (!abHook(def, 'endure_full')) consumeHeld(def); }
-    if (crit && dmg && screenUp(dSide, mv.category)) dmg = Math.floor(dmg * 2); // crits ignore GUARD / MIRROR WALL
     const extra = []; if (ef && ef.kind === 'multi' && eff !== 0 && !decoy) { const h = multiHits(ef, att); for (let i = 1; i < h; i++) extra.push(Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (Math.random() < CRIT_RATE[Math.min(3, B.st[aSide].crit)] ? 1.5 : 1))); }
     let hitsDone = 1;
     if (veil) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)}'s ${abName(def, 'veil_entry')} softened the blow!`));
@@ -1239,7 +1247,7 @@ function runEvos(evo) {
     const steps = [];
     for (const m of evo) steps.push(n => {
       const to = SPECIES[m.id].evolve.to, from = nameOf(m); sfx.happy();
-      say([`What? ${from} is evolving!`, '. . . . . .', '(Press B to stop it.)'], () => { const oldMax = maxHp(m); const was = m.id, oldAb = abilsOf(m).slice(); m.id = to; fixAbility(m); m.hp += maxHp(m) - oldMax; buddy.spr = buddyArt(); const learned = [], newAb = abilsOf(m).filter(x => !oldAb.includes(x)); if (newAb.length) learned.push(`${nameOf(m)} gained the abilit${newAb.length > 1 ? 'ies' : 'y'} ${newAb.map(x => ABIL[x].name).join(' and ')}!`); const offers = []; for (const [l, mv] of SPECIES[to].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) offers.push(nn => offerMove(m, mv, nn));
+      say([`What? ${from} is evolving!`, '. . . . . .', '(Press B to stop it.)'], () => { const oldMax = maxHp(m); const was = m.id, oldAb = abilsOf(m).slice(); m.id = to; fixAbility(m); m.hp = Math.max(m.hp > 0 ? 1 : 0, m.hp + maxHp(m) - oldMax); buddy.spr = buddyArt(); const learned = [], newAb = abilsOf(m).filter(x => !oldAb.includes(x)); if (newAb.length) learned.push(`${nameOf(m)} gained the abilit${newAb.length > 1 ? 'ies' : 'y'} ${newAb.map(x => ABIL[x].name).join(' and ')}!`); const offers = []; for (const [l, mv] of SPECIES[to].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) offers.push(nn => offerMove(m, mv, nn));
         say([`${from} evolved into ${nameOf(m)}!`].concat(discover(to), learned), () => seq(offers, n)); }, () => say([`Huh? ${from} stopped evolving!`], n));
     });
     seq(steps);
@@ -1837,6 +1845,7 @@ function drawGender(x, y, gd) {
 function updateScope(dt) {
   const v = scopeView, tbl = routeTable();
   if (!tbl) { scopeView = null; return; }
+  if (v.sel >= tbl.length) v.sel = tbl.length - 1; // the table can shrink under the cursor (day <-> night, new month)
   if (v.setup) return updateScopeSetup(dt);
   if (navPressed('down', dt)) { v.sel = (v.sel + 1) % tbl.length; sfx.move(); }
   else if (navPressed('up', dt)) { v.sel = (v.sel + tbl.length - 1) % tbl.length; sfx.move(); }

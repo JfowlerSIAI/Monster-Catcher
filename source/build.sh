@@ -9,7 +9,11 @@ python3 -I tools/uicheck.py . || { echo '*** BUILD FAILED: UI rule check ***' >&
 if [ "${SKIP_MAPTEST:-0}" != 1 ]; then
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/maptest.js web || { echo '*** BUILD FAILED: map test errors (see build/maptest-report.txt) ***' >&2; exit 1; }
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/shoptest.js web || { echo '*** BUILD FAILED: shop/menu test ***' >&2; exit 1; }
+  NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/worldtest.js web || { echo '*** BUILD FAILED: overworld test ***' >&2; exit 1; }
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/mechtest.js web ../battle-sim/web/odds.js || { echo '*** BUILD FAILED: battle mechanics test ***' >&2; exit 1; }   # v0.43
+  NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/savetest.js web || { echo '*** BUILD FAILED: save compatibility test ***' >&2; exit 1; }
+  NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/talktest.js web || { echo '*** BUILD FAILED: talk/quest test ***' >&2; exit 1; }
+  NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/texttest.js web || { echo '*** BUILD FAILED: text layout test ***' >&2; exit 1; }
 fi
 cp web/index.html web/game.js web/monsters.js web/data.js web/assets.js web/CREDITS.txt assets/
 aapt package -f -m -0 arsc -M AndroidManifest.xml -S res -A assets -I $AJ -J build/gen -F build/unsigned.apk
