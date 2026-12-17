@@ -31,6 +31,17 @@
    "after": [
     "Fluffinches only show up in daylight.",
     "At night, look for the glowing moths instead."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "night": true
+     },
+     "lines": [
+      "Too dark for birds now.",
+      "Look up instead. The GLIMMOTH are blinking."
+     ]
+    }
    ]
   },
   "walt": {
@@ -62,6 +73,24 @@
    ],
    "after": [
     "Hop down the ledges east of here for a fast way back south."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "The first golf course in Sabalia had two holes.",
+      "A homesick Highlander dug them behind his house.",
+      "Then the rest of us moved down."
+     ]
+    },
+    {
+     "when": {
+      "weather": "rain"
+     },
+     "lines": [
+      "I moved here for the sunshine.",
+      "I'm told it's around here somewhere."
+     ]
+    }
    ]
   },
   "coral": {
@@ -94,6 +123,20 @@
    "after": [
     "Folks drop things on the sandbar west of here.",
     "Search the sand carefully!"
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "hours": [
+       5,
+       9
+      ]
+     },
+     "lines": [
+      "Morning is when the sand gives up its secrets.",
+      "By noon, everyone's walked over them."
+     ]
+    }
    ]
   },
   "nico": {
@@ -124,6 +167,17 @@
    ],
    "after": [
     "THORNETS have poison barbs. Keep a CLEANSE LEAF handy!"
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "weather": "rain"
+     },
+     "lines": [
+      "THORNETS hate the rain. So do I.",
+      "We're both waiting it out."
+     ]
+    }
    ]
   },
   "sandy": {
@@ -156,6 +210,28 @@
    "after": [
     "There's a little sandy nook past the lake.",
     "I bet something's buried there."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "weather": "rain"
+     },
+     "lines": [
+      "Rain on the cove! It sounds like applause."
+     ]
+    },
+    {
+     "when": {
+      "months": [
+       12,
+       1,
+       2
+      ]
+     },
+     "lines": [
+      "Too cold to swim! I'm here for the shells now."
+     ]
+    }
    ]
   },
   "della": {
@@ -192,6 +268,25 @@
    "after": [
     "Crews cleared the inlet road.",
     "BEACON INLET is just north. Good luck at the gym!"
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "Kneel down a second.",
+      "That gray sand is the region's official soil.",
+      "Yes, we have an official soil.",
+      "It has a name and a birthday."
+     ]
+    },
+    {
+     "when": {
+      "night": true
+     },
+     "lines": [
+      "Ranger's Walk is quiet at night.",
+      "Just me, the moths, and whoever's sneaking past."
+     ]
+    }
    ]
   },
   "finn": {
@@ -222,6 +317,20 @@
    ],
    "after": [
     "Lampkrill swarm the inlet at night. Pretty, huh?"
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "hours": [
+       5,
+       8
+      ]
+     },
+     "lines": [
+      "Dawn's the best bite on the inlet.",
+      "You just missed it. So did I, to be honest."
+     ]
+    }
    ]
   },
   "rocco": {
@@ -252,6 +361,15 @@
    ],
    "after": [
     "Grass moves crack rock types wide open."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "Hiked this road a hundred times.",
+      "Some rocks here are PUFFSTONE.",
+      "They shuffle about when you're not looking."
+     ]
+    }
    ]
   },
   "marla": {
@@ -286,6 +404,17 @@
    ],
    "after": [
     "The tide brings in Coquill every morning."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "weather": "rain"
+     },
+     "lines": [
+      "Rain churns up the shallows.",
+      "Tomorrow the beach will be covered in shells."
+     ]
+    }
    ]
   },
   "shale": {
@@ -386,7 +515,17 @@
      "stone_roll",
      "cinder_spit"
     ]
-   }
+   },
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true
+     },
+     "lines": [
+      "Back for another climb? The wall's been waiting."
+     ]
+    }
+   ]
   },
   "pearl": {
    "class": "GYM KEEPER",
@@ -480,7 +619,17 @@
      "stone_roll",
      "cinder_spit"
     ]
-   }
+   },
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true
+     },
+     "lines": [
+      "The light never went out while you were gone!"
+     ]
+    }
+   ]
   },
   "bea": {
    "class": "LEADER",
@@ -631,7 +780,36 @@
      16,
      17
     ]
-   }
+   },
+   "afterAlt": [
+    {
+     "when": {
+      "flagNot": "beacon_lamp"
+     },
+     "set": "beacon_lamp",
+     "lines": [
+      "The lighthouse door is open to you now.",
+      "Climb up and see the lamp. Mind the brass."
+     ]
+    },
+    {
+     "lines": [
+      "Thirty years on this rock.",
+      "The light hasn't missed a night. Neither have I."
+     ]
+    }
+   ],
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true
+     },
+     "lines": [
+      "Back again? Good. The rock gets lonely.",
+      "Let's see what all those badges taught you."
+     ]
+    }
+   ]
   },
   "cobble": {
    "class": "GYM CLIMBER",
@@ -741,7 +919,17 @@
      12,
      16
     ]
-   }
+   },
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true
+     },
+     "lines": [
+      "The wall again? I like your nerve."
+     ]
+    }
+   ]
   },
   "reef": {
    "class": "GYM KEEPER",
@@ -845,7 +1033,17 @@
      10,
      18
     ]
-   }
+   },
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true
+     },
+     "lines": [
+      "Another storm, another try. Come on!"
+     ]
+    }
+   ]
   },
   "kai": {
    "class": "SUNBATHER",
@@ -875,6 +1073,24 @@
    ],
    "after": [
     "DUNEWHISK grow in the dunes. Their roots hold the whole beach together."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "Pick one DUNEWHISK and a ranger pops out of a dune.",
+      "Every time. Something about the law...",
+      "...and the whole beach sliding into the sea."
+     ]
+    },
+    {
+     "when": {
+      "weather": "rain"
+     },
+     "lines": [
+      "No sun, no sunbathing.",
+      "I'm just lying here out of habit now."
+     ]
+    }
    ]
   },
   "dex": {
@@ -905,6 +1121,17 @@
    ],
    "after": [
     "PALECLAW come out at night. In the day they hide in burrows."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "night": true
+     },
+     "lines": [
+      "Did you see that blur? PALECLAW!",
+      "Gone already. They always are."
+     ]
+    }
    ]
   },
   "lani": {
@@ -939,6 +1166,18 @@
    ],
    "after": [
     "Turtle nests are roped off. Lights out at night so the hatchlings find the sea."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "weather": "rain"
+     },
+     "lines": [
+      "Storm swell! Best waves all month.",
+      "Not today, though. Lightning.",
+      "I'm not that brave."
+     ]
+    }
    ]
   },
   "ansel": {

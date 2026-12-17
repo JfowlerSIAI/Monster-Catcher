@@ -130,5 +130,6 @@ for qid, q in QS.items():
     if 'item' in q['reward']: assert q['reward']['item'] in IT['items'], qid
     for k in ('ask', 'remind', 'thanks', 'after'):
         if k + 'Alt' in q: check_alts((qid, k + 'Alt'), q[k + 'Alt'])
+    if 'toAfterAlt' in q: assert 'to' in q, (qid, 'toAfterAlt is for deliver quests'); check_alts((qid, 'toAfterAlt'), q['toAfterAlt'])  # recipient, after delivery
 print('quests ok:', len(QS))
 print('trainers ok:', len(TR))

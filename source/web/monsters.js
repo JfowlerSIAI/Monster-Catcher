@@ -2191,7 +2191,7 @@ function questTalk(id) {
 function questDeliver(id) {
   const q = DATA.quests[id], st = quests[id], L = ls => ls.map(l => `${q.to.name}: "${l}"`);
   if (st === 'active') { quests[id] = 'delivered'; return say([`You handed ${q.to.name} the PARCEL.`].concat(L(q.deliverLines), questReward(q), [`Tell ${q.npc.name} it arrived.`])); }
-  if (st === 'delivered' || st === 'done') return say(L(['Thanks again for the parcel.']));
+  if (st === 'delivered' || st === 'done') return say(L(altLines(['Thanks again for the parcel.'], q.toAfterAlt, `q:${id}:toAfter`))); // toAfterAlt: the recipient's lines once delivered
   say(L(['Nice day for fishing.']));
 }
 function questRows() { return Object.entries(DATA.quests).filter(([id]) => quests[id]).map(([id, q]) => {

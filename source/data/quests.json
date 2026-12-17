@@ -30,7 +30,72 @@
    "reward": {
     "item": "herb_tonic",
     "n": 2
-   }
+   },
+   "afterAlt": [
+    {
+     "when": {
+      "badges": 1,
+      "badgesMax": 1,
+      "chance": 0.75
+     },
+     "lines": [
+      "I'm doing a school report!",
+      "It's on the region's official symbols.",
+      "The official tree is the SABAL PALM.",
+      "The whole region's named after it."
+     ]
+    },
+    {
+     "when": {
+      "badges": 2,
+      "badgesMax": 2,
+      "chance": 0.75
+     },
+     "lines": [
+      "The official drink is orange juice.",
+      "The official pie is lime.",
+      "Grandpa says agreeing on it took eighteen years."
+     ]
+    },
+    {
+     "when": {
+      "badges": 3,
+      "badgesMax": 3,
+      "chance": 0.75
+     },
+     "lines": [
+      "The official gem is the moonstone.",
+      "There's a sign about it at the CAPE.",
+      "I copied the sign into my report.",
+      "Teacher says that counts as research."
+     ]
+    },
+    {
+     "when": {
+      "badges": 4,
+      "badgesMax": 4,
+      "chance": 0.75
+     },
+     "lines": [
+      "There's an official SOIL.",
+      "It has a name and everything.",
+      "My teacher didn't believe me.",
+      "So I brought a jar."
+     ]
+    },
+    {
+     "when": {
+      "badges": 5,
+      "chance": 0.75
+     },
+     "lines": [
+      "I got an A!",
+      "Next year I have to do the official reptiles.",
+      "There are two. One's a gator, one's a sea turtle.",
+      "Both bite."
+     ]
+    }
+   ]
   },
   "parcel_beacon": {
    "type": "deliver",
@@ -72,7 +137,77 @@
     "money": 800,
     "item": "tide_pearl",
     "n": 1
-   }
+   },
+   "afterAlt": [
+    {
+     "when": {
+      "date": "6-10"
+     },
+     "lines": [
+      "Every tenth of June I wear a white rose.",
+      "My mother did, and hers.",
+      "Somebody's birthday, a very long time ago.",
+      "We just never stopped."
+     ]
+    },
+    {
+     "when": {
+      "badges": 2,
+      "chance": 0.4
+     },
+     "lines": [
+      "All those badges!",
+      "ROOK says they talk about you all up the coast."
+     ]
+    },
+    {
+     "lines": [
+      "ROOK writes he's found a quiet fishing spot,",
+      "up the coast, past the CAPE.",
+      "Nobody else ever fishes there.",
+      "Isn't that lucky?"
+     ]
+    }
+   ],
+   "toAfterAlt": [
+    {
+     "when": {
+      "has": "liftoff",
+      "flagNot": "beacon_rook"
+     },
+     "set": "beacon_rook",
+     "lines": [
+      "You're with the launch crew now?",
+      "Then you know the fellow who keeps waving.",
+      "Tell him I wave back. Every single time."
+     ]
+    },
+    {
+     "when": {
+      "has": "liftoff",
+      "chance": 0.25
+     },
+     "lines": [
+      "You're with the launch crew now?",
+      "Then you know the fellow who keeps waving.",
+      "Tell him I wave back. Every single time."
+     ]
+    },
+    {
+     "lines": [
+      "Took the REEL TIME up past the CAPE last week.",
+      "Fish were biting like mad.",
+      "Fellows in a fast gray boat kept waving at me.",
+      "Friendly lot over there."
+     ]
+    },
+    {
+     "lines": [
+      "Notice to mariners? I don't read notices.",
+      "I read the water."
+     ]
+    }
+   ]
   },
   "seed_frost": {
    "type": "give",
@@ -102,7 +237,22 @@
    "reward": {
     "item": "full_bloom",
     "n": 1
-   }
+   },
+   "afterAlt": [
+    {
+     "when": {
+      "months": [
+       12,
+       1,
+       2
+      ]
+     },
+     "lines": [
+      "Winter upwelling's in.",
+      "Cold water, fat fish. My LAMPKRILL loves it."
+     ]
+    }
+   ]
   },
   "show_coquarch": {
    "type": "show",
@@ -133,7 +283,19 @@
    "reward": {
     "item": "skill_spray_burst",
     "n": 1
-   }
+   },
+   "afterAlt": [
+    {
+     "when": {
+      "badges": 2,
+      "chance": 0.4
+     },
+     "lines": [
+      "I caught a COQUILL! It mostly sits there.",
+      "The book says that's how they grow. Slowly."
+     ]
+    }
+   ]
   },
   "show_shellhatch": {
    "type": "show",

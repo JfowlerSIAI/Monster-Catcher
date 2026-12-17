@@ -36,6 +36,7 @@ const WEB = path.resolve(process.argv[2] || path.join(__dirname, '..', 'web'));
       for (const [id, q] of Object.entries(DATA.quests)) for (const k of ['ask', 'remind', 'thanks', 'after', 'deliverLines']) {
         if (k === 'deliverLines' && !q.to) continue; const who = k === 'deliverLines' ? q.to : q.npc, fmt = l => `${who.name}: "${l}"`;
         K.check(`quest ${id} ${k}`, Array.isArray(q[k]) ? q[k].map(fmt) : q[k]); K.alts += (q[k + 'Alt'] || []).length; K.alt(`quest ${id} ${k}Alt`, q[k + 'Alt'], fmt); }
+      for (const [id, q] of Object.entries(DATA.quests)) if (q.to && q.toAfterAlt) { K.alts += q.toAfterAlt.length; K.alt(`quest ${id} toAfterAlt`, q.toAfterAlt, l => `${q.to.name}: "${l}"`); } // recipient, after delivery
     };
     K.state = night => { window.MC_HOUR = night ? 23 : 12; window.MC_WEATHER = night ? 'rain' : null; scene = 'world';
       if (!night) { try { window.MC_ALLNPCS = false; resetWorld(null); } catch (e) { F(`new game: entering PALM HAVEN threw ${e.message}`); window.MC_ALLNPCS = true; resetWorld(null); } } else { badges = Object.keys(BADGES); beaten = Object.keys(DATA.trainers); beatenAt = Object.fromEntries(beaten.map(k => [k, Date.now()])); } };
