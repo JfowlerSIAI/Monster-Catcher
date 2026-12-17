@@ -2447,25 +2447,133 @@ function buildGym4() {
     exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['starlight', 5, 9]; },
   };
 }
-function roomsInns() { } // per-INN additions (each INN is a clone of buildCenter / buildCenter2)
+function roomsInns() { // per-INN additions (each INN is a clone of buildCenter / buildCenter2); the text tables are in INNS, after buildCenter2
+  const sit = (dir, when) => ({ still: true, dir, when }), keep = (k, base, alts) => ['barkeep', 1, 1, () => innLines(base, alts, 'inn-keep:' + k), undefined, sit('down')];
+  const piece = (k, said) => ({ when: { flagNot: 'rcp_' + k }, lines: said, set: 'rcp_' + k }); // each keeper's quarter of the old card, said once on first meeting, then in rotation
+  for (const [k, I] of Object.entries(INNS)) { const A = AREAS[k], U = AREAS[I.up], view = () => I.win[isNight() ? 1 : 0];
+    for (const [x, y, c] of I.tiles || []) A.map[y][x] = c;
+    for (const [x, y, c] of I.tiles2 || []) U.map[y][x] = c;
+    A.reads.push({ x: 5, y: 0, text: view }, { x: 6, y: 2, text: () => ['The guest book is open to the latest page:', dayPick('inn-book:' + k, I.book)] });
+    A.map.forEach((row, y) => row.forEach((c, x) => { if (c === 't') A.reads.push({ x, y, text: I.table }); })); // whatever is on the tables
+    U.reads.push({ x: 3, y: 0, text: view }, ...[7, 8].map(x => ({ x, y: 1, text: () => dayPick('inn-shelf:' + k, I.shelf) })));
+  }
+  const allFour = () => ['b', 'g', 'c', 'sc'].every(k => flags['rcp_' + k]);
+  AREAS.center.npcs.push(
+    keep('center', ["Welcome in! I'm HATTIE. The nurse looks after monsters.", 'I look after everybody else. Mostly with soup.'], [INN_JAN25,
+      { when: { hours: [5, 8], chance: .5 }, lines: ["You're up early. The coffee's on.", 'I make no other promises.'] },
+      { when: { night: true, chance: .5 }, lines: ["Can't sleep? Nobody sleeps the first night of a journey.", 'Or the second. By the third you can sleep anywhere.'] },
+      { when: { badges: 4, chance: .5 }, lines: ['Four badges. You used to need a stool to see over here.'] },
+      { lines: ['Everyone who leaves PALM HAVEN stops in here first.', 'Most of them stop in again on the way home.'] },
+      { lines: ['Your mom was in for coffee. She says eat something green.', "I told her the soup is green. She said that doesn't count."] },
+      { lines: ["The stools were Gran's. So is the squeak."] }]),
+    ['elder', 5, 4, () => { // the torn recipe card: hear all four pieces, then she gives you the cherry, once
+      if (allFour() && !flags.rcp) { flags.rcp = 1; giveItem('mend_berry', 1); sfx.levelUp(); return ["You've heard all four pieces? Well, I'll be.", "It's a grown-up drink, so you can't have any.", 'But here: you can have the cherry.', `You received ${itemLabel('mend_berry')}!`]; }
+      return innLines(['When the INNs first opened,', 'they all shared one house special, for the grown-ups.', 'Then the recipe card got torn in four.', 'Each INN kept a piece. Stubborn lot.'], [
+        { when: { flag: 'rcp' }, lines: ['Four INNs, four pieces, and you heard every one.', 'Somebody should write it all down. Not me, though.'] },
+        { when: { night: true, chance: .5 }, lines: ['Past my bedtime. Do not tell HATTIE.', 'She makes me cocoa, and then I stay even later.'] },
+        { lines: ['Mind the third stair going up. It squeaks.', 'It has always squeaked. It always will.'] },
+        { lines: ["I've sat at this table every afternoon for thirty years.", 'They tried to move it once. The table and I objected.'] }], 'inn-ph-elder'); }, undefined, sit('down')],
+    ['boy', 7, 3, () => innLines(['I come here after school to look at the big map.', "Someday I'm going to walk every road on it."], [
+      { when: { badges: 2 }, lines: ['You went all the way to GROVEPOINT? On foot?', 'I found it on the map. It is a really long way.'] },
+      { lines: ["The board says what's out tonight on THORNWILD TRAIL.", "Mom says I'm not allowed to find out in person."] }], 'inn-ph-kid'), undefined, sit('up', () => cond({ hours: [7, 19] }))]);
+  AREAS.center2.npcs.push(
+    ['girl', 5, 4, ["It's my board game about land.", 'Every time you pass MOTHER EARTH, you get your wages.', 'Street rent goes into a pot for the whole table.', 'Everybody does okay!'], undefined, sit('down')],
+    ['boy', 6, 6, ['I made up meaner rules.', 'One player buys everything and everyone else goes broke.', 'Way more exciting. Bet my version catches on.'], undefined, sit('up')]);
+  AREAS.center2.reads.push(...[5, 6].map(x => ({ x, y: 5, text: ['A homemade board game drawn on cardboard.', 'Two tin boats, one tin hat, and a lot of paper money.'] })));
+  AREAS.center_b.npcs.push(
+    keep('center_b', ["Welcome to BEACON INLET. I'm SAL.", "Boots by the mat if they've been in the water."], [
+      piece('b', ["Welcome to BEACON INLET. I'm SAL. I keep the bar.", 'Our piece of the old card says:', "'Two measures of the smoky stuff, from over the sea.'"]), INN_JAN25,
+      { ok: innRain('beacon'), lines: ['Rain on the inlet. The boats all come in early.', 'Then the stories get longer.'] },
+      { when: { hours: [4, 7], chance: .5 }, lines: ['Boats are heading out. Grab a biscuit.', "The fishermen won't leave you one."] },
+      { lines: ['Our piece of the old card says:', "'Two measures of the smoky stuff, from over the sea.'"] },
+      { lines: ['Fishermen come in at dawn, eat, and sleep upstairs.', 'Then the night boats do the same.', 'The beds never get cold.'] },
+      { lines: ["Half the boats here are named for somebody's sweetheart.", 'The rest are named for fish that got away.'] }]),
+    ['beach', 5, 4, () => innLines(['Caught nothing all morning. Then everything at once.', 'Fish keep their own hours.'], [
+      { ok: innRain('beacon'), lines: ['Too wet to fish. Too wet to do anything but sit here.', "I'm very good at sitting here."] }], 'inn-b-fisher'), undefined, sit('down')],
+    ['sailor', 8, 4, () => innLines(['Just in off the night boat. Do I smell like fish?', "Don't answer that."], [
+      { when: { hours: [17, 21] }, lines: ['The night boat leaves soon. I am resting my eyes.', 'They are very well rested.'] }], 'inn-b-sailor'), undefined, sit('down')]);
+  AREAS.center2_b.npcs.push(['hiker', 5, 4, ['I came up the coast to see the red lighthouse.', "I've seen it from that window forty times now. Still good."], undefined, sit('down')]);
+  AREAS.center_g.npcs.push(
+    keep('center_g', ["Welcome to GROVEPOINT. I'm WANDA.", 'Everything here smells of oranges. You stop noticing.'], [
+      piece('g', ["Welcome to GROVEPOINT. I'm WANDA. I keep the bar.", 'Our piece of the old card says:', "'One measure, red and sweet, like a grove in spring.'", 'The pickers think it means orange juice. It does not.']), INN_JAN25,
+      { when: { hours: [17, 23] }, lines: ["The grown-ups' house special gets a cherry", 'from our own hedge out back.', 'The little ridged red ones. Tart!', 'Guests make a face, then ask for another.'] },
+      { ok: innRain('grove'), lines: ['Rain on the groves! The growers are dancing.', 'Quietly. But they are dancing.'] },
+      { lines: ['Ours says:', "'One measure, red and sweet, like a grove in spring.'", 'The pickers think it means orange juice. It does not.'] },
+      { lines: ['Pickers stay upstairs all season.', 'The ones who picked the ridge fall asleep sitting up.'] },
+      { lines: ['A BLOSSBEE sat in the fruit bowl all morning.', 'It was very polite about it.'] }]),
+    ['grower', 5, 4, () => innLines(['The ridge groves are thirsty this year.', 'The lagoon groves are smug about it.'], [
+      { ok: innRain('grove'), lines: ['Rain at last! Even the ridge growers are smiling.', 'Not too much, mind. They have a reputation.'] }], 'inn-g-grower'), undefined, sit('down')],
+    ['picker', 9, 4, ['First day picking. I ate more than I picked.', 'The boss says everyone does. The boss is still smiling.'], undefined, sit('left')]);
+  AREAS.center2_g.npcs.push(
+    ['gardener', 5, 4, ['Two hundred crates this week.', "The BLOSSBEE did half of it. They don't mind."], undefined, sit('down')],
+    ['grower', 6, 6, ["Shh. My cousin's asleep. He picked the ridge today."], undefined, sit('up')]);
+  AREAS.center_c.npcs.push(
+    keep('center_c', ["Welcome to CAPE HALCYON. I'm OZZIE.", 'Launch crews eat here, so the kitchen runs on a countdown.'], [
+      piece('c', ["Welcome to CAPE HALCYON. I'm OZZIE. I keep the bar.", 'Our piece of the old card says:', "'Two dashes of bitter, for luck.'", 'The launch crews love that part.']), INN_JAN25,
+      { ok: innRain('cape'), lines: ['Rain at the Cape. Nobody launches in this.', 'So everybody comes in here instead.'] },
+      { when: { has: 'liftoff', chance: .4 }, lines: ['LIFTOFF BADGE! The range will let you in now.', 'Wave at the crews. They like that.'] },
+      { lines: ["Ours says: 'Two dashes of bitter, for luck.'", 'The launch crews love that part.'] },
+      { lines: ['On launch nights this room empties in ten seconds flat.', 'Then it fills right back up, and everybody talks at once.'] },
+      { lines: ['Night shift sleeps upstairs by day. Day shift, by night.', 'I change the sheets at noon and at midnight.'] }]),
+    ['engineer', 5, 4, () => innLines(['Off shift. I promised myself I would not talk about work.', '...Did you see the tower lights? Sorry. Off shift.'], [
+      { when: { hours: [5, 8] }, lines: ['Breakfast, then a twelve-hour shift.', 'I asked for soup. Apparently it is too early for soup.'] }], 'inn-c-eng'), undefined, sit('down')]);
+  AREAS.center_c.reads.push({ x: 5, y: 2, text: ['A binder left on the counter, open to one page:', "'3.2.1 The INN shall heal all monsters.", "Verification method: TBD.'"] },
+    { x: 10, y: 5, text: ['A monitor shows the pad camera, live.', 'Nothing is happening, very slowly.'] });
+  AREAS.center2_c.reads.push({ x: 10, y: 5, text: () => ['A monitor shows the weather over the pads.'].concat(innForecast('launch')) });
+  AREAS.center2_c.npcs.push(
+    ['elder', 5, 4, ['My friend and I both believe...', '...the throne of Sabalia should be restored.'], undefined, sit('down')],
+    ['hiker', 6, 4, ["We've never agreed on anything else.", 'Forty years. Not once.'], undefined, sit('down')],
+    ['keeper2', 5, 6, ['Our rightful king lives a long way off, across the sea.', 'He has never once asked us to do any of this.', 'We think that shows great dignity.'], undefined, sit('up')]);
+  const summer = () => cond({ badges: 4, months: [5, 6, 7, 8, 9, 10] }); // the winter visitors, here for the summer
+  AREAS.center_s.npcs.push(
+    keep('center_s', ["Welcome to SPIRIT CAMP. I'm ESME.", "I had a feeling you'd stop in.", 'I have that feeling about everyone. I am usually right.'], [INN_JAN25,
+      { when: { night: true, chance: .5 }, lines: ["Late, isn't it? This is when the camp is busiest.", 'Not with people, mostly.'] },
+      { ok: innRain('spirit'), lines: ["Rain on the pond. The lights out there don't mind it.", 'Neither do I. It keeps the road quiet.'] },
+      { lines: ['Most guests come for a reading. Some, for the quiet.', 'A few come for the pie. Those are my favorites.'] },
+      { lines: ["If the lights flicker upstairs, it's the wiring.", 'Probably. The electrician left in a hurry.'] },
+      { lines: ['At dusk the SEANKIT sit on the sills and watch the road.', "I don't know what they're waiting for. They don't say."] }]),
+    ['keeper', 4, 7, ['Off again? Better loved you couldn\'t be.', 'Will you not come back again?'], undefined, sit('right')],
+    ['gardener', 9, 4, () => innLines(['I came for one reading. That was three summers ago.', 'The INN gives me a discount now. And the good chair.'], [
+      { when: { night: true, chance: .5 }, lines: ['Shh. Listen.', '...No, nothing. I just like asking people to listen.'] }], 'inn-s-guest'), undefined, sit('left')],
+    ['tourist', 6, 4, () => innLines(["Vern and Bev, remember us? We're halfbacks now!"], [
+      { lines: ['Vern wants to see the lights on the pond.', "I'd rather watch from in here."] }], 'inn-s-bev'), undefined, sit('down', summer)],
+    ['angler', 5, 4, () => innLines(['Moved down from up north, then halfway back.', 'Snow twice a decade. Perfect.'], [
+      { lines: ["Bev's getting a reading tomorrow.", "It'll say: 'You'll be back.' We always are."] }], 'inn-s-vern'), undefined, sit('down', summer)]);
+  AREAS.center2_s.npcs.push(['artist', 5, 4, ['I read tea leaves. These are coffee grounds.', 'They say the same things, only louder.'], undefined, sit('down')]);
+  AREAS.center2_s.reads.push(...[1, 2].map(x => ({ x, y: 6, text: ['A brass warming pan hangs by the beds.', 'A label: "For warming beds only.', 'Nothing has ever been smuggled in it. Nothing."'] })));
+  AREAS.center_sc.npcs.push(
+    keep('center_sc', ["Welcome to the STARLIGHT INN. I'm JULIAN.", "We never close. I've checked."], [
+      piece('sc', ["Welcome to the STARLIGHT INN. I'm JULIAN. I keep the bar.", 'Our piece of the old card says:', "'Stir it, never shake it. Then one cherry.'", 'And on the back, just a year: 1894.']), INN_JAN25,
+      { ok: innRain('starlight'), lines: ["Some ask for it 'dry.' In this weather? Ha."] },
+      { when: { hours: [19, 23] }, lines: ["A guest wanted the grown-ups' house special 'perfect.'", "I said they're all perfect.", 'Turns out it means half sweet, half dry.', 'You learn something every night.'] },
+      { lines: ["Ours says: 'Stir it, never shake it. Then one cherry.'", 'And on the back, just a year: 1894.'] },
+      { lines: ['Actors come in after the STAGE show, still in costume.', 'Last night: a ghost, a pirate and a very tired horse.'] },
+      { lines: ['Guests ask where the stars are. I point at the STAGE.', "That's where we keep them, here."] }]),
+    ['keeper2', 2, 4, ["I'm in town for the STAGE auditions.", "I've been practising my bow.", '...That was it. Did you miss it?'], undefined, sit('down')],
+    ['birder', 9, 4, () => innLines(['The front desk said the city never sleeps.', 'I would like to, though. Just a little.'], [
+      { when: { hours: [23, 3] }, lines: ['It is the middle of the night and the street is still busy.', 'Where is everyone going? Where are they coming from?'] }], 'inn-sc-guest'), undefined, sit('down')]);
+  AREAS.center2_sc.npcs.push(
+    ['pilot', 5, 4, ['I drive the night bus out the BEACHLINE. I sleep days.', 'The PLATEPUP wave at the headlights. I wave back.'], undefined, sit('down')],
+    ['gardener', 6, 6, ['Room service brought me one orange on a silver plate.', "I've never felt so important."], undefined, sit('up')]);
+}
 // ---------- healing center interiors (one per town; Palm Haven's Inn) ----------
 // Legend (indoor maps): . floor, W wall, C counter, Q storage PC, V battle-sim terminal, U stairs,
 // p potted plant, t table, m door mat. Stairs are warp tiles; the mat row exits to the town door.
 function buildCenter(up = 'center2', out = ['town', 24, 24]) {
-  const m = ['WWWWWWWGNWWW', 'W...n....QUW', 'W.CCCCC....W', 'W..........W', 'W..........W', 'Wp...tt...pW', 'W..........W', 'W....mm....W'].map(r => r.replace('n', '.').split('')); // N = notice board beside the wall map
+  const m = ['WWwWWwWGNWWW', 'W.ggn....QUW', 'W.CCCCC....W', 'W.hh.......W', 'W..........W', 'Wp..htth..pW', 'W..........W', 'W....mm....W'].map(r => r.replace('n', '.').split('')); // N = notice board beside the wall map; g bar-back and h stools: the innkeeper's corner
   return {
     name: 'INN', indoor: true, quiet: true, MW: 12, MH: 8, map: m, route: null, start: [5, 6],
     signs: [], buildings: [],
-    npcs: [['nurse', 4, 1, ['Welcome to the INN!'], 'heal']],
+    npcs: [['nurse', 4, 1, ['Welcome to the INN!'], 'heal']], reads: [],
     warps: [{ x: 10, y: 1, to: up, tx: 10, ty: 2, dir: 'down' }],
     exit(nx, ny) { if (ny >= 8 && nx >= 5 && nx <= 6) return out.slice(); },
   };
 }
 function buildCenter2(down = 'center') {
-  const m = ['WWWWWWWWWWWW', 'W.Q..V....UW', 'W..........W', 'W..........W', 'W..........W', 'Wp...tt...pW', 'W..........W', 'WWWWWWWWWWWW'].map(r => r.split(''));
+  const m = ['WWWwWWWWwWWW', 'W.Q..V.bb.UW', 'W..........W', 'W..........W', 'W..........W', 'W...htth..pW', 'Wzz........W', 'WWWWWWWWWWWW'].map(r => r.split('')); // b bookshelf, z guest beds, h stools
   return {
     name: 'INN 2F', indoor: true, quiet: true, MW: 12, MH: 8, map: m, route: null, start: [10, 2],
-    signs: [], buildings: [],
+    signs: [], buildings: [], reads: [],
     npcs: [
       ['elder', 3, 3, ['I help monsters remember moves.'], 'relearn'],
       ['girl', 8, 3, ['I tutor special moves.'], 'tutor'],
@@ -2473,6 +2581,208 @@ function buildCenter2(down = 'center') {
     warps: [{ x: 10, y: 1, to: down, tx: 10, ty: 2, dir: 'down' }],
     exit() { },
   };
+}
+// ---------- Inn life: per-town people, shelves, guest books and the notice board (roomsInns() adds them to the clones) ----------
+// town = the outdoor area, routes = nearby route areas (board forecast and night list), gym = that town's gym area.
+// tiles = per-Inn furniture over the shared layout [x, y, char] (1F), tiles2 (2F). Everything else is text.
+const INNS = {
+  center: { up: 'center2', town: 'town', routes: ['trail'], tiles: [[4, 6, 'r'], [5, 6, 'r'], [6, 6, 'r'], [7, 6, 'r']], tiles2: [[1, 5, 'r'], [2, 5, 'r']],
+    win: [['Through the window: the pond. A Driplet is doing laps.'], ['Through the window: porch lights, all over PALM HAVEN.']],
+    table: ['A sugar bowl, a vase of hibiscus,', 'and a game of checkers nobody ever finishes.'],
+    book: ['"Stopped for one night. Stayed four. Will be back."', '"The Driplets sang all night. We think it was singing."', '"Came to see my grandson. He was out. Had the soup."'],
+    shelf: [["A book: 'IT IS NOT A ROACH: The Palmetto Bug, Defended.'", 'The author seems very upset about something.'],
+      ['A thick stack of pages: BOOK REVIEW: THE INN MENU.', 'It runs to nine thousand words.', 'The verdict, on the last page: "The soup is fine."'],
+      ['Travel guides, a cookbook, and a novel...', '...with the last page torn out.'],
+      ['A photo album of INN guests. Everyone is squinting.'],
+      ['A bird guide. Someone drew a little hat on the FLUFFINCH.']],
+    board: [
+      { t: 'LOST: ONE SANDAL', x: ['Left foot, blue. Last seen near the pond.', 'If a Driplet has it, let it keep it. It looked happy.'] },
+      { t: 'FOR SALE: ROWBOAT', x: ['Rowboat, one oar. Goes in circles, but it goes.', 'Second oar available. Make an offer.'] },
+      { t: 'WANTED: BURRBIT WALKER', x: ['Someone to walk my BURRBIT in the mornings.', 'It has walked itself twice. Both times to the INN.'] },
+      { t: 'GARDEN CLUB', x: ['Garden club meets Thursday on the INN porch.', 'Bring a cutting, take one. Do not bring a THORNET.'] },
+      { t: 'PORCH SALE', w: { dow: [4, 5, 6] }, x: ['Porch sale this Saturday. Mostly fishing rods.', 'Some of them are even straight.'] },
+      { t: 'LIBRARY CART', x: ['The library cart visits the INN porch on Tuesdays.', 'Late fee: one story about where you have been.'] },
+      { t: 'NEW IN TOWN?', x: ['Welcome to PALM HAVEN! THORNWILD TRAIL is north.', 'The pond is north too, but wetter.'] },
+      { t: 'TO WHOEVER', x: ['To whoever keeps moving the stools at the bar:', 'They were fine where they were. -HATTIE'] },
+      { t: 'LOST: RED KITE', x: ['Red kite, long tail. Last seen heading north, fast.', 'If you are on THORNWILD TRAIL, please look up.'] },
+      { t: 'BAKE SALE', x: ['Bake sale on Sunday for the school roof.', 'Everything is lemon. We had a lot of lemons.'] }],
+    news: [
+      { t: 'HOMETOWN NEWS', w: { badges: 1 }, x: () => [`Our own young trainer now holds ${innNum(badges.length)} badge${badges.length > 1 ? 's' : ''}.`, 'Their mom asked us to post this. She will be checking.'] },
+      { t: 'THANK YOU', w: { quest: 'show_glimmoth' }, x: ['Thank you for showing me the moth that glows!', 'I drew it. It is on our fridge now. -MILO'] },
+      { t: 'PARCEL ARRIVED', w: { quest: 'parcel_beacon' }, x: ['OPAL says ROOK got his parcel up in BEACON INLET.', 'She is already packing the next one.'] }] },
+  center_b: { up: 'center2_b', town: 'beacon', routes: ['gate', 'beach'], gym: 'gym1', tiles: [[1, 0, 'w'], [3, 0, 'w'], [3, 5, 'h'], [4, 5, 't'], [7, 5, 't'], [8, 5, 'h']], tiles2: [[1, 0, 'w']],
+    win: [['Through the window: the red lighthouse and the inlet.'], ['Through the window: boat lights bobbing on the inlet.']],
+    table: ['A card: "No water jugs at dinner, please."', '"Some guests kept passing their cups over them', 'before a toast."'],
+    book: ['"A GULLIT took my sandwich. Then my napkin."', '"Woke to the boats at four. Slept till noon."', '"Room smelled of salt and coffee. Would stay again."'],
+    shelf: [["'SOLD BY THE GALLON: Land Deals of the Great Boom.'", 'Someone has underlined every page,', "and written 'RENT!' in the margins."],
+      ['SABALIA GUIDEBOOK. The first page reads:', '"Confidence: high about the beaches.', 'Medium about the food. Low about the ghosts."'],
+      ['KNOTS FOR EVERY OCCASION.', 'Chapter two is mostly about untying chapter one.'],
+      ['A harbor logbook: every boat that ever tied up here.', 'THE SALTY BISCUIT appears forty times. Always leaving.'],
+      ["Last year's tide tables. Still mostly right."]],
+    board: [
+      { t: 'TIDES', x: ['High tide early, low by lunch, high again by supper.', 'Fish accordingly.'] },
+      { t: 'BOAT FOR SALE', x: ['THE SALTY BISCUIT, eighteen feet.', 'Freshly painted on one side.', 'Viewings by appointment. Good side first.'] },
+      { t: 'BAIT SHOP HOURS', x: ['Open from dawn until the bait runs out.', 'Some days that is dawn.'] },
+      { t: 'LOST: TACKLE BOX', x: ['Green, with a LAMPKRILL sticker on the lid.', 'Inside: hooks, a sandwich, and my lucky sock. Reward.'] },
+      { t: 'NET MENDING', x: ['Net mending circle, Wednesdays on the south wall.', 'Bring a net. Leave with smaller holes.'] },
+      { t: 'TO THE INN', x: ['Your coffee tastes like the inlet. -A REGULAR', 'Under it: "The inlet tastes like our coffee. -THE INN"'] },
+      { t: 'PLEASE DO NOT FEED', x: ['Please do not feed the GULLIT on the porch.', 'They have friends. The friends have friends.'] },
+      { t: 'FISH FRY', w: { dow: [5] }, x: ['Fish fry tonight down by the harbor.', 'Bring a plate. Bring a fish, if you have one spare.'] },
+      { t: 'DECKHAND WANTED', x: ['Deckhand wanted for the early boats.', 'Must be good with knots and quiet before sunrise.'] },
+      { t: 'UPWELLING SEASON', w: { months: [11, 12, 1, 2] }, x: ['The inlet runs cold. The LAMPKRILL glow brighter.', 'Bring a coat to the night docks.'] }],
+    news: [
+      { t: 'GYM NEWS', w: { has: 'coquina' }, x: ['BEA lost a match to a young challenger.', 'She wants a rematch and a sandwich, in that order.'] },
+      { t: 'FROM ROOK', w: { quest: 'parcel_beacon' }, x: ['Got the parcel from Mom. Thanks to whoever carried it.', 'I would write more, but the fish are biting. -ROOK'] },
+      { t: 'COLD TRICK', w: { quest: 'seed_frost' }, x: ["MARIN's LAMPKRILL can puff frost now.", 'Please stop asking it to chill your drinks.'] },
+      { t: 'SHELL SAVINGS', w: { quest: 'show_coquarch' }, x: ['TESS is saving up for a COQUARCH of her own.', 'Donations of nice shells are welcome.'] }] },
+  center_g: { up: 'center2_g', town: 'grove', routes: ['beach', 'lagoon', 'ridge'], gym: 'gym2', launch: 3, tiles: [[1, 5, 'O'], [10, 5, 'O']], tiles2: [[10, 5, 'O']],
+    win: [['Through the window: rows and rows of orange trees.'], ['Through the window: dark groves. The air smells sweet.']],
+    table: ['A bowl of oranges. A card says TAKE ONE.', 'A second, smaller card says NOT THAT ONE.'],
+    book: ['"The room smelled of oranges. So did my socks."', '"The pickers upstairs snore in harmony."', '"Came for a day. Picked for a week. Paid in oranges."'],
+    shelf: [['A thick book:', "'MANAWEE: Much More Than You Wanted To Know.'", 'The index alone is longer than most books.'],
+      ['A thick old book: PROGRESS AND POVERTY.', 'Nearly every line is underlined.', 'Chapter one has "YES!!" in the margin. Twice.'],
+      ['A seed catalog with every single page folded down.'],
+      ["A grower's almanac, held together with twine and hope."]],
+    board: [
+      { t: 'PICKERS WANTED', x: ['Pickers wanted for the ridge groves. Early start.', 'Keep all you can carry. It is fewer than you think.'] },
+      { t: 'FOR SALE: LADDER', x: ['Orchard ladder, three legs.', 'Stands up straighter than most people.'] },
+      { t: 'LOST: STRAW HAT', x: ['Straw hat, wide brim, lost somewhere in the groves.', 'It is probably on a BLOSSBEE. Please ask nicely.'] },
+      { t: 'ONE ORANGE MISSING', x: ['Someone takes one orange from every crate on the dock.', 'Just one. We think it is a JUICEJAW. We cannot prove it.'] },
+      { t: 'MARMALADE CLASS', x: ['Marmalade class on Saturday morning.', 'You will leave with one jar and very sticky elbows.'] },
+      { t: 'GROWERS SAY', x: ['Old growers say: rain before seven, oranges by eleven.', 'Young growers say: check the forecast. It is right here.'] },
+      { t: 'BLOSSOM WEEK', w: { months: [3, 4] }, x: ['The groves are in bloom. The whole town smells sweet.', 'Please do not sneeze on the trees.'] },
+      { t: 'HARVEST', w: { months: [11, 12, 1, 2] }, x: ['Harvest season. Crates stack up on the dock every morning.', 'If a crate looks heavy, it is. Lift with your knees.'] },
+      { t: 'GYM VISITORS', x: ["Visitors to CLEM's gym: please do not pick the fruit.", 'It is for the bugs.'] }],
+    news: [
+      { t: 'GYM NEWS', w: { has: 'blossom' }, x: ['CLEM lost a match to a young challenger!', 'She says her bugs were only being polite.'] },
+      { t: 'TURTLE NESTS', w: { quest: 'show_shellhatch' }, x: ['COBY has made a sign: TURTLE NESTS, DO NOT STEP.', 'He has made eleven of them. Please read at least one.'] },
+      { t: 'SOLD OUT', w: { quest: 'crate_lagoon' }, x: ["CAPTAIN LOU's night tours are sold out again.", 'MAE says it is the oranges. MAE is probably right.'] },
+      { t: 'TASTE ONE', w: { quest: 'seed_spray' }, x: ["HAL's trees perked right up after the dry spell.", 'Free samples at his door while they last.'] }] },
+  center_c: { up: 'center2_c', town: 'cape', routes: ['lagoon', 'beachline', 'river'], late: ['liftoff', 'launch'], gym: 'gym3', launch: 1, tiles: [[10, 5, 'd']], tiles2: [[10, 5, 'd']],
+    win: [['Through the window: launch towers, far off.'], ['Through the window: red tower lights, blinking.']],
+    table: ['Napkins on the table, covered in arithmetic.', "One just says 'MARGIN?' and is circled three times."],
+    book: ['"Saw a launch from the porch! Or a very bright bird."', '"Quiet night. Then at 3 AM the whole building cheered."', '"Every conversation in the bar ends in a countdown."'],
+    shelf: [["A book: 'TWO WEEKS FROM NOW: A History of Launch Dates.'", 'The bookmark has been moved back twice.'],
+      ['A slim book: ONE RULE FOR WEIGHING EVIDENCE.', 'Page one is a single formula.', 'The other three hundred pages are commentary.'],
+      ['A star chart with the launch towers drawn in pencil.'],
+      ['A paperback mystery. Someone wrote the ending on page one,', 'then rubbed it out. Mostly.']],
+    board: [
+      { t: 'CAUSEWAY CARPOOL', x: ['Launch-day carpool to the causeway. Leaves five sharp.', 'Coffee not provided. Coffee strongly advised.'] },
+      { t: 'LOST: LUNCHBOX', x: ['Silver lunchbox, covered in stickers.', 'Please return it. My lunch is in there.'] },
+      { t: 'QUIET PLEASE', x: ['Night crews sleep upstairs in the daytime.', 'Please knock softly. Or better, not at all.'] },
+      { t: 'ROCKET CLUB', w: { dow: [4, 5, 6] }, x: ['Bottle rocket club, Saturday at LAUNCH VIEW PARK.', 'Goggles required. So is a grown-up.'] },
+      { t: 'ROOM WITH A VIEW', x: ['Room for rent with a view of the launch towers.', 'The view is from the roof. Ladder included.'] },
+      { t: 'PERCHSPARK NOTICE', x: ['PERCHSPARK are back on the BEACHLINE power lines.', 'They are not nesting. They are charging.'] },
+      { t: 'WATCH PARTY', x: ['Launch watch party on the INN porch. Bring a chair.', 'Bring a spare chair. Somebody always forgets.'] },
+      { t: 'FOUND', x: ['On the porch: one glove, one bolt, one tiny wrench.', 'Claim at the bar. Describe the wrench.'] }],
+    news: [
+      { t: 'GYM NEWS', w: { has: 'liftoff' }, x: ["VEGA's gym has a new LIFTOFF BADGE holder.", 'The LAUNCH RANGE road east of town is open to them now.'] },
+      { t: 'ROCKET BIRD', w: { quest: 'show_pouchbill' }, x: ['A POUCHBILL can hold a whole fish. NOVA has checked.'] },
+      { t: 'JUICE IS IN', w: { quest: 'crate_cape' }, x: ["RITA's launch-day juice has arrived. Thank you, courier!", 'Get it while it is cold.'] },
+      { t: 'CAKE VIEWING', w: { quest: 'seed_peel' }, x: ["PIP's launch-day cake smells just like the groves.", 'Viewing only. Tasting on launch day.'] },
+      { t: 'TICKET FOUND', w: { quest: 'ticket_cape' }, x: ['TOBY has his front-row ticket back.', 'He turned his house upside down for it.', 'It is right side up again now.'] }] },
+  center_s: { up: 'center2_s', town: 'spirit', routes: ['spirit', 'river', 'river_n'], launch: 3, moon: true, tiles: [[8, 3, 'r'], [9, 3, 'r'], [8, 4, 'r'], [9, 4, 'r']], tiles2: [[1, 4, 'r'], [2, 4, 'r'], [1, 5, 'r'], [2, 5, 'r']],
+    win: [['Through the window: the pond, very still.'], ['Through the window: small lights drift over the pond.', 'They are not fireflies.']],
+    table: ['A deck of fortune cards, face down.', 'The top card is warm.'],
+    book: ['"Got a reading. Was told I would come back. Here I am."', '"Slept well. I am told I talk in my sleep. Hm."', '"Polite cat on the stairs. Apparently not the INN cat."'],
+    shelf: [['A fat binder:', 'SLEEPY TEA: MUCH MORE THAN YOU WANTED TO KNOW.', 'The answer is on page 61:', "a smaller cup, a few hours earlier than you'd think."],
+      ["An old visitors' log from the camp's early days.", 'Nobody here recognizes some of the handwriting.'],
+      ['A crossword book, all filled in, in two different hands.', 'One of the hands is very faint.'],
+      ['HOUSEPLANTS FOR SHADY ROOMS. It has been well used.']],
+    board: [
+      { t: 'READINGS', x: ['Readings daily at the cottages. Walk-ins welcome.', 'They usually knew you were coming.'] },
+      { t: 'QUIET BY THE POND', x: ['Please keep your voice low near SPIRIT POND.', 'The lights over the water are shy.'] },
+      { t: 'LOST: ONE GLOVE', x: ['Lost: one glove, left hand. Found: one glove, right hand.', 'If you have mine, we could share.'] },
+      { t: 'FOUND ON THE PORCH', x: ['Found on the porch: a strong feeling.', 'Claim it at the desk. Please describe the feeling.'] },
+      { t: 'LANTERN WALK', w: { dow: [4, 5, 6] }, x: ['Lantern walk Saturday at nine, from the INN porch.', 'Stay with the group. Count the group twice.'] },
+      { t: 'SEANKIT', x: ['If a SEANKIT stares at a corner of your room,', 'do not move the furniture. It has its reasons.'] },
+      { t: 'CHOIR', x: ['Choir practice Thursday evening. All voices welcome.', 'We are always short of tenors. Always.'] },
+      { t: 'PORCHGLOW', x: ['PORCHGLOW gather under the porch lights after dark.', 'Please do not shoo them. They like the company.'] },
+      { t: 'RIVER ROAD', x: ['The ford on RIVER ROAD SOUTH is shallow this week.', 'Mind the SNAPLING. They mind you.'] }],
+    news: [
+      { t: 'A FAMILIAR FACE', w: { quest: 'show_seancat' }, x: ['ODETTE says thank you for bringing the SEANCAT by.', "She still hears purring by the window. She doesn't mind."] },
+      { t: 'LETTERS ARRIVED', w: { quest: 'letters_fort' }, x: ['The old letters from the fort have reached MADAME SOL.', 'She says they were glad to arrive.'] },
+      { t: 'NEW CLOAK', w: { quest: 'costume_spirit' }, x: ["MADAME VEY's new cloak came all the way from the city.", 'She says it feels haunted. She means it kindly.'] }] },
+  center_sc: { up: 'center2_sc', town: 'starlight', routes: ['beachline'], gym: 'gym4', launch: 3, tiles2: [[9, 6, 'z'], [10, 6, 'z'], [10, 5, '.'], [10, 0, 'w']],
+    tiles: [[10, 0, 'w'], [4, 5, '.'], [7, 5, '.'], [1, 5, '.'], [10, 5, '.'], [1, 7, 'p'], [10, 7, 'p'], [2, 5, 't'], [3, 5, 'h'], [8, 5, 'h'], [9, 5, 't'], ...[3, 4, 5, 6].flatMap(y => [[5, y, 'r'], [6, y, 'r']])],
+    win: [['Through the window: busy streets, and a lot of hats.'], ['Through the window: the city lights. Not one real star.']],
+    table: ['A brass lamp and the paper, open to the theater page.'],
+    book: ['"Fountain view! Every color, all night long."', '"Too bright to sleep. Would not change a thing."', '"Saw the STAGE show twice. Still no idea how."'],
+    shelf: [['An old novel, so well read it falls open by itself.', 'The chapter: a city magistrate defends himself', 'with a red-hot plough blade.'],
+      ['A city map folded wrong so often it only folds wrong.'],
+      ['A STARLIGHT STAGE program, signed by SABLE.', 'Or by someone with very similar handwriting.'],
+      ['The city phone book. Someone has circled every bakery.']],
+    pin: { t: 'BOARD RULES', x: ['Post anything. Every notice must be at least two of:', 'true, kind, or needed.'] },
+    board: [
+      { t: 'RE: THE COFFEE', n: 3, x: ['"The INN coffee is awful."', 'Written under it: "True. Not kind. Not needed."'] },
+      { t: 'LOST: ROOM KEY', x: ['Lost: a brass room key shaped like a star.', 'If found, please do not open anything with it.'] },
+      { t: 'STAGE TONIGHT', x: ['STARLIGHT STAGE: a show every night.', 'SABLE never repeats a trick. Book early.'] },
+      { t: 'FOUNTAIN SHOW', x: ['The LAKE LUMA fountain lights up in every color after dark.', 'Bring a blanket. Do not bring a swimsuit.'] },
+      { t: 'A REQUEST', x: ['To the trumpet player across the street:', 'You are getting much better.', 'Please get better earlier in the day.'] },
+      { t: 'LOST: GOSSIPET', x: ['Lost: one GOSSIPET, bright green. Answers to its name.', 'Also answers to everything else.', 'Mind your language near trees.'] },
+      { t: 'CITY TOURS', x: ['Walking tours of downtown, every morning at ten.', 'Wear comfortable shoes. The city is bigger than it looks.'] },
+      { t: 'LOBBY CHAIRS', x: ['Please return the lobby chairs to the lobby.', 'Three are in room six. Room six knows what it did.'] }],
+    news: [
+      { t: 'GYM NEWS', w: { has: 'encore' }, x: ['SABLE lost a match to a young challenger!', 'She took a bow anyway. She always takes a bow.'] },
+      { t: 'FRONT ROW', w: { quest: 'ticket_cape' }, x: ["INES says TOBY's lost ticket made it home to CAPE HALCYON.", 'The STAGE thanks the courier.'] },
+      { t: 'CLOAK DELIVERED', w: { quest: 'costume_spirit' }, x: ["ODETTE's cloak reached MADAME VEY at SPIRIT CAMP.", 'Next she is making SABLE a cape that changes color.'] },
+      { t: 'OPENING NIGHT', w: { quest: 'show_seancat_stage' }, x: ['DIRECTOR HALE: the ghost story opens to a full house.', 'Thank you to the SEANCAT who came to the audition.'] }] },
+};
+const INN_OF = {}; for (const k in INNS) INN_OF[k] = INN_OF[INNS[k].up] = INN_OF[INNS[k].town] = k; // any area -> the Inn whose board and shelf it uses
+const INN_NEWS = [{ t: 'INDEX CLUB', w: { seen: 10 }, x: () => [`INDEX CLUB: the record for kinds seen this year is ${seen.length}.`, 'The record holder has not been to a single meeting.'] }];
+const innNum = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n] || String(n);
+const innOk = w => !w || (typeof w === 'function' ? w() : cond(w));
+// altLines plus `ok: () => boolean` for conditions cond() has no key for (the weather outside: indoor `weather` is always clear)
+function innLines(base, alts, tag) { return altLines(base, alts.map(a => a.ok ? Object.assign({}, a, { when: Object.assign(a.ok() ? { seen: 0 } : { badges: 99 }, a.when) }) : a), tag); }
+const innRain = town => () => areaWeather(town) === 'rain';
+const INN_JAN25 = { when: { date: '1-25' }, lines: ["Tonight the grown-ups' special gets a spoon", 'of something herbal, for the poet.'] };
+function innPlace(a) { return DATA.routes[AREAS[a].route].name; }
+function innLabel(a) { return RM_ROUTES[a] ? `ROUTE ${RM_ROUTES[a]}` : innPlace(a); }
+function innPack(bits) { const out = []; for (const b of bits) { const s = out.length ? out[out.length - 1] + ' ' + b : null; if (s && wrap(s, 144).length <= 2) out[out.length - 1] = s; else out.push(b); } return out; }
+function innHour(h) { return h === 0 ? 'midnight' : h === 12 ? 'noon' : `${(h + 11) % 12 + 1} ${h < 12 ? 'AM' : 'PM'}`; }
+function innForecast(a) { // weather is a fixed function of area and hour (areaWeather), so this is what will really happen
+  const now = clockNow(), runs = [], wx = w => ({ rain: 'rain', sand: 'sandstorms', sun: 'harsh sun', snow: 'snow' })[w] || 'clear';
+  for (let k = 0; k < 6; k++) { const d = new Date(now.getTime() + k * 3600e3), w = areaWeather(a, d); if (!runs.length || runs[runs.length - 1].w !== w) runs.push({ w, h: d.getHours() }); }
+  if (runs.length === 1) return [`${innPlace(a)}: ${wx(runs[0].w)} for the next six hours.`];
+  return [`The next six hours on ${innPlace(a)}:`].concat(innPack(runs.map((r, i) => `${i ? innHour(r.h) : 'Now'}: ${wx(r.w)}.`)));
+}
+function innTonight(a) { // tonight's table for this month, commonest first; only kinds already in the INDEX are named
+  const R = DATA.routes[AREAS[a].route], mo = clockNow().getMonth() + 1, s = (R.nightSeason || []).find(x => x.months.includes(mo));
+  const tbl = (s ? s.table : R.night).slice().sort((p, q) => q[1] - p[1]), known = tbl.filter(([id]) => seen.includes(id)).map(([id]) => SPECIES[id].name), unk = tbl.length - known.length;
+  if (!known.length) return [`After dark on ${innPlace(a)}:`, `${innNum(tbl.length)} kinds come out. You have logged none of them yet.`.replace(/^./, c => c.toUpperCase()), 'Take a lantern.'];
+  return (known.length === 1 ? [`After dark on ${innPlace(a)}: ${known[0]}.`] : [`After dark on ${innPlace(a)}, commonest first:`].concat(innPack(known.map((n, i) => n + (i === known.length - 1 ? '.' : ',')))))
+    .concat(unk ? [`Also ${innNum(unk)} kind${unk > 1 ? 's' : ''} you have not logged yet.`] : []);
+}
+function innRematch(areas) { // trainers who have rested since you beat them, on the nearby routes and in the town gym
+  const ready = {}; for (const [id, t] of Object.entries(DATA.trainers)) if (areas.includes(t.area) && beaten.includes(id) && !defeated(id)) ready[t.area] = (ready[t.area] || 0) + 1;
+  const out = Object.entries(ready).slice(0, 2).map(([a, n]) => AREAS[a].route ? `${n > 1 ? `${innNum(n)} trainers` : 'A trainer'} on ${innPlace(a)} ${n > 1 ? 'have' : 'has'} rested up.` : `The ${AREAS[a].name} is ready for rematches.`);
+  return out.length ? { t: 'REMATCHES', x: out.map(s => s[0].toUpperCase() + s.slice(1)).concat(['They would like another go.']) } : null;
+}
+function innMoon() { // the real moon tonight, from the mean synodic month (good to a day)
+  const d = clockNow(), t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 21), f = (((t - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / 29.530589) % 1 + 1) % 1;
+  return { t: 'MOON TONIGHT', x: [['New moon tonight. The pond lights show best in the dark.'], ['A thin moon tonight, growing.'], ['Half a moon tonight, and growing.'], ['Nearly full tonight, and growing.'],
+    ['Full moon tonight. Expect the cottages to be busy.'], ['Just past full tonight.'], ['Half a moon tonight, and shrinking.'], ['A thin moon tonight, nearly gone.']][Math.round(f * 8) % 8] };
+}
+function innShuffle(list, tag) { // the same order all day, a new one tomorrow; n = weight
+  const seenT = new Set(); return list.flatMap(n => Array.from({ length: n.n || 1 }, (_, j) => [dayRoll(`${tag}:${n.t}:${j}`, 1e9), n])).sort((a, b) => a[0] - b[0]).map(p => p[1]).filter(n => !seenT.has(n.t) && seenT.add(n.t));
+}
+function innNotices(k) { // today's stack for an Inn's board: news about you, the forecast, town notices, tonight's monsters, launches
+  const I = INNS[k], routes = I.routes.concat(I.late && badges.includes(I.late[0]) ? [I.late[1]] : []), txt = n => ({ t: n.t, x: typeof n.x === 'function' ? n.x() : n.x });
+  const news = innShuffle(I.news.concat(INN_NEWS).filter(n => innOk(n.w)), 'inn-news:' + k).map(txt), town = innShuffle(I.board.filter(n => innOk(n.w)), 'inn-town:' + k).map(txt);
+  const fc = dayPick('inn-fc:' + k, routes), tn = dayPick('inn-tn:' + k, routes);
+  let ln = []; if (I.launch && dayRoll('inn-launch:' + k, I.launch) === 0) try { ln = (launchNotice() || []).filter(s => typeof s === 'string' && s.trim()).slice(0, 4); } catch (e) { ln = []; }
+  const rm = innRematch(routes.concat(I.gym || [])), c = [ // [priority, place on the board, notice]: the five most important, shown in board order
+    [0, 0, I.pin], [0, 2, { t: `FORECAST: ${innLabel(fc)}`, x: innForecast(fc) }], [I.launch === 1 ? 0 : 4, 7, ln.length && { t: 'LAUNCH NEWS', x: ln }], [1, 1, news[0]],
+    [2, 5, { t: `OUT TONIGHT: ${innLabel(tn)}`, x: innTonight(tn) }], [2, 3, town[0]], [3, 4, I.moon && innMoon()], [dayRoll('inn-rm:' + k, 2) ? 3 : 7, 6, rm], [5, 8, town[1]], [6, 9, town[2]]];
+  return c.filter(e => e[2]).sort((p, q) => p[0] - q[0]).slice(0, 5).sort((p, q) => p[1] - q[1]).map(e => e[2]);
+}
+function innBoard() { // A on a notice opens it, A at its end moves on to the next; B in a notice backs out to the list, B in the list leaves
+  const k = INN_OF[areaName], A = AREA, list = k ? innNotices(k) : A.route && !A.indoor ? [{ t: 'FORECAST', x: innForecast(areaName) }, { t: 'OUT TONIGHT', x: innTonight(areaName) }] : [];
+  if (!list.length) { say(['NOTICE BOARD', 'Nothing is posted today.']); return; }
+  const d = clockNow(), head = `POSTED ${'SUN MON TUE WED THU FRI SAT'.split(' ')[d.getDay()]} ${'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')[d.getMonth()]} ${d.getDate()}`;
+  const open = i => openMenu({ x: 4, y: 4, w: 152, i, onBack: () => { menu = null; }, items: [{ label: head, disabled: true }].concat(list.map((n, j) => ({ label: n.t,
+    fn: () => { menu = null; say(n.x, () => open(j + 1 < list.length ? j + 2 : 1), () => open(j + 1)); } }))) });
+  open(1);
 }
 // room builder: AREAS.key = buildRoom({ name, rows, out: [area, x, y], npcs, reads, warps, start }) after the AREAS literal.
 // rows = equal-length strings with at least one door mat 'm' on the bottom row; walking down off any of those mats returns to `out`.
@@ -2755,7 +3065,7 @@ let card = null; // summary screen state {i, page}
 // ---------- world update ----------
 let turnT = 0, chain = false, bumpT = 0, emote = null;
 const BUDDY_LINES = ['MOSSLING wiggles its leaf happily!', 'MOSSLING nuzzles your hand.', 'MOSSLING hums a little tune.', 'MOSSLING spins around in a circle!', 'MOSSLING looks at you and smiles.'];
-function noticeBoard() { say(['NOTICE BOARD', 'Nothing is posted today.']); } // stub: A on any 'N' tile; the notice-board feature replaces this body
+function noticeBoard() { innBoard(); } // A on any 'N' tile: today's notices for that town (innBoard, beside the Inn builders)
 function interact() {
   const [dx, dy] = DIRS[player.dir], fx = player.x + dx, fy = player.y + dy;
   if (!buddy.spr.none && buddy.x === fx && buddy.y === fy) {
