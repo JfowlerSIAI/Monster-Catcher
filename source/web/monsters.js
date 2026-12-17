@@ -838,7 +838,7 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
         if (def.status || statusImmune(def, 'psn')) steps.push(msg(`It doesn't affect ${dName}...`));
         else { const x = setStatus(def, dSide, 'psn'); steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} was badly poisoned!`, ...x)); }
       } else if (ef.kind === 'frostbite') { // v0.41 status frostbite moves (DEEP CHILL)
-        if (def.status || statusImmune(def, 'frb')) steps.push(msg(`It doesn't affect ${dName}...`));
+        if (!canStatus(def, 'frb')) steps.push(msg(`It doesn't affect ${dName}...`));
         else { const x = setStatus(def, dSide, 'frb'); steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} got frostbite!`, ...x)); }
       } else if (ef.kind === 'heal') {
         const mx = maxHp(att); if (att.hp >= mx) steps.push(msg('Its HP is already full!'));
