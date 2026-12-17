@@ -3341,7 +3341,333 @@ addEventListener('contextmenu', e => e.preventDefault());
 
 // ---------- audio (tiny synth) ----------
 let AC = null, soundOn = localStorage.getItem('mc_sound') !== '0';
-function musicTick() { } // background music: called every frame from loop()
+// ---------- music: a small sequencer and the score ----------
+// musicTick() runs once per frame in every scene. It reads the game state to choose a track (musicWant), schedules
+// notes a short way ahead on the audio clock, and resyncs after the page was paused, during a scene fade and when the
+// track changes. Music has its own voices and gain nodes (tone() and the sound effects are untouched): one gain per
+// playing track ("lane") into one music bus. SOUND or MUSIC off fades the lane out and stops all music work. Nothing
+// here runs at load, and none of it runs without an AudioContext (the battle sim's tools load this file with none).
+let musicOn = localStorage.getItem('mc_music') !== '0';
+const MUS = { ac: null, bus: null, wave: null, vib: null, live: false, err: null, n: 0, nb: 0, dlg: null, ak: null, at: null, night: false, nt: 0,
+  bg: { key: null, T: null, pos: 0, next: 0, lane: null, dip: false }, jg: { T: null, pos: 0, next: 0, lane: null, end: 0 },
+  old: [null, null, null, null, null, null, null, null], oldT: [0, 0, 0, 0, 0, 0, 0, 0], ring: new Array(64).fill(null), ringT: new Float64Array(64), ringL: new Array(64).fill(null), ri: 0 };
+const MUS_AHEAD = .2, MUS_LEVEL = .5; // seconds scheduled ahead of the audio clock; music bus level (the sound effects stay on top)
+function musicTick() { // background music: called every frame from loop()
+  if (!AC || MUS.err) return;
+  try { musTick(); } catch (e) { MUS.err = e; try { musStop(); } catch (e2) { } } // a music fault must never stop the game loop
+}
+function musTick() {
+  if (!soundOn || !musicOn) { if (MUS.live) musStop(); return; } // off: silence once, then no work
+  if (MUS.ac !== AC) musSetup();
+  const now = AC.currentTime, J = MUS.jg, P = MUS.bg;
+  if (!MUS.live) { MUS.live = true; MUS.nb = badges.length; MUS.dlg = dialog; } else musCues(now);
+  for (let i = 0; i < 8; i++) if (MUS.old[i] && now > MUS.oldT[i]) { MUS.old[i].disconnect(); MUS.old[i] = null; }
+  if (J.end) { // a jingle has the floor; the track it interrupted waits and picks up where it was
+    if (J.T) musFill(J, now);
+    if (now < J.end) return;
+    J.end = 0; musRetire(J.lane, now); J.lane = null;
+  }
+  const want = musicWant();
+  if (want !== P.key) musPlay(P, want, now);
+  else if (P.T && !P.lane) musLane(P, now, true); // back after a jingle: fade in from where it stopped
+  if (!P.T) return;
+  const dip = !!fadeTo; // scene fade: dip with the picture; a new track (if any) starts when the fade ends
+  if (dip !== P.dip) { P.dip = dip; P.lane.gain.setTargetAtTime(dip ? .3 : 1, now, .08); }
+  musFill(P, now);
+}
+// what should play now: read from the game state, never pushed by battle code
+function musicWant() {
+  if (scene === 'title') return 'title';
+  if (scene === 'battle') {
+    if (!B || !B.foe) return null;
+    if (B.over && B.pod) return 'victory'; // caught
+    if (B.foe.hp <= 0 && B.gone && B.gone.foe && !(B.trainer && musAlive(B.trainer.team))) return 'victory';
+    if (!musAlive(team)) return null; // lost: quiet until home
+    return B.trainer ? (B.trainer.def && B.trainer.def.leader ? 'leader' : 'trainer') : 'wild';
+  }
+  if (scene !== 'world' || !AREA || encFlash > 0) return null; // the encounter flash has its own jingle; 'simidle' and the rest: silent
+  if (trainerEv) return 'spotted'; // a trainer has seen you (or you spoke to one) and the battle is coming
+  if (MUS.ak !== areaName) { MUS.ak = areaName; MUS.nt = 0; // per area, once: the table, then by kind (rooms added later are indoor)
+    MUS.at = MUSIC_AREAS[areaName] || (AREA.indoor ? (String(areaName).startsWith('gym') ? 'gym' : String(areaName).startsWith('center') ? 'inn' : 'house') : AREA.route ? 'route' : 'orchard'); }
+  const T = MUSIC_TRACKS[MUS.at];
+  if (T && T.night) { if (time >= MUS.nt) { MUS.nt = time + 1; MUS.night = isNight(); } if (MUS.night) return T.night; } // clock read once a second
+  return MUS.at;
+}
+function musAlive(list) { if (!list) return false; for (let i = 0; i < list.length; i++) if (list[i] && list[i].hp > 0) return true; return false; }
+// moments the game marks with a sound effect and no music: a badge in battle, healing at the Inn
+function musCues(now) {
+  if (badges.length !== MUS.nb) { const up = badges.length > MUS.nb; MUS.nb = badges.length; if (up && scene === 'battle') musJingle('badge', now, .7); } // after sfx.levelUp
+  if (dialog !== MUS.dlg) { MUS.dlg = dialog; if (dialog && scene === 'world' && dialog.pages && dialog.pages[0] && dialog.pages[0][0] === 'Your team is fully healed!') musJingle('heal', now, .45); } // after sfx.save
+}
+function musJingle(key, now, delay) {
+  const T = musTrack(key), J = MUS.jg, P = MUS.bg; if (!T) return;
+  if (P.lane) { P.lane.gain.setTargetAtTime(0, now, .06); musRetire(P.lane, now); P.lane = null; } // the track steps aside, keeping its place
+  if (J.lane) { J.lane.gain.setTargetAtTime(0, now, .03); musRetire(J.lane, now); }
+  J.T = T; J.pos = 0; J.next = now + delay; musLane(J, now, false); J.end = J.next + T._len * T._dt + .25;
+}
+function musPlay(P, key, now) {
+  if (P.lane) { P.lane.gain.setTargetAtTime(0, now, .05); musRetire(P.lane, now); P.lane = null; } // old notes end on their own, silent
+  P.key = key; P.T = key ? musTrack(key) : null; P.pos = 0; P.next = now + .06;
+  if (P.T) musLane(P, now, false);
+}
+function musLane(P, now, fadeIn) {
+  const g = AC.createGain(); g.gain.setValueAtTime(fadeIn ? 0 : 1, now); if (fadeIn) g.gain.setTargetAtTime(1, now, .15);
+  g.connect(MUS.bus); P.lane = g; P.dip = false;
+}
+function musRetire(lane, now) { // cut a faded lane's long notes short, and disconnect the lane once they are over
+  if (!lane) return;
+  for (let i = 0; i < 64; i++) if (MUS.ringL[i] === lane) { if (MUS.ringT[i] > now + .4) MUS.ring[i].stop(now + .4); MUS.ring[i] = MUS.ringL[i] = null; }
+  let k = 0; for (let i = 1; i < 8; i++) if (!MUS.old[i] || (MUS.old[k] && MUS.oldT[i] < MUS.oldT[k])) k = i;
+  if (MUS.old[k]) MUS.old[k].disconnect(); MUS.old[k] = lane; MUS.oldT[k] = now + 4;
+}
+function musStop() {
+  for (const P of [MUS.bg, MUS.jg]) { if (P.lane) { P.lane.gain.setTargetAtTime(0, P.lane.context.currentTime, .03); musRetire(P.lane, P.lane.context.currentTime); } P.lane = null; P.T = null; }
+  MUS.bg.key = null; MUS.jg.end = 0; MUS.live = false;
+}
+// schedule every step that starts before now + MUS_AHEAD
+function musFill(P, now) {
+  const T = P.T, dt = T._dt, until = now + MUS_AHEAD;
+  if (P.next < now) P.next = now + .03; // behind (page paused, a long frame, after a jingle): carry on from here, no burst
+  while (P.next < until) {
+    musStep(P, T, P.pos, P.next);
+    P.next += dt;
+    if (++P.pos >= T._len) { if (T.once) { P.T = null; return; } P.pos = T._loop; }
+  }
+}
+function musStep(P, T, p, t) {
+  const V = T._v, dt = T._dt, sw = T._sw;
+  for (let i = 0; i < V.length; i++) {
+    const v = V[i], e = v.at[p % v.L]; if (e < 0) continue;
+    const q = p + v.d[e], t0 = t + (p & 1 ? sw : 0), t1 = t + v.d[e] * dt + (q & 1 ? sw : 0);
+    if (v.I.drum) musDrum(v.f[e], t0, v.vol, P.lane); else musNote(v.I, v.f[e], t0, t1, v.vol, P.lane);
+  }
+}
+function musNote(I, f, t0, t1, v, lane) {
+  const o = AC.createOscillator(), g = AC.createGain(), gg = g.gain; let end;
+  o.setPeriodicWave(MUS.wave[I.w]); o.frequency.setValueAtTime(f, t0); gg.setValueAtTime(0, t0);
+  if (I.p) { // plucked: fast attack, natural decay, damped when the note ends
+    gg.linearRampToValueAtTime(v, t0 + .004); gg.setTargetAtTime(0, t0 + .004, I.p);
+    end = Math.min(t1, t0 + I.p * 5); if (end < t0 + I.p * 5) gg.setTargetAtTime(0, end, I.r / 4);
+  } else { // held: attack, settle to the sustain level, release at the note's end (slightly detached); long notes get a late, slight vibrato
+    gg.linearRampToValueAtTime(v, t0 + I.a); gg.setTargetAtTime(v * I.s, t0 + I.a, I.d); if (I.vib && t1 - t0 > .4) o.detune.setValueCurveAtTime(MUS.vib, t0 + .18, 2);
+    end = Math.max(t0 + I.a, t1 - .03); gg.setTargetAtTime(0, end, I.r / 4);
+  }
+  o.connect(g); g.connect(lane); o.start(t0); musKeep(o, end + I.r * 1.5 + .02, lane);
+}
+function musKeep(o, stop, lane) { o.stop(stop); const i = MUS.ri = (MUS.ri + 1) & 63; MUS.ring[i] = o; MUS.ringT[i] = stop; MUS.ringL[i] = lane; MUS.n++; } // remembered so a retired lane can cut it short
+function musDrum(c, t, v, lane) { // percussion from short tones: a falling sine kick, buzz-wave snare and hats
+  const o = AC.createOscillator(), g = AC.createGain(), f = o.frequency; let d;
+  if (c === 1) { o.setPeriodicWave(MUS.wave.sine); f.setValueAtTime(190, t); f.exponentialRampToValueAtTime(62, t + .08); d = .13; v *= 2.4; }
+  else { o.setPeriodicWave(MUS.wave.buzz); f.setValueAtTime(c === 2 ? 190 : 610, t); f.exponentialRampToValueAtTime(c === 2 ? 150 : 560, t + .05); d = c === 2 ? .1 : c === 3 ? .035 : .12; v *= c === 2 ? 1.1 : .55; }
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g); g.connect(lane); o.start(t); musKeep(o, t + d + .01, lane);
+}
+function musSetup() { // per AudioContext: the music bus and the instrument waves
+  const ac = AC, wave = (fn, n = 32) => { const re = new Float32Array(n), im = new Float32Array(n); for (let k = 1; k < n; k++) im[k] = fn(k); return ac.createPeriodicWave(re, im); };
+  let s = 12345; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  MUS.ac = ac; MUS.bus = ac.createGain(); MUS.bus.gain.value = MUS_LEVEL;
+  const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 100; hp.Q.value = .7; // a phone speaker cannot play the low end; it only costs headroom
+  MUS.bus.connect(hp); hp.connect(ac.destination);
+  MUS.wave = {
+    pulse: wave(k => Math.sin(Math.PI * k / 4) / k / (1 + (k / 9) ** 2)), // 25% pulse, softened
+    square: wave(k => k & 1 ? 1 / k / (1 + (k / 7) ** 2) : 0),
+    tri: wave(k => k & 1 ? (k & 2 ? -1 : 1) / (k * k) : k === 2 ? .06 : 0),
+    saw: wave(k => 1 / k / (1 + (k / 5) ** 2)),
+    bass: wave(k => [0, 1, .5, .3, .15, .08, .04][k] || 0), // strong low harmonics, so a phone speaker still shows the line
+    bell: wave(k => [0, 1, .08, .32, .04, .14, 0, .05][k] || 0),
+    sine: wave(k => k === 1 ? 1 : 0),
+    buzz: wave(k => (rnd() - .5) / Math.sqrt(k), 96), // dense random partials: a noise-like burst from one oscillator
+  };
+  MUS.vib = new Float32Array(240); for (let i = 0; i < 240; i++) MUS.vib[i] = 11 * Math.min(1, i / 60) * Math.sin(2 * Math.PI * 5.2 * i / 120); // cents over 2 s: fades in, 5.2 Hz
+  MUS.bg.lane = MUS.jg.lane = null; MUS.bg.key = null; MUS.jg.end = 0; MUS.live = false;
+}
+// ---- score format ----
+// A track: { bpm, step: steps per beat (2 = eighths), bar: steps per bar, sw: swing (delay of odd steps, in steps),
+//   loop: step to loop back to after an intro, once: a jingle, night: the track to play instead at night, g: gain,
+//   ch: chords ('G D:4 Em7:4 C/E', default length one bar), v: voices [instrument, volume, notes] }.
+// Notes: 'C5:3' = C5 for 3 steps (1 if no length), 'r:2' rest, '-:2' tie, '|' bar line (checked by the test),
+//   '(...)*4' repeat. A voice that starts with '@E2' plays a pattern of chord tones from the chord list instead,
+//   restarting at each chord: 1 3 5 7 8 9 10 12 are chord degrees (7 = the chord's seventh or sixth, else the octave),
+//   ' and , move a degree an octave up or down; roots sit in the octave from the named note up. Drums: k s h o.
+const MUS_INS = {
+  lead: { w: 'pulse', a: .012, s: .7, d: .2, r: .06, vib: 1 }, reed: { w: 'square', a: .02, s: .65, d: .25, r: .07, vib: 1 },
+  flute: { w: 'tri', a: .04, s: .85, d: .4, r: .12, vib: 1 }, bass: { w: 'bass', a: .01, s: .7, d: .3, r: .05 },
+  pluck: { w: 'saw', p: .2, r: .06 }, harp: { w: 'tri', p: .45, r: .12 }, mallet: { w: 'tri', p: .16, r: .05 },
+  bell: { w: 'bell', p: .45, r: .14 }, pan: { w: 'bell', p: .26, r: .08 }, box: { w: 'bell', p: .7, r: .2 }, drum: { drum: true } };
+const MUS_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, MUS_DRUM = { k: 1, s: 2, h: 3, o: 4 };
+function musPc(s) { return MUS_PC[s[0]] + (s[1] === '#' ? 1 : s[1] === 'b' ? -1 : 0); }
+function musMidi(s) { const m = /^([A-G][#b]?)(\d)$/.exec(s); return m ? musPc(m[1]) + 12 * (+m[2] + 1) : -1; }
+function musChord(s) {
+  const m = /^([A-G][#b]?)(m(?!aj)|dim|aug|sus4|sus2)?(maj7|7|6)?(?:\/([A-G][#b]?))?$/.exec(s); if (!m) return null;
+  const x = { maj7: 11, 7: 10, 6: 9 }[m[3]];
+  return { r: musPc(m[1]), q: { m: [0, 3, 7], dim: [0, 3, 6], aug: [0, 4, 8], sus4: [0, 5, 7], sus2: [0, 2, 7] }[m[2]] || [0, 4, 7], x: x == null ? 12 : x, b: m[4] ? musPc(m[4]) : -1 };
+}
+function musDeg(c, d) { return { 1: 0, 2: 2, 3: c.q[1], 4: 5, 5: c.q[2], 6: 9, 7: c.x, 8: 12, 9: 14, 10: c.q[1] + 12, 12: c.q[2] + 12 }[d]; }
+function musTokens(s) { let p; do { p = s; s = s.replace(/\(([^()]*)\)\*(\d+)/g, (_, a, n) => (' ' + a + ' ').repeat(+n)); } while (s !== p); return s.split(/\s+/).filter(Boolean); }
+function musTrack(key) { const T = MUSIC_TRACKS[key]; return T ? (T._v ? T : musParse(T)) : null; }
+// parse a track once into per-step tables (never throws: problems become rests and are listed in T._bad for the test)
+function musParse(T) {
+  const bad = [], step = T.step || 2, bar = T.bar || step * 4, chords = [];
+  let L = 0;
+  for (const tk of musTokens(T.ch || '')) {
+    if (tk === '|') { if (L % bar) bad.push(`chords: bar line at step ${L}`); continue; }
+    const [nm, n] = tk.split(':'), len = n ? +n : bar, c = musChord(nm);
+    if (!c || !(len > 0)) bad.push(`chords: bad chord ${tk}`); chords.push({ at: L, len, c: c || musChord('C') }); L += len;
+  }
+  const V = (T.v || []).map(([ins, vol, src], vi) => {
+    const I = MUS_INS[ins], ev = [], toks = musTokens(src || ''), who = `voice ${vi + 1} (${ins})`; let pos = 0;
+    if (!I) bad.push(`${who}: unknown instrument`);
+    const add = (at, d, f) => { if (ev.length && ev[ev.length - 1].at === at) bad.push(`${who}: two notes at step ${at}`); ev.push({ at, d, f }); };
+    if (toks[0] && toks[0][0] === '@') { // chord-pattern voice
+      const base = musMidi(toks[0].slice(1)), pat = toks.slice(1).filter(t => t !== '|').map(t => { const m = /^(\d+|r|-)([',]*)(?::(\d+))?$/.exec(t);
+        if (!m || (/\d/.test(m[1]) && musDeg({ q: [0, 4, 7], x: 12 }, +m[1]) == null)) { bad.push(`${who}: bad pattern step ${t}`); return { k: 'r', len: 1 }; }
+        return { k: m[1], o: 12 * ((m[2].match(/'/g) || []).length - (m[2].match(/,/g) || []).length), len: m[3] ? +m[3] : 1 }; });
+      if (base < 0 || !pat.length) bad.push(`${who}: pattern needs @<lowest root> and steps`);
+      else if (!chords.length) bad.push(`${who}: pattern voice in a track with no chords`);
+      else for (const ch of chords) for (let k = 0, i = 0; k < ch.len; k += pat[i % pat.length].len, i++) {
+        const it = pat[i % pat.length], d = Math.min(it.len, ch.len - k);
+        if (it.k === '-') { if (ev.length) ev[ev.length - 1].d += d; continue; } if (it.k === 'r') continue;
+        const rootPc = +it.k === 1 && ins === 'bass' && ch.c.b >= 0 ? ch.c.b : ch.c.r, root = base + ((rootPc - base) % 12 + 12) % 12;
+        add(ch.at + k, d, 440 * Math.pow(2, (root + musDeg(ch.c, +it.k) + it.o - 69) / 12));
+      }
+      pos = L;
+    } else for (const tk of toks) {
+      if (tk === '|') { if (pos % bar) bad.push(`${who}: bar line at step ${pos} (bars are ${bar})`); continue; }
+      const [s, n] = tk.split(':'), len = n ? +n : 1;
+      if (!(len > 0)) { bad.push(`${who}: bad length ${tk}`); continue; }
+      if (s === '-') { if (ev.length) ev[ev.length - 1].d += len; else bad.push(`${who}: tie with nothing before it`); }
+      else if (s !== 'r') { const m = I && I.drum ? -1 : musMidi(s), f = I && I.drum ? MUS_DRUM[s] || 0 : m < 0 ? 0 : 440 * Math.pow(2, (m - 69) / 12);
+        if (f) add(pos, len, f); else bad.push(`${who}: bad note ${tk}`); }
+      pos += len;
+    }
+    const at = new Int16Array(Math.max(1, pos)).fill(-1), f = new Float32Array(ev.length), d = new Uint16Array(ev.length);
+    ev.forEach((e, i) => { at[e.at] = i; f[i] = e.f; d[i] = e.d; });
+    return { I: I || MUS_INS.lead, vol: vol * (T.g || 1), L: Math.max(1, pos), at, f, d };
+  });
+  if (!L) L = Math.max(1, ...V.map(v => v.L));
+  for (const [i, v] of V.entries()) if (L % v.L || (T.loop || 0) % v.L && v.L !== L) bad.push(`voice ${i + 1}: ${v.L} steps does not fit the track's ${L}${T.loop ? ` (loop at ${T.loop})` : ''}`);
+  if (L % bar) bad.push(`track: ${L} steps is not whole bars of ${bar}`);
+  Object.assign(T, { _v: V, _len: L, _dt: 60 / T.bpm / step, _sw: (T.sw || 0) * 60 / T.bpm / step, _loop: T.loop || 0, _bad: bad });
+  return T;
+}
+// ---- which track where ----
+// Areas not listed here: rooms (indoor) play 'house', or 'inn' / 'gym' by key; other routes play 'route'; other towns 'orchard'.
+const MUSIC_AREAS = { town: 'home', beacon: 'harbor', grove: 'orchard', cape: 'cape', starlight: 'city', spirit: 'spirit', fort: 'fort', launch: 'launch',
+  beach: 'coast', lagoon: 'coast', reef: 'coast', trail: 'route', gate: 'route', ridge: 'route', beachline: 'route', river: 'route', river_n: 'route', bone: 'route' };
+// ---- the score (original) ----
+const MUSIC_TRACKS = {
+  // title: G major, open and inviting
+  title: { bpm: 108, ch: 'G D Em C:4 D:4 | G D C:4 D:4 G | Em C G D | C D Em:4 C:4 D', v: [
+    ['lead', .02, 'B4:2 D5:2 G5:3 F#5 E5:2 D5:2 A4:4 B4:2 C5 D5 E5:2 G5:2 G5:2 E5:2 F#5:2 D5:2 | B4:2 D5:2 G5:3 A5 B5:3 A5 F#5:4 E5:2 G5:2 F#5:2 A5:2 G5:6 r:2 |' +
+      ' B5:3 A5 G5:2 E5:2 E5:3 D5 C5:2 E5:2 D5:3 C5 B4:2 G4:2 A4:2 B4 C5 D5:4 | E5:2 E5 F#5 G5:2 E5:2 F#5:2 F#5 G5 A5:2 F#5:2 G5:2 B5:2 A5:2 G5:2 F#5:2 E5:2 D5:2 A4:2'],
+    ['bass', .028, '@E2 1:3 1 5:2 8:2'], ['harp', .014, '@G3 1 5 8 10 12 10 8 5'], ['drum', .01, 'k r h r s r h r']] },
+  // Palm Haven: F major, lazy swing, offbeat harp
+  home: { bpm: 92, sw: .3, ch: 'F Am Bb C | F Dm Gm7:4 C7:4 F | Bb Am Gm7 C7', v: [
+    ['lead', .02, 'A4:2 C5 F5:3 E5:2 C5:4 r A4 C5 E5 D5:3 C5 Bb4:2 D5:2 C5:6 r:2 | A4:2 C5 F5:3 A5:2 F5:2 E5 D5 A4:4 Bb4:2 D5:2 E5:2 G5:2 F5:6 r:2 |' +
+      ' D5:3 F5 D5:2 Bb4:2 C5:3 E5 C5:2 A4:2 Bb4:2 A4 G4 F4:2 G4:2 C5:4 Bb4:2 G4:2'],
+    ['bass', .028, '@F2 1:3 5 8:2 5:2'], ['harp', .016, '@C4 r 3 r 5 r 3 r 8']] },
+  // Beacon Inlet: D major in 6/8, a harbour lilt
+  harbor: { bpm: 66, step: 3, bar: 6, g: .85, ch: 'D D G A | D Bm Em A | G D G A | Bm G Em:3 A:3 D', v: [
+    ['flute', .03, 'A4:2 D5 F#5:2 E5 D5:3 A4:3 B4:2 D5 G5:2 F#5 E5:2 C#5 A4:3 | A4:2 D5 F#5:2 A5 B5:2 A5 F#5:3 G5:2 F#5 E5:2 G5 E5:5 r |' +
+      ' D5:2 B4 G4:2 B4 A4:2 D5 F#5:3 G5:2 F#5 E5:2 D5 C#5:3 E5:3 | D5:2 C#5 B4:2 D5 B4:2 A4 G4:3 G4:2 B4 C#5:2 E5 D5:5 r'],
+    ['bass', .028, '@D2 1:3 5:3'], ['harp', .016, '@D4 1 3 5 8 5 3']] },
+  // Grovepoint: A major, bouncy mallets
+  orchard: { bpm: 116, ch: 'A D A E | F#m D Bm:4 E:4 A | D E C#m:4 F#m:4 Bm:4 E:4', v: [
+    ['mallet', .03, 'E5 E5 C#5 E5 A5:2 E5:2 F#5 F#5 D5 F#5 A5:2 F#5:2 E5 C#5 B4 A4 C#5:2 E5:2 B4:2 G#4 B4 E5:4 |' +
+      ' C#5 C#5 A4 C#5 F#5:2 C#5:2 D5 E5 F#5 A5 F#5:2 D5:2 B4 C#5 D5:2 E5 F#5 G#5:2 A5:4 E5:2 C#5:2 |' +
+      ' D5:2 F#5 A5 B5:2 A5:2 G#5:2 E5 B4 E5:2 G#5:2 E5:2 C#5:2 C#5 E5 A5:2 F#5:2 D5:2 B4:2 G#4:2'],
+    ['bass', .028, '@E2 1:2 8 1 5:2 8 5'], ['flute', .014, '@E4 3:4 5:4'], ['drum', .008, 'k h r h s h r h']] },
+  // Cape Halcyon: Bb with a raised fourth, bright and wondering
+  cape: { bpm: 100, ch: 'Bbmaj7 C/Bb Bbmaj7 C/Bb | Gm7 Ebmaj7 Cm7:4 F:4 Bbmaj7 | Ebmaj7 Dm7 Cm7 F', v: [
+    ['lead', .02, 'D5:2 F5:2 A5:4 G5:2 E5:2 C5:4 D5:2 F5:2 A5:2 Bb5:2 C6:4 G5:2 E5:2 | F5:2 D5:2 Bb4:2 D5:2 G5:3 F5 D5:2 Bb4:2 C5:2 Eb5:2 F5:2 A5:2 A5:6 r:2 |' +
+      ' G5:2 Bb5:2 G5:2 D5:2 F5:2 A5:2 F5:2 C5:2 Eb5:2 G5:2 Bb5:2 G5:2 A5:4 F5:2 C5:2'],
+    ['bass', .028, '@C2 1:2 5:2 8:2 5:2'], ['bell', .014, '@F4 1 5 8 5 3 5 8 5']] },
+  // Starlight City: Eb, sevenths, a syncopated walk with a beat
+  city: { bpm: 116, ch: 'Ebmaj7 Cm7 Fm7 Bb7 | Ebmaj7 Cm7 Abmaj7:4 Bb7:4 Ebmaj7 | Abmaj7 Gm7 Fm7 Bb7 | Gm7:4 C7:4 Fm7 Abmaj7 Bb7', v: [
+    ['lead', .019, 'r G5 Bb5 G5:2 F5 Eb5:2 r Eb5 G5 Eb5:2 D5 C5:2 Ab5:2 G5 F5 Eb5:2 C5:2 D5:3 F5 Ab5:4 | r G5 Bb5 G5:2 F5 Eb5:2 r Eb5 G5 Bb5:2 G5 Eb5:2 C6:2 Bb5:2 Ab5:2 F5:2 G5:6 r:2 |' +
+      ' Eb5 F5 G5 C6:3 G5:2 Bb5:3 F5 D5:2 Bb4:2 Ab5 G5 F5 C6:3 Ab5:2 Ab5:2 F5:2 D5:2 Bb4:2 | D5:2 F5:2 E5:2 G5:2 Ab5:3 G5 F5:2 Eb5:2 C5:2 Eb5:2 G5:2 C6:2 Bb5:3 Ab5 F5:2 D5:2'],
+    ['bass', .028, '@Eb2 1:2 r 1 8 r 5 7'], ['bell', .012, '@G3 r 3 r 7 r:2 5 r'], ['drum', .011, 'k h r k s h r h']] },
+  // routes by day: C major, walking pace; at night: 'night'
+  route: { bpm: 112, night: 'night', ch: 'C G Am F | C G F C:4 G:4 | F C Bb F | Am Dm F G', v: [
+    ['lead', .02, 'G4:2 C5:2 E5:3 D5 D5:4 B4:2 G4:2 A4:2 C5:2 E5:2 A5:2 G5:3 F5 C5:4 | G4:2 C5:2 E5:3 G5 B5:3 A5 G5:2 D5:2 A5:2 G5:2 F5:2 C5:2 E5:4 D5:4 |' +
+      ' C5:2 F5:2 A5:3 G5 G5:4 E5:2 C5:2 D5:2 F5:2 Bb5:3 A5 A5:4 F5:2 C5:2 | E5:2 A5:2 G5:2 E5:2 F5:3 E5 D5:2 A4:2 C5:2 D5:2 F5:2 A5:2 G5:4 D5:2 B4:2'],
+    ['bass', .028, '@E2 1:2 3:2 5:2 3:2'], ['drum', .008, 'k r h r k r h r']] },
+  // routes at night: A dorian, still, a flute over harp, crickets
+  night: { bpm: 84, g: .85, ch: 'Am7 D Am7 D | Fmaj7 Em7 Dm7 Em7 | Fmaj7 G Am7 Esus4:4 E:4', v: [
+    ['flute', .03, 'E5:4 C5:2 D5:2 F#5:4 E5:2 D5:2 E5:3 G5 A5:4 F#5:6 r:2 | E5:2 F5:2 A5:2 C6:2 B5:4 G5:2 E5:2 F5:3 E5 D5:2 A4:2 B4:6 r:2 |' +
+      ' A4:2 C5:2 E5:2 F5:2 D5:2 B4:2 G5:4 C5:4 B4:2 A4:2 A4:4 G#4:4'],
+    ['harp', .014, '@A3 1 5 8 10 12 10 8 5'], ['bass', .022, '@E2 1:6 5:2'], ['drum', .006, 'r:8 r:2 h h r:4 r:8 r:5 h h r']] },
+  // coast and lagoon by day: E major, swung, steel-pan lead over a tresillo bass; at night: 'glow'
+  coast: { bpm: 100, sw: .25, night: 'glow', ch: 'E A B E | C#m A F#m:4 B:4 E | A B G#m:4 C#m:4 F#m:4 B:4', v: [
+    ['pan', .026, 'B4 E5 G#5:2 G#5 F#5 E5:2 C#5 E5 A5:2 A5 G#5 F#5:2 D#5 F#5 B5:2 A5 G#5 F#5:2 E5:2 G#5:2 E5:4 |' +
+      ' E5 G#5 C#6:2 B5 G#5 E5:2 C#5 E5 A5:2 G#5 F#5 E5:2 F#5 A5 C#6:2 B5 A5 F#5:2 G#5:3 E5 B4:4 |' +
+      ' A5:2 C#6:2 B5 A5 E5:2 F#5:2 B5:2 A5 F#5 D#5:2 G#5:2 D#5:2 E5:2 C#5:2 A5:2 F#5:2 D#5:2 B4:2'],
+    ['bass', .028, '@E2 1:3 5:3 8:2'], ['flute', .012, '@E4 3:8'], ['drum', .008, 'k h h k h h s h']] },
+  // coast and lagoon at night: A major, slow, a flute over rippling harp and glints of bell
+  glow: { bpm: 64, step: 4, g: .9, ch: 'Amaj7 C#m7 Dmaj7 Dm6 | Amaj7 F#m7 Bm7 Esus4', v: [
+    ['flute', .03, 'E5:6 C#5:2 G#5:8 E5:4 G#5:4 B5:8 A5:6 F#5:2 C#6:8 B5:4 A5:4 F5:8 | E5:6 C#5:2 G#5:8 A5:4 C#6:4 E6:8 D6:6 C#6:2 A5:8 B5:8 A5:4 E5:4'],
+    ['harp', .013, '@A3 1 5 7 10 12 10 7 5 1 5 7 10 12 10 7 5'], ['bell', .012, '@A4 r:3 8 r:6 12 r:5'], ['bass', .02, '@E2 1:12 5:4']] },
+  // Spirit Camp: D minor waltz, a music box over a falling inner line
+  spirit: { bpm: 92, bar: 6, ch: 'Dm Dmmaj7 Dm7 Dm6 | Bbmaj7 Gm6 A7 A7 | Dm Dmmaj7 Dm7 Dm6 | Gm Bbmaj7 Eaug A7', v: [
+    ['box', .022, 'A5:2 F5 E5 D5:2 C#5:4 E5:2 C5:2 D5 E5 F5:2 B4:4 r:2 | D5:2 F5 A5 Bb5:2 E5:4 G5:2 C#5:2 E5 G5 Bb5:2 A5:4 r:2 |' +
+      ' D6:2 A5 F5 D5:2 C#6:4 A5:2 C6:2 A5 F5 C5:2 B5:4 r:2 | Bb5:2 A5 G5 D5:2 F5:2 D5 Bb4 A4:2 G#4:2 C5:2 E5:2 C#5:2 E5:2 G5:2'],
+    ['harp', .016, '@D3 r:2 7:2 5:2'], ['bass', .024, '@D2 1:2 r:4']] },
+  // Old Fort: A minor with a Spanish turn, a stately 3/4 over guitar
+  fort: { bpm: 84, bar: 6, ch: 'Am G F E | Am G F E | Dm Am F E | Dm C Bb E', v: [
+    ['reed', .017, 'E5:3 F5 E5:2 D5:3 E5 D5:2 C5:3 D5 C5:2 B4:4 G#4:2 | A4:2 C5:2 E5:2 G5:3 F5 E5 D5 F5:2 E5 D5 C5:2 D5:2 C5 B4 G#4:2 |' +
+      ' A4:2 D5:2 F5:2 E5:3 D5 C5:2 A5:3 G5 F5:2 G#5:4 E5:2 | F5:3 E5 D5:2 E5:3 D5 C5:2 D5:3 C5 Bb4:2 B4:2 G#4:2 E4:2'],
+    ['pluck', .014, '@A3 1 5 8 10 8 5'], ['bass', .024, '@E2 1:4 5:2']] },
+  // Launch Range: B minor, a steady pulse under long rising notes
+  launch: { bpm: 120, step: 4, ch: 'Bm G D A | Bm G Em F#sus4:8 F#:8 | G A Bm D | Em G A F#', v: [
+    ['lead', .019, 'F#5:8 D5:4 B4:4 G5:8 D5:4 B4:4 A5:12 F#5:4 E5:16 | F#5:8 B5:8 D6:8 B5:4 G5:4 B5:8 G5:4 E5:4 B5:8 A#5:8 |' +
+      ' B5:6 A5:2 G5:8 C#6:6 B5:2 A5:8 D6:8 C#6:4 B5:4 A5:16 | G5:8 B5:8 D6:8 B5:8 C#6:8 A5:8 A#5:16'],
+    ['bass', .026, '@E2 1:2 8:2'], ['pluck', .011, '@B3 1 5 8 12 10 8 5 8'], ['drum', .009, 'k:2 h:2 k:2 h:2 k:2 h:2 k:2 h:2']] },
+  // rooms: C major, a soft harp tune over a held third
+  house: { bpm: 80, sw: .2, ch: 'Cmaj7 Am7 Dm7 G7 | Cmaj7 Fmaj7 Dm7:4 G7:4 C', v: [
+    ['harp', .024, 'E5:2 G5:2 B5:3 A5 G5:2 E5:2 C5:4 D5:2 F5:2 A5:3 G5 F5:2 D5:2 B4:4 | E5:2 G5:2 C6:3 B5 A5:2 F5:2 C5:2 E5:2 D5:2 F5:2 G5:2 F5:2 E5:6 r:2'],
+    ['flute', .016, '@E4 3:8'], ['bass', .022, '@E2 1:4 5:4']] },
+  // Inns: F major, the gentlest piece (the heal jingle resolves into it)
+  inn: { bpm: 80, g: .8, ch: 'Fmaj7 Am7 Bbmaj7 C | Fmaj7 Dm7 Gm7 C | Bbmaj7 Am7 Gm7 Csus4:4 C:4', v: [
+    ['flute', .026, 'A4:2 C5:2 F5:4 E5:3 D5 C5:4 D5:2 F5:2 A5:4 G5:6 r:2 | A5:2 G5:2 F5:2 C5:2 D5:3 E5 F5:4 G5:3 F5 D5:4 E5:6 r:2 |' +
+      ' F5:2 D5:2 Bb4:4 C5:2 E5:2 G5:4 F5:3 E5 D5:4 F5:4 E5:2 G4:2'],
+    ['harp', .013, '@F3 1 5 8 10 12 10 8 5'], ['bass', .02, '@E2 1:6 5:2']] },
+  // gyms: E minor, a determined march
+  gym: { bpm: 126, ch: 'Em C D Em | Em C Am:4 D:4 B7 | C D Bm Em | C D Am:4 C:4 B7', v: [
+    ['lead', .019, 'E5 r E5 G5 B5:2 A5 G5 E5 r E5 G5 C6:2 B5 G5 F#5 r F#5 A5 D6:2 C6 A5 B5:4 G5:2 E5:2 | E5 r E5 G5 B5:2 A5 G5 E5 r G5 C6 E6:2 D6 C6 A5:2 C6:2 D6:2 F#5:2 F#5:2 A5:2 B5:4 |' +
+      ' G5:3 E5 C5:2 E5:2 A5:3 F#5 D5:2 F#5:2 B5:3 F#5 D5:2 F#5:2 G5:2 F#5:2 E5:4 | E5:2 G5:2 C6:2 B5:2 D6:2 C6:2 A5:2 F#5:2 E5:2 A5:2 G5:2 E5:2 D#5:4 F#5:2 A5:2'],
+    ['bass', .028, '@E2 1:2 1 1 8:2 5:2'], ['drum', .011, 'k h s h k h s h']] },
+  // wild battles: A minor, quick and bright (two-bar intro)
+  wild: { bpm: 152, loop: 16, ch: 'Am E | Am F G Am | Am F Dm:4 E:4 Am | F G Em Am | Dm G F:4 G:4 E', v: [
+    ['lead', .02, 'A4 r A4 C5 r C5 E5:2 G#4 r G#4 B4 r B4 E5:2 | A5:3 G5 E5:2 A5:2 F5:3 E5 C5:2 F5:2 G5:2 B5:2 D6:3 C6 C6:2 B5 A5 E5:4 |' +
+      ' A5:3 G5 E5:2 A5:2 F5:3 E5 C5:2 A5:2 D5 F5 A5:2 G#5:2 B5:2 A5:4 E5:2 C5:2 | C6:2 A5 F5 C5:2 F5:2 D6:2 B5 G5 D5:2 G5:2 B5:2 G5 E5 B4:2 E5:2 C6:2 A5 E5 C5:2 E5:2 |' +
+      ' F5:2 A5:2 D6:2 A5:2 B5:2 D6:2 G5:4 A5:2 F5:2 G5:2 B5:2 B5:2 G#5:2 E5:2 G#5:2'],
+    ['bass', .03, '@E2 1 1 8 1 1 1 8 5'], ['drum', .012, 'k h s h k k s h']] },
+  // trainer battles: G minor, heroic dotted rhythms (two-bar intro)
+  trainer: { bpm: 148, loop: 16, ch: 'Gm D | Gm Eb F D | Gm Eb Cm:4 D:4 Gm | Bb F Eb Bb | Cm F Eb:4 Cm:4 D', v: [
+    ['lead', .02, 'G4:2 Bb4:2 D5:2 G5:2 F#5:2 A5:2 D6:3 r | G5:3 D5 G5:2 A5 Bb5 G5:3 Eb5 G5:2 Bb5:2 A5:3 F5 C6:2 A5:2 F#5:4 D5:2 A5:2 |' +
+      ' G5:3 D5 G5:2 A5 Bb5 C6:3 Bb5 G5:2 Eb5:2 Eb5:2 G5:2 F#5:2 A5:2 G5:6 r:2 | D6:3 C6 Bb5:2 F5:2 C6:3 Bb5 A5:2 F5:2 Bb5:3 G5 Eb5:2 G5:2 F5:4 D5:2 Bb4:2 |' +
+      ' C5:2 Eb5:2 G5:2 C6:2 A5:3 G5 F5:2 C5:2 Bb5:2 G5:2 Eb5:2 G5:2 F#5:4 A5:2 C6:2'],
+    ['bass', .03, '@E2 1 1 8 1 r 1 5 8'], ['drum', .012, 'k h s k k h s h']] },
+  // gym leader battles: C minor, the biggest (two-bar intro)
+  leader: { bpm: 156, loop: 16, ch: 'Cm G | Cm Ab Bb G | Cm Ab Fm:4 G:4 Cm | Ab Eb Bb Cm | Fm Db Ab:4 Fm:4 G', v: [
+    ['lead', .02, 'C5:2 G4 C5 Eb5:2 G5:2 B4:2 D5 G5 B5:3 r | C6:3 B5 G5:2 Eb5:2 C6:3 Bb5 Ab5:2 Eb5:2 D6:3 C6 Bb5:2 F5:2 B5:4 D6:2 G5:2 |' +
+      ' C6:3 B5 G5:2 Eb5:2 Eb6:3 D6 C6:2 Ab5:2 Ab5:2 C6:2 B5:2 D6:2 C6:4 G5:2 Eb5:2 | Eb5:2 Ab5:2 C6:3 Bb5 G5:2 Bb5:2 Eb6:3 D6 F5:2 Bb5:2 D6:3 C6 Eb6:2 D6 C6 G5:4 |' +
+      ' F5:2 Ab5:2 C6:2 Ab5:2 Db6:3 C6 Ab5:2 F5:2 Eb5:2 C6:2 Ab5:2 F5:2 D6:2 B5:2 G5:2 F5:2'],
+    ['bass', .03, '@E2 1 1 5 8 1 1 5 8'], ['pluck', .01, '@C4 1 5 8 5 10 5 8 5'], ['drum', .012, 'k h s h k k s s']] },
+  // a trainer has spotted you: E minor, a short playful warning (after sfx.alert, until the battle starts)
+  spotted: { bpm: 132, ch: 'Em C:4 B:4', v: [
+    ['lead', .019, 'E5 r B4 E5 G5:2 F#5 E5 E5 G5 C6:2 B5:2 F#5 D#5'], ['bass', .028, '@E2 1 1 8 1'], ['drum', .01, 'k h s h k h s h']] },
+  // after a win, until the battle ends: C major (sits under sfx.save and sfx.levelUp)
+  victory: { bpm: 120, loop: 16, ch: 'C G | C Am F G | C Am Dm:4 G:4 C', v: [
+    ['lead', .02, 'G4 C5 E5 G5 C6:3 r B5 A5 G5 F5 G5:4 | E5:2 G5 E5 C5:2 G4:2 A4:2 C5 E5 A5:4 F5:2 A5 F5 C5:2 A4:2 B4:2 D5 G5 B5:4 |' +
+      ' C6:2 B5 A5 G5:2 E5:2 A5:2 G5 F5 E5:2 C5:2 D5 F5 A5:2 G5:2 B4:2 C5:6 r:2'],
+    ['bass', .028, '@E2 1:2 5:2 8:2 5:2'], ['harp', .014, '@C4 r 3 r 5 r 3 r 5'], ['drum', .009, 'k r h r s r h r']] },
+  // jingles (play once, then the interrupted track picks up again)
+  badge: { bpm: 132, once: true, ch: 'C F:4 G:4 C', v: [
+    ['lead', .022, 'E5:2 G5 C6 E6:3 D6 | C6:2 A5:2 B5:2 D6:2 | C6:6 r:2'], ['bass', .03, 'C3:4 G2:4 | F2:4 G2:4 | C3:6 r:2'], ['harp', .015, '@C4 1 3 5 8 10 8 5 3']] },
+  heal: { bpm: 144, once: true, ch: 'F:4 Bb:4 C:4 F:4', v: [
+    ['bell', .022, 'F5 A5 C6:2 Bb5 A5 F5:2 | G5 E5 C5:2 F5:4'], ['harp', .014, '@F3 1 5 8 10'], ['bass', .024, 'F2:4 Bb2:4 | C3:4 F2:4']] },
+};
 function audioInit() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (AC && AC.state === 'suspended') AC.resume(); }
 function tone(f, d, type = 'square', v = .06, when = 0, f2) {
   if (!AC || !soundOn) return;
@@ -3475,6 +3801,7 @@ function pauseMenu() {
       { label: 'SCOPE', fn: () => { menu = null; openScope(); } },
       { label: 'SAVE', fn: () => { menu = null; saveGame(); sfx.save(); say(['Game saved!']); } },
       { label: 'SOUND:' + (soundOn ? 'ON' : 'OFF'), fn: () => { soundOn = !soundOn; localStorage.setItem('mc_sound', soundOn ? '1' : '0'); menu.items[menu.i].label = 'SOUND:' + (soundOn ? 'ON' : 'OFF'); } },
+      { label: 'MUSIC:' + (musicOn ? 'ON' : 'OFF'), fn: () => { musicOn = !musicOn; localStorage.setItem('mc_music', musicOn ? '1' : '0'); menu.items[menu.i].label = 'MUSIC:' + (musicOn ? 'ON' : 'OFF'); } },
       { label: 'TITLE', fn: () => { menu = null; goScene('title', titleMenu); } },
     ]
   });

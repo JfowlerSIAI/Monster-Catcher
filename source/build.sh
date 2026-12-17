@@ -17,6 +17,7 @@ if [ "${SKIP_MAPTEST:-0}" != 1 ]; then
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/smoketest.js web || { echo '*** BUILD FAILED: smoke test (every area drawn, every A press checked) ***' >&2; exit 1; }   # v0.48
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/smoketest.js web || { echo '*** BUILD FAILED: smoke test (every area drawn, every A press checked) ***' >&2; exit 1; }
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/launchtest.js web || { echo '*** BUILD FAILED: launch test (PAD A schedule, launch sequence, launches seen) ***' >&2; exit 1; }
+  NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/musictest.js web || { echo '*** BUILD FAILED: music test ***' >&2; exit 1; }
 fi
 cp web/index.html web/game.js web/monsters.js web/data.js web/assets.js web/CREDITS.txt assets/
 aapt package -f -m -0 arsc -M AndroidManifest.xml -S res -A assets -I $AJ -J build/gen -F build/unsigned.apk
