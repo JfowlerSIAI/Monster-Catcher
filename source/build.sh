@@ -14,7 +14,6 @@ if [ "${SKIP_MAPTEST:-0}" != 1 ]; then
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/savetest.js web || { echo '*** BUILD FAILED: save compatibility test ***' >&2; exit 1; }
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/talktest.js web || { echo '*** BUILD FAILED: talk/quest test ***' >&2; exit 1; }
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/texttest.js web || { echo '*** BUILD FAILED: text layout test ***' >&2; exit 1; }
-  NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/smoketest.js web || { echo '*** BUILD FAILED: smoke test (every area drawn, every A press checked) ***' >&2; exit 1; }   # v0.48
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/smoketest.js web || { echo '*** BUILD FAILED: smoke test (every area drawn, every A press checked) ***' >&2; exit 1; }
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/launchtest.js web || { echo '*** BUILD FAILED: launch test (PAD A schedule, launch sequence, launches seen) ***' >&2; exit 1; }
   NODE_PATH="${NODE_PATH:-/opt/node-tools/node_modules}" node tools/musictest.js web || { echo '*** BUILD FAILED: music test ***' >&2; exit 1; }

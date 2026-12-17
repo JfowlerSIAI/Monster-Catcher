@@ -15,7 +15,17 @@
 //      out; the title never freezes, the save text is untouched, and START, SAVE, TITLE bring CONTINUE back
 //  (f) odd saves the loader recovers (no follower position, a pre-v4 trail save, no dir, IVs without EVs, no box list,
 //      unusable HP or healing values, one missing stat, an empty party with boxed monsters): must load and play,
-//      including the first passive-healing tick
+//      including the first passive-healing tick; and flags that are not a plain object (a number, a list, null, text),
+//      which must load, take an A press and a step, and re-save as a plain object
+//  (g) the field journal: with the clock set back and forth between visits, each date and each launch counts once;
+//  (h) a journal whose lists have the wrong shape is mended as the save loads, and a step and an A press do not throw
+//  (i) the world is built from the save: CONTINUE in an area whose people depend on badges and quests under way must
+//      place the people the save's progress places, and the journal notes the area (it used the session left behind)
+//  (j) saves made in every room the owner's v0.47.1 build lacks: the old position fields name an area it has and a free
+//      tile outside the room's door, `room` holds the real place; this build loads them back into the room, and dropping
+//      `room` (as an earlier build does when it saves) wakes the player outside the door. One goes through the title.
+//  (k) flags the game counts with (the ranch hand's line counter, launches seen) holding a value it never writes: they
+//      must load, answer or count, and re-save as whole numbers
 // The game loop runs on a test-driven clock (requestAnimationFrame stepped by the test), so every key press lands on a
 // known frame and nothing waits on wall time. Usage: node tools/savetest.js [webDir]   -> exit 1 on any failure.
 'use strict';
@@ -36,7 +46,7 @@ function harness([save, sound, t0]) {
   window.__press = (k, n = 1) => { for (let i = 0; i < n; i++) { keys[k] = 1; __frames(1); keys[k] = 0; __frames(1); for (let j = 0; j < 60 && fadeTo; j++) __frames(1); } }; // down one frame, up one frame, let any fade finish
   window.__where = () => fadeTo ? 'fading' : scene === 'title' ? (menu ? 'title' : 'title (no menu)') : dialog ? 'dialog' : card ? 'summary'
     : indexView ? (indexView.detail ? 'index entry' : indexView.tab ? 'move log' : 'index') : scopeView ? (scopeView.setup ? 'scope setup' : 'scope')
-    : tcView ? (tcView.map ? 'region map' : tcView.quests ? 'quests' : 'trainer card') : menu ? (menu.clock ? 'pause menu' : 'menu:' + menu.items[0].label.trim().split(' ')[0])
+    : tcView ? (tcView.map ? 'region map' : tcView.quests ? 'quests' : tcView.journal ? 'journal' : 'trainer card') : menu ? (menu.clock ? 'pause menu' : 'menu:' + menu.items[0].label.trim().split(' ')[0])
     : pcView ? 'pc' : teamView ? 'team' : scene === 'battle' || encFlash ? 'battle' : 'field';
 }
 
@@ -53,12 +63,16 @@ function fixture() {
   const team = [mon(1, 18), mon(9, 24, { comp: true, item: hold }), mon(11, 30, { hp: 0 }), mon(3, 9, { status: 'brn' }), mon(10, 14)];
   const storage = [mon(5, 6, { box: 0 }), mon(7, 12, { box: 0 }), mon(20, 21, { box: 3 }), mon(29, 33, { box: 7 })];
   const all = team.concat(storage), pk = Object.keys(DATA.pickups), hp = Object.keys(DATA.hiddenPickups);
+  // the field journal's record, part filled; 'atlantis' and the person at 99,99 are no longer in the game
+  const journal = { places: ['town', 'center', 'trail', 'town_green', 'atlantis'], met: { town: [AREAS.town.npcs[0][1] * 100 + AREAS.town.npcs[0][2], 9999], atlantis: [505] },
+    read: { town: [AREAS.town.signs[0].x * 100 + AREAS.town.signs[0].y] }, wx: ['clear', 'rain'], glow: [], hours: 4095, seasons: 1, days: 3, day: '2026-1-1',
+    boards: 2, boardDay: '2026-1-1', steps: 1234, chats: 5, rainChat: 1, dayList: [20454], boardList: [20454], launchList: [], launches: 0 }; // 20454: the day number of 2026-1-1
   setArea('trail'); const [x, y] = AREA.start, [bx, by] = [[x, y + 1], [x, y - 1], [x - 1, y], [x + 1, y]].find(([a, b]) => !SOLID[map[b][a]] && !inBuilding(a, b) && !npcAt(a, b));
   return { v: 5, area: 'trail', x, y, dir: 'left', bx, by, // on a route, so SCOPE opens its species list
     team, storage, seen: [1, 3, 5, 7, 9, 10, 11, 20, 29, 2], caught: [1, 3, 5, 7, 9, 10, 11, 20, 29], bag: { seed_pod: 12, herb_salve: 3, [hold]: 1, [seed]: 2 },
     money: 4321, picked: [pk[0], pk[1], hp[0]], scope: { f: { nature: 'brave', gd: 'M', id: 3, iv: { hp: ['>=', 20], atk: ['>=', 0], def: ['=', 31], spa: ['>=', 0], spd: ['>=', 0], spe: ['>=', 0] } } },
     scopeChain: { id: 3, n: 4 }, beaten: ['wren'], beatenAt: { wren: Date.now() - 60000 }, quests: { show_glimmoth: 'done', parcel_beacon: 'delivered', seed_frost: 'active' },
-    movesSeen: [...new Set(all.flatMap(m => m.known))], badges: ['coquina', 'blossom'], ts: Date.now() };
+    movesSeen: [...new Set(all.flatMap(m => m.known))], badges: ['coquina', 'blossom'], flags: { board_day: '2026-1-1', met: 1, journal }, ts: Date.now() };
 }
 
 // tour of every save-dependent screen from the field; returns what went wrong
@@ -91,7 +105,13 @@ function tour() {
     else { is('dialog', 'BAG (empty)'); until('pause menu', 'b', 3); is('pause menu', 'empty BAG: B'); }
   }
   field('BAG');
-  if (pause('CARD') && is('trainer card', 'CARD')) { P('b'); is('pause menu', 'CARD: B'); }
+  if (pause('CARD') && is('trainer card', 'CARD')) { P('a'); if (is('journal', 'CARD: A (field journal)')) { // < > turns the page, UP / DOWN move the places list and scroll the milestones
+    const at = () => ({ page: tcView.page || 0, sel: tcView.sel || 0, top: tcView.top || 0 }), want = (ok, what) => { if (!ok(at())) bad.push(`journal: ${what} (page ${at().page}, row ${at().sel}, scrolled ${at().top})`); };
+    want(v => v.page === 0, 'A on the card does not open the first page'); P('right'); want(v => v.page === 1, '> does not turn to the places page');
+    P('down', 8); want(v => v.sel === 8 && v.top > 0, 'DOWN x8 does not move the places selection and scroll the list'); P('up', 2); want(v => v.sel === 6, 'UP x2 does not move the selection back');
+    P('right'); want(v => v.page === 2 && v.top === 0, '> does not turn to the milestones'); P('down', 3); want(v => v.top === 3, 'DOWN x3 does not scroll the milestones');
+    P('right'); want(v => v.page === 0, '> on the last page does not come round to the first'); P('left'); want(v => v.page === 2, '< does not turn back');
+    P('b'); is('trainer card', 'journal: B'); } P('b'); is('pause menu', 'CARD: B'); }
   field('CARD');
   if (pause('QUESTS') && is('quests', 'QUESTS')) { P('down', 20); P('up', 2); P('b'); is('pause menu', 'QUESTS: B'); }
   field('QUESTS');
@@ -135,9 +155,9 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
     return { p, perr };
   };
   // CONTINUE (or START when CONTINUE is greyed out); returns the state the game ends up in
-  const boot = async (tag, save, sound, doTour, over) => { // over: HP above today's max is expected (an old save)
+  const boot = async (tag, save, sound, doTour, over, poke) => { // over: HP above today's max is expected (an old save); poke: A and a step straight after loading
     const { p, perr } = await open(save, sound);
-    const r = await p.evaluate(([doTour, over]) => {
+    const r = await p.evaluate(([doTour, over, poke]) => {
       const c = menu.items.find(i => i.label === 'CONTINUE'), out = { cont: !!c && !c.disabled, errs: __errs.slice() };
       if (!out.cont) return Object.assign(out, { where: 'title, with CONTINUE greyed out' }); __pick('CONTINUE');
       __press('a'); __frames(30);
@@ -150,12 +170,17 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
         out.full = team.map(m => m.hp >= maxHp(m));
         out.box = storage.filter(m => m.hp !== maxHp(m) || m.status || m.moves.some(x => x.pp !== MOVES[x.id].pp)).map(nameOf); } // boxes are fully healed
       catch (e) { out.errs = __errs.concat(`working out stats threw: ${e.message}`); return out; }
+      if (poke) { // A at whatever is in front, then one step onto open ground: the first things a player does after loading
+        __press('a'); for (let k = 0; k < 10 && __where() === 'dialog'; k++) __press('b');
+        const free = d => { const x = player.x + DIRS[d][0], y = player.y + DIRS[d][1]; return !blocked(x, y, player) && ![',', 'L'].includes(tileAt(x, y)) && !(AREA.warps || []).some(w => w.x === x && w.y === y); };
+        const d = Object.keys(DIRS).find(free), x0 = player.x, y0 = player.y; if (d) { __press(d); __press(d); __frames(20); }
+        out.stepped = !!d && (player.x !== x0 || player.y !== y0); out.errs = __errs.slice(); if (out.errs.length) return out; }
       localStorage.removeItem('mc_save'); // from here on, mc_save is only what the game itself saves
       if (doTour) out.tour = __tour();
       else { __press('start'); __pick('SAVE'); __press('a'); __press('b', 2); }
       out.errs = __errs.slice(); out.saved = localStorage.getItem('mc_save');
       return out;
-    }, [doTour, !!over]);
+    }, [doTour, !!over, !!poke]);
     r.errs = [...new Set(r.errs.concat(perr))];
     await shut(p);
     if (r.errs.length) F(tag, `page error: ${r.errs.slice(0, 3).join(' | ')}`);
@@ -173,7 +198,7 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
   const noIVs = m => { m.hp = m.hp > 0 ? Math.floor(D.baseHp[m.id] * 2 * m.lv / 100) + m.lv + 10 : 0; delete m.iv; delete m.ev; }; // full HP as it was before IVs (the loader's pre-v0.4 formula)
   // a loaded save must come out in today's format
   const complete = (tag, s) => {
-    for (const k of ['v', 'area', 'x', 'y', 'dir', 'bx', 'by', 'team', 'storage', 'seen', 'caught', 'bag', 'money', 'picked', 'scopeChain', 'beaten', 'beatenAt', 'quests', 'movesSeen', 'badges', 'ts']) if (!(k in s)) F(tag, `re-saved game has no '${k}'`);
+    for (const k of ['v', 'area', 'x', 'y', 'dir', 'bx', 'by', 'team', 'storage', 'seen', 'caught', 'bag', 'money', 'picked', 'scopeChain', 'beaten', 'beatenAt', 'quests', 'movesSeen', 'badges', 'flags', 'ts']) if (!(k in s)) F(tag, `re-saved game has no '${k}'`);
     for (const m of mons(s)) {
       const who = `${tag}: monster #${m.id} Lv${m.lv}`;
       if (!m.moves.length || m.moves.length > 6 || m.moves.some(x => !(x.id in D.moves) || !(x.pp >= 0 && x.pp <= D.moves[x.id]))) fails.push(`${who}: bad moves ${JSON.stringify(m.moves)}`);
@@ -197,7 +222,7 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
     const alive = h => h !== null && typeof h === 'object' || +h > 0; // an unusable HP comes back full
     before.team.forEach((m, i) => { const a = after.team[i]; if (a && alive(m.hp) !== (a.hp > 0)) F(tag, `team #${i + 1} ${m.hp > 0 ? 'fainted' : 'came back'} on load`);
       const st = m.status === 'frz' ? 'frb' : m.status || null; if (a && a.status !== st) F(tag, `team #${i + 1} status ${m.status} came back as ${a.status}`); }); // v0.12: frz -> frb
-    for (const k of ['seen', 'caught', 'badges', 'quests', 'beaten', 'money', 'scopeChain']) if (has(k) && canon(before[k]) !== canon(after[k])) F(tag, `'${k}' changed: ${canon(before[k])} -> ${canon(after[k])}`);
+    for (const k of ['seen', 'caught', 'badges', 'quests', 'beaten', 'money', 'scopeChain', 'flags']) if (has(k) && canon(before[k]) !== canon(after[k])) F(tag, `'${k}' changed: ${canon(before[k])} -> ${canon(after[k])}`);
     if (has('bag')) { const want = {}; for (const [k, n] of Object.entries(before.bag)) { const id = D.legacyItems[k] || k; want[id] = (want[id] || 0) + n; }
       if (canon(want) !== canon(after.bag)) F(tag, `bag changed: ${canon(want)} -> ${canon(after.bag)}`); }
     if (has('picked')) { const want = before.picked.map(k => D.legacyPickups[k] || k); if (canon(want) !== canon(after.picked)) F(tag, `picked-up items changed`); }
@@ -213,7 +238,8 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
   };
   // load, tour, save; load that, save again: the second load must change nothing
   const cycle = async (tag, save, opt = {}) => {
-    const r1 = await boot(tag, typeof save === 'string' ? save : JSON.stringify(save), null, true, opt.over);
+    const r1 = await boot(tag, typeof save === 'string' ? save : JSON.stringify(save), null, true, opt.over, opt.poke);
+    if (opt.poke && !r1.errs.length && r1.where === 'field' && !r1.stepped) F(tag, 'the first step after loading did not happen');
     if (r1.errs.length || r1.where !== 'field') return null;
     if (!r1.saved) { if (!(r1.tour || []).length) F(tag, 'SAVE wrote nothing'); return null; }
     const s1 = JSON.parse(r1.saved); complete(tag, s1); if (typeof save !== 'string') kept(tag, save, s1, opt.skip);
@@ -235,7 +261,7 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
     if (snd !== '0' || lab[0] !== false || lab[1] !== 'SOUND:OFF') F('settings', `SOUND:OFF did not survive a restart (stored ${snd}, came back ${lab})`); }
 
   // (b) older saves: every field the loader defaults, deleted one at a time
-  const TOP = ['v', 'bag', 'money', 'picked', 'scope', 'scopeChain', 'beaten', 'beatenAt', 'quests', 'movesSeen', 'badges', 'ts'];
+  const TOP = ['v', 'bag', 'money', 'picked', 'scope', 'scopeChain', 'beaten', 'beatenAt', 'quests', 'movesSeen', 'badges', 'flags', 'ts'];
   const MON = { iv: ['iv', 'ev'], nature: ['nature'], abils: ['abils'], gender: ['gender'], known: ['known'], box: ['box'], item: ['item'], comp: ['comp'] };
   for (const k of TOP) { const sv = clone(FIX); delete sv[k]; await cycle(`save without '${k}'`, sv, { skip: [k] }); }
   for (const [name, ks] of Object.entries(MON)) { const sv = clone(FIX); for (const m of mons(sv)) if (name === 'iv') noIVs(m); else for (const k of ks) delete m[k]; await cycle(`save without monster '${name}'`, sv, { skip: ks }); }
@@ -267,7 +293,9 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
   // (d) moved maps: the loader must put the player somewhere walkable
   // (a town NPC walks off its home tile; save there and on load the NPC is back on it)
   for (const [k, pos] of Object.entries({ "wandering NPC's home tile": ['town', ...D.npcHome], 'blocked tile in town': ['town', 0, 0], 'area that no longer exists': ['atlantis', 5, 5], 'off the map': ['beacon', 999, 999] })) {
-    const sv = clone(FIX); [sv.area, sv.x, sv.y] = pos; sv.bx = pos[1]; sv.by = pos[2] + 1; await cycle(`moved map: ${k}`, sv, { skip: ['area', 'x', 'y'] }); }
+    const sv = clone(FIX); [sv.area, sv.x, sv.y] = pos; sv.bx = pos[1]; sv.by = pos[2] + 1; const s = await cycle(`moved map: ${k}`, sv, { skip: ['area', 'x', 'y', 'flags'] });
+    if (s) { const want = clone(sv.flags); if (!want.journal.places.includes(s.area)) want.journal.places.push(s.area); // the journal notes where the player wakes up, nothing else changes
+      if (canon(want) !== canon(s.flags)) F(`moved map: ${k}`, `'flags' changed beyond noting ${s.area} in the journal: ${canon(s.flags)}`); } }
 
   // (e) unreadable and broken saves: CONTINUE greyed out, or (if offered) a failed load lands back on the title with it
   //     greyed out. START must reach a playable field with the save text untouched, and SAVE, TITLE must offer CONTINUE
@@ -315,6 +343,10 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
     'injured, ts not a number': odd(sv => { sv.ts = 'bad'; sv.team[0].hp = 5; }, [], 5), 'stat records unusable': odd(sv => { Object.assign(sv.team[1], { iv: 5, ev: 5 }); }, []), // rebuilt like pre-IV saves
     'no box list': odd(sv => { delete sv.storage; }, []), 'no seen / caught': odd(sv => { delete sv.seen; delete sv.caught; }, ['seen', 'caught']),
     'a team and nothing else': odd(sv => { for (const k of Object.keys(sv)) if (k !== 'team') delete sv[k]; }, ['area', 'x', 'y', 'dir']), 'coordinates as text': odd(sv => { sv.x = String(sv.x); }, ['x']) };
+  // flags that are not a plain object: they loaded, then the first A press or step threw (the journal writes into flags)
+  for (const [k, v] of Object.entries({ 'a number': 1, 'a list': [], 'a list of values': [1, 2], 'null': null, 'text': 'x', 'true': true })) { const sv = clone(FIX); sv.flags = v;
+    const s = await cycle(`odd save (flags ${k})`, sv, { skip: ['flags', 'x', 'y', 'dir'], poke: true });
+    if (s && !(s.flags && typeof s.flags === 'object' && !Array.isArray(s.flags))) F(`odd save (flags ${k})`, `re-saved flags is ${JSON.stringify(s.flags)}, not a plain object`); }
   for (const [k, [sv, skip, want]] of Object.entries(ODD)) { const s = await cycle(`odd save (${k})`, sv, { skip, injured: want === 5 || want === 6, over: want === 'kept' });
     if (s && want === 'evs' && canon(s.storage.find(m => m.id === sv.storage[0].id && m.lv === sv.storage[0].lv).ev) !== canon(sv.storage[0].ev)) F(`odd save (${k})`, 'the intact EVs were lost when the unusable IVs were rebuilt');
     if (s && want === 'numbers' && !(s.team[0].iv.hp === +sv.team[0].iv.hp && s.team[0].ev.spe === +sv.team[0].ev.spe)) F(`odd save (${k})`, `numeric text was not read as numbers: iv.hp ${JSON.stringify(s.team[0].iv.hp)}, ev.spe ${JSON.stringify(s.team[0].ev.spe)}`);
@@ -322,8 +354,132 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
     if (s && want === 6 && s.team[0].hp !== 6) F(`odd save (${k})`, `injured team #1 came back with HP ${JSON.stringify(s.team[0].hp)}, not 6 (5 + the 1 HP the accumulator holds)`);
     if (s && want === 5 && !(s.team[0].hp === 5 || s.team[0].hp === 6)) F(`odd save (${k})`, `injured team #1 came back with HP ${JSON.stringify(s.team[0].hp)}, not 5 (plus a few seconds of healing)`);
     if (s && !sv.team.length && !(s.team.length === 1 && s.team[0].id === sv.storage[0].id && s.storage.length === sv.storage.length - 1)) F(`odd save (${k})`, `the first boxed monster did not join the empty party (${s.team.length} in party, ${s.storage.length} boxed)`); }
+  // (g) the field journal with the clock set back and forth, with SAVE and CONTINUE after each visit: a late-year launch day,
+  //     then back to the day both pads fly (PAD B, then PAD A), then the first day again. Two dates, two board dates, three launches.
+  { const { p, perr } = await open(null, null), tag = 'journal, clock set back';
+    const r = await p.evaluate(() => {
+      window.tryEncounter = () => false; window.MC_WEATHER = null; __pick('START'); __press('a'); __frames(30); while (dialog) __press('a');
+      const slot = d => { const m = launchSlot(d); return m >= 0 && !launchScrub(d) ? m : -1; }, z = n => String(n).padStart(2, '0');
+      const iso = ms => { const t = new Date(ms + 5000); return `${t.getFullYear()}-${z(t.getMonth() + 1)}-${z(t.getDate())}T${z(t.getHours())}:${z(t.getMinutes())}:${z(t.getSeconds())}`; }; // liftoff + 5 s
+      const padB = d => { for (let h = 0; h < 24; h++) { const e = launchFind(new Date(d.getTime() + h * 36e5)); if (e && e.pad === 'B') return e.at; } return null; }; // from the launch schedule
+      let y = 2026, both = null; for (; y < 2060 && !both; y++) for (let i = 0; i < 366 && !both; i++) { const d = new Date(y, 0, 1 + i); if (d.getFullYear() === y && slot(d) >= 0 && padB(d) != null) both = d; }
+      const late = [...Array(366).keys()].map(i => new Date(both.getFullYear(), 0, 1 + i)).filter(d => d.getFullYear() === both.getFullYear() && d > both && slot(d) >= 0).pop();
+      const visits = [iso(late.getTime() + slot(late) * 6e4), iso(padB(both)), iso(both.getTime() + slot(both) * 6e4), iso(late.getTime() + slot(late) * 6e4)];
+      for (const at of visits) { window.MC_DATE = at;
+        setArea('town'); player = ent(7, 22, SPR.player, 'up'); buddy = ent(7, 23, buddyArt(), 'up'); keys.up = 1; __frames(30); keys.up = 0; __frames(5); // a step
+        setArea('center'); player = ent(8, 1, SPR.player, 'up'); buddy = ent(8, 2, buddyArt(), 'up'); __press('a'); for (let k = 0; k < 20 && __where() !== 'field'; k++) __press('b'); // the notice board
+        setArea('launch'); player = ent(...AREA.start, SPR.player, 'up'); buddy = ent(...AREA.start, buddyArt(), 'up'); __frames(90); // liftoff, seen from the range
+        __press('start'); __pick('SAVE'); __press('a'); __press('b', 2); goScene('title', titleMenu); __frames(30); __pick('CONTINUE'); __press('a'); __frames(30); }
+      const s = journalStats(); return { days: s.days, boards: s.boards, launches: s.launches, errs: __errs.slice(0, 3), visits };
+    });
+    await p.close(); const errs = [...new Set(r.errs.concat(perr))];
+    if (errs.length) F(tag, `page error: ${errs[0]}`);
+    else if (r.days !== 2 || r.boards !== 2 || r.launches !== 3) F(tag, `2 dates, 2 notice-board dates and 3 launches (${r.visits.join(', ')}) counted as ${r.days} days, ${r.boards} board days, ${r.launches} launches`); }
+  // (h) a damaged field journal (a list of the wrong shape, a list holding something other than whole numbers, an area
+  //     name the catalogue does not own): mended as the save loads, so after CONTINUE every list is a list and every date
+  //     list at most 16 whole numbers, and a real step, A facing a resident and a sign, and the CARD and journal do not throw
+  const JBAD = { 'a person list that is an object': j => { j.met.trail = { 1: 2 }; }, 'a person list that is a number': j => { j.met.trail = 7; }, 'a reading list that is text': j => { j.read.trail = 'abc'; },
+    'a date list holding an object, no last date': j => { j.dayList = [{ toString: null }]; delete j.day; }, 'people under an inherited name': j => { j.met = { constructor: [1] }; },
+    'a very long date list': j => { j.dayList = new Array(300000).fill(1); } };
+  for (const [k, f] of Object.entries(JBAD)) { const sv = clone(FIX), tag = `damaged journal (${k})`; f(sv.flags.journal);
+    const { p, perr } = await open(JSON.stringify(sv), null);
+    const r = await p.evaluate(() => { window.MC_DATE = '2026-02-05T12:00:00'; __pick('CONTINUE'); __press('a'); for (const n of npcs) n.wait = 1e9; __frames(30); window.tryEncounter = () => false;
+      const J = flags.journal || {}, e0 = __errs.length, lists = [J.met || {}, J.read || {}].every(o => Object.values(o).every(Array.isArray))
+        && ['dayList', 'boardList', 'launchList'].every(k => !(k in J) || (J[k].length <= 16 && J[k].every(Number.isInteger)));
+      const d = Object.keys(DIRS).find(k => player.x + DIRS[k][0] === buddy.x && player.y + DIRS[k][1] === buddy.y); if (d) { keys[d] = 1; __frames(30); keys[d] = 0; __frames(5); } // a real step
+      for (const o of [npcs.find(n => !n.trainer && !n.act), signs[0]]) if (o) { const at = Object.entries(DIRS).find(([, [dx, dy]]) => !blocked(o.x - dx, o.y - dy, player)); if (!at) continue;
+        player = ent(o.x - at[1][0], o.y - at[1][1], SPR.player, at[0]); __press('a'); for (let i = 0; i < 20 && __where() !== 'field'; i++) __press('b'); } // A facing a resident, then a sign
+      __press('start'); __pick('CARD'); __press('a'); __press('a'); __press('right'); __press('right'); for (let i = 0; i < 6 && __where() !== 'field'; i++) __press('b'); // CARD, the journal's pages
+      return { lists, errs: __errs.slice(e0) }; });
+    await p.close(); const errs = [...new Set(r.errs.concat(perr))];
+    if (!r.lists) F(tag, 'after CONTINUE the journal still holds a list of the wrong shape');
+    if (errs.length) F(tag, `a step, an A press or the journal threw: ${errs[0]}`); }
+  // (h2) a new game: the journal opened straight after START, before the first step, already has PALM HAVEN noted
+  { const { p, perr } = await open(null, null), tag = 'new game, journal';
+    const r = await p.evaluate(() => { __pick('START'); __press('a'); __frames(30); for (let k = 0, n = dialog ? 2 * dialog.pages.length + 2 : 0; k < n && __where() === 'dialog'; k++) __press('a'); // through the intro (two presses a page)
+      for (let k = 0; k < 3 && __where() !== 'pause menu'; k++) __press('start'); const card = __pick('CARD'); __press('a'); __press('a');
+      const s = __where() === 'journal' && journalStats(); return { card, where: __where(), places: s && s.places, town: s && s.visited.has('town'), errs: __errs.slice(0, 2) }; });
+    await p.close(); const errs = [...new Set(r.errs.concat(perr))];
+    if (errs.length) F(tag, `page error: ${errs[0]}`); else if (!r.card || r.where !== 'journal') F(tag, `CARD then A after START reached '${r.where}', not the journal`);
+    else if (!r.town) F(tag, `opened straight after START, the journal shows ${r.places} places: PALM HAVEN is not noted until the first step`); }
+  // (i) the world comes from the save, not from the session left behind: in an area whose people depend on progress
+  //     (badges, quests under way), CONTINUE must place the people the save's progress places, as walking back in would,
+  //     and the journal must note the area (people and the note were worked out before the save's progress was loaded)
+  { const T = '2026-07-15T13:30:00', { p } = await open(null);
+    const pick = await p.evaluate(([fix, T]) => { window.MC_DATE = T; scene = 'world';
+      const sig = () => npcs.map(n => `${n.home}:${n.act || n.trainer || ''}`).sort().join(' ');
+      const prog = { badges: Object.keys(BADGES).slice(0, 4), quests: Object.fromEntries(Object.entries(DATA.quests).map(([id, q]) => [id, q.needs ? 'active' : 'done'])) };
+      for (const a of Object.keys(AREAS)) { resetWorld(null); setArea(a); const s0 = sig(), st = AREA.start; badges = prog.badges; quests = prog.quests; setArea(a);
+        if (s0 !== sig() && st && !SOLID[map[st[1]][st[0]]] && !inBuilding(...st) && !npcAt(...st)) { const sv = Object.assign(JSON.parse(JSON.stringify(fix)), prog, { area: a, x: st[0], y: st[1], bx: st[0], by: st[1] });
+          sv.flags.journal.places = sv.flags.journal.places.filter(x => x !== a); return { a, want: sig(), save: sv }; } }
+      return null; }, [FIX, T]);
+    await p.close(); const tag = 'loaded world';
+    if (!pick) F(tag, 'no area has people that depend on progress at the test time, so this check guards nothing');
+    else { const { p: p2, perr } = await open(JSON.stringify(pick.save), null);
+      const r = await p2.evaluate(T => { window.MC_DATE = T; __pick('CONTINUE'); __press('a'); __frames(30); const sig = () => npcs.map(n => `${n.home}:${n.act || n.trainer || ''}`).sort().join(' ');
+        const out = { where: __where(), area: areaName, got: sig(), noted: !!(flags.journal && flags.journal.places.includes(areaName)) }; setArea(areaName); out.again = sig(); out.errs = __errs.slice(); return out; }, T);
+      await p2.close(); const errs = [...new Set(r.errs.concat(perr))];
+      if (errs.length || r.where !== 'field' || r.area !== pick.a) F(tag, `CONTINUE in ${pick.a}: ${errs[0] || `on '${r.where}' in ${r.area}`}`);
+      else { const miss = (x, y) => x.split(' ').filter(t => !y.split(' ').includes(t)).join(' ');
+        if (r.got !== r.again || r.got !== pick.want) F(tag, `${pick.a}: CONTINUE placed people from the session left behind (missing: ${miss(pick.want, r.got) || '-'}; extra: ${miss(r.got, pick.want) || '-'})`);
+        if (!r.noted) F(tag, `${pick.a}: the journal did not note the area the save woke up in`); } } }
+
+  // (j) saves made in rooms the owner's build lacks: the old position fields must name an area it has, on a free tile
+  //     (where the room's door lets out), `room` the real place; this build loads it back into the room, and with `room`
+  //     dropped (an earlier build re-saving it) the save wakes outside the door
+  { const OWNER = ['town', 'trail', 'gate', 'center', 'center2', 'beacon', 'center_b', 'center2_b', 'gym1', 'beach', 'grove', 'lagoon', 'gym2', 'center_g', 'center2_g', 'ridge', 'cape',
+      'gym3', 'beachline', 'launch', 'river', 'river_n', 'reef', 'bone', 'spirit', 'fort', 'center_c', 'center2_c', 'center_s', 'center2_s', 'starlight', 'gym4', 'center_sc', 'center2_sc']; // v0.47.1's areas, literal on purpose
+    const { p } = await open(null);
+    const r = await p.evaluate(([fix, OWNER]) => { window.MC_DATE = '2026-07-15T13:30:00'; scene = 'world'; const bad = [], rooms = []; let one = null;
+      const free = (x, y) => Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < MW && y < MH && !SOLID[map[y][x]] && !inBuilding(x, y) && !npcAt(x, y);
+      for (const a of Object.keys(AREAS).filter(a => !OWNER.includes(a))) { resetWorld(null); setArea(a); rooms.push(a);
+        let [x, y] = AREA.start; if (!free(x, y)) { bad.push(`${a}: start ${x},${y} is not free`); continue; }
+        player = ent(x, y, SPR.player, 'left'); buddy = ent(x, y, buddyArt(), 'left'); saveGame(); const sv = JSON.parse(localStorage.getItem('mc_save')), R = sv.room;
+        if (!OWNER.includes(sv.area)) { bad.push(`${a}: the save names '${sv.area}', which the owner's build does not have`); continue; }
+        if (!R || R.area !== a || R.x !== x || R.y !== y || R.dir !== 'left') { bad.push(`${a}: room field ${JSON.stringify(R)} is not the real place`); continue; }
+        setArea(sv.area); if (!free(sv.x, sv.y)) bad.push(`${a}: the old fields put the player on a blocked tile ${sv.area} ${sv.x},${sv.y}`);
+        resetWorld(sv); if (areaName !== a || player.x !== x || player.y !== y || player.dir !== 'left') bad.push(`${a}: loaded back at ${areaName} ${player.x},${player.y} facing ${player.dir}, not in the room`);
+        const old = JSON.parse(JSON.stringify(sv)); delete old.room; resetWorld(old);
+        if (areaName !== sv.area || player.x !== sv.x || player.y !== sv.y) bad.push(`${a}: without the room field it woke at ${areaName} ${player.x},${player.y}, not outside the door (${sv.area} ${sv.x},${sv.y})`);
+        if (!one) { one = Object.assign(JSON.parse(JSON.stringify(fix)), { area: sv.area, x: sv.x, y: sv.y, dir: sv.dir, bx: sv.bx, by: sv.by, room: R });
+          if (!one.flags.journal.places.includes(a)) one.flags.journal.places.push(a); } } // the journal notes the room on CONTINUE: expected, whichever room comes first
+      return { bad, rooms, one }; }, [FIX, OWNER]);
+    await p.close();
+    if (!r.rooms.length) F('room saves', 'no area beyond the owner\'s, so this check guards nothing');
+    for (const m of r.bad) F('room saves', m);
+    if (r.one) { const s = await cycle(`room save (${r.one.room.area})`, r.one); // through the title, the tour and SAVE, twice
+      if (s && canon(s.room) !== canon(r.one.room)) F(`room save (${r.one.room.area})`, `re-saved room field ${canon(s.room)}, expected ${canon(r.one.room)}`); } }
+
+  // (k) flags the game counts with, holding a value it never writes (a damaged save): the ranch hand's line counter set to
+  //     true with his three discovery flags (his next line came from past the end of his list and say() threw), and the
+  //     launches seen as text or a fraction (a launch made longer text of them). Each must load, answer or count, and re-save
+  //     as a whole number.
+  { const { p } = await open(null);
+    const spot = await p.evaluate(() => { const free = (x, y) => !SOLID[map[y][x]] && !inBuilding(x, y) && !npcAt(x, y), D = { up: [0, 1], down: [0, -1], left: [1, 0], right: [-1, 0] };
+      const t = AREAS.beachline.npcs.find(t => t[3] === beachDrover); setArea('beachline'); const d = Object.keys(D).find(d => free(t[1] + D[d][0], t[2] + D[d][1]));
+      const sky = Object.keys(launchView).find(a => !AREAS[a].indoor && AREAS[a].start); setArea(sky);
+      return { talk: d && ['beachline', t[1] + D[d][0], t[2] + D[d][1], d], launch: [sky, ...AREAS[sky].start, 'up'] }; });
+    await p.close();
+    const CASES = [['the ranch hand\'s counter set to true', { roy_c: 1, roy_m: 1, roy_i: 1, beachline_roy: true }, 'beachline_roy', 'talk'],
+      ['launches seen as text', { launch_seen: '3' }, 'launch_seen', 'launch'], ['launches seen as a fraction', { launch_seen: 1.5 }, 'launch_seen', 'launch']];
+    for (const [k, fl, key, act] of CASES) { const tag = `counted flag (${k})`;
+      if (!spot[act]) { F(tag, `nowhere to stand for the ${act}`); continue; }
+      const sv = clone(FIX); Object.assign(sv.flags, fl); [sv.area, sv.x, sv.y, sv.dir] = spot[act]; sv.bx = sv.x; sv.by = sv.y;
+      const { p: q, perr } = await open(JSON.stringify(sv), null);
+      const r = await q.evaluate(([act, key]) => { window.MC_DATE = '2026-12-16T12:00:00'; __pick('CONTINUE'); __press('a'); __frames(30);
+        const out = { where: __where(), errs: __errs.slice() }; if (out.where !== 'field' || out.errs.length) return out;
+        if (act === 'talk') { __press('a'); out.said = dialog ? dialog.pages[0].join(' ') : null; for (let i = 0; i < 20 && dialog; i++) __press('b'); }
+        else { const n0 = flags[key]; window.MC_LAUNCH = 3; __frames(2); launchEv.forced = time - 10; __frames(3); launchEv.forced = time - 9000; __frames(2); out.counted = flags[key] !== n0; }
+        __press('start'); __pick('SAVE'); __press('a'); for (let i = 0; i < 5 && dialog; i++) __press('b');
+        out.saved = (JSON.parse(localStorage.getItem('mc_save')).flags || {})[key]; out.errs = __errs.slice(); return out; }, [act, key]);
+      await q.close(); const errs = [...new Set(r.errs.concat(perr))];
+      if (errs.length) F(tag, `page error: ${errs[0]}`);
+      else if (r.where !== 'field') F(tag, `after CONTINUE the game is on '${r.where}'`);
+      else { if (act === 'talk' && !r.said) F(tag, 'A on the ranch hand showed nothing'); if (act === 'launch' && !r.counted) F(tag, 'the launch was not counted');
+        if (!(Number.isInteger(r.saved) && r.saved > 0)) F(tag, `re-saved ${key} is ${JSON.stringify(r.saved)}, not a whole number`); } } }
+
   await b.close();
-  const n = 3 + TOP.length + Object.keys(MON).length + Object.keys(edge).length + 4 + Object.keys(BAD).length + Object.keys(ODD).length;
+  const n = 5 + TOP.length + Object.keys(MON).length + Object.keys(edge).length + 4 + Object.keys(BAD).length + Object.keys(ODD).length + 6 + 2 + Object.keys(JBAD).length + 3;
   const u = [...new Set(fails)];
   console.log(u.length ? `SAVETEST FAILED (${u.length})\n` + u.slice(0, 40).join('\n') + (u.length > 40 ? `\n... and ${u.length - 40} more` : '') : `SAVETEST PASSED (${n} saves, ${((Date.now() - t0) / 1000).toFixed(0)}s)`);
   process.exit(fails.length ? 1 : 0);
