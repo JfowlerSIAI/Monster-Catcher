@@ -717,6 +717,9 @@
    "after": [
     "The STAGE is packed every night. SABLE never repeats a trick."
    ],
+   "afterAlt": [
+    { "lines": ["I work the STAGE door. I see everyone who comes in.", "Nobody's ever seen SABLE come in.", "She's just there."] }
+   ],
    "reward": {
     "money": 1200,
     "item": "spotlight_pod",
@@ -760,6 +763,9 @@
    "after": [
     "Next I'm making SABLE a cape that changes color."
    ],
+   "afterAlt": [
+    { "when": { "has": "encore", "chance": 0.5 }, "lines": ["SABLE wore the color cape for your battle.", "It changed at the wrong moment.", "She says that was the trick."] }
+   ],
    "reward": {
     "money": 1500,
     "item": "night_glass",
@@ -791,6 +797,9 @@
    ],
    "after": [
     "Opening night is sold out. Your SEANCAT would have been a star."
+   ],
+   "afterAlt": [
+    { "lines": ["Found an old playbill in the props room.", "A Highland comic opera.", "'Music by R. de Koven.'", "Played the big city, long, long ago.", "Ran all winter."] }
    ],
    "reward": {
     "item": "velvet_ribbon",

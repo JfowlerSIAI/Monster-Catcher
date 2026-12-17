@@ -2332,7 +2332,118 @@ function capeHomeTalk() { // the green house, when the family is home from the c
   if (s.ev && s.ev.pad === 'A' && s.t >= 1800) return ['PAD A went up on time. It always does.', 'Lovely. But it isn\'t the one we\'re waiting for.'];
   return ['Back from the causeway. Nothing went up.', 'We\'ll go again in the morning. We always do.'];
 }
-function roomsCity() { } // rooms inside Starlight City
+function roomsCity() { // rooms inside Starlight City (their doors open at the hours set in buildStarlight)
+  const hr = () => clockNow().getHours(), dow = () => clockNow().getDay();
+  AREAS.city_heron = buildRoom({ name: 'BLUE HERON APARTMENTS', out: ['starlight', 35, 9],
+    rows: ['WWwWWNWWwW',
+           'Wbb......W',
+           'W........W',
+           'W..rrrr..W',
+           'W..rrrr..W',
+           'Wp......pW',
+           'WWWWmmWWWW'],
+    npcs: [['girl', 6, 2, () => altLines(['Forty flats in the BLUE HERON, and I know maybe three people.', 'One of them plays the trumpet. Everybody knows him.'], [
+        { when: { hours: [7, 9] }, lines: ['Off to work. Have you seen a black umbrella?', 'Never mind. Everybody\'s umbrella is black.'] },
+        { when: { weather: 'rain' }, lines: ['Half the building is down here waiting out the rain.', 'It\'s the most I ever see my neighbors.'] }], 'city-heron-tenant')],
+      ['artist', 7, 4, () => altLines(['I practice at night.', 'The stairwell has the best echo in the city.', 'Nobody has complained in writing. Out loud, yes.'], [
+        { lines: ['When SABLE reappears on stage, somebody plays a fanfare.', 'That\'s me. Back row, very quietly, very exactly on time.'] }], 'city-heron-trumpet'), undefined, { dir: 'left', when: () => hr() >= 10 && hr() <= 18 }]],
+    reads: [{ x: 1, y: 1, text: ['MAILBOXES', 'Forty little doors.', 'A note on one: "Sorry about the trumpet. - 4B"'] },
+      { x: 2, y: 1, text: ['MAILBOXES', 'Catalogs, mostly.', 'A postcard from the theme parks, to "EVERYONE."'] },
+      { x: 5, y: 0, text: () => ['TENANTS\' BOARD'].concat(dayPick('city-heron-board', [['Lost: one umbrella, black.', 'Found: eleven umbrellas, black.'], ['Quiet hours start at ten.', 'This means you, 4B.'],
+        ['Free to a good home: one fern. It tried its best.'], ['Whoever keeps fixing the lobby clock: thank you.']])) },
+      { x: 8, y: 0, text: () => isNight() ? ['Out the window, far off, the fountain changes color.'] : ['Out the window: Upper Street.', 'A lot of umbrellas go by.'] }] });
+  AREAS.city_stagehome = buildRoom({ name: 'APARTMENT', out: ['starlight', 41, 9],
+    rows: ['WWwWWWWwWW',
+           'Wbz....zbW',
+           'W........W',
+           'W.t...rr.W',
+           'W.h...rr.W',
+           'Wp.......W',
+           'WWWWmmWWWW'],
+    npcs: [['gardener', 4, 2, () => altLines(['I\'m the one who vanishes in SABLE\'s show.', 'Rehearsal tonight. I still don\'t know how I do it.'], [
+        { when: { hours: [7, 10] }, lines: ['Mornings are for sleeping. Shows end late.', '...Why are you in my kitchen?'] }], 'city-actress')],
+      ['keeper2', 7, 4, ['She leaves a note on the door every night:', '"Rehearsal tonight. Don\'t wait up!"', 'I never do. I\'m asleep by nine.'], undefined, { still: true, dir: 'left' }]],
+    reads: [{ x: 2, y: 3, text: ['A script, full of crossings-out.', 'The last page just says: "SHE VANISHES. (HOW? ASK SABLE.)"'] },
+      { x: 1, y: 1, text: ['Old STAGE programs, every one signed.', 'One is signed only with a question mark.'] },
+      { x: 8, y: 1, text: ['Books on stagecraft. One is called LEAVING A ROOM.', 'There is no second chapter.'] }] });
+  AREAS.city_grovehouse = buildRoom({ name: 'GROVE HOUSE', out: ['starlight', 5, 18],
+    rows: ['WWwWWNWwWW',
+           'Wbb...O.zW',
+           'W........W',
+           'W.tt..rr.W',
+           'W.hh..rr.W',
+           'Wp.......W',
+           'WWWWmmWWWW'],
+    npcs: [['hiker', 6, 3, () => altLines(['My father planted the groves. The city came later.', 'It grew right up to the porch. I didn\'t go anywhere.'], [
+        { when: { months: [12, 1, 2] }, lines: ['Fruit\'s in! Take one from the bowl.', 'The old tree out back is still the sweetest in the city.'] },
+        { when: { weather: 'rain' }, lines: ['Hear that? The trees out back are drinking.', 'Best sound in the city, and nobody downtown can hear it.'] },
+        { lines: ['People knock every week, wanting to buy.', 'I give each of them an orange and close the door. Politely.'] }], 'city-grove-man')]],
+    reads: [{ x: 1, y: 1, text: ['Grove ledgers, one for every year.', 'Every crate, every cold night, written down in pencil.'] },
+      { x: 2, y: 1, text: ['On the shelf, a photo of the groves before the city.', 'In one corner, a tiny red house.'] },
+      { x: 5, y: 0, text: ['Letters pinned to the board, all from buyers.', 'Each one is answered in the same red pen: "NO."'] },
+      { x: 6, y: 1, text: ['A little orange tree in a pot.', 'Grown from a seed of the old grove.', 'It has two oranges and a lot of opinions.'] },
+      { x: 2, y: 3, text: ['A bowl of oranges, and a note:', '"Help yourself. To the oranges."'] }] });
+  AREAS.city_mint = buildRoom({ name: 'MINT STREET FLATS', out: ['starlight', 10, 28],
+    rows: ['WWwWWWWwWW',
+           'Wgg.z.z.bW',
+           'W........W',
+           'W..tt....W',
+           'W..hh..rrW',
+           'Wp.....rrW',
+           'WWWWmmWWWW'],
+    npcs: [['birder', 5, 2, () => altLines(['Three kids, two rooms, one balcony.', 'You can tell which balcony is ours. It has the most socks.'], [
+        { when: { weather: 'rain' }, lines: ['Rain! Every balcony on MINT STREET at once:', '"LAUNDRY IN!"', 'Then it stops, and we hang it all back out.'] },
+        { when: { hours: [18, 21] }, lines: ['Dinner\'s at seven. Everybody\'s welcome.', 'Bring a chair. We ran out of chairs years ago.'] }], 'city-mint-parent')],
+      ['girl', 7, 4, () => altLines(['From our balcony you can see the STAGE sign.', 'I count the flickers till I fall asleep.'], [
+        { when: { has: 'encore', chance: 0.5 }, lines: ['You\'re the one who beat SABLE!', 'Can you do a trick? Any trick. Vanish a sock. We have lots.'] }], 'city-mint-kid')]],
+    reads: [{ x: 1, y: 1, text: ['Dishes, stacked by size. Somebody here has a system.'] },
+      { x: 7, y: 0, text: () => areaWeather('starlight') === 'rain' ? ['Laundry on the balcony line, getting a second rinse.'] : ['Laundry on the balcony line. Mostly socks.'] },
+      { x: 8, y: 1, text: ['Picture books, a cookbook,', 'and a library book that is very, very late.'] }] });
+  AREAS.city_tower = buildRoom({ name: 'LAKEVIEW TOWER', out: ['starlight', 41, 29],
+    rows: ['WWwWWwWWwWWW',
+           'Wp...dd...pW',
+           'W..........W',
+           'W..rrrrrr..W',
+           'W..rrrrrr..W',
+           'Wp........pW',
+           'WWWWWmmWWWWW'],
+    npcs: [['pilot', 7, 2, () => altLines(['The STAGE champion! Of course you may come in.', 'The residents all want to ask you about SABLE.'], [
+        { when: { hours: [0, 5] }, lines: ['Late night, champion? The lobby\'s yours.', 'I nod at everyone.', 'You\'re the first I\'ve let in at this hour.'] }], 'city-doorman'), undefined, { still: true, dir: 'left' }],
+      ['keeper2', 3, 4, () => altLines(['Thirty years on the top floor.', 'Every night at nine I watch the fountain.', 'Every night it ends on blue.'], [
+        { when: { weather: 'rain' }, lines: ['From up top you can watch the storms walk in over the lake.', 'They always come at three. You could set a clock by them.'] }], 'city-tower-resident')]],
+    reads: [{ x: 5, y: 1, text: ['The guest book. Everyone signs it, even residents.', 'Your name is already in it.', 'The doorman wrote it in, in advance.'] },
+      { x: 8, y: 0, text: () => isNight() ? ['Far below, LAKE LUMA.', 'The fountain cycles through every color.'] : ['Far below, LAKE LUMA, small as a stamp.'] }] });
+  AREAS.city_parkhouse = buildRoom({ name: 'HOUSE', out: ['starlight', 19, 37],
+    rows: ['WWwWWNWwWW',
+           'Wb.zz...bW',
+           'W........W',
+           'W.tt..rr.W',
+           'W.hh..rr.W',
+           'Wp.......W',
+           'WWWWmmWWWW'],
+    npcs: [['grower', 6, 2, () => hr() >= 22 || hr() <= 5 ? ['Shh. He only just fell asleep.', 'He rides the big one in his dreams. Every night.']
+        : dow() === 1 ? ['Back from the theme parks!', 'We got home at two in the morning.', 'I need a vacation from our vacation.']
+        : dow() === 5 ? ['Packing the car. Snacks, hats, more snacks.', 'The highway south is closed, so we go the long way.', 'Six hours. Worth it.']
+        : ['We go to the theme parks every weekend.', 'Somebody has to. The rides get lonely.'], undefined, { when: () => dow() >= 1 && dow() <= 5 }],
+      ['boy', 7, 4, () => hr() >= 21 || hr() <= 6 ? ['Zzz... the big one... again...'] : [['I rode the big one four times!', 'I only screamed for three of them.'], ['Four more sleeps till the parks!'],
+        ['Three more sleeps!'], ['Two more sleeps!'], ['TOMORROW! I\'m already wearing my hat.']][dow() - 1] || ['Theme parks!'], undefined, { when: () => dow() >= 1 && dow() <= 5 }]],
+    reads: [{ x: 1, y: 1, text: ['Souvenirs: snow globes, a giant foam hand,', 'and a photo of the whole family screaming on a ride.'] },
+      { x: 5, y: 0, text: ['A calendar. Every Saturday and Sunday is circled.', 'Mondays are circled too, more faintly, with a note: "naps."'] },
+      { x: 8, y: 1, text: ['Maps of the theme parks,', 'folded the wrong way so often they have new creases.'] }] });
+  AREAS.city_snorehouse = buildRoom({ name: 'HOUSE', out: ['starlight', 25, 37],
+    rows: ['WWwWWWWwWW',
+           'Wb......bW',
+           'W........W',
+           'W..rrrr..W',
+           'W..rrrr..W',
+           'Wp......pW',
+           'WWWWmmWWWW'],
+    npcs: [['birder', 2, 2, () => altLines(['He sleeps all day and snores all night. Loudly.', 'The neighbors bring earplugs when they visit. As a gift.'], [
+        { lines: ['Wake him? I tried once. He rolled over onto my foot.', 'We\'re both happier this way.'] }], 'city-snore-owner')],
+      ['vine', 5, 3, ['MOSSVINE is fast asleep on the rug.', 'Its vine twitches. It must be dreaming about swinging.'], undefined, { still: true }]],
+    reads: [{ x: 1, y: 1, text: ['A drawer full of earplugs. The label says: "GUESTS."'] },
+      { x: 8, y: 1, text: ['Books on monster care. One is called SLEEPING THROUGH IT.', 'The bookmark is on page one.'] }] });
+}
 // v0.46 STARLIGHT CITY (gym 4; real anchor: downtown Orlando, Lake Eola fountain, citrus heritage; the theme parks are
 // out of town). Rob 12-14: "more of a city feel. More stuff to buy, people, houses" + paved ground (AREA.paved).
 // Street grid: Boulevard rows 20-21 (east exit: Beachline), North Rd x10-11 (Route 10, closed), South Rd x14-15
@@ -2381,55 +2492,174 @@ function buildStarlight() {
     'TTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   ];
   const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  // the fenced lot between the DEPT. STORE and Center Ave: fence round a weedy strip, its owner's chair in the gateway (26,17)
+  for (let y = 13; y <= 17; y++) for (let x = 25; x <= 28; x++) if (m[y][x] === '.') m[y][x] = x === 25 || x === 28 || y === 13 || (y === 17 && x !== 26) ? 'F' : ','; // the palms at (28,13), (28,17) are its corner posts
+  m[8][2] = 'N'; m[18][33] = 'N'; m[18][43] = 'N'; // boards on posts: STAGE BOARD, the decree board by the INN, the odds board by the market
   const B = (art, x, y, w, h, o) => Object.assign({ x, y, w, h, art, door: [x + (w >> 1), y + h - 1] }, o);
   const home = (...t) => ({ text: t });
+  const hr = () => clockNow().getHours(), dow = () => clockNow().getDay(), weekday = () => dow() >= 1 && dow() <= 5;
   return {
     name: 'STARLIGHT CITY', MW: W, MH: H, map: m, route: null, start: [46, 20], paved: true,
     signs: [
       { x: 45, y: 22, text: ['STARLIGHT CITY', 'The city that never dims.'] },
-      { x: 6, y: 9, text: ['STARLIGHT STAGE (GYM)', 'Leader: SABLE, the illusionist. Type: NORMAL and DARK'] },
+      { x: 6, y: 9, get text() { return altLines(['STARLIGHT STAGE (GYM)', 'Leader: SABLE, the illusionist. Type: NORMAL and DARK'],
+        [{ when: { date: '10-29' }, lines: ['STARLIGHT STAGE (GYM)', 'TONIGHT ONLY: A Highland comic opera, in revival.', 'Leader: SABLE.'] }], 'city-stage-sign'); } },
       { x: 36, y: 18, text: ['INN', 'Free healing for every monster.'] },
       { x: 38, y: 18, text: ['SPOTLIGHT MARKET', 'Show-night supplies, medicine and Skill Seeds.'] },
       { x: 12, y: 2, text: ['NORTH: ROUTE 10', 'Ocala Scrub. Road closed for now.'] },
       { x: 16, y: 37, text: ['SOUTH: ROUTE 9', 'Cowpen Prairie. Road closed for now.'] },
-      { x: 16, y: 9, text: ['LAKE LUMA', 'At night the fountain lights up in every color.'] },
-      { x: 29, y: 19, text: ['LUMA DEPT. STORE', 'Five floors of everything. Medicine, gear and Skill Seeds.'] },
-      { x: 16, y: 28, text: ['CORNER CAFE', 'Berries, snacks and a cold drink for the road.'] },
+      { x: 16, y: 9, text: ['LAKE LUMA', 'At night the fountain lights up in every color.', 'The lake began as a sinkhole on a cattleman\'s land.', 'He let it fill, then gave it away.'] },
+      { x: 29, y: 19, text: ['LUMA DEPT. STORE', 'Five floors of everything. Medicine, gear and Skill Seeds.', 'Serving the city since 1894.'] },
+      { x: 16, y: 28, text: ['CORNER CAFE', 'Berries, snacks and a cold drink for the road.', 'Readers\' meetup here, first Sunday.', 'Look for the table arguing politely.'] },
       { x: 29, y: 28, text: ['SKILL SEED SHOP  |  CITY GIFTS', 'Rare Skill Seeds next door to held items for your team.'] },
+      { x: 27, y: 17, get text() { const n = badges.length; return n >= 7 ? ['PARKING $5', 'Future site of something.'] : ['LOT 1879 - FOR SALE',
+        n >= 6 ? 'Prime downtown land. Price: ask again tomorrow.' : n >= 5 ? 'Prime downtown land. Price on request. Price rising.' : 'Prime downtown land. Price on request.']; } },
+      { x: 4, y: 37, text: ['LOWER GROVE', 'Held in trust for the whole city since the old days.', 'You are welcome hither.'] },
+    ],
+    reads: [
+      { x: 2, y: 8, text: () => ['STAGE BOARD', 'Nightly at 8: SABLE, THE ILLUSIONIST.', 'No two shows alike.'].concat(dayPick('city-stage-board', [['Opening act: a juggler from GROVEPOINT.', 'Oranges, mostly.'],
+        ['Opening act: a GOSSIPET that does impressions.', 'Some of them are rude.'], ['Opening act: the STAGE choir, singing in rounds.'], ['Opening act: none.', 'SABLE says the empty stage is the act.'],
+        ['Opening act: a pianist who plays with the lights off.']])) },
+      { x: 33, y: 18, text: () => ['IMPERIAL DECREE', 'A bridge shall be built over the water to NEON BAY.', 'At once. By order of the Emperor.'].concat(badges.length >= 5
+        ? ['IMPERIAL DECREE', 'Whoever calls this city "STAR CITY"', 'shall pay the Imperial Treasury twenty-five dollars.'] : []) },
+      { x: 43, y: 18, text: ['ODDS BOARD (in chalk)', 'ROUTE 10 opens this year: 30%.', 'ROUTE 9 opens first: 55%.', 'PRAIRIETON road fixed by spring: 12%. (Was 40%.)',
+        'Hurricane this season: 6%.', 'BEACON INLET\'s weatherman bets "no" every year.', 'He\'s up.'] },
     ],
     buildings: [
       B('gymStage', 3, 4, 5, 5, { enter: ['gym4', 5, 12] }),
-      B('aptBlue', 33, 3, 5, 6, home('BLUE HERON APARTMENTS. The buzzer list is long.', 'Someone upstairs is practicing a trumpet.')),
-      B('aptPeach', 39, 3, 5, 6, home('A note on the door: "Rehearsal tonight. Don\'t wait up!"')),
-      B('houseRed', 3, 13, 5, 5, home('An old citrus-grove house, the last one downtown.', 'A sign says: "Not for sale. Ever."')),
+      cityDoor(B('aptBlue', 33, 3, 5, 6, home('BLUE HERON APARTMENTS. The buzzer list is long.', 'Someone upstairs is practicing a trumpet.')), ['city_heron', 4, 6], () => hr() >= 7 && hr() <= 21),
+      cityDoor(B('aptPeach', 39, 3, 5, 6, home('A note on the door: "Rehearsal tonight. Don\'t wait up!"')), ['city_stagehome', 4, 6], () => hr() >= 7 && hr() <= 17),
+      cityDoor(B('houseRed', 3, 13, 5, 5, home('An old citrus-grove house, the last one downtown.', 'A sign says: "Not for sale. Ever."')), ['city_grovehouse', 4, 6], () => hr() >= 8 && hr() <= 19),
       B('deptStore', 17, 12, 8, 7, { shop: 'starlight_dept' }),
       B('healHall', 33, 13, 5, 5, { enter: ['center_sc', 5, 7] }),
       B('stall', 39, 12, 5, 6, { shop: 'starlight_market' }),
-      B('houseGreen', 3, 23, 5, 5, home('Nobody answers. Through the window, a SKILL SEED sits on the shelf like a trophy.')),
-      B('aptMint', 8, 23, 5, 5, home('MINT STREET FLATS. Laundry hangs from every balcony.')),
+      B('houseGreen', 3, 23, 5, 5, home('Carved over the door: a pine tree,', 'and the words \'ROYAL IS MY RACE.\'', 'Nobody answers. Through the window, a SKILL SEED sits on the shelf like a trophy.')),
+      cityDoor(B('aptMint', 8, 23, 5, 5, home('MINT STREET FLATS. Laundry hangs from every balcony.')), ['city_mint', 4, 6], () => hr() >= 7 && hr() <= 21),
       B('cafe', 17, 23, 5, 5, { shop: 'starlight_cafe' }),
       B('seedShop', 23, 23, 5, 5, { shop: 'starlight_seeds' }),
       B('boutique', 33, 23, 5, 5, { shop: 'starlight_gifts' }),
-      B('aptPeach', 39, 23, 5, 6, home('LAKEVIEW TOWER. The doorman nods but won\'t let you in.')),
-      B('houseRed', 17, 32, 5, 5, home('It\'s locked. A note: "Gone to the theme parks. Back Monday!"')),
-      B('houseGreen', 23, 32, 5, 5, home('You hear a monster snoring inside. Loudly.')),
+      cityDoor(B('aptPeach', 39, 23, 5, 6, home('LAKEVIEW TOWER. The doorman nods but won\'t let you in.')), ['city_tower', 5, 6], () => badges.includes('encore')),
+      cityDoor(B('houseRed', 17, 32, 5, 5, home('It\'s locked. A note: "Gone to the theme parks. Back Monday!"')), ['city_parkhouse', 4, 6], weekday),
+      cityDoor(B('houseGreen', 23, 32, 5, 5, home('You hear a monster snoring inside. Loudly.')), ['city_snorehouse', 4, 6], () => hr() >= 9 && hr() <= 18),
     ],
     npcs: [
-      ['ranger', 45, 19, ['Welcome to STARLIGHT CITY!', 'BEACHLINE runs east from here, out to CAPE HALCYON and the beaches.']],
-      ['girl', 20, 9, ['When the fountain lights up at night, monsters come to the lake to watch.']],
-      ['boy', 27, 6, ['The theme parks are way out of town.', 'Mom says we\'ll go when the highway opens.']],
-      ['elder', 12, 15, ['All of this was orange groves when I was a boy.', 'That red house on the corner is the last of them.']],
-      ['girl', 7, 19, ['SABLE\'s gym is a real theater!', 'I swear her monsters vanish right off the stage.']],
-      ['boy', 26, 19, ['The DEPT. STORE has everything. Medicine, Skill Seeds, the works.']],
-      ['keeper', 36, 19, ['The INN never closes. Neither does the city!']],
-      ['grower', 22, 29, ['The CAFE\'s berries come from the groves out west.', 'Give one to your monster to hold. It eats it when it needs to.']],
-      ['sailor', 29, 24, ['The SKILL SEED SHOP stocks seeds you can\'t find anywhere else.']],
-      ['hiker', 6, 32, ['They kept one orange grove in the middle of the city.', 'The trees still fruit every winter.']],
-      ['picker', 38, 34, ['This park is the quietest spot downtown.']],
-      ['elder', 44, 15, ['Dark monsters hide in the alleys after sundown.', 'A SPOTLIGHT POD helps you catch them. And ghosts, too.']],
-      ['girl', 28, 37, ['Lower Street is where the locals live.', 'Tourists never make it this far south.']],
-      ['birder', 16, 26, ['SABLE\'s monsters make you miss, then hit you where it hurts.', 'Bring something that can take a lucky hit.']],
-      ['boy', 44, 28, ['Ever wonder why it\'s called STARLIGHT? The city lights glow all night.', 'You can\'t see a single real star!']],
+      ['ranger', 45, 19, () => altLines(['Welcome to STARLIGHT CITY!', 'BEACHLINE runs east from here, out to CAPE HALCYON and the beaches.'], [
+        { when: { flagNot: 'city_juice' }, set: 'city_juice', lines: ['Welcome to STARLIGHT CITY!', 'Have a little cup of juice.', 'We give one to everybody who arrives.', 'It\'s a regional custom. Nobody\'s ever turned it down.'] },
+        { when: { has: 'encore', chance: 0.5 }, lines: ['Welcome back, champion!', 'The whole BOULEVARD heard about your win at the STAGE.'] },
+        { when: { months: 12, chance: 0.5 }, lines: ['Welcome to STARLIGHT CITY!', 'In December, every palm on the BOULEVARD gets lights.'] },
+        { when: { weather: 'rain' }, lines: ['Welcome to STARLIGHT CITY!', 'Rain comes most afternoons. It never stays long.'] }], 'city-ranger')],
+      ['girl', 20, 9, () => altLines(['When the fountain lights up at night, monsters come to the lake to watch.'], [
+        { when: { night: true }, lines: ['It\'s on! Red, then gold, then green...', 'Everyone argues about which color it ends on.'] },
+        { lines: ['Our swans are plain city swans.', 'On the ridge lakes, they come from a queen\'s own flock.', 'They never let ours forget it.'] }], 'city-lake-girl')],
+      ['boy', 27, 6, () => altLines(['The theme parks are way out of town.', 'Mom says we\'ll go when the highway opens.'], [
+        { when: { dow: [0, 6] }, lines: ['The LOWER STREET family went to the theme parks again.', 'Every weekend! They take the long way round.'] },
+        { when: { dow: 1, hours: [8, 20] }, lines: ['The theme park family is back.', 'Their kid has a new hat.', 'I\'m not jealous. I\'m just looking at the hat.'] }], 'city-park-boy')],
+      ['elder', 12, 15, () => altLines(['All of this was orange groves when I was a boy.', 'That red house on the corner is the last of them.'], [
+        { lines: ['All of this was orange groves when I was a boy.', 'Before the groves, the county was named for the mosquitoes.', 'Folks petitioned, and they renamed it for the oranges.', 'Much better for business.'] },
+        { lines: ['The fellow in the red house still picks his own oranges.', 'Every winter he leaves a crate on the corner. Free.'] }], 'city-grove-elder')],
+      ['girl', 7, 19, () => altLines(['SABLE\'s gym is a real theater!', 'I swear her monsters vanish right off the stage.'], [
+        { when: { has: 'encore', chance: 0.5 }, lines: ['You beat SABLE? Then tell me how the vanishing works!', '...You won\'t? Fine. I\'ll figure it out myself.'] },
+        { when: { hours: [19, 21] }, lines: ['The show starts at eight! I can hear the band warming up.'] }], 'city-stage-girl')],
+      ['boy', 26, 19, () => altLines(['The DEPT. STORE has everything. Medicine, Skill Seeds, the works.'], [
+        { when: { weather: 'rain' }, lines: ['Rain! Everybody ducks into the DEPT. STORE.', 'Then they buy something, since they\'re standing there.'] },
+        { lines: ['My mom works on the third floor of the DEPT. STORE.', 'Hats and umbrellas. In this city, mostly umbrellas.'] }], 'city-store-boy')],
+      ['keeper', 36, 19, () => altLines(['The INN never closes. Neither does the city!'], [
+        { when: { hours: [1, 4] }, lines: ['The INN never closes. Neither does the city!', 'Well. The city does doze a little, around three.'] }], 'city-inn-keeper')],
+      ['grower', 22, 29, () => altLines(['The CAFE\'s berries come from the groves out west.', 'Give one to your monster to hold. It eats it when it needs to.'], [
+        { lines: ['The CAFE\'s lime pie is pale yellow, as it ought to be.', 'If you ever see a bright green one, somebody dyed it.'] },
+        { lines: ['The EMPEROR pays in his own notes.', 'Fifty cents apiece, signed by hand.', 'We take them. Everyone does. He always tips.'] }], 'city-cafe-grower')],
+      ['sailor', 29, 24, () => altLines(['The SKILL SEED SHOP stocks seeds you can\'t find anywhere else.'], [
+        { lines: ['The CAFE does a pressed sandwich, Gulf-side style.', 'Yes, with salami.', 'Folks from the south coast say salami doesn\'t belong.', 'We don\'t discuss it.'] }], 'city-seed-sailor')],
+      ['hiker', 6, 32, () => altLines(['They kept one orange grove in the middle of the city.', 'The trees still fruit every winter.'], [
+        { when: { months: [6, 7, 8, 9] }, lines: ['Red and black check, like the old Highland plaid.', 'In this heat? Aye.', 'Every shop in the city runs the air like a glacier.', 'A man has to be ready.'] },
+        { lines: ['The fellow who gave the city LAKE LUMA?', 'They called him the cattle king.', 'No crown. Just cows, shipped over the sea', 'and paid for in gold coin.'] }], 'city-grove-hiker')],
+      ['picker', 38, 34, () => cityCountDay() ? ['Count day. Tread softly, and don\'t wave your arms.', 'Last year somebody sneezed and three societies lost count.'] : altLines(['This park is the quietest spot downtown.'], [
+        { lines: ['Over on the Gulf side there\'s a town', 'where the high school has its own bagpipe band.', 'Kilts, in August. That\'s real courage.'] }], 'city-park-picker')],
+      ['elder', 44, 15, () => altLines(['Dark monsters hide in the alleys after sundown.', 'A SPOTLIGHT POD helps you catch them. And ghosts, too.'], [
+        { lines: ['That last grove house is worth a fortune now.', 'The old fellow never lifted a finger.', 'The city grew up around him.', 'He says the money\'s really the city\'s.', 'Then he keeps it.'] }], 'city-alley-elder')],
+      ['girl', 28, 37, () => altLines(['Lower Street is where the locals live.', 'Tourists never make it this far south.'], [
+        { when: { months: [12, 1, 2], hours: [6, 10] }, lines: ['It\'s sixty-one degrees! I had to dig out my winter coat.', 'It was in a box labeled \'probably never.\''] }], 'city-lower-girl')],
+      ['birder', 16, 26, () => altLines(['SABLE\'s monsters make you miss, then hit you where it hurts.', 'Bring something that can take a lucky hit.'], [
+        { when: { has: 'encore', chance: 0.5 }, lines: ['You beat SABLE! Did she hit you where it hurts?', 'Everyone does. That\'s how you know it was real.'] }], 'city-cafe-birder')],
+      ['boy', 44, 28, () => altLines(['Ever wonder why it\'s called STARLIGHT? The city lights glow all night.', 'You can\'t see a single real star!'], [
+        { when: { months: [6, 7, 8, 9] }, lines: ['Forecast for tomorrow: hot, with storms after two.', 'The day after: same.', 'I could record it once and take the summer off.'] }], 'city-east-boy')],
+      // Lot 1879: the owner sits in his gateway; the leaflet man (4+ badges) and his neighbour (5+) stand outside the fence
+      ['elder', 26, 17, () => altLines(['They opened the BEACHLINE, and my lot doubled in value.', 'I was napping at the time.', 'Build on it? Why would I?', 'The city makes it worth more every year.', 'And I just sit here.'], [
+        { when: { badges: 8 }, lines: ['I hear the city may tax the land next year,', 'instead of the buildings.', '...I may have to build something.', 'You don\'t know any builders, do you?'] },
+        { when: { badges: 7 }, lines: ['I let folks park on it now. Covers the tax.', 'The tax is practically nothing.'] },
+        { when: { badges: 6 }, lines: ['Somebody offered to build homes on my lot.', 'Homes! I said no.', 'In ten years it\'ll be worth twice as much,', 'and I\'ll have done exactly this.'] },
+        { when: { badges: 5 }, lines: ['Roads get built. The lake gets lights.', 'Water comes in from miles away.', 'And all the while I sit right here in this chair.', 'It\'s a wonderful system.'] }], 'city-lot-owner'), undefined, { still: true }],
+      ['scholar', 28, 18, () => altLines(cityTurn('lot-leaflets', [
+        ['Ah, you again! Have you got a minute to talk about land?', 'That fellow hasn\'t lifted a finger in twenty years.', 'The city built the roads, the lake, the lights.', 'His empty lot soaked it all up.', 'Tax the land, not the buildings!', 'Then see how long it stays empty.'],
+        ['You\'ve walked half of Sabalia now. Did you notice?', 'Everywhere a new road opened, the land along it got dearer.', 'Not the houses. The land.', '...You did notice. I can tell.', 'Once you see the cat, you can\'t unsee it.']]), [
+        { when: { date: '9-2' }, lines: ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'] },
+        { when: { badges: 8 }, lines: ['Did you hear? He\'s building! Twelve flats and a bakery!', 'I\'m not crying. It\'s the wind off the lake.'] }], 'city-lot-leaflets'), undefined, { still: true, dir: 'left', when: () => badges.length >= 4 }],
+      ['hiker', 25, 18, ['Land belongs to the rightful king, if you ask me.', 'The man with the leaflets calls back:', '"Land belongs to everyone, if you ask ME."', 'Together: "Well. It certainly doesn\'t belong to HIM."'],
+        undefined, { still: true, dir: 'right', when: () => badges.length >= 5 }],
+      // Upper Street: the EMPEROR strolls (weekends at CAPE HALCYON once you hold the ENCORE BADGE)
+      ['elder', 20, 11, () => cityTurn('emperor', [['I am the EMPEROR of SABALIA and PROTECTOR of the KEYS.', 'You may bow if you like. Most people wave.', 'I find I prefer the waving.'],
+        ['I once tried to buy up every orange in Sabalia.', 'Then more boats came in.', 'Lost my whole fortune in a week.', 'So I became Emperor instead. Much steadier work.']]), undefined,
+        { when: () => !(badges.includes('encore') && (dow() === 0 || dow() === 6)) }],
+      // Lake Luma
+      ['hiker', 17, 8, () => altLines(['When the city built the LAKE LUMA fountain,', 'every lot that could see it went up in value.', 'Add it all up, and it came to about what the fountain cost.', 'Funny, that.'], [
+        { lines: ['I come here every afternoon.', 'The fountain and I are about the same age.', 'It has aged better.'] }], 'city-lake-elder'), undefined, { still: true, dir: 'up' }],
+      ['keeper', 14, 4, ['The fountain finishes on green.', 'Plain green. Just look at it!', 'Half this city swears it\'s blue.', 'I think they just like to argue.'], undefined, { still: true, dir: 'right', when: () => isNight() }],
+      ['birder', 23, 4, ['It finishes on blue. A child could see that.', 'The green folks know it too.', 'They\'ll just never admit it.'], undefined, { still: true, dir: 'left', when: () => isNight() }],
+      ['picker', 20, 2, () => altLines(['Three laps of LAKE LUMA before work.', 'The fountain\'s off this early. No distractions.'], [
+        { when: { months: [6, 7, 8, 9] }, lines: ['Three laps of LAKE LUMA before work.', 'Any later and the pavement starts to sizzle.'] }], 'city-jogger'),
+        undefined, { when: () => hr() >= 6 && hr() <= 8 && curWeather() !== 'rain' }],
+      ['keeper2', 14, 8, ['Lunch by the lake. Twenty minutes, then back.', 'The fountain doesn\'t do much at noon.', 'Still the best seat in town.'], undefined,
+        { still: true, dir: 'up', when: () => weekday() && hr() >= 11 && hr() <= 13 }],
+      // the STAGE: a heraldry fan by the sign, and a crowd before the show (7 PM) and after it (10 PM on)
+      ['keeper2', 7, 9, ['A gold star on a purple field.', 'Metal on colour. Perfectly correct!', 'Whoever painted the STAGE crest knows their heraldry.', 'Not every gym can say that.'], undefined,
+        { still: true, dir: 'up', when: () => hr() >= 10 && hr() <= 16 }],
+      ['girl', 8, 8, () => hr() === 19 ? ['Front row tonight! I saved up for weeks.', 'I\'m going to watch her hands the whole time.', 'I won\'t miss a thing.']
+        : ['I watched her hands the whole time. The WHOLE time!', 'I didn\'t see a thing. Best money I ever spent.'], undefined, { still: true, dir: 'left', when: () => hr() === 19 || hr() >= 22 }],
+      ['sailor', 9, 6, () => hr() === 19 ? ['My wife says SABLE pulled a GLIMMOTH out of a hat.', 'I\'ll believe it when I see it.', 'That\'s why I bought a ticket.']
+        : ['She pulled TWO out of the hat tonight.', 'My wife says I owe her an apology. I owe her two.'], undefined, { still: true, dir: 'left', when: () => hr() === 19 || hr() >= 22 }],
+      // BLUE HERON: the landlady out front by day
+      ['keeper', 34, 9, () => altLines(['Forty flats, one front door, and one trumpet.', 'I\'ve asked him to practice in the daytime.', 'He says the stairwell sounds better at night.'], [
+        { when: { dow: 5 }, lines: ['Rent day.', 'My great-great-grandfather collected rents for a duke.', 'Then a red-haired fellow met him on the road...', '...and relieved him of the lot.'] },
+        { when: { weather: 'rain' }, lines: ['Wipe your feet if you go in. Forty flats,', 'and every one of them tracks in the rain.'] }], 'city-landlady'),
+        undefined, { still: true, when: () => hr() >= 8 && hr() <= 18 }],
+      // Center Ave: the morning rush, and the night watchman
+      ['birder', 31, 12, ['Can\'t talk! The DEPT. STORE opens at nine.', 'I have the keys, so it opens when I get there.'], undefined, { when: () => weekday() && hr() >= 7 && hr() <= 8 }],
+      ['ranger', 31, 15, ['Quiet shift. Just me, the fountain,', 'and a trumpet somewhere up in the BLUE HERON.', 'Some nights I think he\'s getting better. Some nights.'], undefined, { still: true, dir: 'left', when: () => hr() <= 4 }],
+      ['engineer', 12, 21, () => altLines(['Morning. Best hour in the city.', 'Nobody out yet but me and the FLUFFINCH.'], [
+        { when: { weather: 'rain' }, lines: ['Rain does half my job for me.', 'Then it leaves the other half in the gutters.'] }], 'city-sweeper'), undefined, { when: () => hr() >= 5 && hr() <= 7 }],
+      // the odds board and the man who reads it
+      ['sailor', 44, 18, () => altLines(['I\'ve bet against the PRAIRIETON road every season.', 'Paid for my apartment.'], [
+        { lines: ['They chalk the board fresh every Monday.', 'Chalk is cheap. That\'s why the numbers move so much.'] }], 'city-odds-sailor'), undefined, { still: true, when: () => hr() >= 9 && hr() <= 20 }],
+      ['angler', 43, 22, ['Heading home next week. Same traffic as coming down.', 'We wave at the same people both ways.'], undefined, { still: true, dir: 'right', when: () => cond({ months: [3, 4] }) }],
+      ['artist', 39, 22, ['I don\'t sell land.', 'I sell a paper saying you may buy the land.', 'You sell the paper to the next fellow, for more.', 'Everybody wins. Until Tuesday.'], undefined,
+        { still: true, when: () => weekday() && hr() >= 9 && hr() <= 17 }],
+      // the CORNER CAFE and its regulars
+      ['beach', 17, 28, () => { const d = clockNow(); return d.getHours() === 15 && d.getMinutes() >= 5 && d.getMinutes() <= 9
+        ? ['Three-oh-five! Coffee time.', 'One tiny cup, strong and sweet.', 'Down on the south coast it\'s practically the law.']
+        : altLines(['Nothing like a cafe that knows your order.'], [{ when: { weather: 'rain' }, lines: ['Rain? Then I stay for a second cup.', 'Nothing like a cafe that knows your order.'] },
+          { when: { hours: [7, 9] }, lines: ['Same table, same cup, every morning.', 'They start mine when I turn the corner.'] }], 'city-cafe-regular'); }, undefined, { still: true, when: () => hr() >= 7 && hr() <= 18 }],
+      ['bugkid', 20, 28, ['I asked for the red fizzy one with the cherry.', 'The outlaw one.', 'They said that one\'s for grown-ups.', 'So I got the one named for a cowboy king.', 'Same cherry. Way more fizz.'], undefined,
+        { still: true, when: () => hr() >= (weekday() ? 15 : 10) && hr() <= 18 }],
+      ['keeper', 21, 28, () => altLines(['I won the CAFE\'s book review contest!', 'I reviewed a big old book about land.', 'Now half the regulars won\'t stop talking about land.', 'It\'s been years.'], [
+        { lines: ['The prize was a year of free coffee.', 'I made it last three.'] }], 'city-cafe-reviewer'), undefined, { still: true, when: () => hr() >= 14 && hr() <= 21 }],
+      ['hiker', 18, 29, ['We meet once a month and agree on almost nothing.', 'Best night of my month.'], undefined,
+        { still: true, dir: 'up', when: () => dow() === 0 && clockNow().getDate() <= 7 && hr() >= 17 && hr() <= 22 }],
+      // MINT STREET FLATS: the owner out front
+      ['hiker', 12, 28, () => altLines(['Add a floor to my building and my tax goes up.', 'So I didn\'t.', 'An empty lot pays almost nothing.', 'Guess which kind the city gets more of.'], [
+        { when: { weather: 'rain' }, lines: ['Rain on wash day! Every balcony at once:', '"LAUNDRY IN! LAUNDRY IN!"'] }], 'city-mint-owner'), undefined, { still: true, when: () => (hr() >= 7 && hr() <= 10) || (hr() >= 16 && hr() <= 20) }],
+      // the flower park: the butterfly count (third Saturday in April), the milkweed patch, and NELL's last stop (4-5 badges)
+      ['girl', 40, 35, () => cityCountDay() ? ['It\'s count day! All three societies, one park.', 'So far they agree on every number. It\'s a little eerie.']
+        : ['Once a year, all three butterfly societies', 'meet in this park to count butterflies together.', 'They always agree on the count.', 'It\'s the only thing they agree on.']],
+      ['gardener', 34, 35, () => altLines(['The MONARCH people and the QUEEN people', 'both claim this milkweed patch.', 'Their caterpillars share it happily.', 'Caterpillars have no sense of history.'], [
+        { lines: ['The count is the third Saturday in April.', 'I mow the day before. Nobody thanks me, but they notice.'] }], 'city-park-gardener'), undefined, { still: true, dir: 'right' }],
+      ['clerk', 37, 35, () => Math.random() < .04 ? ['...Hsss. Sorry. Long day.'] : cityTurn('nell', [['Survey: which butterfly should reign?', 'MONARCH 48%. QUEEN 48%.', '"I am a SKINKLET": 4%. As usual.'],
+        ['Last survey:', 'Did you answer all my other surveys honestly?', 'Ninety-six percent said yes.', 'The other four just winked.']]), undefined, { still: true, when: () => badges.length >= 4 && badges.length <= 5 }],
+      ['watcher', 36, 34, ['Thirty-eight. Thirty-nine.', 'Please don\'t step on the milkweed. You\'ll be counted.'], undefined, { still: true, dir: 'right', when: cityCountDay }],
+      ['watcher', 41, 34, ['Thirty-nine. Agreed.', 'Write it down quickly, before anybody changes their mind.'], undefined, { still: true, dir: 'left', when: cityCountDay }],
+      ['watcher', 39, 36, ['Count day is the one day we all get along.', 'Shh. Forty.'], undefined, { still: true, dir: 'up', when: cityCountDay }],
+      // Lower Street after school
+      ['bugkid', 32, 34, ['School\'s out! Race you to the fountain!', '...Okay, race you to the corner. The fountain\'s far.'], undefined, { when: () => weekday() && hr() >= 15 && hr() <= 17 }],
+      ['boy', 32, 35, ['We\'re hunting the dark monsters in the alleys.', 'Grandpa says after sundown. Mom says after homework.'], undefined, { when: () => weekday() && hr() >= 15 && hr() <= 17 }],
     ],
     exit(nx, ny) {
       if (nx >= W && ny >= 20 && ny <= 21) return ['beachline', 0, ny - 18];
@@ -2438,12 +2668,25 @@ function buildStarlight() {
     },
   };
 }
+// Starlight City helpers. cityDoor: a home that opens only while open() holds (b.text shows otherwise); MC_ALLNPCS (the map test) opens them all.
+// cityTurn: a character's line sets taken in turn, one per talk.
+function cityDoor(b, to, open) { return Object.defineProperty(b, 'enter', { get: () => window.MC_ALLNPCS || open() ? to : undefined }); }
+const cityTalks = {};
+function cityTurn(tag, sets) { const n = cityTalks[tag] = (cityTalks[tag] || 0) + 1; return sets[(n - 1) % sets.length]; }
+function cityCountDay() { const d = clockNow(); return d.getMonth() === 3 && d.getDay() === 6 && d.getDate() >= 15 && d.getDate() <= 21; } // third Saturday in April
 function buildGym4() {
   const m = ['WWWWWWWWWWWW', 'W....RR....W', 'W..........W', 'WCCC.CCCC..W', 'W..........W', 'W..CCCC.CCCW', 'W..........W', 'WCC.CCCCC..W', 'W..........W', 'W.CCCCC.CC.W', 'W..........W', 'Wp........pW', 'W..........W', 'W....mm....W'].map(r => r.split(''));
   return {
     name: 'STARLIGHT STAGE', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
     signs: [], buildings: [],
-    npcs: [['boy', 2, 12, ['Gym guide here! SABLE uses NORMAL and DARK types.', 'Her team plays tricks: they make you miss and slip away. Weave through the seats to reach the stage!']]],
+    npcs: [['boy', 2, 12, () => altLines(['Gym guide here! SABLE uses NORMAL and DARK types.', 'Her team plays tricks: they make you miss and slip away. Weave through the seats to reach the stage!'], [
+        { when: { has: 'encore', chance: 0.5 }, lines: ['Back again? SABLE still talks about your battle.', 'Backstage, quietly, so it sounds like a secret.'] },
+        { when: { hours: [19, 22] }, lines: ['Show night! The seats fill up at eight.', 'Battles before curtain, please.', 'SABLE hates starting late.'] }], 'city-gym-guide')],
+      ['gardener', 2, 1, ['Shh, rehearsal!', 'I step into the box, the lights go out, and...', '...and then I\'m somewhere else.', 'I\'d tell you where if I knew.'], undefined,
+        { still: true, dir: 'right', when: () => clockNow().getHours() >= 18 }]], // the actress from the flats beside the BLUE HERON, at rehearsal from 6 PM
+    reads: [{ x: 1, y: 3, text: () => ['A program left on a seat.', 'TONIGHT: SABLE, THE ILLUSIONIST.', dayPick('city-program', ['With the assistant who vanishes.',
+        'Seats are not assigned. Neither is the ending.', 'Fanfare by the BLUE HERON trumpet.'])] },
+      { x: 6, y: 1, text: ['Stage props: a box with a door, a box without a door,', 'and a box that is only a door.'] }],
     exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['starlight', 5, 9]; },
   };
 }

@@ -3149,6 +3149,9 @@
     "Watch closely. Now you see my team...",
     "...and now you don't. Shall we begin the show?"
    ],
+   "beforeAlt": [
+    { "when": { "rematch": true, "chance": 0.5 }, "lines": ["An encore? Then the STAGE is yours again.", "Watch closely. You know how this goes...", "...or do you?"] }
+   ],
    "lose": [
     "Bravo! You saw through every trick.",
     "Take a bow, and the ENCORE BADGE."
@@ -3157,6 +3160,9 @@
     "That SKILL SEED teaches BLIND SPOT. Make them swing at nothing.",
     "Come back with more badges and I'll have new tricks.",
     "The roads north and south of the city are still closed."
+   ],
+   "afterAlt": [
+    { "lines": ["Come to the show some night. Sit anywhere.", "I'll find you."] }
    ],
    "gym": true,
    "pool": [
@@ -3421,6 +3427,9 @@
     "SABLE's team makes you miss.",
     "Hit hard while you still can."
    ],
+   "afterAlt": [
+    { "lines": ["Old theater custom:", "The hotel bar across the street", "names a drink after every opening.", "Hundreds of shows. Only one drink ever stuck."] }
+   ],
    "underLevelOk": true
   },
   "cass": {
@@ -3556,6 +3565,9 @@
     "Their tricks only work if you stay in.",
     "Switching out wipes the slate clean."
    ],
+   "afterAlt": [
+    { "lines": ["I do card tricks at the CAFE on weekends.", "The regulars always pick the same card. Rude."] }
+   ],
    "underLevelOk": true
   },
   "remy": {
@@ -3689,6 +3701,9 @@
    ],
    "after": [
     "Watch for lucky hits. SABLE's team aims for the weak spots."
+   ],
+   "afterAlt": [
+    { "lines": ["Space crews play cards before every flight,", "and the commander has to lose.", "Burns off the bad luck.", "Clearly I'd make a wonderful commander."] }
    ],
    "underLevelOk": true
   }
