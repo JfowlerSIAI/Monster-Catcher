@@ -819,6 +819,7 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
     const steps = [msg(`${aName} used ${mv.name}!`)];
     if (mv.effect && mv.effect.kind === 'charge' && !released && !(mv.effect.sun && wxNow() === 'sun')) { S.charge = mvId; S.vanish = !!mv.effect.vanish; steps.push(msg(`${aName[0].toUpperCase() + aName.slice(1)} ${S.vanish ? 'slipped beyond the veil!' : 'is gathering power!'}`)); return seq(steps, next); }
     const selfMv = mv.effect && ['raise_self', 'heal', 'baton', 'protect', 'weather', 'screen', 'mist', 'haze', 'hazard'].includes(mv.effect.kind);
+    if (def.hp <= 0 && !(selfMv && mv.category === 'status')) { steps.push(msg('But it failed!')); return seq(steps, next); } // the target already fainted this turn (recoil, confusion, hazards); only own-side status moves still work
     if (!selfMv && B.st[dSide].vanish && B.st[dSide].charge) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} is out of reach!`)); return seq(steps, next); } // v0.45: two-turn vanish (CROSSING OVER)
     if (!selfMv && B.st[dSide].prot) { steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)} protected itself!`)); return seq(steps, next); }
     if (!selfMv && !abHook(att, 'sure_hit') && Math.random() * 100 >= mv.accuracy * (mv.category === 'physical' && abHook(att, 'hustle') ? .8 : 1) * ACC_STAGE(Math.max(-6, Math.min(6, (abHook(def, 'unaware') ? 0 : B.st[aSide].acc) - (abHook(att, 'unaware') ? 0 : B.st[dSide].eva))))) { steps.push(msg('But it missed!')); return seq(steps, next); }
