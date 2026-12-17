@@ -804,7 +804,7 @@ function useMove(att, def0, aSide, mvId0) {
     if (!B || B.over || att.hp <= 0 || sideMon(aSide) !== att) return next();
     const S = B.st[aSide], aName = (aSide === 'foe' ? foeTag() : '') + nameOf(att);
     if (!B.acted) B.acted = {}; B.acted[aSide] = true;
-    if (S.flinch) { S.flinch = false; S.charge = null; return say([`${aName[0].toUpperCase() + aName.slice(1)} flinched and couldn't move!`], next); } // v0.26.13
+    if (S.flinch) { S.flinch = false; S.charge = null; S.recharge = false; return say([`${aName[0].toUpperCase() + aName.slice(1)} flinched and couldn't move!`], next); } // v0.26.13
     // v0.43: recharge / sleep / paralysis / confusion may stop the move; a charged two-turn move fires whatever was picked
     canActStep(att, aSide, () => { const rel = S.charge && MOVES[S.charge] ? S.charge : null; S.charge = null; S.vanish = false; const id = rel || mvId0; if (!id || !MOVES[id]) return next(); useMoveNow(att, aSide, dSide, id, !!rel, next); }, next);
   };
