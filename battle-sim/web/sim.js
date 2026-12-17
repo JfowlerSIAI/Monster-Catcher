@@ -3,7 +3,7 @@
 // Loaded after the main game's data.js / assets.js / game.js / monsters.js (copied at build time),
 // so the battle code, damage calc and info screens are the main game's own. This file only
 // wraps a few hooks (intro, AI move choice, foe teams, faint handling, results).
-const SIM_V = '0.32';
+const SIM_V = '0.34.2';
 const SKEY = 'mcsim_v1';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

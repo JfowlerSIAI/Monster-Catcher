@@ -224,6 +224,7 @@ RDACCEPT = {  # sheet -> {cell as drawn: id} once checked by eye; default = all 
     'rd12': {1: 132, 2: 133, 3: 134, 6: 137, 7: 138, 8: 139, 9: 149},
     'rd13': {6: 160, 7: 167, 8: 170, 9: 171},
     'rd14': {1: 172, 3: 175, 5: 173},  # Springwyrm tail drawn in cell 4 (dropped)
+    'ra10': {4: 178, 5: 179, 6: 180, 7: 181, 8: 182},  # 1 Fortwarden had floating keys; 2-3 drew cats, not Stormcrest/Thornbuck
     'rx01': {1: 70, 2: 97, 3: 98, 7: 99, 5: 147},
     'rx02': {1: 14, 3: 40, 6: 64, 8: 67},
     'rx03': {2: 74},
@@ -234,6 +235,8 @@ RDACCEPT = {  # sheet -> {cell as drawn: id} once checked by eye; default = all 
 GIVEUP = set()  # 12-14: build thread reworked the 10 twice-failed concepts (look field) -> redrawn in rx07+
 # Failed twice with props: concept rewritten so the prop idea is a body feature (overrides monsters.json `look`).
 LOOKX = {
+    174: 'ghostly owl-like warden creature with a hood of dark feathers, a lantern-glow shining from inside its chest, notched tail feathers, hollow glowing eyes, wings folded around its body like a cloak; NOT a human; no keys, no lantern object, no props',
+    178: 'massive clam-turtle creature whose coquina shell has grown into stacked shell-stone arches, stubby stone legs, a broad face with heavy-lidded eyes peering from the central arch, a barnacle crown. A living creature, NOT a building',
     # ra09 (coordinator's hand prompt, 12-14): Seancat redraw, top-left; Liminyx (Seankit final) top-middle once it has an id.
     160: 'lithe young spirit cat, clearly the grown-up form of a kitten with a third-eye gem: the violet third-eye gem now larger on its brow, twin tails each tipped with a small candle flame, its paws and tail tips fading into pale wisps, faint glowing sigil markings on its flanks, sitting very still',
     # Cascadon: match the reworked Riverlash (rx07, not an otter); no grin (Rob: no default smiles).
@@ -428,7 +431,7 @@ for sid, cells in HAND.items():
     sheets.append(sh)
 _all_bins += _rb
 _bins_all = _all_bins
-covered = DONE_IDS | {i for b in _bins_all for i in b}
+covered = DONE_IDS | {i for b in _bins_all for i in b} | {c[2] for v in HAND.values() for c in v}
 assert covered >= set(SP), set(SP) - covered
 
 # ---- tiles: hybrid. ArMM1998 CC0 ground stays; AI replaces key objects. Names = atlas keys / tile ids the build uses.

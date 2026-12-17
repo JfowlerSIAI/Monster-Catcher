@@ -29,6 +29,19 @@ const WEB = path.resolve(process.argv[2] || 'web');
       for (let k = 0; k < 6; k++) await press('KeyX');
     }
   }
+  // v0.46.1 (Rob: backing out of the seed shop led to a broken SUPPLIES menu): back out of every list, then open
+  // every tab the back-out menu offers; every menu reached must list real shop items
+  for (const shop of shops) {
+    await ev(s => { dialog = null; menu = null; shopMenu(s); }, shop); await press('KeyX');
+    const tabs = await ev(() => menu && menu.items ? menu.items.length : 0);
+    for (let t = 0; t < tabs; t++) {
+      await ev(([s, t]) => { dialog = null; menu = null; shopMenu(s); }, [shop, t]); await press('KeyX');
+      for (let k = 0; k < t; k++) await press('ArrowDown');
+      await press('KeyZ');
+      if (!(await alive())) fails.push(`${shop}: back-out tab ${t}: game loop stopped`);
+      for (let k = 0; k < 6; k++) await press('KeyX');
+    }
+  }
   await ev(() => { dialog = null; openMenu({ x: 4, y: 4, w: 100, onBack: () => { menu = null; }, items: [{ label: 'A', disabled: true, fn: () => { } }, { label: 'B', disabled: true, fn: () => { } }] }); });
   await press('ArrowDown'); await press('KeyZ'); await press('KeyX');
   if (!(await alive())) fails.push('all-disabled menu: game loop stopped');

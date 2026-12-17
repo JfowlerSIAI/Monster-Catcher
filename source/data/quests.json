@@ -417,6 +417,121 @@
     "item": "full_bloom",
     "n": 1
    }
+  },
+  "ticket_cape": {
+   "type": "deliver",
+   "title": "The lost ticket",
+   "npc": {
+    "area": "starlight",
+    "x": 4,
+    "y": 10,
+    "sprite": "ranger",
+    "name": "Ines",
+    "dir": "down"
+   },
+   "to": {
+    "area": "cape",
+    "x": 26,
+    "y": 13,
+    "sprite": "boy",
+    "name": "Toby",
+    "dir": "left"
+   },
+   "ask": [
+    "Ugh. A fan dropped a front-row ticket at the STAGE door tonight.",
+    "Name on it says TOBY, CAPE HALCYON. Could you take it back to him?"
+   ],
+   "remind": [
+    "TOBY is in CAPE HALCYON, near the LAUNCH RANGE gate. The show won't wait!"
+   ],
+   "deliverLines": [
+    "My ticket! I turned my whole house upside down looking for it!",
+    "You came all the way from STARLIGHT? Here, please take this."
+   ],
+   "thanks": [
+    "TOBY got his ticket? Front row, too. You made his night."
+   ],
+   "after": [
+    "The STAGE is packed every night. SABLE never repeats a trick."
+   ],
+   "reward": {
+    "money": 1200,
+    "item": "spotlight_pod",
+    "n": 3
+   }
+  },
+  "costume_spirit": {
+   "type": "deliver",
+   "title": "Costume run",
+   "npc": {
+    "area": "starlight",
+    "x": 36,
+    "y": 29,
+    "sprite": "keeper",
+    "name": "Odette",
+    "dir": "down"
+   },
+   "to": {
+    "area": "spirit",
+    "x": 18,
+    "y": 5,
+    "sprite": "elder",
+    "name": "Madame Vey",
+    "dir": "down"
+   },
+   "ask": [
+    "I sew costumes for the STAGE. This cloak is for MADAME VEY at SPIRIT CAMP.",
+    "She wears it for readings. Could you take it to her? North of CAPE HALCYON, on the river road."
+   ],
+   "remind": [
+    "MADAME VEY lives at SPIRIT CAMP, between the little houses. Mind the cloak!"
+   ],
+   "deliverLines": [
+    "My cloak! The stars on the hem are sewn just right...",
+    "The spirits will approve. Take this, with my thanks."
+   ],
+   "thanks": [
+    "MADAME VEY loved it? She sent a note saying the cloak \"feels haunted.\" Perfect!"
+   ],
+   "after": [
+    "Next I'm making SABLE a cape that changes color."
+   ],
+   "reward": {
+    "money": 1500,
+    "item": "night_glass",
+    "n": 1
+   }
+  },
+  "show_seancat_stage": {
+   "type": "show",
+   "species": 160,
+   "title": "Star of the show",
+   "npc": {
+    "area": "starlight",
+    "x": 28,
+    "y": 29,
+    "sprite": "elder",
+    "name": "Director Hale",
+    "dir": "down"
+   },
+   "ask": [
+    "I'm casting a ghost story for the STAGE. I need a monster with real presence.",
+    "They say SPIRIT CAMP has cats that stare at things no one else can see. Show me a SEANCAT!"
+   ],
+   "remind": [
+    "Still looking for my star. A SEANCAT, from SPIRIT CAMP. They do grow up from SEANKIT, you know."
+   ],
+   "thanks": [
+    "Look at that stare! Chills! You're both hired... well, it is.",
+    "Here, a little something from the props room."
+   ],
+   "after": [
+    "Opening night is sold out. Your SEANCAT would have been a star."
+   ],
+   "reward": {
+    "item": "velvet_ribbon",
+    "n": 1
+   }
   }
  }
 }

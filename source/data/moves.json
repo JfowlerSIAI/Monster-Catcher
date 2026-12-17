@@ -3091,6 +3091,22 @@
     "pivot": true
    },
    "desc": "The user slips out of reach for a turn, strikes from beyond, then swaps out with a teammate."
+  },
+  "blind_spot": {
+   "name": "BLIND SPOT",
+   "type": "Dark",
+   "category": "status",
+   "power": 0,
+   "accuracy": 100,
+   "pp": 20,
+   "effect": {
+    "kind": "lower_foe",
+    "stat": "acc",
+    "stages": 1,
+    "chance": 100
+   },
+   "added_in": "0.46",
+   "desc": "Slips into the foe's blind spot. Lowers the foe's accuracy."
   }
  }
 }
