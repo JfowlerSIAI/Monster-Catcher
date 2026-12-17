@@ -121,12 +121,32 @@ for tid, t in TR.items():
     for k in ('before', 'lose', 'after'):
         if k + 'Alt' in t: check_alts((tid, k + 'Alt'), t[k + 'Alt'], ('rematch',))
 SPIDS = {sp['id'] for sp in M['species']}
+GAME_JS = ''.join(open(os.path.join(SRC, 'web', f)).read() for f in ('game.js', 'monsters.js')) + json.dumps([TR, QS])
+WITNESS = {'flag': lambda v: isinstance(v, str) and re.search(r"flags\.%s = |flags\['%s'\] = |set: '%s'|\"set\": \"%s\"" % ((re.escape(v),) * 4), GAME_JS),  # a flag the game sets
+           'seen': lambda v: isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= len(SPIDS)}
+tiles = {}
 for qid, q in QS.items():
-    assert q['type'] in ('show', 'give', 'deliver'), qid
+    assert q['type'] in ('show', 'give', 'deliver', 'witness'), qid
     for k in ('title', 'npc', 'ask', 'remind', 'thanks', 'after', 'reward'): assert k in q, (qid, k)
     if q['type'] == 'show': assert q['species'] in SPIDS, qid
     if q['type'] == 'give': assert q['item'] in IT['items'], qid
     if q['type'] == 'deliver': assert 'to' in q and 'deliverLines' in q, qid
+    if 'parcel' in q: assert q['type'] == 'deliver' and isinstance(q['parcel'], str) and re.fullmatch(r"[A-Z][A-Z' ]{2,15}", q['parcel']), (qid, 'parcel: what the deliver quest hands over, in caps, 3-16 characters')
+    if q['type'] == 'witness':  # done once `when` holds: something the game counts
+        w = q.get('when'); assert isinstance(w, dict) and w and all(k in WITNESS and WITNESS[k](v) for k, v in w.items()), (qid, 'witness `when` takes flag (a flag the game sets) and/or seen (an Index count)', w)
+        assert isinstance(q.get('goal'), str) and re.fullmatch(r'[ -~]{3,30}', q['goal']), (qid, 'witness needs a `goal` for the quest log, up to 30 characters')
+    else: assert 'when' not in q and 'goal' not in q, (qid, 'when and goal are for witness quests')
+    if 'needs' in q:  # opens once that quest is done (a delivery: delivered)
+        assert q['needs'] in QS and q['needs'] != qid, (qid, 'needs: an existing quest id', q['needs'])
+        seen_ids, n = {qid}, q['needs']
+        while n: assert n not in seen_ids, (qid, 'needs goes round in a circle'); seen_ids.add(n); n = QS[n].get('needs')
+    for who in (q['npc'], q.get('to')):
+        if not who: continue
+        for k in ('area', 'x', 'y', 'sprite', 'name'): assert k in who, (qid, 'quest person needs', k)
+        assert who.get('dir', 'down') in ('up', 'down', 'left', 'right') and who.get('resident', False) in (True, False), (qid, who['name'])
+        assert len(who['name']) <= 14, (qid, who['name'], 'quest log fits names up to 14 characters')
+        t = (who['area'], who['x'], who['y']); assert t not in tiles, (qid, 'stands on the same tile as', tiles.get(t)); tiles[t] = qid
+    assert len(q['title']) <= 28, (qid, 'quest log fits titles up to 28 characters')
     if 'item' in q['reward']: assert q['reward']['item'] in IT['items'], qid
     for k in ('ask', 'remind', 'thanks', 'after'):
         if k + 'Alt' in q: check_alts((qid, k + 'Alt'), q[k + 'Alt'])

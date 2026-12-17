@@ -2177,11 +2177,33 @@ function questReward(q) {
   if (r.item) { giveItem(r.item, r.n || 1); out.push(`You received ${(r.n || 1) > 1 ? r.n + 'x ' : ''}${itemLabel(r.item)}!`); }
   return out;
 }
+// a quest with `needs` opens (its people appear) once that quest's goal is met: done, or for a delivery, delivered
+function questOpen(id) { const n = DATA.quests[id].needs; return !n || quests[n] === 'done' || quests[n] === 'delivered'; }
+// A resident quest person who is needed is always in: while a quest under way waits on them (the recipient while a parcel is
+// carried, otherwise the giver), they stand at its spot at every hour, and at none of the other spots where they turn up.
+// Their spots: their quest spots in quests.json (by name), and QUEST_ALSO.
+const QUEST_ALSO = { Rosa: ['grove:4,6'], Vern: ['grove_red:5,3', 'starlight:43,22', 'center_s:5,4'], Hester: ['spirit:12,13'], Emperor: ['cape:22,17'],
+  Nell: ['grove:18,11', 'ridge:36,25', 'cape:10,11', 'beachline:18,3', 'bone:10,25'], Fenn: ['trail:28,17', 'gate:28,28'] };
+function questWaits(id) { const q = DATA.quests[id], st = quests[id]; return !st || st === 'done' ? null : q.type === 'deliver' && st === 'active' ? q.to : q.npc; }
+function questNeed(name) { let g = null; for (const id in DATA.quests) { const w = questWaits(id); if (w && w.name === name) { if (w === DATA.quests[id].to) return w; g = g || w; } } return g; } // a parcel in hand first
+let questSpots = null;
+function questSpot(area, x, y) {
+  if (!questSpots) { questSpots = {}; for (const q of Object.values(DATA.quests)) for (const w of [q.npc, q.to]) if (w && w.resident) questSpots[`${w.area}:${w.x},${w.y}`] = w.name;
+    for (const [name, list] of Object.entries(QUEST_ALSO)) for (const k of list) questSpots[k] = name; }
+  return questSpots[`${area}:${x},${y}`];
+}
+// is this area NPC tuple in right now: its own `when` (window.MC_ALLNPCS: everyone), unless a quest is waiting on them
+function npcHere(area, n) { const p = questSpot(area, n[1], n[2]), w = p && questNeed(p); if (w) return w.area === area && w.x === n[1] && w.y === n[2];
+  return !(n[5] && n[5].when) || window.MC_ALLNPCS || n[5].when(); }
+// a resident who took a quest on in setArea: their own lines come first when they offer it (or before there is a parcel for
+// them), and take turns with the quest's lines once they are done with it
+function questOwn(act, turn) { const n = npcs.find(n => n.act === act && n.own); if (!n || (turn && (n.turn = !n.turn))) return null; return typeof n.own === 'function' ? n.own() : n.own; }
 function questTalk(id) {
   const q = DATA.quests[id], st = quests[id], L = k => altLines(q[k], q[k + 'Alt'], `q:${id}:${k}`).map(l => `${q.npc.name}: "${l}"`); // askAlt/remindAlt/thanksAlt/afterAlt
-  if (st === 'done') return say(L('after'));
-  if (!st) { quests[id] = 'active'; sfx.ok(); return say(L('ask').concat([`New quest: ${q.title}!`], q.type === 'deliver' ? ['You got the PARCEL.'] : [])); }
-  const done = q.type === 'show' ? team.some(m => m.id === q.species) : q.type === 'give' ? (bag[q.item] || 0) > 0 : st === 'delivered';
+  if (st === 'done') return say(questOwn('quest:' + id, true) || L('after'));
+  if (!st) { quests[id] = 'active'; sfx.ok(); return say((questOwn('quest:' + id) || []).concat(L('ask'), [`New quest: ${q.title}!`], q.type === 'deliver' ? [`You got the ${q.parcel || 'PARCEL'}.`] : [])); }
+  // witness: done once `when` holds (cond keys flag / seen: something the game counts)
+  const done = q.type === 'show' ? team.some(m => m.id === q.species) : q.type === 'give' ? (bag[q.item] || 0) > 0 : q.type === 'witness' ? cond(q.when) : st === 'delivered';
   if (!done) return say(L('remind'));
   if (q.type === 'give') { bag[q.item]--; if (!bag[q.item]) delete bag[q.item]; }
   const pre = q.type === 'show' ? [`You showed ${q.npc.name} your ${SPECIES[q.species].name}.`] : q.type === 'give' ? [`You handed over the ${itemLabel(q.item)}.`] : [];
@@ -2190,13 +2212,14 @@ function questTalk(id) {
 }
 function questDeliver(id) {
   const q = DATA.quests[id], st = quests[id], L = ls => ls.map(l => `${q.to.name}: "${l}"`);
-  if (st === 'active') { quests[id] = 'delivered'; return say([`You handed ${q.to.name} the PARCEL.`].concat(L(q.deliverLines), questReward(q), [`Tell ${q.npc.name} it arrived.`])); }
-  if (st === 'delivered' || st === 'done') return say(L(altLines(['Thanks again for the parcel.'], q.toAfterAlt, `q:${id}:toAfter`))); // toAfterAlt: the recipient's lines once delivered
-  say(L(['Nice day for fishing.']));
+  if (st === 'active') { quests[id] = 'delivered'; return say([`You handed ${q.to.name} the ${q.parcel || 'PARCEL'}.`].concat(L(q.deliverLines), questReward(q), [`Tell ${q.npc.name} it arrived.`])); }
+  if (st === 'delivered' || st === 'done') return say(questOwn('qto:' + id, true) || L(altLines([`Thanks again for the ${(q.parcel || 'PARCEL').toLowerCase()}.`], q.toAfterAlt, `q:${id}:toAfter`))); // toAfterAlt: the recipient's lines once delivered
+  say(questOwn('qto:' + id) || L(['Nice day for fishing.']));
 }
 function questRows() { return Object.entries(DATA.quests).filter(([id]) => quests[id]).map(([id, q]) => {
   const st = quests[id], who = st === 'active' && q.type === 'deliver' ? q.to : q.npc;
-  const goal = st === 'done' ? 'Complete' : q.type === 'show' ? `Show a ${SPECIES[q.species].name}` : q.type === 'give' ? `Bring ${itemLabel(q.item)}` : st === 'delivered' ? `Tell ${q.npc.name} it arrived` : `Take the PARCEL to ${q.to.name}`;
+  const goal = st === 'done' ? 'Complete' : q.type === 'show' ? `Show a ${SPECIES[q.species].name}` : q.type === 'give' ? `Bring ${itemLabel(q.item)}` : q.type === 'witness' ? q.goal
+    : st === 'delivered' ? `Tell ${q.npc.name} it arrived` : `Take the ${q.parcel || 'PARCEL'} to ${q.to.name}`;
   return { title: q.title, goal, where: `${who.name}, ${AREAS[who.area].name}`, done: st === 'done' }; }); }
 function drawQuestLog() {
   box(4, 4, 152, 136); text('QUESTS', 10, 16, C.uiB, 7);

@@ -101,14 +101,15 @@ function world() {
           const who = __answerer(...st);
           if (t[4] && who !== t[4]) { if (mode === 'read') bad.push(`${at}: A here is answered by ${who.trainer ? 'trainer ' + who.trainer : npcs.includes(who) ? 'an NPC on the same tile' : signs.includes(who) ? 'a sign on the same tile' : 'something else'}`); return; }
           const [, , , , obj, key, id] = t, had = bag[id] || 0; window.__sim = false;
-          const lines = obj && (obj.trainer ? [`${DATA.trainers[obj.trainer].name}: "${DATA.trainers[obj.trainer].after[0]}"`] // what it should say first
+          const tr = obj && obj.trainer && DATA.trainers[obj.trainer]; // a beaten trainer opens with the after line or one of its alternates
+          const lines = obj && (tr ? [tr.after].concat((tr.afterAlt || []).map(v => v.lines)).map(L => `${tr.name}: "${L[0]}"`) // what it should say first
             : kind === 'npc' ? !obj.act && obj.text[0] : kind === 'sign' || !(obj.enter || obj.home || obj.healer || obj.shop) ? obj.text : null);
-          const says = Array.isArray(lines) && typeof lines[0] === 'string' ? wrap(lines[0], 144)[0] : null;
+          const says = Array.isArray(lines) && typeof lines[0] === 'string' ? (tr ? lines : lines.slice(0, 1)).map(l => wrap(l, 144)[0]) : null;
           const r = __talk(...st, mode), how = mode === 'read' ? 'reading with A' : 'B only';
           if (r.errs.length) bad.push(`${at}: page error (${how}): ${r.errs[0]}`);
           else if (r.first === 'field' && !r.moved) bad.push(`${at}: A does nothing`);
           else if (r.stuck) bad.push(`${at}: stuck on '${r.at}' (${how}): ${r.trail}`);
-          else if (says && r.line !== says) bad.push(`${at}: A shows ${JSON.stringify(r.line)}, not its own line ${JSON.stringify(says)}`);
+          else if (says && !says.includes(r.line)) bad.push(`${at}: A shows ${JSON.stringify(r.line)}, not its own line ${JSON.stringify(says[0])}`);
           // pickups and terminals: the right thing answered
           else if ((kind === 'item' || kind === 'hidden') && !(picked.includes(key) && bag[id] === had + 1)) bad.push(`${at}: A did not pick it up (${how}): ${r.trail}`);
           else if (key === 'Q' && !/\bpc\b/.test(r.trail) || key === 'G' && !r.trail.includes('region map') || key === 'V' && mode === 'read' && !window.__sim) bad.push(`${at}: A did not open it (${how}): ${r.trail}`);

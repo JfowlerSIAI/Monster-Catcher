@@ -343,6 +343,13 @@ function initArt() {
     watcher: makeCast('player', 330, [0xc8c8d4, 0xf4f4f8]) });
   SPR.capeGran = makeCast('girl', 330, [0x9696a0, 0xcdcdd4]); // Cape Halcyon: grey-haired lady
   SPR.capeSuit = makeCast('elder', 215, [0x1e1e26, 0x343440]); // Cape Halcyon: man in a dark suit
+  SPR.labTech = makeCast('nurse', 0, [0x5a3a1e, 0x8a5a2e]); // the lab sampler on the southern routes: white coat, brown hair
+  SPR.pondFisher = makeCast('player', 170, [0x6a6058, 0x9a9088]); // Palm Haven's pond fisherman: teal shirt, salt-and-pepper hair
+  SPR.grovePicker = makeCast('girl', 90, [0x6a2418, 0x963c24]); // Grovepoint's green-house picker: yellow top, auburn hair
+  SPR.causeway = makeCast('boy', 20, [0xc8c8c8, 0xf0f0f0]); // Cape Halcyon's causeway regular: pale shirt, white hair
+  SPR.actress = makeCast('girl', 10, [0x1e1e26, 0x343440]); // the actress in the STAGE show: rose top, black hair
+  SPR.oldRanger = makeCast('player', 115, [0x9696a0, 0xcdcdd4]); // Spirit Camp's retired ranger: ranger green, grey hair
+  SPR.daytripper = makeCast('boy', 300, [0xb08830, 0xe0c060]); // visitors along the river road and the lagoon: olive shirt, fair hair
   monSprites();
 }
 // Edge "lips": in this tileset the 3x3 ring pieces belong on the grass tiles around water/paths,
@@ -429,7 +436,7 @@ function buildTown() {
       ['scholar', 14, 3, () => { flags.town_land = 1; return altLines(['Have you got a minute to talk about land?', '...No? Quite right, you\'ve a journey ahead.', 'I\'ll catch you up.'], [
         { when: { date: '9-2' }, lines: ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'] },
       ], 'town-north-scholar'); }, undefined, { still: true, dir: 'right', when: () => !badges.length }],
-      ['angler', 24, 8, () => altLines(['Shh. They\'re biting.', '...Well. Something is nibbling.'], [
+      ['pondFisher', 24, 8, () => altLines(['Shh. They\'re biting.', '...Well. Something is nibbling.'], [
         { when: { weather: 'rain' }, lines: ['A little rain never stopped a fish from eating.', 'Or a fisherman from sitting.'] },
         { when: { hours: [5, 7] }, lines: ['First light is the best time on this pond.', 'The fish are still sleepy. So am I.'] },
         { when: { hours: [16, 18] }, lines: ['Evening bite. The pond goes all gold this time of day.'] },
@@ -438,9 +445,9 @@ function buildTown() {
       ], 'town-pond-angler'), undefined, { still: true, dir: 'up', when: townAnglerOut }],
       ['artist', 28, 6, () => altLines(['Painting the pond. Third try this week.', 'The pond keeps changing. I keep starting over.'], [
         { when: { weather: 'rain' }, lines: ['Rain. I\'ll paint it from memory.', 'It always looks better from memory anyway.'] },
-        { when: { hours: [17, 18] }, lines: ['Golden hour. Everything on the water turns orange.', 'I have about ten minutes. Please talk quietly.'] },
+        { when: { hours: [17, 18] }, lines: ['The light goes soft this time of day.', 'I have about ten minutes of it. Please talk quietly.'] },
         { when: { badges: 2, chance: 0.4 }, lines: ['You\'re back! I put you in the painting last time.', 'Just a small dot by the path. That\'s you.'] },
-        { lines: ['I tried painting the Driplets once.', 'They won\'t hold still. Nothing here holds still.'] },
+        { lines: ['I tried painting the Driplets once.', 'I got one tail and a lot of splashes.'] },
       ], 'town-pond-artist'), undefined, { still: true, dir: 'left', when: () => !isNight() }],
       ['bugkid', 11, 19, () => altLines(['I\'m practicing for THORNWILD.', 'These are just regular bugs, though.'], [
         { when: { weather: 'rain' }, lines: ['The bugs all went under the leaves.', 'Smart bugs. I\'m soaked.'] },
@@ -452,7 +459,7 @@ function buildTown() {
 }
 // Palm Haven green house: the angler fishes the pond 5-10 and 16-18 and is home, door open, the rest of the day.
 // While you are in town the door follows whether he is standing at the pond this visit.
-function townAnglerOut() { return cond({ hours: [5, 10] }) || cond({ hours: [16, 18] }); }
+function townAnglerOut() { const w = questNeed('Wes'); return w ? w.area === 'town' : cond({ hours: [5, 10] }) || cond({ hours: [16, 18] }); } // a quest waiting on him keeps him put
 function townAnglerAtPond() { return areaName === 'town' ? npcs.some(n => n.home && n.home[0] === 24 && n.home[1] === 8) : townAnglerOut(); }
 // Thornwild Trail (v0.10): saw-palmetto scrub maze, 40x60. Legend: T tree/bush, Y saw palmetto, . grass,
 // , tall grass, : dirt path, ; sand, ~ water, F fence, L ledge (hop down only), * flowers.
@@ -542,7 +549,7 @@ function buildTrail() {
         { lines: ['The old folks ate the heart of the palm.', '"Swamp cabbage," they called it.', 'The palm did not care for that.', 'That\'s why we mostly just admire them now.'] },
         { when: { weather: 'rain' }, lines: ['On rainy days the DEWMITE bubbles fill right up.', 'You can hear them sloshing about in the grass.'] },
       ], 'trail-west-elder')],
-      ['gardener', 28, 17, () => altLines(['I\'m with the SPROUT LAB. We\'re out collecting samples.', 'Lake water this morning. And whatever lives in it.'], [
+      ['labTech', 28, 17, () => altLines(['I\'m with the SPROUT LAB. We\'re out collecting samples.', 'Lake water this morning. And whatever lives in it.'], [
         { when: { weather: 'rain' }, lines: ['Rain doesn\'t stop the sampling.', 'It just makes the labels run.'] },
         { lines: ['The note on the lab door? That\'s us.', 'We really are out collecting samples. Every day.'] },
       ], 'trail-cove-lab'), undefined, { still: true, dir: 'up', when: () => cond({ hours: [6, 10] }) }],
@@ -550,7 +557,7 @@ function buildTrail() {
         { when: { weather: 'rain' }, lines: ['I\'m already wet. The rain can\'t do anything to me.'] },
       ], 'trail-cove-swimmer'), undefined, { still: true, dir: 'right', when: () => cond({ months: [6, 7, 8, 9], hours: [10, 17] }) }],
       ['birder', 4, 47, () => altLines(['Shh. Watch the grass. See the blinking?', 'GLIMMOTH blink in time with the stars.', 'I\'m counting along.'], [
-        { when: { weather: 'rain' }, lines: ['No stars tonight, so no blinking.', 'The GLIMMOTH are sulking somewhere dry. So should I.'] },
+        { when: { weather: 'rain' }, lines: ['No stars tonight, so no blinking.', 'The GLIMMOTH have gone somewhere dry. So should I.'] },
         { lines: ['A boy from PALM HAVEN asked me about the glowing moths.', 'I told him: after dark, out here. Bring a grown-up.'] },
       ], 'trail-maze-mothwatch'), undefined, { still: true, dir: 'up', when: () => isNight() }],
       ['picker', 34, 50, () => altLines(['Good kite wind today. Watch the grass.', 'The FLUFFINCH come bouncing after it.'], [
@@ -629,17 +636,18 @@ function buildGate() {
         { when: { weather: 'rain' }, lines: ['Birds sit tight in the rain.', 'So do birders. I\'m mostly sitting tight.'] },
         { lines: ['This hammock is the only shade on the whole road.', 'Every bird on the road stops here. So does everyone else.'] },
       ], 'gate-hammock-birder'), undefined, { still: true, dir: 'right', when: () => !isNight() }],
-      ['gardener', 28, 28, () => altLines(['SPROUT LAB, collecting samples.', 'Morning was THORNWILD lake water. Now, the inlet.'], [
-        { when: { weather: 'rain' }, lines: ['Rain doesn\'t stop the sampling.', 'It just makes the labels run.'] },
+      ['labTech', 28, 28, () => altLines(['SPROUT LAB, collecting samples.', 'Morning was THORNWILD lake water. Now, the inlet.'], [
+        { when: { weather: 'rain' }, lines: ['Rain water is a sample too.', 'Today I have plenty.'] },
         { lines: ['Salt water, fresh water, rain water. We test it all.', 'Little monsters grow differently in each.'] },
-      ], 'gate-shore-lab'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [11, 15] }) }],
+      ], 'gate-shore-lab'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [11, 14] }) }],
       ['sailor', 28, 35, () => altLines(['Dawn and dusk, the inlet fish come close to shore.', 'The rest of the day they\'re out with the boats.'], [
         { when: { weather: 'rain' }, lines: ['Fish don\'t mind rain. They\'re already wet.'] },
         { lines: ['A GULLIT stole my bait again.', 'Then it stood there waiting for more. Bold little thing.'] },
       ], 'gate-shore-angler'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [5, 8] }) || cond({ hours: [17, 19] }) }],
       ['girl', 28, 32, () => altLines(['Every night the inlet lights up.', 'LAMPKRILL swarm toward the lighthouse.', 'I watch from here.'], [
         { when: { weather: 'rain' }, lines: ['Rain on the water, and still the LAMPKRILL glow.', 'Like the whole inlet is full of stars.'] },
-      ], 'gate-shore-nightwatch'), undefined, { still: true, dir: 'right', when: () => isNight() }],
+        { when: { hours: [16, 18] }, lines: ['Not dark yet. I come early for a good spot.'] },
+      ], 'gate-shore-nightwatch'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [16, 5] }) }],
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 9 && nx <= 10) return ['trail', nx + 10, 0];
@@ -702,16 +710,16 @@ function buildBeacon() {
           { when: { badges: 4, chance: 0.5 }, lines: ['A young fellow from the city tried to buy my rock.', 'Said it beats the PRAIRIETON lab.', 'I told him it\'s not for sale.', 'Also, it\'s just a rock.'] },
         ], 'beacon-harbor-weatherman'); }, undefined, { still: true, dir: 'right' }],
       ['girl', 22, 2, ['We got split up at the market.', 'Neither of us had any way to call the other.', 'So we each went where the other would think to go,', 'when they\'d think to go there.', 'The lighthouse, at noon. Ten minutes, start to finish.'], undefined, { still: true, dir: 'right', when: () => cond({ hours: [11, 13] }) }],
-      ['boy', 23, 2, ['We didn\'t even plan it.', 'We just both knew.'], undefined, { still: true, dir: 'left', when: () => cond({ hours: [11, 13] }) }],
+      ['boy', 23, 2, ['I was early. She was right on time.', 'Lunch is on whoever was late. Nobody was.'], undefined, { still: true, dir: 'left', when: () => cond({ hours: [11, 13] }) }],
       ['watcher', 27, 8, () => altLines(['The MONARCHS come back every autumn.', 'We wait for them. We\'re very good at waiting.'], [
         { when: { months: 10 }, lines: ['Every October the MONARCHS gather by the light,', 'waiting for a fair wind over the water.', 'Raise your cup with me, then.', 'To the MONARCH over the water!'] },
-        { when: { badges: 4, chance: 0.5 }, lines: ['Do you know, the QUEEN society', 'sent us a card this year.', 'We returned it unopened, naturally.', 'But it was very correctly addressed.'] },
+        { when: { badges: 4, chance: 0.5 }, lines: ['Do you know,', 'the QUEEN society sent us a card this year.', 'We returned it unopened, naturally.', 'But it was very correctly addressed.'] },
         { lines: ['MONARCH SOCIETY, BEACON INLET chapter.', 'We count butterflies.', 'Mostly we count the days till autumn.'] },
       ], 'beacon-mound-watcher'), undefined, { still: true, dir: 'down' }],
       ['sailor', 5, 23, () => altLines(['The harbor charges every boat a mooring fee.', 'Then it splits it evenly among the whole town.', 'My share last year: twelve dollars and a fish.', 'I\'m not complaining.'], [
         { lines: ['ROOK fishes this wall every day.', 'He talks to the fish more than to people.', 'They listen better.'] },
       ], 'beacon-wall-sailor'), undefined, { still: true, dir: 'right' }],
-      ['scholar', 11, 10, () => altLines([flags.town_land ? 'Ah, you again! Have you got a minute to talk about land?' : 'Have you got a minute to talk about land?', 'Tax windows, and people brick up their windows.', 'Tax houses, and you get fewer houses.', 'Tax land, and you get...', '...exactly as much land as before. Think about it!'], [
+      ['scholar', 11, 10, () => altLines([flags.town_land ? 'Ah, you again! Have you got a minute to talk about land?' : 'Have you got a minute to talk about land?', 'Tax windows, and people brick up their windows.', 'Tax houses, and you get fewer houses.', 'Tax land, and you get exactly as much land as before.', 'Think about it!'], [
         { when: { date: '9-2' }, lines: ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'] },
       ], 'beacon-street-scholar'), undefined, { still: true, dir: 'down', when: () => badges.length === 1 }],
       ['engineer', 3, 14, () => altLines(['The county wants the old THORNWILD fence pulled down.', 'Nobody knows what it\'s for.', 'My boss says that\'s just why we can\'t pull it down yet.', 'So here we sit.'], [
@@ -746,7 +754,7 @@ function roomsSouth() { // rooms inside Palm Haven, Beacon Inlet and the souther
            'Wz..rr.W',
            'W...rrhW',
            'W..mm..W'],
-    npcs: [['angler', 4, 2, () => altLines(['Come in, come in. Mind the tackle box.', 'I\'m home whenever the fish aren\'t biting.', 'Which is most of the day.'], [
+    npcs: [['pondFisher', 4, 2, () => altLines(['Come in, come in. Mind the tackle box.', 'I\'m home whenever the fish aren\'t biting.', 'Which is most of the day.'], [
       { when: { hours: [11, 15] }, lines: ['Too hot to fish at midday.', 'The fish agree. They\'re down deep, napping.'] },
       { when: { hours: [21, 4] }, lines: ['Early night for me.', 'First light comes quick on the pond.'] },
       { when: { badges: 2, chance: 0.4 }, lines: ['The whole town says you\'re collecting badges.', 'I collect lures. Same idea. Fewer battles.'] },
@@ -754,10 +762,10 @@ function roomsSouth() { // rooms inside Palm Haven, Beacon Inlet and the souther
     reads: [
       { x: 1, y: 1, text: ['TACKLE SHELF', 'Hooks sorted by size.', 'Lures sorted by how lucky they feel.'] },
       { x: 2, y: 1, text: ['TACKLE SHELF', 'A tin labeled "GOOD WORMS."', 'Another labeled "OTHER WORMS."'] },
-      { x: 5, y: 1, get text() { return ['FISHING LOG', dayPick('town-green-log', ['Tuesday: one sunfish. Put it back. It seemed relieved.', 'Wednesday: nothing. Lovely morning, though.', 'Friday: the big one got away again. Third Friday running.', 'Saturday: Driplets stole the worms. Every single one.', 'Sunday: did not fish. Thought about fishing.'])]; } },
+      { x: 5, y: 1, get text() { return ['FISHING LOG', dayPick('town-green-log', ['Tuesday: one sunfish. Put it back. It seemed relieved.', 'Wednesday: nothing. Lovely morning, though.', 'Friday: the big one got away again. Third Friday running.', 'Saturday: offered a Driplet a worm. Declined again.', 'Sunday: did not fish. Thought about fishing.'])]; } },
       { x: 1, y: 3, text: ['A neatly made bed.', 'A floppy fishing hat hangs on the bedpost.'] },
-      { x: 3, y: 0, get text() { return isNight() ? ['The window looks out toward the pond.', 'Dark now. Somewhere out there, the fish are winning.'] : ['The window looks out toward the pond.', 'He can check the water without leaving the house.']; } },
-      { x: 4, y: 0, get text() { return isNight() ? ['The window looks out toward the pond.', 'Dark now. Somewhere out there, the fish are winning.'] : ['The window looks out toward the pond.', 'He can check the water without leaving the house.']; } },
+      { x: 3, y: 0, get text() { return isNight() ? ['The window looks out toward the pond.', 'Dark now. The fish have the pond to themselves.'] : ['The window looks out toward the pond.', 'He can check the water without leaving the house.']; } },
+      { x: 4, y: 0, get text() { return isNight() ? ['The window looks out toward the pond.', 'Dark now. The fish have the pond to themselves.'] : ['The window looks out toward the pond.', 'He can check the water without leaving the house.']; } },
     ] });
   const view = (n, d) => () => isNight() ? n : d;
   AREAS.beacon_green = buildRoom({ name: 'GREEN HOUSE', out: ['beacon', 11, 19],
@@ -821,7 +829,7 @@ function buildGym1() {
     name: 'BEACON INLET GYM', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
     signs: [], buildings: [],
     npcs: [['boy', 2, 12, () => altLines(['Gym guide here! Bea uses ROCK types, and she plays a long game.', 'Talk to her gym team for tips. Then climb the lanes to reach her!'], [
-      { when: { has: 'coquina', chance: 0.6 }, lines: ['You beat BEA! The lighthouse is open to you now.', 'Climb to the lamp. Best view on the coast.'] },
+      { when: { has: 'coquina', chance: 0.6 }, lines: ['You beat BEA! The gym team is still picking up pebbles.', 'Come back with more badges. She will be ready.'] },
     ], 'gym1-guide')]],
     exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['beacon', 16, 7]; },
   };
@@ -904,11 +912,11 @@ function buildBeach() {
       ['tourist', 28, 38, () => altLines(['Sixty-two degrees and sunny! Beach weather!', 'Why is every local wrapped up in a parka?'], [
         { when: { weather: 'rain' }, lines: ['A little rain! Back home this would all be snow.', 'I\'m staying right here. It\'s still beach weather.'] },
       ], 'beach-shore-visitor'), undefined, { still: true, dir: 'right', when: () => cond({ months: [12, 1, 2], hours: [8, 16] }) }],
-      ['gardener', 24, 20, () => altLines(['Last stop of the day: sand from the nesting beach.', 'Then back to the lab to label it all. Very carefully.'], [
-        { when: { weather: 'rain' }, lines: ['Rain doesn\'t stop the sampling.', 'It just makes the labels run.'] },
+      ['labTech', 24, 20, () => altLines(['Last stop of the day: sand from the nesting beach.', 'Then back to the lab to label it all. Very carefully.'], [
+        { when: { weather: 'rain' }, lines: ['Wet sand from a wet beach.', 'These samples will take a week to dry.'] },
         { lines: ['Lake water, inlet water, beach sand. That\'s one day.', 'Tomorrow we do it all again, to see what changed.'] },
-      ], 'beach-nest-lab'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [16, 18] }) }],
-      ['keeper2', 21, 22, () => altLines(['Lights out tonight. SHELLHATCH are digging out.', 'They head for the brightest horizon. We keep it the sea.'], [
+      ], 'beach-nest-lab'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [15, 19] }) }],
+      ['keeper2', 21, 22, () => altLines(['Lights out tonight. SHELLHATCH are digging out.', 'All the porch lights on the dunes are off. We asked.'], [
         { when: { weather: 'rain' }, lines: ['No moon tonight, with the rain.', 'Darker is better for the hatchlings.', 'Darker is worse for my shins.'] },
         { lines: ['I walk the nesting beach every night.', 'I say "lights out" so often I say it at home now.'] },
       ], 'beach-nest-watch'), undefined, { still: true, dir: 'down', when: () => isNight() }],
@@ -955,17 +963,17 @@ function buildGrove() {
       { x: 19, y: 17, w: 5, h: 5, art: 'houseRed', door: [21, 21], // a winter house: open on winter evenings, shut up for the summer
         get enter() { return groveRedOpen() ? ['grove_red', 3, 5] : undefined; },
         get text() { const t = ['Nobody\'s home. A basket of oranges sits by the door.'];
-          return cond({ months: [5, 6, 7, 8, 9, 10] }) ? t.concat(['A note: "Gone north till November.', 'Please water the hibiscus. V & B."'])
+          return cond({ months: [3, 4, 5, 6, 7, 8, 9, 10] }) ? (questNeed('Vern') ? t : t.concat(['A note: "Gone north till November.', 'Please water the hibiscus. V & B."']))
             : cond({ hours: [7, 18] }) ? t.concat(['From the porch, a man calls out:', '"Door sticks. Come by after supper!"']) : t; } },
       { x: 24, y: 17, w: 5, h: 5, art: 'houseGreen', door: [26, 21], // open except while she is out picking (6:00-11:59)
         get enter() { return groveGreenHome() ? ['grove_green', 3, 5] : undefined; }, text: ['It\'s locked. A note: "Picking in the grove. Back by noon."'] },
     ],
     npcs: [
       ['elder', 9, 15, () => altLines(['These groves have fed the coast for a hundred years.', 'BLOSSBEE pollinate them, RINDLET roll out of them.'], [
-        { when: { date: '6-10' }, lines: ['A white rose? A few of us old-timers always wear one...', '...on the tenth of June.', 'It\'s somebody\'s birthday.', 'Somebody who never quite made it home.'] },
+        { when: { date: '6-10' }, lines: ['A white rose? A few of us old-timers wear one.', 'Always on the tenth of June.', 'It\'s somebody\'s birthday.', 'Somebody who never quite made it home.'] },
         { when: { months: [12, 1, 2], hours: [5, 9] }, lines: ['Frost on the grass this morning.', 'The trees came through fine.', 'Oranges are tougher than they look. So are growers.'] },
         { when: { months: [3, 4], night: false, chance: 0.5 }, lines: ['Smell that? Blossom time.', 'In spring the BLOSSBEE work so hard the whole grove hums.'] },
-        { lines: ['The big freeze, the winter of \'94...', '...killed the groves up north. Every tree.', 'A lady on the south coast mailed a sprig...', '...of orange blossom to a railroad man.', 'Proof her coast hadn\'t frozen.', 'He laid track all the way down to see.'] },
+        { lines: ['The big freeze came the winter of \'94.', 'It killed the groves up north. Every tree.', 'Down on the south coast, one lady\'s trees bloomed.', 'She mailed a sprig of orange blossom to a railroad man.', 'Proof her coast hadn\'t frozen.', 'He laid track all the way down to see.'] },
       ], 'grove-elder')],
       ['girl', 22, 12, () => altLines(['Gym Leader CLEM never lets a fight slow down.', 'Her team keeps getting faster and faster!'], [
         { when: { weather: 'rain' }, lines: ['Rain again!', 'CLEM says the groves drink it up and grow while we sleep.'] },
@@ -976,40 +984,42 @@ function buildGrove() {
       ['boy', 12, 22, () => altLines(['The oranges here are sour until winter. Then they\'re perfect.'], [
         { when: { months: [12, 1, 2] }, lines: ['It\'s winter! Told you. Try one now. Perfect, right?'] },
         { when: { months: [6, 7, 8, 9] }, lines: ['In summer the trees are full of little green oranges.', 'Hard as rocks. I checked. Don\'t check.'] },
-        { when: { badges: 3, chance: 0.3 }, lines: ['That\'s a lot of badges. Can I hold one?', 'I\'ll give it right back. Probably.'] },
+        { when: { badges: 3, chance: 0.3 }, lines: ['That\'s a lot of badges. Do they jingle when you walk?', 'Mine would. If I had any.'] },
         { when: { night: true }, lines: ['Mom says come home when the streetlight comes on.', 'We don\'t have a streetlight. I just go when she yells.'] },
       ], 'grove-boy')],
       // the survey-taker: here until the second badge
       ['clerk', 18, 11, ['Survey two: do the orange trees ever talk to you?', 'Four percent: yes. One percent: "only in winter."', 'I\'ve stopped asking follow-ups.'], undefined, { when: () => nellStop() === 'grove', still: true, dir: 'right' }],
-      // winter people at the red house: out front by day, Nov-Apr
+      // winter people at the red house: out front by day, Nov-Feb
       ['angler', 20, 23, () => altLines(['Back for the winter!', 'Up north the snow\'s up to the windowsills.', 'Two days in the car. We stopped once, for oranges.'], [
-        { when: { weather: 'rain' }, lines: ['A little rain! Bev says it beats shoveling. Bev is right.'] },
-        { when: { months: 4, chance: 0.5 }, lines: ['Couple more weeks, then back up north.', 'The snow should be gone by then. Mostly.'] },
-      ], 'grove-vern'), undefined, { when: () => cond({ months: [11, 12, 1, 2, 3, 4], hours: [7, 18] }), still: true, dir: 'up' }],
+        { when: { weather: 'rain' }, lines: ['A little rain! Bev says it beats shoveling.', 'Bev is right.'] },
+        { when: { months: 2, chance: 0.5 }, lines: ['Couple more weeks, then we start north.', 'We stop in the city on the way. Bev likes the lights.'] },
+      ], 'grove-vern'), undefined, { when: () => cond({ months: [11, 12, 1, 2], hours: [7, 18] }), still: true, dir: 'up' }],
       // the green-house picker, out in the north grove until noon
-      ['gardener', 4, 6, () => altLines(['Can\'t stop long. Noon comes fast in the grove.', 'Pick from the bottom of the tree up.', 'Saves your knees for later.'], [
+      ['grovePicker', 4, 6, () => altLines(['Can\'t stop long. Noon comes fast in the grove.', 'Pick from the bottom of the tree up.', 'Saves your knees for later.'], [
         { when: { months: [12, 1, 2], hours: [6, 8] }, lines: ['Ice on the leaves this morning.', 'Gloves on, and keep picking.'] },
         { when: { weather: 'rain' }, lines: ['Wet fruit bruises. I\'ll pick the low ones and hope.'] },
       ], 'grove-picker'), undefined, { when: () => !groveGreenHome() }],
       // the reef boat captain, on the shore by the dock
-      ['sailor', 28, 12, () => altLines(['Every key out past the bridges...', '...has declared itself a country at least once.', 'Most of them surrendered the same afternoon...', '...and asked for foreign aid.'], [
+      ['sailor', 28, 12, () => altLines(['See the keys out past the bridges?', 'Every one has declared itself a country at least once.', 'Most of them surrendered the same afternoon,', 'and asked for foreign aid.'], [
         { when: { flagNot: 'grove_capt', has: 'blossom' }, set: 'grove_capt', lines: ['Speed, bonnie boat, like a bird on the wing...', 'Oh! Just humming.', 'The REEF boat leaves whenever you\'re ready.'] },
         { when: { flagNot: 'grove_capt' }, set: 'grove_capt', lines: ['Speed, bonnie boat, like a bird on the wing...', 'Oh! Just humming.', 'Earn CLEM\'s BLOSSOM BADGE and I\'ll run you out to the REEF.'] },
         { when: { night: true }, lines: ['Night crossing? The wake glows all the way out.', 'Lean over the side and you\'ll see.'] },
         { when: { weather: 'rain' }, lines: ['Little rain never stopped a boat.', 'Wreck divers like it. Fewer tourists.'] },
       ], 'grove-captain'), undefined, { still: true, dir: 'down' }],
-      ['keeper', 24, 16, ['I\'m from a little colony across the bay.', 'Nobody owns a lot. We lease them from the colony.', 'The founders said it had a fair hope of working.', 'It did, so the name stuck.'], undefined, { when: () => cond({ hours: [6, 20] }), still: true, dir: 'up' }],
+      ['keeper', 24, 16, () => altLines(['I\'m from a little colony across the bay.', 'Nobody owns a lot. We lease them from the colony.', 'The founders said it had a fair hope of working.', 'It did, so the name stuck.'],
+        [{ lines: ['The ferry from the colony gets in at seven.', 'I shop the market and sit here till it goes back.'] }], 'grove-ferry'), undefined, { when: () => cond({ hours: [6, 20] }), still: true, dir: 'up' }],
       ['grower', 23, 11, ['My grove\'s worth twice what I paid for it.', 'Did I grow better oranges? No.', 'They built a boat dock.'], undefined, { still: true, dir: 'right' }],
       // a visitor who travels town to town: here while the player holds exactly two badges
       ['scholar', 24, 11, () => altLines(['You hear that? The dock made her rich.', 'Now: who paid for the dock?'], [
         { when: { date: '9-2' }, lines: ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'] },
       ], 'grove-visitor'), undefined, { when: () => badges.length === 2, still: true, dir: 'left' }],
-      ['girl', 27, 12, ['Nobody ever argues with my uncle about his land ideas.', 'They just never stay long enough to hear them.']],
+      ['girl', 27, 12, () => altLines(['Nobody ever argues with my uncle about his land ideas.', 'They just never stay long enough to hear them.'],
+        [{ lines: ['I\'m minding the fruit stand while my uncle has lunch.', 'He has lunch for a long time.'] }], 'grove-niece')],
       ['watcher', 14, 16, () => altLines(['Why pine for a MONARCH that flies off every winter?', 'The QUEEN stays in Sabalia all year round.', 'Some of us value loyalty.'], [
         { when: { weather: 'rain' }, lines: ['No butterflies in the rain.', 'They hang under the leaves and wait.', 'So do I. Under the INN roof.'] },
       ], 'grove-butterflies'), undefined, { when: () => cond({ hours: [7, 19] }) }],
-      ['keeper2', 15, 8, ['White blossoms on a cream field. Metal on metal!', 'It\'s lovely. It\'s also against every rule of heraldry.', 'Don\'t tell CLEM I said so.'], undefined, { when: () => cond({ hours: [6, 20] }), still: true, dir: 'left' }],
-      ['grower', 2, 12, () => altLines(['The RIDGE growers aren\'t bad folks.', 'They\'ve just got the water numbers wrong.', 'We ought to sit down together with a good map.', 'It\'s all a misunderstanding.'], [
+      ['keeper2', 15, 8, ['White blossoms on a cream field. Metal on metal!', 'It\'s lovely.', 'It\'s also against every rule of heraldry.', 'Don\'t tell CLEM I said so.'], undefined, { when: () => cond({ hours: [6, 20] }), still: true, dir: 'left' }],
+      ['grower', 2, 12, () => altLines(['The ridge growers aren\'t bad folks.', 'They\'ve just got the water numbers wrong.', 'We ought to sit down together with a good map.', 'It\'s all a misunderstanding.'], [
         { when: { weather: 'rain' }, lines: ['Rain! Nobody\'s arguing about water today.', 'Give it till Thursday.'] },
       ], 'grove-water'), undefined, { still: true, dir: 'down' }],
       ['picker', 26, 16, () => altLines(['Oranges go out on the morning boat.', 'Empty crates come back on the evening one. Every day.'], [
@@ -1027,7 +1037,7 @@ function buildGrove() {
       { x: 27, y: 15, get text() { return altLines(['DOCK BOARD', 'REEF BOAT: leaves when you\'re ready.', 'Comes back when you are.'], [
         { when: { months: [12, 1, 2] }, lines: ['DOCK BOARD', 'FREEZE WATCH tonight. Check your sprinklers.', 'Captain, check your hat.'] },
         { lines: ['DOCK BOARD', 'FOR SALE: orange crates, lightly used.', 'Smell included, no charge.'] },
-        { lines: ['DOCK BOARD', 'LOST: straw hat, blew off the dock.', 'If found, it is probably in the lagoon.'] },
+        { lines: ['DOCK BOARD', 'WANTED: crate stackers, mornings.', 'Must be able to lift a crate without eating from it.'] },
         { lines: ['DOCK BOARD', 'Whoever keeps leaving oranges on the captain\'s seat:', 'he knows it\'s you.'] },
       ], 'grove-board'); } },
       { x: 13, y: 23, text: ['A tag is nailed to the trunk: "OLD SUE. Still bearing."', 'She has more oranges than the young trees around her.'] },
@@ -1042,9 +1052,9 @@ function buildGrove() {
   };
 }
 // Grovepoint houses: the green house is open except 6:00-11:59 (its owner is out picking); the red house is a winter
-// house, open Nov-Apr after dark and shut May-Oct. Rooms are registered in roomsMid().
-function groveGreenHome() { return !cond({ hours: [6, 11] }); }
-function groveRedOpen() { return cond({ months: [11, 12, 1, 2, 3, 4], night: true }); }
+// house, open Nov-Feb after dark and shut Mar-Oct. Rooms are registered in roomsMid().
+function groveGreenHome() { return !!questNeed('Rosa') || !cond({ hours: [6, 11] }); } // home all day while a quest waits on her
+function groveRedOpen() { return cond({ months: [11, 12, 1, 2], night: true }); }
 function buildGroveGreen() {
   return buildRoom({ name: 'GREEN HOUSE', out: ['grove', 26, 22],
     rows: ['WWwWWNWW',
@@ -1053,7 +1063,7 @@ function buildGroveGreen() {
            'W..th..W',
            'W....rrW',
            'W..mm..W'],
-    npcs: [['gardener', 5, 2, () => altLines(['Back by noon, like the note says.', 'Every day since I was twelve.', 'Fruit picks best while it\'s cool.', 'By noon the grove is an oven.'], [
+    npcs: [['grovePicker', 5, 2, () => altLines(['Home for the day. I pick from first light to noon.', 'Every day since I was twelve.', 'Fruit picks best while it\'s cool.', 'After that the grove is an oven.'], [
       { when: { hours: [22, 5] }, lines: ['It\'s the middle of the night.', 'Pickers are up at five, you know.', 'Shut the door gently on your way out.'] },
       { when: { hours: [18, 21] }, lines: ['Feet up, supper done. Best part of a picking day.'] },
       { when: { months: 10, chance: 0.5 }, lines: ['The winter people next door come back next month.', 'I always leave a basket of oranges on their step.'] },
@@ -1064,7 +1074,7 @@ function buildGroveGreen() {
       { x: 5, y: 0, text: ['PICKING TICKETS', 'Boxes picked, by the day. The best day is circled twice.', 'It was a Tuesday.'] },
       { x: 2, y: 1, text: ['Seed catalogs and a ladder repair manual.', 'Also one very thick book about oranges.'] },
       { x: 3, y: 3, text: ['A canvas picking bag, folded on the table.', 'It still smells of oranges.'] },
-      { x: 1, y: 1, text: ['The bed is made up tight. Pickers are up before the sun.'] },
+      { x: 1, y: 1, text: ['The bed is made up tight. Pickers rise before the sun.'] },
     ] });
 }
 function buildGroveRed() {
@@ -1076,11 +1086,11 @@ function buildGroveRed() {
            'W....rrW',
            'W..mm..W'],
     npcs: [['angler', 5, 3, () => altLines(['Evening! Bev turned in early. Sun all day wears her out.', 'Come by in daylight. I\'m out front, counting POUCHBILL.'], [
-      { when: { months: 4, chance: 0.5 }, lines: ['Packing already.', 'Bev says we go home with more than we brought.', 'Mostly oranges.'] },
-      { lines: ['Up north they ask what we do all winter.', 'I tell them: about the same as up north, minus the shovel.'] },
+      { when: { months: 2, chance: 0.5 }, lines: ['Packing already.', 'Bev says we go home with more than we brought.', 'Mostly oranges.'] },
+      { lines: ['Up north they ask what we do all winter.', 'I tell them: same as up north, minus the shovel.'] },
     ], 'grove-vern-home'), undefined, { when: groveRedOpen, still: true, dir: 'down' }]],
     reads: [
-      { x: 3, y: 0, text: ['A calendar. NOV 1 is circled: "ARRIVE."', 'APR 30 is circled: "HOME."', 'The days in between are crossed off, one by one.'] },
+      { x: 3, y: 0, text: ['A calendar. NOV 1 is circled: "ARRIVE."', 'MAR 1 is circled: "CITY, THEN HOME."', 'The days in between are crossed off, one by one.'] },
       { x: 4, y: 1, text: ['Paperbacks with sand in the pages.', 'A road atlas, folded open at the long way down.'] },
       { x: 2, y: 3, text: ['A basket of oranges.', 'The tag says: "Welcome back! From next door."'] },
       { x: 1, y: 1, text: ['Two beds pushed together. Two sun hats hang on the posts.'] },
@@ -1179,27 +1189,27 @@ function buildLagoon() {
     buildings: [],
     npcs: [ // lines change after dark and with the season (what glows: Jun-Sep, October, Nov-May)
       ['elder', 13, 8, () => altLines(['On summer nights tiny GLOWMOTE make every ripple flash blue.', 'In the cool months COMBGLIM drift in and shimmer like rainbows.'], [
-        { when: { hours: [18, 20] }, lines: ['When a rocket goes up at dusk...', '...the smoke catches the last of the sunlight.', 'It blooms over the lagoon like a giant COMBGLIM.', 'The real ones get jealous.'] },
+        { when: { hours: [18, 20] }, lines: ['When a rocket goes up at dusk,', 'the smoke catches the last of the sunlight.', 'It blooms over the lagoon like a giant COMBGLIM.', 'The real ones get jealous.'] },
         { when: { night: true, months: [6, 7, 8, 9] }, lines: ['There. See it? Every ripple, blue.', 'That\'s GLOWMOTE. Millions of them, thinking one thought.'] },
         { when: { night: true, months: 10 }, lines: ['October: blue sparks AND rainbows.', 'GLOWMOTE and COMBGLIM, both at once. Only this month.'] },
         { when: { night: true }, lines: ['Cold water tonight. That shimmer is COMBGLIM.', 'Scoop one up and it turns to clear glass. Put it back.'] },
       ], 'lagoon-elder')],
       ['boy', 16, 25, () => altLines(['MANAWEE graze the seagrass right under this boardwalk.', 'Slow down when you see one!'], [
         { when: { night: true }, lines: ['Shh. A MANAWEE is sleeping right under us.', 'Hear it humming? Mom says that\'s how they snore.'] },
-        { when: { months: [11, 12, 1, 2, 3] }, lines: ['In winter the MANAWEE crowd round the warm outflow...', '...by the power plant.', 'Best hot tub on the coast, and they never pay the bill.'] },
+        { when: { months: [11, 12, 1, 2, 3] }, lines: ['There\'s a warm outflow by the power plant.', 'In winter the MANAWEE crowd round it.', 'Best hot tub on the coast, and they never pay the bill.'] },
       ], 'lagoon-boy')],
       ['sailor', 7, 13, () => altLines(['Everyone says buy land, they aren\'t making any more of it.', 'Then what do they think my dredge does all day?'], [
         { when: { night: true }, lines: ['Dredge is off for the night.', 'Too many little lights in the water.', 'Feels rude to churn them up.'] },
       ], 'lagoon-dredge'), undefined, { still: true, dir: 'down' }],
       ['hiker', 14, 21, ['Glowing water? I\'ll want a proper study.', 'Controls. A second lagoon to compare.', 'CAPTAIN LOU says his tour is the best on the coast.', 'Well, obviously. Everyone knows that.'], undefined, { still: true, dir: 'right' }],
-      ['tourist', 14, 23, () => altLines(['First night tour!', 'CAPTAIN LOU says keep your hands in the boat.', 'Then he says stir the water with your hand. I\'m confused.'], [
+      ['daytripper', 14, 23, () => altLines(['First night tour!', 'CAPTAIN LOU says keep your hands in the boat.', 'Then he says stir the water with your hand. I\'m confused.'], [
         { when: { weather: 'rain' }, lines: ['Rain on a glow tour. Every drop lights up when it lands!'] },
         { when: { quest: 'crate_lagoon', chance: 0.5 }, lines: ['CAPTAIN LOU handed out oranges on the boat.', 'Real GROVEPOINT oranges! I ate three.'] },
       ], 'lagoon-tourist'), undefined, { when: () => isNight(), still: true, dir: 'up' }],
       ['watcher', 16, 8, () => altLines(['For a hundred years they called the VICEROY a copycat.', 'A harmless pretender.', 'Then someone finally checked with the birds.', 'Every bit as bitter as the real thing!'], [
         { when: { night: true }, lines: ['Butterflies roost at night. So should I, really.', 'But the VICEROY SOCIETY never misses a glow.'] },
       ], 'lagoon-butterflies'), undefined, { still: true, dir: 'right' }],
-      ['artist', 6, 6, () => altLines(['I paint the lagoon every day. It never sits still.', 'The water, I mean. The ROOTWADE never move.'], [
+      ['keeper2', 6, 6, () => altLines(['I paint the lagoon every day. It never sits still.', 'The water, I mean. The ROOTWADE never move.'], [
         { when: { night: true }, lines: ['You can\'t paint the glow. I\'ve tried.', 'It just looks like blue paint.'] },
         { when: { weather: 'rain' }, lines: ['Rain makes the colors run. Today I\'m painting the rain.'] },
       ], 'lagoon-artist')],
@@ -1274,27 +1284,29 @@ function buildRidge() {
           { lines: base.concat(['There\'s a grove town south of here called FROSTPROOF.', 'They named it that to sell land. Nobody asked the frost.']) },
         ], 'ridge-elder'); }],
       ['bugkid', 8, 26, () => altLines(['RINDLET roll off the trees when they are ripe.', 'If one bumps you, it means it likes you!'], [
-        { when: { night: true }, lines: ['At night GLIMMOTH come out. Their wings blink like stars!'] },
+        { when: { night: true }, lines: ['At night the GLIMMOTH come out over the rows.', 'I counted nine from my porch. Then I fell asleep.'] },
         { when: { weather: 'rain' }, lines: ['RINDLET love puddles. They roll right through them.', 'Then they roll into me. Muddy!'] },
       ], 'ridge-bugkid')],
       // the survey-taker: on the ridge until the fourth badge
       ['clerk', 36, 25, () => altLines(['I\'m surveying hikers on CITRUS RIDGE.', '96% say the view is lovely.', 'The other 4% say they\'re a SKINKLET.', 'I didn\'t even print that box.', 'Every survey I run, same 4%.', 'I\'m starting to think it\'s the same SKINKLET.'], [
-        { when: { weather: 'rain' }, lines: ['Rain kept most people home today.', 'The 4% still turned up.', 'The other 4% say they\'re a SKINKLET.', 'I didn\'t even print that box.', 'Every survey I run, same 4%.', 'I\'m starting to think it\'s the same SKINKLET.'] },
+        { when: { weather: 'rain' }, lines: ['Rain kept most people home today.', 'The 4% still turned up.', 'They all say they\'re a SKINKLET.', 'I didn\'t even print that box.', 'Every survey I run, same 4%.', 'I\'m starting to think it\'s the same SKINKLET.'] },
       ], 'ridge-nell'), undefined, { when: () => nellStop() === 'ridge', still: true, dir: 'down' }],
-      ['grower', 43, 11, () => altLines(['Grovepoint says it\'s all a "misunderstanding."', 'Course they do. That\'s exactly what you\'d say...', '...if you were the ones taking the water.'], [
+      ['grower', 43, 11, () => altLines(['Grovepoint says it\'s all a "misunderstanding."', 'Course they do. That\'s exactly what you\'d say,', 'if you were the ones taking the water.'], [
         { when: { weather: 'rain' }, lines: ['Rain! Every grower on the ridge is smiling today.', 'Even me.'] },
       ], 'ridge-water'), undefined, { still: true, dir: 'down' }],
       ['elder', 30, 17, () => altLines(['My grandfather planted these rows dead straight.', 'They looked grand on the county map.', 'First crop was a marvel. The second never did as well.', 'Trees don\'t read maps.'], [
         { when: { months: [12, 1, 2, 3], chance: 0.5 }, lines: ['Harvest time. The whole ridge smells like a juice stand.'] },
       ], 'ridge-rows')],
-      ['watcher', 26, 3, ['Look at the hind wing.', 'A VICEROY has a black line across it. A MONARCH, none.', 'So the pretender is the only one with the line.', 'Make of that what you will.']],
-      ['grower', 32, 4, () => altLines(['Listen at a hive in spring: a new queen toots...', '...and queens still in their cells quack back.', 'Rival claimants, every one.', 'Only one of them gets the throne.'], [
+      ['watcher', 26, 3, () => altLines(['Look at the hind wing.', 'A VICEROY has a black line across it. A MONARCH, none.', 'So the pretender is the only one with the line.', 'Make of that what you will.'],
+        [{ lines: ['The butterflies come up the ridge in the morning.', 'The sun reaches the hilltop first. They know it.'] }], 'ridge-wings')],
+      ['grower', 32, 4, () => altLines(['Listen at a hive in spring. A new queen toots,', 'and queens still in their cells quack back.', 'Rival claimants, every one.', 'Only one of them gets the throne.'], [
         { when: { months: [3, 4], chance: 0.5 }, lines: ['Hear that? Spring. The hives are fit to burst.'] },
       ], 'ridge-hives'), undefined, { still: true, dir: 'left' }],
-      ['hiker', 17, 3, ['A runaway prince once hid in this oak from the soldiers...', '...or so they say.', 'My cousin in GROVEPOINT swears it was her oak.', 'That prince got around.'], undefined, { still: true, dir: 'right' }],
+      ['hiker', 17, 3, () => altLines(['A runaway prince once hid in this oak from the soldiers,', 'or so they say.', 'My cousin in GROVEPOINT swears it was her oak.', 'That prince got around.'],
+        [{ lines: ['Best shade on the ridge, under this oak.', 'The pickers eat lunch here. I come early for a spot.'] }], 'ridge-oak'), undefined, { still: true, dir: 'right' }],
       ['picker', 18, 15, () => altLines(['Break time.', 'Sit in the shade between the rows. The ridge goes quiet.'], [
         { when: { weather: 'sun' }, lines: ['Hot one. Even the SKINKLET are diving under the sand.'] },
-        { when: { quest: 'crate_cape', chance: 0.4 }, lines: ['JUNE\'s juice made it all the way to the CAPE?', 'She\'ll be telling us about it for a month.'] },
+        { when: { quest: 'crate_cape', chance: 0.4 }, lines: ['JUNE\'s juice made it all the way to the Cape?', 'She\'ll be telling us about it for a month.'] },
         { when: { months: [12, 1, 2] }, lines: ['Peak season. IDA picks twice as fast as me.', 'Don\'t tell her I said that.'] },
         { when: { months: [6, 7, 8, 9] }, lines: ['Summer is slow on the ridge. Hot, and nothing to pick.', 'We mend ladders and nap.'] },
       ], 'ridge-picker')],
@@ -1374,12 +1386,12 @@ function buildBeachline() {
       { x: 18, y: 2, text: ['WEST: STARLIGHT CITY', 'The highway is open. Drive safe!'] },
       { x: 14, y: 6, text: ['PALMETTO RANCH', 'Please close the gate behind you. The cattle wander.'] },
       { x: 18, y: 28, text: ['GOPHER TORTOISE SANDHILL', 'Protected burrows. Look, but do not dig!'] },
-      { x: 14, y: 9, text: ['The name on the mailbox has been painted over.', 'More than once. Underneath, very faintly: \'MAC...\''] },
+      { x: 14, y: 9, text: ['The name on the mailbox has been painted over.', 'More than once.', 'Underneath, very faintly: \'MAC...\''] },
     ],
     buildings: [],
     npcs: [
       ['ranger', 15, 4, () => altLines(['The highway crews finally packed up.', 'STARLIGHT CITY is just west of here. Enjoy the lights!'], [
-        { when: { weather: 'rain' }, lines: ['Rain on the highway. Everybody slows down...', '...for about a mile. Then they forget.'] },
+        { when: { weather: 'rain' }, lines: ['In the rain, everybody slows down for about a mile.', 'Then they forget.'] },
         { when: { badges: 4, chance: 0.25 }, lines: ['Four badges! You\'ve walked this road more than I have.', 'And I patrol it.'] },
         { when: { night: true }, lines: ['Quiet out here at night. Just the power lines humming.', 'And something in the pasture, chewing.'] },
         { lines: ['Storm coming?', 'Watch the all-night diner by the highway.', 'Short menu, start worrying. Lights off? Time to go.'] }], 'beachline-ranger')],
@@ -1389,9 +1401,9 @@ function buildBeachline() {
       ['girl', 24, 41, () => altLines(['No beach out here, huh? Everyone asks.', 'It\'s called BEACHLINE because it\'s the line from STARLIGHT CITY out to the beaches.', 'Folks drive it every weekend. The scrub is just what you pass on the way!'], [
         { when: { dow: [0, 6], hours: [7, 11] }, lines: ['Here they come!', 'Half of STARLIGHT CITY, off to the beaches.', 'Tonight they\'ll all drive back, pink as shrimp.'] }], 'beachline-girl')],
       ['boy', 31, 12, () => altLines(['The ospreys here nest on top of the power poles!', 'When a storm rolls in, their feathers stand straight up.'], [
-        { when: { weather: 'rain' }, lines: ['Look up at the poles! Feathers straight up, every one.', 'I told you. Nobody ever believes me.'] }], 'beachline-boy')],
+        { when: { weather: 'rain' }, lines: ['Look up at the poles! Feathers up, every one.', 'I told you. Nobody ever believes me.'] }], 'beachline-boy')],
       ['elder', 27, 42, () => altLines(['BEACHLINE? Bah.', 'When they built this road it was the BEE LINE.', 'Straight as a bee flies, out to the coast.', 'Then they renamed it for the tourists.'], [
-        { lines: ['I used to count the cars. Forty a day, back then.', 'Now I count the gaps between them. Fewer every year.'] }], 'beachline-oldtimer'), undefined, { still: true, dir: 'left' }],
+        { lines: ['I used to count the cars. A dozen a day, back then.', 'Now I count the gaps between them. Fewer every year.'] }], 'beachline-oldtimer'), undefined, { still: true, dir: 'left' }],
       ['drover', 14, 8, beachDrover, undefined, { still: true, when: () => (flags.roy_c && flags.roy_m && flags.roy_i) || badges.length >= 5 }],
       ['grower', 14, 10, () => altLines(['See those cows way out there?', 'So far off they look like mice.', 'Fella told me that pasture\'s worth a thousand an acre now.', 'Same cows. Same grass.'], [
         { when: { weather: 'rain' }, lines: ['Rain\'s good for the grass, and the cows know it.', 'Look at \'em out there. Happy as anything.'] }], 'beachline-fence'), undefined, { still: true, dir: 'left' }],
@@ -1403,7 +1415,7 @@ function buildBeachline() {
         { lines: ['The BURROWEE here are the size of cookies.', 'Their burrows go down farther than I can see.', 'Nobody knows how far.'] }], 'beachline-count'), undefined, { still: true, dir: 'down' }],
       ['clerk', 18, 3, ['Do you drive the BEACHLINE for the beaches?', 'Yes: 61%. For the scrub: 35%.', '"I am a SIGNIT": 4%. I didn\'t print that box either.'], undefined, { still: true, dir: 'left', when: () => nellStop() === 'beachline' }],
       ['artist', 27, 11, () => altLines(['Out here you can see the stars.', 'In STARLIGHT CITY you can\'t see a single one. I checked.'], [
-        { lines: ['The GLIMMOTH blink along with the stars. Watch a while.', '...There. Right in time.'] }], 'beachline-stars'), undefined, { still: true, dir: 'up', when: () => isNight() }],
+        { lines: ['Out here the stars come right down to the scrub.', 'Watch the horizon. Sometimes one moves. That\'s a rocket.'] }], 'beachline-stars'), undefined, { still: true, dir: 'up', when: () => isNight() }],
       ['engineer', 3, 13, () => altLines(['The crew packed up last week.', 'I stayed to fetch the orange barrels.', 'The SIGNIT keep moving them. I\'ve been here a while.'], [
         { when: { weather: 'rain' }, lines: ['No road work in the rain.', 'So I sit here and watch the SIGNIT point at things.'] }], 'beachline-barrels'), undefined, { when: () => !isNight() }],
     ],
@@ -1419,7 +1431,7 @@ function beachDrover() {
     ['My foot is on my native heath, and my name is...', '...well. Call me ROY.'],
     ['Folk call me ROY. In the old tongue it only means \'red.\'', 'Can\'t imagine why they picked it.'],
     ['Long arms? Aye.', 'I can tie my boot laces standing up straight.', 'Handy for a drover. Handier for the top shelf.'],
-    ['Up north the old cattle were black, you know.', 'Only the drovers were red.', 'In the old days a drover charged a small fee...', '...to keep your herd safe.', 'Odd how herds went missing when nobody paid it.'],
+    ['Up north the old cattle were black, you know.', 'Only the drovers were red.', 'In the old days, a drover kept your herd safe,', 'for a small fee.', 'Odd how herds went missing when nobody paid it.'],
   ], s = flags.beachline_roy || 0;
   flags.roy = 1;
   if (s < L.length) { flags.beachline_roy = s + 1; return L[s]; }
@@ -1493,7 +1505,7 @@ function buildLaunch() {
       ['picker', 30, 12, () => launchTalk(rangeAngler) || altLines(['The fishing\'s good right up to the fence.', 'Nobody else is allowed this close. More for me.'], [
         { when: { night: true }, lines: ['Cast at night and the line glows all the way down.', 'The fish don\'t mind. I think they like it.'] }], 'launch-angler'), undefined, { still: true, dir: 'right' }],
       ['gardener', 13, 23, () => altLines(['Every burrow on the range has a number.', 'I\'m up to 412. The tortoises were here first.'], [
-        { when: { weather: 'rain' }, lines: ['Rain brings everybody out of their burrows.', 'Tortoises, snakes, frogs. One burrow, forty guests.'] },
+        { when: { weather: 'rain' }, lines: ['Rain brings everybody out of their burrows.', 'Tortoises, snakes, frogs. One burrow, a whole crowd.'] },
         { when: { hours: [11, 15], months: [5, 6, 7, 8, 9] }, lines: ['Too hot for the tortoises at midday.', 'They\'re all home with the fan on. So to speak.'] }], 'launch-tortoise'), undefined, { still: true, dir: 'down' }],
     ],
     reads: [
@@ -1917,13 +1929,13 @@ function buildRiver() {
         { when: { hours: [7, 10], weather: null, chance: 0.5 }, lines: ['The gators sun on the sandbar in the morning.', 'By noon it\'s too hot even for them. They slide back in.'] }], 'river-girl')],
       ['ranger', 35, 46, () => altLines(['The old fort is just south of the bridge.', 'The east bank path loops back north over the sandbar.'], [
         { when: { night: true }, lines: ['The fort locks up at dusk.', 'You can still hear the drills from here, every night.'] }], 'river-ranger')],
-      ['sailor', 33, 20, () => altLines(['Every morning I toast a clam shell on the fire', 'and fish wherever the cracks point.', 'Silly? Maybe.', 'But the bass have never once guessed where I\'d be.'], [
+      ['sailor', 33, 20, () => altLines(['Every morning I toast a clam shell on the fire,', 'and fish wherever the cracks point.', 'Silly? Maybe.', 'But the bass have never once guessed where I\'d be.'], [
         { lines: ['Caught nothing yesterday. Nothing the day before.', 'The bass are getting nervous. I can tell.'] }], 'river-shell'), undefined, { still: true, dir: 'left', when: () => cond({ hours: [5, 17] }) }],
-      ['gardener', 25, 28, () => altLines(['Pulled forty FLOATBLOOM out of the river this morning.', 'By lunch the river had sent forty more.', 'It\'s a friendly sort of war.'], [
+      ['gardener', 25, 28, () => altLines(['Pulled a whole basket of FLOATBLOOM out this morning.', 'By lunch the river had sent another basket.', 'It\'s a friendly sort of war.'], [
         { when: { weather: 'rain' }, lines: ['Rain makes them grow faster.', 'I may be here all year.'] }], 'river-weeds'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [7, 17] }) }],
-      ['tourist', 24, 13, () => altLines(['We paddled up from the CAPE this morning.', 'Up the map, but down the river. It still feels wrong.'], [
+      ['daytripper', 24, 13, () => altLines(['We paddled up from the Cape this morning.', 'Up the map, but down the river. It still feels wrong.'], [
         { when: { weather: 'rain' }, lines: ['We\'re waiting out the rain.', 'The canoe\'s half full of river already.', 'A little more won\'t hurt.'] }], 'river-canoe'), undefined, { still: true, dir: 'right', when: () => cond({ hours: [8, 17] }) }],
-      ['angler', 24, 44, ['Night fishing.', 'The LUNKERLING have their own lures. On their heads.', 'So we just sit here, glowing at each other.'], undefined, { still: true, dir: 'right', when: () => isNight() }],
+      ['picker', 24, 44, ['Night fishing.', 'The LUNKERLING have their own lures. On their heads.', 'So we just sit here, glowing at each other.'], undefined, { still: true, dir: 'right', when: () => isNight() }],
       ['bugkid', 10, 28, ['Look at the grass! It\'s glittering!', 'That\'s DEWMITE. They only do it at dawn. I set an alarm.'], undefined, { when: () => cond({ hours: [5, 8] }) }],
     ],
     exit(nx, ny) {
@@ -2000,7 +2012,7 @@ function buildRiverN() {
       ['ranger', 34, 10, () => altLines(['PRAIRIETON is just up the road, but it is closed for repairs.', 'Come back once the crews are done!'], [
         { lines: ['Past PRAIRIETON is spring country.', 'There was a town up there of twelve people.', 'The mayor used to be a mermaid.', 'Nobody thought that was odd.'] },
         { lines: ['The old road to PRAIRIETON cost a few thousand to build,', 'back in the day.', 'Fixing that same road now costs eight times as much.', 'Nobody can tell me where it goes.', 'The INN still heals you for free, mind. Don\'t ask how.'] }], 'rivern-ranger')],
-      ['angler', 8, 29, () => altLines(['Bass bite best at dawn. My brother says dusk.', 'We\'ve argued about it for twenty years.'], [
+      ['hiker', 8, 29, () => altLines(['Bass bite best at dawn. My brother says dusk.', 'We\'ve argued about it for twenty years.'], [
         { when: { hours: [5, 7] }, lines: ['Dawn! Hear that splash? Write it down!'] }], 'rivern-dawn'), undefined, { still: true, dir: 'down' }],
       ['elder', 7, 29, () => altLines(['Dusk. Always dusk.', 'So now we\'re writing it up together,', 'and each of us checks the other\'s numbers.', 'Loser buys the bait. That\'s the whole prize.'], [
         { when: { hours: [17, 19] }, lines: ['Dusk! There goes one. Put it in the report.'] }], 'rivern-dusk'), undefined, { still: true, dir: 'down' }],
@@ -2009,7 +2021,8 @@ function buildRiverN() {
       ['birder', 30, 6, ['That GULLOFT has been riding the marsh wind', 'since breakfast. Hasn\'t flapped once.', 'I\'m starting to take it personally.'], undefined, { still: true, dir: 'up', when: () => cond({ hours: [7, 18] }) }],
       ['grower', 46, 10, () => altLines(['I live past the loop. Sixty years I\'ve walked this road.', 'The marsh changes every year. The road never does.'], [
         { when: { months: [3, 4, 5] }, lines: ['Spring. The SNAPLING cross this road to the marsh.', 'I stop the traffic for them. Both cars.'] }], 'rivern-road'), undefined, { still: true, dir: 'left' }],
-      ['tourist', 46, 38, ['Is SPIRIT CAMP close? I\'ve come a long way for a reading.', '...No, don\'t tell me. I want it to be a surprise.'], undefined, { still: true, dir: 'up', when: () => cond({ hours: [8, 18] }) }],
+      ['daytripper', 46, 38, () => altLines(['Is SPIRIT CAMP close? I came a long way for a reading.', '...No, don\'t tell me. I want it to be a surprise.'], [
+        { when: { night: true }, lines: ['Camping out tonight. I could ask the way...', '...but then it wouldn\'t be a surprise.'] }], 'rivern-daytripper'), undefined, { still: true, dir: 'up', when: () => cond({ hours: [8, 18] }) }],
     ],
     exit(nx, ny) {
       if (nx >= W && ny >= 36 && ny <= 37) return ['spirit', 0, ny - 17];
@@ -2064,7 +2077,7 @@ function buildReef() {
     npcs: [
       ['sailor', 7, 15, () => { const base = ['Boat back to GROVEPOINT leaves whenever you like.', 'Just walk back down the dock.'];
         return altLines(base, [
-          { when: { chance: 0.125 }, lines: base.concat(['Out in the KEYS, a tourist once said one sentence...', '...at dinner that everybody already knew.', 'A hundred days later, a hundred islanders...', '...all wanted my ferry the same morning.']) },
+          { when: { chance: 0.125 }, lines: base.concat(['Out in the KEYS, a tourist said one sentence at dinner.', 'Everybody already knew it.', 'A hundred days later, on the same morning,', 'a hundred islanders all wanted my ferry.']) },
           { lines: ['Biggest thing I ever reeled in?', 'Half of a rocket\'s nose cone.', 'A crew came out in a fast boat and asked for it back.', 'Very polite.'] },
         ], 'reef-sailor'); }],
       ['elder', 9, 22, () => altLines(['On foggy nights you can hear singing from the wreck.', 'BILGEWISP rise out of the old timbers and hum along.'], [
@@ -2135,14 +2148,14 @@ function buildBone() {
     buildings: [],
     npcs: [
       ['elder', 9, 12, () => altLines(['The pits dug up teeth the size of your hand.', 'TOOTHSHARD float right out of the spoil piles at night.'], [
-        { when: { night: true }, lines: ['There. See them? Little black teeth, floating.', 'Don\'t wave. They take it personally.'] },
+        { when: { night: true }, lines: ['There. See them? Little black teeth, floating.', 'Don\'t point at them. They don\'t care for it.'] },
       ], 'bone-elder')],
       ['ranger', 31, 12, () => altLines(['That white stack drips something nasty.', 'GYPSOOZE ooze out of it. Grass never grows back where they crawl.'], [
         { when: { weather: 'sand' }, lines: ['Sand in the wind today. Cover your face near the stack.'] },
         { when: { night: true }, lines: ['The stack glows a little at night.', 'I don\'t like to think about why.'] },
       ], 'bone-ranger')],
-      ['elder', 22, 15, () => altLines(['They dug a fortune out of this valley.', 'Funny thing is, the valley was worth that fortune...', '...before anyone lifted a shovel.'], [
-        { when: { weather: 'sand' }, lines: ['Dust like this, every day, for forty years.', 'I don\'t miss the dust. I miss the noise, a little.'] },
+      ['elder', 22, 15, () => altLines(['They dug a fortune out of this valley.', 'Funny thing is, the valley was worth that fortune.', 'Before anyone lifted a shovel.'], [
+        { when: { weather: 'sand' }, lines: ['Dust like this, every day, my whole working life.', 'I don\'t miss the dust. I miss the noise, a little.'] },
       ], 'bone-oldhand')],
       ['hiker', 34, 9, ['My family has always tipped our hats to moles.', 'Even BUCKETLING.', 'Something about a molehill and a king\'s horse, long ago.', 'We were on the mole\'s side.'], undefined, { still: true, dir: 'down' }],
       // the survey-taker, at the end of her rounds (six badges or more)
@@ -2150,13 +2163,13 @@ function buildBone() {
       ['beach', 2, 26, () => altLines(['I found a shark tooth! And another. And another.', 'This whole valley used to be ocean, Dad says.'], [
         { when: { weather: 'sand' }, lines: ['Sandstorm! Good for fossils. The wind digs for you.'] },
       ], 'bone-kid'), undefined, { when: () => !isNight(), still: true, dir: 'up' }],
-      ['engineer', 31, 25, () => altLines(['We\'re planting the old pits back. Grass first, then pines.', 'Then maybe a lake you can swim in. Someday.'], [
+      ['engineer', 31, 25, () => altLines(['We\'re planting the pits back. Grass, then pines.', 'Then maybe a lake you can swim in. Someday.'], [
         { when: { chance: 0.4 }, lines: ['GYPSOOZE keep crawling over the new grass.', 'So we keep planting. They\'re slower than we are.'] },
         { when: { weather: 'sand' }, lines: ['No planting in this wind. The seed ends up in GROVEPOINT.'] },
       ], 'bone-planter'), undefined, { when: () => cond({ hours: [7, 17] }), still: true, dir: 'left' }],
     ],
     reads: [
-      { x: 8, y: 7, text: ['SHIFT BOARD', 'Last entry: "Pit 9 flooded overnight.', 'Everyone home early."', 'Nobody wrote anything after that.'] },
+      { x: 8, y: 7, text: ['SHIFT BOARD', 'Last entry: "Pit 9 flooded overnight.', 'Everyone home early."', 'The pits closed for good that spring.'] },
       { x: 36, y: 10, text: ['A heap of spoil rock, dug up and left behind.', 'Every chunk is full of tiny fossil shells.'] },
     ],
     exit(nx, ny) { if (ny < 0 && nx >= 6 && nx <= 7) return ['ridge', nx, AREAS.ridge.MH - 1]; },
@@ -2212,8 +2225,8 @@ function buildSpirit() {
       { x: 19, y: 2, w: 5, h: 5, art: 'houseGreen', door: [21, 6], get text() { return ['The porch light flickers on as you knock...', '...and off again. Nobody answers.'].concat(cond({ hours: 0 }) ? ['Something on the porch glows, just for you.'] : []); } },
       { x: 25, y: 2, w: 5, h: 5, art: 'healHall', door: [27, 6], enter: ['center_s', 5, 7] },
     ],
-    reads: [{ x: 14, y: 21, text: () => ['CAMP NOTICES', dayPick('spirit-notices', ['Lost: one glove, left hand. It has been seen waving.', 'Please do not feed the WISPLET.',
-      'Lantern walk round the pond on the longest night.', 'Message circle at the seance ring, evenings at five.', 'Quiet hours begin at dusk. The pond appreciates it.'])] }],
+    reads: [{ x: 14, y: 21, text: () => ['CAMP NOTICES', dayPick('spirit-notices', ['Found: a lantern, still lit. Nobody remembers lighting it.', 'Please do not feed the WISPLET.',
+      'Lantern walk round the pond on the longest night.', 'Message circle at the seance ring, evenings at seven.', 'Quiet hours begin at dusk. The pond appreciates it.'])] }],
     npcs: [
       ['girl', 10, 9, () => altLines(['A WISPLET bobbed over the pond last night.', 'I followed it, and somehow I ended up right back here.'], [
         { when: { night: true }, lines: ['There it is again, over the pond!', 'I\'m staying right here this time.'] }], 'spirit-girl')],
@@ -2222,13 +2235,13 @@ function buildSpirit() {
         { lines: ['The camp was here before the INN, before the road.', 'Before that it was just the pond, and the lights over it.'] }], 'spirit-elder')],
       ['ranger', 4, 21, () => altLines(['Halfway between the Cape and PRAIRIETON, this camp is where river folk rest.', 'The INN keeps a light on all night.'], [
         { when: { night: true }, lines: ['Walking the river road at night?', 'Follow the INN\'s light, not the pond\'s.'] },
-        { when: { badges: 4, chance: 0.3 }, lines: ['Four badges? Folks at the INN have been talking about you.', 'Mostly good things.'] }], 'spirit-ranger')],
-      ['medium', 12, 13, () => spiritHester(false), undefined, { still: true, dir: 'left', when: () => cond({ hours: [17, 21] }) }],
+        { when: { badges: 4, chance: 0.3 }, lines: ['Four badges? Folks at the INN have been talking about you.', 'Kindly, as far as I can tell.'] }], 'spirit-ranger')],
+      ['medium', 12, 13, () => spiritHester(false), undefined, { still: true, dir: 'left', when: () => cond({ hours: [19, 22] }) }],
       ['birder', 24, 13, () => altLines(['I\'m a researcher from PRAIRIETON.', 'I test the mediums here with the very best methods.', 'If my best methods ever prove the mediums right,', 'I\'ll know my methods are broken.', 'They\'re my control group. Please don\'t tell them.'], [
         { lines: ['The pond lights came on at 9:42 last night.', 'I wrote it down. I write everything down.'] }], 'spirit-research'), undefined, { still: true, dir: 'left' }],
       ['hiker', 18, 3, ['Hm? No, I\'m not looking at a spirit.', 'I\'m the county land assessor.', 'I\'m picturing that lot with no cottage on it,', 'and pricing the bare ground.', 'Once you see it, you see it everywhere.', 'Like the cat hidden in a puzzle picture.'], undefined, { still: true, dir: 'up', when: () => cond({ hours: [9, 16], dow: [1, 2, 3, 4, 5] }) }],
-      ['angler', 30, 6, spiritOldRanger, undefined, { still: true, dir: 'down', when: () => badges.length >= 3 }],
-      ['tourist', 20, 18, ['I\'m not following the light.', 'I\'m only walking the same way it is.'], undefined, { still: true, dir: 'up', when: () => isNight() }],
+      ['oldRanger', 30, 6, spiritOldRanger, undefined, { still: true, dir: 'down', when: () => badges.length >= 3 }],
+      ['daytripper', 20, 18, ['I\'m not following the light.', 'I\'m only walking the same way it is.'], undefined, { still: true, dir: 'up', when: () => isNight() }],
       ['gardener', 20, 21, () => altLines(['The oaks drop leaves all year, so I sweep all year.', 'Some days I think we\'re both just being polite.'], [
         { when: { weather: 'rain' }, lines: ['No sweeping in the rain.', 'The oaks win today.'] }], 'spirit-sweep'), undefined, { when: () => cond({ hours: [7, 17] }) }],
       ['bugkid', 32, 21, ['My SEANKIT stares at that corner all day.', 'I asked it what\'s there.', 'It looked at me like I should know.'], undefined, { still: true, dir: 'right' }],
@@ -2239,8 +2252,8 @@ function buildSpirit() {
     },
   };
 }
-// the red house is a reading room: its medium is at home 9:00-16:59 (door open), at the seance circle 17:00-21:59, asleep otherwise
-function spiritParlourOpen() { return cond({ hours: [9, 16] }); }
+// the red house is a reading room: its medium is at home 9:00-18:59 (door open), at the seance circle 19:00-22:59, asleep otherwise
+function spiritParlourOpen() { return !!questNeed('Hester') || cond({ hours: [9, 18] }); }
 function spiritHester(home) {
   const monday = { when: { dow: 1, chance: 0.5 }, lines: ['It\'s Monday. Prophecy\'s half price.'] };
   if (!home) return altLines(['Last year I gave a hundred readings,', 'and said how sure I was of each one.', 'Of the ones I called seven in ten, seven in ten came true.', 'The spirits aren\'t always right.', 'But they are very well calibrated.'], [monday,
@@ -2274,7 +2287,7 @@ function spiritOldRanger() {
   const fence = ['The THORNWILD fence? I built that, forty years back.', 'Without it, folks walked round the bottom', 'of the ledges and climbed right back up.', 'The fence keeps the ledges one-way.', 'Pull it down and the whole trail goes wrong.'];
   if (!flags.fence) { flags.fence = 1; return fence; }
   return altLines(['Forty years a ranger.', 'Now I sit by the INN and let the trails come to me.'], [
-    { when: { night: true }, lines: ['The INN light\'s on. Always is.', 'I followed it home for forty years.'] }, { lines: fence }], 'spirit-oldranger');
+    { when: { night: true }, lines: ['The INN light\'s on. Always is.', 'I used to steer home by it, off the river road.'] }, { lines: fence }], 'spirit-oldranger');
 }
 // OLD FORT (real anchor: St. Augustine's coquina fort). South of River Road.
 // A moated coquina fort: north drawbridge and south sally port make a loop; east dune shore with a ledge.
@@ -2323,7 +2336,7 @@ function buildFort() {
     reads: [
       { x: 14, y: 10, text: ['Over the gate, a royal coat of arms', 'is carved into the shell stone.'] },
       { x: 17, y: 10, text: ['Over the gate, a royal coat of arms', 'is carved into the shell stone.'] },
-      { x: 20, y: 13, text: ['OLDEST BENCH IN THE OLD FORT. Probably.', 'Around here, everything is the oldest something.'] },
+      { x: 20, y: 13, text: ['OLDEST BENCH IN THE OLD FORT.', 'Probably.', 'Around here, everything is the oldest something.'] },
       { x: 24, y: 16, text: ['Someone carved a name into the coquina long ago.', 'Most of it has worn away.', 'Only the last two words are left: \'...DESPITE THEM.\''] },
     ],
     npcs: [
@@ -2335,11 +2348,11 @@ function buildFort() {
       ['elder', 17, 12, ['Everyone calls that a "crest."', 'A crest is only the bit on top of the helmet!', 'I come every Saturday to tell people.', 'Nobody has thanked me yet.'], undefined, { still: true, dir: 'up', when: () => cond({ dow: 6, hours: [8, 17] }) }],
       ['watcher', 36, 9, () => altLines(['Don\'t call it the MONARCH in front of me.', 'It was named for the wrong king, they say.', 'In our society we call it the WANDERER.', 'One day the proper name will come back.'], [
         { when: { weather: 'rain' }, lines: ['No butterflies in the rain.', 'They have more sense than I do.'] }], 'fort-dunes'), undefined, { still: true, dir: 'down' }],
-      ['tourist', 24, 3, () => altLines(['The guide says cannonballs just sank into these walls.', 'I threw a pebble at the wall.', 'It bounced. I\'m a little let down.'], [
+      ['daytripper', 24, 3, () => altLines(['The guide says cannonballs just sank into these walls.', 'I threw a pebble at the wall.', 'It bounced. I\'m a little let down.'], [
         { when: { weather: 'rain' }, lines: ['We came all this way and it\'s raining.', 'The walls don\'t seem to mind. They\'ve seen worse.'] }], 'fort-tourist'), undefined, { when: () => cond({ hours: [8, 17] }) }],
       ['picker', 21, 14, ['We\'re on a school trip!', 'Teacher says the walls are made of shells.', 'I licked one to check. It\'s shells.'], undefined, { when: () => cond({ hours: [9, 14], dow: [1, 2, 3, 4, 5] }) }],
       ['pilot', 17, 7, () => altLines(['Ghost tour! ...Just you tonight? That\'s all right.', 'They prefer small groups.'], [
-        { when: { date: '10-31' }, lines: ['Ghost tour! Biggest night of the year.', 'For them, I mean. We\'re just visiting.'] }], 'fort-ghosts'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [20, 23] }) }],
+        { when: { date: '10-31' }, lines: ['Ghost tour! Biggest night of the year.', 'For them, I mean. We\'re just visiting.'] }], 'fort-ghosts'), undefined, { still: true, dir: 'down', when: () => cond({ hours: [20, 5] }) }],
     ],
     exit(nx, ny) { if (ny < 0 && nx >= 34 && nx <= 35) return ['river', nx, AREAS.river.MH - 1]; },
   };
@@ -2365,7 +2378,7 @@ function fortCasemate() {
         { lines: ['Every so often the wall gives something back.', 'A button. A coin. Once, a whole cannonball.'] }], 'fort-docent'), undefined, { still: true, dir: 'left' }],
     ],
     reads: [
-      { x: 1, y: 1, text: ['A display case: an old glass etched with a white rose,', 'two small buds, and one word. The word is REDEAT.', 'The card says it means "may he come back."'] },
+      { x: 1, y: 1, text: ['A display case: an old glass etched with a white rose,', 'two small buds, and one word.', 'The word is REDEAT.', 'The card says it means "may he come back."'] },
       { x: 2, y: 1, text: ['A block of coquina with a cannonball stuck in it.', 'The card says: "It did not break. It just sank in."'] },
       { x: 5, y: 1, text: ['Garrison records. Mostly about rations,', 'and complaints about the rations.'] },
       { x: 6, y: 1, text: ['A very old guard roster.', 'One name has the night watch every single night.', 'For a hundred years.'] },
@@ -2386,7 +2399,7 @@ function roomsCape() { // rooms inside Cape Halcyon and the Launch Range
            'W........W',
            'WWWWmmWWWW'],
     npcs: [
-      ['girl', 2, 3, () => launchTalk(capeWeather) || altLines(['No launch for a while, so I forecast the picnic tables.', 'Sunny. Probably.'],
+      ['girl', 2, 3, () => launchTalk(capeWeather) || altLines(['No launch for a while, so I forecast the picnic tables.', 'Sunny, with a chance of sandwiches.'],
         [{ when: { months: [6, 7, 8, 9], hours: [12, 19] }, lines: ['Storm season. Every afternoon, a thunderhead.', 'Every evening, we launch behind it.'] }], 'annex-weather'), undefined, { still: true, dir: 'up' }],
       ['engineer', 4, 3, () => launchTalk(capeEngines) || ['Between launches we study the last one.', 'Then the next one flies a little better.'], undefined, { still: true, dir: 'up' }],
       ['ranger', 6, 3, () => launchTalk(capeRange) || ['I watch the sky and the sea lanes.', 'Today they\'re quiet. I like quiet.'], undefined, { still: true, dir: 'up' }],
@@ -2397,7 +2410,7 @@ function roomsCape() { // rooms inside Cape Halcyon and the Launch Range
       { x: 2, y: 0, text: () => capeView() }, { x: 7, y: 0, text: () => capeView() },
       { x: 1, y: 4, text: ['Binders: LAUNCH PROCEDURES, volumes 1 to 12.', 'Volume 7 is missing. Everyone says someone else has it.'] },
       { x: 1, y: 5, text: ['FLIGHT RULES. The thickest binder on the shelf.', 'Every rule in it is there because', 'something once went wrong.'] },
-      { x: 4, y: 5, text: ['Coffee, and a box of donuts with one left.', 'Nobody takes the last one. It has been there since Tuesday.'] }, { x: 5, y: 5, text: ['A headset, a clipboard and a cold cup of coffee.'] },
+      { x: 4, y: 5, text: ['Coffee, and a box of donuts with one left.', 'Nobody takes the last one. It\'s been there two launches.'] }, { x: 5, y: 5, text: ['A headset, a clipboard and a cold cup of coffee.'] },
     ] });
   AREAS.cape_house = buildRoom({ name: 'HOUSE', out: ['cape', 11, 22],
     rows: ['WWwWWwWW',
@@ -2406,7 +2419,7 @@ function roomsCape() { // rooms inside Cape Halcyon and the Launch Range
            'W.rrr..W',
            'W......W',
            'WWWmmWWW'],
-    npcs: [['hiker', 5, 2, () => capeHomeTalk(), undefined, { still: true }]],
+    npcs: [['causeway', 5, 2, () => capeHomeTalk(), undefined, { still: true }]],
     reads: [
       { x: 1, y: 1, text: ['A very long book with a bookmark near the end.', 'Three weeks of causeway mornings, by the look of it.'] },
       { x: 3, y: 2, text: ['Two folded lawn chairs, a cooler and a sun hat,', 'packed and waiting by the table.'] },
@@ -2450,17 +2463,17 @@ function buildCape() {
       { x: 5, y: 4, w: 5, h: 5, art: 'healHall', door: [7, 8], enter: ['center_c', 5, 7] },
       { x: 10, y: 3, w: 5, h: 6, art: 'stall', door: [12, 8], shop: 'cape_market' },
       { x: 19, y: 2, w: 5, h: 5, art: 'gymLaunch', door: [21, 6], enter: ['gym3', 5, 12] },
-      { x: 4, y: 15, w: 5, h: 5, art: 'lab', door: [6, 19], get enter() { return badges.includes('liftoff') ? ['cape_annex', 4, 7] : undefined; }, get text() { return ['LAUNCH CONTROL ANNEX. The door is badge-locked.', ...capeGlass(), ...capeNote]; } }, // opens for LIFTOFF BADGE crews
+      { x: 4, y: 15, w: 5, h: 5, art: 'lab', door: [6, 19], get enter() { return badges.includes('liftoff') || questNeed('Amos') ? ['cape_annex', 4, 7] : undefined; }, get text() { return ['LAUNCH CONTROL ANNEX. The door is badge-locked.', ...capeGlass(), ...capeNote]; } }, // opens for LIFTOFF BADGE crews, and for anyone carrying something for the director
       { x: 9, y: 17, w: 5, h: 5, art: 'houseGreen', door: [11, 21], get enter() { return capeOut() ? undefined : ['cape_house', 3, 5]; }, text: ['It\'s locked. A note: "At the causeway for the launch!"', 'Under it, older notes: \'At the causeway.\'', '\'At the causeway.\' \'STILL at the causeway.\''] }, // open when they're home
     ],
     npcs: [
-      ['elder', 9, 13, () => launchTalk(capeOldTimer) || altLines(['I watched the first rockets go up from this very street.', 'Monsters still gather on the shore every launch night.'], [
-        { when: { date: '12-24' }, lines: ['On this night long ago, the first crew', 'flew all the way round the moon.', 'My father swore they bumped the sky and cracked it.', 'Says that\'s why the stars twinkle.'] },
+      ['elder', 9, 13, () => (!cond({ date: '12-24' }) && launchTalk(capeOldTimer)) || altLines(['I watched the first rockets go up from this very street.', 'Monsters still gather on the shore every launch night.'], [
+        { when: { date: '12-24' }, lines: ['On this night long ago,', 'the first crew flew all the way round the moon.', 'My father swore they bumped the sky and cracked it.', 'Says that\'s why the stars twinkle.'] },
         { lines: ['There\'s a valve on PAD B with real flight heritage.', 'It first flew before you were born.', 'It\'s very proud. It refuses to be replaced.'] },
         { lines: ['The big assembly hangar is so tall,', 'clouds form inside it on muggy days.', 'So the tour guide says.', 'I\'ve never brought an umbrella in to check.'] },
         { when: { weather: 'rain' }, lines: ['Rain on launch day used to mean a long wait.', 'Now they fly between the showers. Show-offs.'] }], 'cape-elder')],
       ['girl', 18, 12, () => altLines(['The gym leader here trains ELECTRIC and FLYING types.', 'VEGA is back from launch season. Good luck!'], [
-        { when: { has: 'liftoff' }, lines: ['VEGA told the whole street you never once scrubbed.', 'She doesn\'t say that about many people.'] },
+        { when: { has: 'liftoff', chance: 0.5 }, lines: ['VEGA told the whole street you never once scrubbed.', 'She doesn\'t say that about many people.'] },
         { when: { weather: 'rain' }, lines: ['VEGA\'s team loves a thunderstorm.', 'Maybe wait for the sun before you challenge her.'] }], 'cape-girl')],
       ['boy', 22, 19, () => launchTalk('eager') || altLines(['Sometimes a glowing rock falls near the launch range.', 'Grown-ups say it\'s just space junk. I don\'t think so.'], [
         { when: { hours: [5, 9] }, lines: ['Did you hear the BA-BOOM this morning?', 'Two booms, right together.', 'That\'s just something coming home from space.', 'Mom slept through it.'] }], 'cape-boy')],
@@ -2469,9 +2482,9 @@ function buildCape() {
       ['capeSuit', 4, 21, capeTwice(['Our contract pays by the hour,', 'so our countdowns are very, very thorough.', 'Every step checked, reviewed, and checked again.', 'Then we break for lunch.'],
         ['I\'m reading a pamphlet on why everything', 'costs more every single year.', 'It cost forty dollars.']), undefined, { still: true, dir: 'right' }],
       ['engineer', 5, 21, capeTwice(['We build one, test it till it breaks,', 'and build the next one by Friday.', 'The fellow in the tie wrote a report about us.', 'It\'s still in review.'],
-        ['Two parts oxidizer to one part fuel,', 'near enough, and a dash of luck.', 'My granddad mixed his favorite drink the same way.'], 'crew'), undefined, { still: true, dir: 'left' }],
+        ['Two parts oxidizer to one part fuel,', 'near enough, and a dash of luck.', 'My granddad mixed his favorite drink the same way.'], capeShop), undefined, { still: true, dir: 'left' }],
       ['girl', 3, 16, () => altLines(['I\'ve searched every county record', 'for that THORNWILD fence.', 'No permit. No plan.', 'Just a note in the margin:', '"Ask the ranger who built it."'],
-        [{ when: { flag: 'fence' }, lines: ['The ranger at SPIRIT CAMP built that fence?', 'It\'s in the records now.', 'Forty years and one question. Not bad.'] }], 'cape-clerk'), undefined, { when: () => badges.length >= 3, still: true, dir: 'right' }],
+        [{ when: { flag: 'fence' }, lines: ['The ranger at SPIRIT CAMP built that fence?', 'It\'s in the records now.', 'All it ever needed was somebody to ask.'] }], 'cape-clerk'), undefined, { when: () => badges.length >= 3, still: true, dir: 'right' }],
       ['clerk', 10, 11, ['Survey three: has a rocket ever landed in your yard?', 'Four percent said yes.', 'Two showed me. One was a heron. One was a mailbox.'], undefined, { when: () => nellStop() === 'cape', still: true }],
       // Launch Avenue
       ['capeGran', 12, 14, () => altLines(['Call me MA\'AM, dear. To rhyme with "jam," not "farm."', 'I\'m not royalty. I simply like things done properly.'], [
@@ -2480,19 +2493,19 @@ function buildCape() {
       ['keeper2', 4, 11, ['Off to STARLIGHT CITY? Their leader is SABLE.', 'Lovely name. Sable is black, you know.', 'She\'d look splendid on a field of gold.'], undefined, { when: () => !badges.includes('encore'), still: true, dir: 'left' }],
       ['keeper', 8, 11, () => altLines(['Twelve hours on the pad. Now I sleep through the launch.', 'I always do. I hear it fine in my dreams.'], [
         { when: { night: true }, lines: ['Night shift. The pad lights are so bright out there,', 'the moths think it\'s noon.'] },
-        { when: { months: [6, 7, 8, 9], hours: [12, 18] }, lines: ['Afternoon storms roll in every day this time of year.', 'We launch around them. Mostly.'] }], 'cape-tech')],
+        { when: { months: [6, 7, 8, 9], hours: [12, 18] }, lines: ['Afternoon storms roll in every day this time of year.', 'We launch in the gaps. There are always gaps.'] }], 'cape-tech')],
       ['sailor', 25, 14, () => launchTalk(capeAngler) || altLines(['The fish go quiet before a launch.', 'Then the whole river shivers, and they bite like mad.'], [
         { when: { night: true }, lines: ['The river glows a little at night, out by the range.', 'Stir it with your hand and it sparkles.'] },
         { when: { weather: 'rain' }, lines: ['Rain\'s good for fishing. Bad for my sandwich.'] }], 'cape-angler'), undefined, { still: true, dir: 'down' }],
       // LAUNCH VIEW PARK
-      ['birder', 18, 17, () => launchTalk('count', true) || ['The clock stopped at T-minus nine minutes!', 'Don\'t panic. It\'s supposed to.', 'It\'s a planned hold.', 'The clock waits. The coffee doesn\'t.'], undefined, { still: true, dir: 'right' }],
-      ['hiker', 21, 17, () => capeRegular(), undefined, { when: () => capeOut(), still: true, dir: 'right' }],
+      ['birder', 18, 17, () => launchTalk(capeBench, true) || ['The clock stopped at T-minus nine minutes!', 'Don\'t panic. It\'s supposed to.', 'It\'s a planned hold.', 'The clock waits. The coffee doesn\'t.'], undefined, { still: true, dir: 'right' }],
+      ['causeway', 21, 17, () => capeRegular(), undefined, { when: () => capeOut(), still: true, dir: 'right' }],
       ['picker', 20, 21, () => launchTalk(capeVendor) || altLines(['BOILED PEANUTS! Hot and salty.', 'Yes, they\'re supposed to be soft.', 'Launch crews buy a bag before every countdown.', 'For luck, they say.'], [
         { when: { weather: 'rain' }, lines: ['Rain or shine, the peanuts are hot.', 'The rain just adds salt.'] }], 'cape-peanuts'), undefined, { still: true, dir: 'up' }],
-      ['bugkid', 18, 20, ['Grandpa says buy land, they aren\'t making any more of it.', 'So I bought an acre of the MOON', 'from a man at the market.', 'Ten dollars! They\'ve got loads.']],
+      ['bugkid', 18, 20, ['Grandpa says buy land, they aren\'t making any more of it.', 'So I bought an acre of the MOON,', 'from a man at the market.', 'Ten dollars! They\'ve got loads.']],
       ['scholar', 19, 20, () => capeLandMan(), undefined, { when: () => badges.length === 3, still: true, dir: 'right' }],
-      ['elder', 22, 17, ['By imperial decree, the next rocket', 'shall carry my letter to the MOON.', 'They haven\'t written back.', 'Very busy up there, I expect.'], undefined, { when: () => badges.includes('encore') && [0, 6].includes(clockNow().getDay()), still: true, dir: 'right' }],
-      ['beach', 21, 15, () => launchTalk('eager') || ['First launch! We drove nine hours to see it.', 'The kids fell asleep in the car.', 'I\'ll wake them at T-minus one.'], undefined, { when: () => capeCrowd(), still: true, dir: 'right' }],
+      ['elder', 22, 17, ['By imperial decree, the next rocket', 'shall carry my letter to the MOON.', 'They haven\'t written back.', 'Very busy up there, I expect.'], undefined, { when: () => badges.includes('encore') && quests.letter_moon === 'done' && [0, 6].includes(clockNow().getDay()), still: true, dir: 'right' }],
+      ['beach', 21, 15, () => launchTalk(capeVisitor) || ['First launch! We drove nine hours to see it.', 'The kids fell asleep in the car.', 'I\'ll wake them at T-minus one.'], undefined, { when: () => capeCrowd(), still: true, dir: 'right' }],
       ['boy', 22, 21, () => launchTalk(capeLocal) || ['Lawn chair, cooler, bug spray. You learn.', 'Tourists bring cameras. Locals bring bug spray.'], undefined, { when: () => capeCrowd(), still: true, dir: 'right' }],
     ],
     reads: [ // the Annex windows, and the chalkboard leaning on the market stall
@@ -2510,11 +2523,11 @@ function buildCape() {
 }
 // Cape Halcyon: the PAD B board, the green house family's hours at the causeway, the launch-day crowd, and lines that follow the launch
 const launchMon = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-const capeWhy = ['Weather.', 'Upper-level winds.', 'Range fouled by a boat.', 'Minor hydrogen leak. Tightening things.', 'Awaiting a signature.', 'Signature received. Awaiting the second signature.',
+const capeWhy = ['Weather.', 'Upper-level winds.', 'Range fouled by a boat.', 'Minor hydrogen leak. Tightening things.', 'Awaiting a signature.', 'Signature received. Awaiting the second.',
   'Review board in session.', 'Review of the review board.', 'Static. The fancy kind.', 'JAYSKIT nesting on the service arm.', 'Customer request.', 'A valve with flight heritage declined to open.', 'Ground equipment (a hose).', 'Polling the team... polling...'];
 function capeBoard() { // always fourteen days out, one reason a day; one July morning it says something else
   const d = clockNow(), b = launchDay(d, 14), net = `NEXT LAUNCH: NO EARLIER THAN ${launchMon[b.getMonth()]} ${b.getDate()}`, h = d.getHours();
-  if (d.getMonth() === 6 && d.getDate() === 16 && h >= 9 && h <= 11) return ['PAD B', 'LIFTOFF 9:32 AM.', 'STATUS: All stations nominal.', `${net}.`];
+  if (d.getMonth() === 6 && d.getDate() === 16 && h >= 9 && h <= 11) return ['PAD B', 'LIFTOFF 9:32 AM.', 'STATUS: All stations nominal.'].concat(h * 60 + d.getMinutes() >= 572 ? [`${net}.`] : []); // the next date goes up once it has flown
   const doy = Math.round((launchDay(d, 0) - new Date(d.getFullYear(), 0, 1)) / 864e5), why = capeWhy[doy % capeWhy.length];
   return ['PAD B', net, ...(badges.length >= 8 ? ['(Revised.)'] : []), `STATUS: ${why === 'Range fouled by a boat.' && quests.parcel_beacon === 'done' ? 'Range fouled by fishing vessel REEL TIME.' : why}`];
 }
@@ -2533,17 +2546,17 @@ function capeWindow() { const s = launchState(); return s.ev && s.ev.pad === 'A'
 function capeRegular() { // waits every morning for PAD B
   const d = clockNow(), mins = d.getHours() * 60 + d.getMinutes();
   if (d.getMonth() === 6 && d.getDate() === 16 && mins >= 572 && mins < 720) return ['Did you SEE it?! Straight up, right on time!', '...I was buying peanuts. Heard it was lovely.'];
-  return (launchState().ev || {}).pad === 'A' && launchTalk(capeRegulars) || ['We\'ve driven out to the causeway', 'every morning for three weeks.', 'We have a system now.', 'Lawn chairs, a cooler, a long book. Mostly the book.'];
+  return (launchState().ev || {}).pad === 'A' && launchTalk(capeRegulars) || ['We\'ve driven out to the causeway,', 'every morning for three weeks.', 'We have a system now.', 'Lawn chairs, a cooler, a long book. Mostly the book.'];
 }
 function capeLandMan() { // the travelling land enthusiast, three badges in
   const d = clockNow();
   if (d.getMonth() === 8 && d.getDate() === 2) return ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'];
   return badges.includes('liftoff') ? ['Every time a rocket goes up, so does', 'the price of land in CAPE HALCYON.', 'The crews do all the work.', 'The folks who own the lots just watch from the porch.']
-    : ['Ah, you again! Have you got a minute to talk about land?', '...After your next badge, then. I\'ll be by the rails.'];
+    : ['Ah, you again! Have you got a minute to talk about land?', '...Another time, then. I\'ll be by the rails.'];
 }
 // what some of the town says while a launch is on; phases as in launchState
 const capeOldTimer = { flight: ['There she goes.', 'Never gets old. I\'ve tried.'], final: ['Here we go. Count it down with me.'], after: ['Did you see it? Straight up, then east over the water.', 'Same as the first ones. Faster, though.'],
-  booster: ['Hear that? The first stage, landing. Imagine.', 'In my day they fell in the ocean and that was that.'], scrub: ['Scrubbed. Good. Better a scrub than a bang.'] };
+  booster: ['Hear that? The first stage, landing. Imagine.', 'In my day they fell in the ocean and that was that.'], scrub: ['Scrubbed. Good. They only go when it\'s right.'] };
 const capeAngler = { flight: ['Here comes the shiver...'], after: ['Told you. The fish are biting now.'], final: ['Shh. The fish know.'] };
 const capeVendor = { count: ['Peanuts! Get your lucky peanuts! Countdown special!'], final: ['Quiet, everybody. Peanuts after.'], flight: ['GO! GO! ...Peanuts?'], after: ['Sold out of lucky peanuts. Worked again.'], scrub: ['Scrub! Half-price peanuts. Commiseration special.'] };
 const capeLocal = { count: ['First time? Watch the base of the pad, not the top.', 'The light comes first. The sound gets here later.'], final: ['Here it comes. Wait for the sound.'], flight: ['...and THERE\'s the sound.'],
@@ -2552,6 +2565,12 @@ const capeRegulars = { stand: ['PAD A goes up today. Very regular.', 'We\'re wai
   flight: ['Oh, that\'s lovely. Very nice.', 'Not PAD B, though.'], after: ['Lovely launch. Right on time. Again.', 'PAD B tomorrow, maybe. We\'ll be here.'] };
 const capeWeather = { stand: ['Weather is 90 percent GO.', 'The other ten percent is one cloud I don\'t trust.'], count: ['Weather is GO. Winds are light.', 'That cloud is behaving. For now.'],
   final: ['Weather GO.'], flight: ['Clean through the clouds. Lovely.'], after: ['Weather was GO all the way up.', 'I\'ll take the credit. Nobody else wants it.'], scrub: ['Not the weather this time. For once.'] };
+const capeVisitor = { stand: ['There it is, on the pad. We can see it from here!', 'The kids want to know if it has a bathroom.'], count: ['How long now? Somebody wake the kids!'], final: ['Kids! KIDS! Wake up!'],
+  flight: ['Look at it go! Kids, are you seeing this?'], booster: ['What was that boom? Is that supposed to happen?'], after: ['Nine hours in the car for that.', 'Worth every mile.'], scrub: ['Scrubbed? After nine hours in the car?', 'Well. We\'ll stay another night.'] };
+const capeBench = { stand: ['It\'s on the pad. I come early for my bench.', 'Best seat in the park. I\'ve tried them all.'], count: ['Getting close. Hear how the whole park goes quiet?'], final: ['Here we go. I always count along.'],
+  flight: ['Up she goes! Clean off the pad!'], booster: ['There\'s the double boom. The first stage, home again.'], after: ['Right on time. I knew it would be.'], scrub: ['Scrubbed. I\'ll be on this bench again tomorrow.'] };
+const capeShop = { stand: ['The rocket on the pad? We built its engines.', 'I check on them like a parent at a school play.'], count: ['It\'s fueled. I can\'t watch. I\'m watching.'], final: ['Come on, come on, come on...'],
+  flight: ['YES! Those are OUR engines!'], booster: ['First stage is home. Flying again by Friday.'], after: ['Did you see that? Our engines did that.'], scrub: ['Scrub. Fine. We take it apart and find out why.', 'Honestly, that\'s my favorite part.'] };
 const capeEngines = { stand: ['She\'s on the pad.', 'Fueling starts an hour before liftoff.'], count: ['Tanks are full. She\'s venting right on schedule.'], final: ['Engines GO.'],
   flight: ['Pressures good... good... good.'], booster: ['First stage is down! Ha! Back in the hangar by Friday.'], after: ['Nominal. It\'s the best word we have.'],
   scrub: ['The computer stopped the count at T-31 seconds.', 'It saw something it didn\'t like. That\'s its job.'] };
@@ -2581,11 +2600,11 @@ function roomsCity() { // rooms inside Starlight City (their doors open at the h
            'W..rrrr..W',
            'Wp......pW',
            'WWWWmmWWWW'],
-    npcs: [['girl', 6, 2, () => altLines(['Forty flats in the BLUE HERON, and I know maybe three people.', 'One of them plays the trumpet. Everybody knows him.'], [
+    npcs: [['girl', 6, 2, () => altLines(['Forty flats here, and I know maybe three people.', 'One of them plays the trumpet. Everybody knows him.'], [
         { when: { hours: [7, 9] }, lines: ['Off to work. Have you seen a black umbrella?', 'Never mind. Everybody\'s umbrella is black.'] },
         { when: { weather: 'rain' }, lines: ['Half the building is down here waiting out the rain.', 'It\'s the most I ever see my neighbors.'] }], 'city-heron-tenant')],
       ['artist', 7, 4, () => altLines(['I practice at night.', 'The stairwell has the best echo in the city.', 'Nobody has complained in writing. Out loud, yes.'], [
-        { lines: ['When SABLE reappears on stage, somebody plays a fanfare.', 'That\'s me. Back row, very quietly, very exactly on time.'] }], 'city-heron-trumpet'), undefined, { dir: 'left', when: () => hr() >= 10 && hr() <= 18 }]],
+        { lines: ['When SABLE reappears, somebody plays a fanfare.', 'That\'s me. Back row, quietly, exactly on time.'] }], 'city-heron-trumpet'), undefined, { dir: 'left', when: () => hr() >= 10 && hr() <= 18 }]],
     reads: [{ x: 1, y: 1, text: ['MAILBOXES', 'Forty little doors.', 'A note on one: "Sorry about the trumpet. - 4B"'] },
       { x: 2, y: 1, text: ['MAILBOXES', 'Catalogs, mostly.', 'A postcard from the theme parks, to "EVERYONE."'] },
       { x: 5, y: 0, text: () => ['TENANTS\' BOARD'].concat(dayPick('city-heron-board', [['Lost: one umbrella, black.', 'Found: eleven umbrellas, black.'], ['Quiet hours start at ten.', 'This means you, 4B.'],
@@ -2599,7 +2618,7 @@ function roomsCity() { // rooms inside Starlight City (their doors open at the h
            'W.h...rr.W',
            'Wp.......W',
            'WWWWmmWWWW'],
-    npcs: [['gardener', 4, 2, () => altLines(['I\'m the one who vanishes in SABLE\'s show.', 'Rehearsal tonight. I still don\'t know how I do it.'], [
+    npcs: [['actress', 4, 2, () => altLines(['I\'m the one who vanishes in SABLE\'s show.', 'Rehearsal tonight. I still don\'t know how I do it.'], [
         { when: { hours: [7, 10] }, lines: ['Mornings are for sleeping. Shows end late.', '...Why are you in my kitchen?'] }], 'city-actress')],
       ['keeper2', 7, 4, ['She leaves a note on the door every night:', '"Rehearsal tonight. Don\'t wait up!"', 'I never do. I\'m asleep by nine.'], undefined, { still: true, dir: 'left' }]],
     reads: [{ x: 2, y: 3, text: ['A script, full of crossings-out.', 'The last page just says: "SHE VANISHES. (HOW? ASK SABLE.)"'] },
@@ -2614,10 +2633,10 @@ function roomsCity() { // rooms inside Starlight City (their doors open at the h
            'Wp.......W',
            'WWWWmmWWWW'],
     npcs: [['hiker', 6, 3, () => altLines(['My father planted the groves. The city came later.', 'It grew right up to the porch. I didn\'t go anywhere.'], [
-        { when: { months: [12, 1, 2] }, lines: ['Fruit\'s in! Take one from the bowl.', 'The old tree out back is still the sweetest in the city.'] },
+        { when: { months: [12, 1, 2] }, lines: ['Fruit\'s in! Take one from the bowl.', 'The old tree out back is still the sweetest in town.'] },
         { when: { weather: 'rain' }, lines: ['Hear that? The trees out back are drinking.', 'Best sound in the city, and nobody downtown can hear it.'] },
         { lines: ['People knock every week, wanting to buy.', 'I give each of them an orange and close the door. Politely.'] }], 'city-grove-man')]],
-    reads: [{ x: 1, y: 1, text: ['Grove ledgers, one for every year.', 'Every crate, every cold night, written down in pencil.'] },
+    reads: [{ x: 1, y: 1, text: ['Grove ledgers, one for every year.', 'Every crate and every cold night, in pencil.'] },
       { x: 2, y: 1, text: ['On the shelf, a photo of the groves before the city.', 'In one corner, a tiny red house.'] },
       { x: 5, y: 0, text: ['Letters pinned to the board, all from buyers.', 'Each one is answered in the same red pen: "NO."'] },
       { x: 6, y: 1, text: ['A little orange tree in a pot.', 'Grown from a seed of the old grove.', 'It has two oranges and a lot of opinions.'] },
@@ -2634,7 +2653,7 @@ function roomsCity() { // rooms inside Starlight City (their doors open at the h
         { when: { weather: 'rain' }, lines: ['Rain! Every balcony on MINT STREET at once:', '"LAUNDRY IN!"', 'Then it stops, and we hang it all back out.'] },
         { when: { hours: [18, 21] }, lines: ['Dinner\'s at seven. Everybody\'s welcome.', 'Bring a chair. We ran out of chairs years ago.'] }], 'city-mint-parent')],
       ['girl', 7, 4, () => altLines(['From our balcony you can see the STAGE sign.', 'I count the flickers till I fall asleep.'], [
-        { when: { has: 'encore', chance: 0.5 }, lines: ['You\'re the one who beat SABLE!', 'Can you do a trick? Any trick. Vanish a sock. We have lots.'] }], 'city-mint-kid')]],
+        { when: { has: 'encore', chance: 0.5 }, lines: ['You\'re the one who beat SABLE!', 'Can you do a trick? Vanish a sock. We have lots.'] }], 'city-mint-kid')]],
     reads: [{ x: 1, y: 1, text: ['Dishes, stacked by size. Somebody here has a system.'] },
       { x: 7, y: 0, text: () => areaWeather('starlight') === 'rain' ? ['Laundry on the balcony line, getting a second rinse.'] : ['Laundry on the balcony line. Mostly socks.'] },
       { x: 8, y: 1, text: ['Picture books, a cookbook,', 'and a library book that is very, very late.'] }] });
@@ -2648,8 +2667,8 @@ function roomsCity() { // rooms inside Starlight City (their doors open at the h
            'WWWWWmmWWWWW'],
     npcs: [['pilot', 7, 2, () => altLines(['The STAGE champion! Of course you may come in.', 'The residents all want to ask you about SABLE.'], [
         { when: { hours: [0, 5] }, lines: ['Late night, champion? The lobby\'s yours.', 'I nod at everyone.', 'You\'re the first I\'ve let in at this hour.'] }], 'city-doorman'), undefined, { still: true, dir: 'left' }],
-      ['keeper2', 3, 4, () => altLines(['Thirty years on the top floor.', 'Every night at nine I watch the fountain.', 'Every night it ends on blue.'], [
-        { when: { weather: 'rain' }, lines: ['From up top you can watch the storms walk in over the lake.', 'They always come at three. You could set a clock by them.'] }], 'city-tower-resident')]],
+      ['keeper2', 3, 4, () => altLines(['I\'ve lived on the top floor since the tower went up.', 'Every night at nine I watch the fountain.', 'Every night it ends on blue.'], [
+        { when: { weather: 'rain' }, lines: ['From up top you can watch the storms walk in over the lake.', 'They always come at three. Set your clock by them.'] }], 'city-tower-resident')]],
     reads: [{ x: 5, y: 1, text: ['The guest book. Everyone signs it, even residents.', 'Your name is already in it.', 'The doorman wrote it in, in advance.'] },
       { x: 8, y: 0, text: () => isNight() ? ['Far below, LAKE LUMA.', 'The fountain cycles through every color.'] : ['Far below, LAKE LUMA, small as a stamp.'] }] });
   AREAS.city_parkhouse = buildRoom({ name: 'HOUSE', out: ['starlight', 19, 37],
@@ -2784,14 +2803,14 @@ function buildStarlight() {
     npcs: [
       ['ranger', 45, 19, () => altLines(['Welcome to STARLIGHT CITY!', 'BEACHLINE runs east from here, out to CAPE HALCYON and the beaches.'], [
         { when: { flagNot: 'city_juice' }, set: 'city_juice', lines: ['Welcome to STARLIGHT CITY!', 'Have a little cup of juice.', 'We give one to everybody who arrives.', 'It\'s a regional custom. Nobody\'s ever turned it down.'] },
-        { when: { has: 'encore', chance: 0.5 }, lines: ['Welcome back, champion!', 'The whole BOULEVARD heard about your win at the STAGE.'] },
-        { when: { months: 12, chance: 0.5 }, lines: ['Welcome to STARLIGHT CITY!', 'In December, every palm on the BOULEVARD gets lights.'] },
+        { when: { has: 'encore', chance: 0.5 }, lines: ['Welcome back, champion!', 'The whole Boulevard heard about your win at the STAGE.'] },
+        { when: { months: 12, chance: 0.5 }, lines: ['Welcome to STARLIGHT CITY!', 'In December, every palm on the Boulevard gets lights.'] },
         { when: { weather: 'rain' }, lines: ['Welcome to STARLIGHT CITY!', 'Rain comes most afternoons. It never stays long.'] }], 'city-ranger')],
       ['girl', 20, 9, () => altLines(['When the fountain lights up at night, monsters come to the lake to watch.'], [
         { when: { night: true }, lines: ['It\'s on! Red, then gold, then green...', 'Everyone argues about which color it ends on.'] },
-        { lines: ['Our swans are plain city swans.', 'On the ridge lakes, they come from a queen\'s own flock.', 'They never let ours forget it.'] }], 'city-lake-girl')],
+        { when: { dow: [2, 6] }, lines: ['Our swans are plain city swans.', 'On the ridge lakes, they come from a queen\'s own flock.', 'They never let ours forget it.'] }], 'city-lake-girl')],
       ['boy', 27, 6, () => altLines(['The theme parks are way out of town.', 'Mom says we\'ll go when the highway opens.'], [
-        { when: { dow: [0, 6] }, lines: ['The LOWER STREET family went to the theme parks again.', 'Every weekend! They take the long way round.'] },
+        { when: { dow: [0, 6] }, lines: ['The Lower Street family went to the theme parks again.', 'Every weekend! They take the long way round.'] },
         { when: { dow: 1, hours: [8, 20] }, lines: ['The theme park family is back.', 'Their kid has a new hat.', 'I\'m not jealous. I\'m just looking at the hat.'] }], 'city-park-boy')],
       ['elder', 12, 15, () => altLines(['All of this was orange groves when I was a boy.', 'That red house on the corner is the last of them.'], [
         { lines: ['All of this was orange groves when I was a boy.', 'Before the groves, the county was named for the mosquitoes.', 'Folks petitioned, and they renamed it for the oranges.', 'Much better for business.'] },
@@ -2805,17 +2824,17 @@ function buildStarlight() {
       ['keeper', 36, 19, () => altLines(['The INN never closes. Neither does the city!'], [
         { when: { hours: [1, 4] }, lines: ['The INN never closes. Neither does the city!', 'Well. The city does doze a little, around three.'] }], 'city-inn-keeper')],
       ['grower', 22, 29, () => altLines(['The CAFE\'s berries come from the groves out west.', 'Give one to your monster to hold. It eats it when it needs to.'], [
-        { lines: ['The CAFE\'s lime pie is pale yellow, as it ought to be.', 'If you ever see a bright green one, somebody dyed it.'] },
-        { lines: ['The EMPEROR pays in his own notes.', 'Fifty cents apiece, signed by hand.', 'We take them. Everyone does. He always tips.'] }], 'city-cafe-grower')],
+        { when: { dow: [1, 5] }, lines: ['The CAFE\'s lime pie is pale yellow, as it ought to be.', 'If you ever see a bright green one, somebody dyed it.'] },
+        { when: { dow: [0, 4] }, lines: ['The EMPEROR pays in his own notes.', 'Fifty cents apiece, signed by hand.', 'We take them. Everyone does. He always tips.'] }], 'city-cafe-grower')],
       ['sailor', 29, 24, () => altLines(['The SKILL SEED SHOP stocks seeds you can\'t find anywhere else.'], [
-        { lines: ['The CAFE does a pressed sandwich, Gulf-side style.', 'Yes, with salami.', 'Folks from the south coast say salami doesn\'t belong.', 'We don\'t discuss it.'] }], 'city-seed-sailor')],
+        { when: { dow: [2, 5] }, lines: ['The CAFE does a pressed sandwich, Gulf-side style.', 'Yes, with salami.', 'Folks from the south coast say salami doesn\'t belong.', 'We don\'t discuss it.'] }], 'city-seed-sailor')],
       ['hiker', 6, 32, () => altLines(['They kept one orange grove in the middle of the city.', 'The trees still fruit every winter.'], [
         { when: { months: [6, 7, 8, 9] }, lines: ['Red and black check, like the old Highland plaid.', 'In this heat? Aye.', 'Every shop in the city runs the air like a glacier.', 'A man has to be ready.'] },
-        { lines: ['The fellow who gave the city LAKE LUMA?', 'They called him the cattle king.', 'No crown. Just cows, shipped over the sea', 'and paid for in gold coin.'] }], 'city-grove-hiker')],
-      ['picker', 38, 34, () => cityCountDay() ? ['Count day. Tread softly, and don\'t wave your arms.', 'Last year somebody sneezed and three societies lost count.'] : altLines(['This park is the quietest spot downtown.'], [
-        { lines: ['Over on the Gulf side there\'s a town', 'where the high school has its own bagpipe band.', 'Kilts, in August. That\'s real courage.'] }], 'city-park-picker')],
+        { when: { dow: [0, 3] }, lines: ['The fellow who gave the city LAKE LUMA?', 'They called him the cattle king.', 'No crown. Just cows, shipped over the sea,', 'and paid for in gold coin.'] }], 'city-grove-hiker')],
+      ['picker', 38, 34, () => cityCountDay() ? ['Count day. Tread softly, and don\'t wave your arms.', 'Last year somebody sneezed. Three societies lost count.'] : altLines(['This park is the quietest spot downtown.'], [
+        { when: { dow: [3, 6] }, lines: ['Over on the Gulf side there\'s a town', 'where the high school has its own bagpipe band.', 'Kilts, in August. That\'s real courage.'] }], 'city-park-picker')],
       ['elder', 44, 15, () => altLines(['Dark monsters hide in the alleys after sundown.', 'A SPOTLIGHT POD helps you catch them. And ghosts, too.'], [
-        { lines: ['That last grove house is worth a fortune now.', 'The old fellow never lifted a finger.', 'The city grew up around him.', 'He says the money\'s really the city\'s.', 'Then he keeps it.'] }], 'city-alley-elder')],
+        { when: { dow: [1, 4] }, lines: ['That last grove house is worth a fortune now.', 'The old fellow never lifted a finger.', 'The city grew up around him.', 'He says the money\'s really the city\'s.', 'Then he keeps it.'] }], 'city-alley-elder')],
       ['girl', 28, 37, () => altLines(['Lower Street is where the locals live.', 'Tourists never make it this far south.'], [
         { when: { months: [12, 1, 2], hours: [6, 10] }, lines: ['It\'s sixty-one degrees! I had to dig out my winter coat.', 'It was in a box labeled \'probably never.\''] }], 'city-lower-girl')],
       ['birder', 16, 26, () => altLines(['SABLE\'s monsters make you miss, then hit you where it hurts.', 'Bring something that can take a lucky hit.'], [
@@ -2827,39 +2846,39 @@ function buildStarlight() {
         { when: { badges: 8 }, lines: ['I hear the city may tax the land next year,', 'instead of the buildings.', '...I may have to build something.', 'You don\'t know any builders, do you?'] },
         { when: { badges: 7 }, lines: ['I let folks park on it now. Covers the tax.', 'The tax is practically nothing.'] },
         { when: { badges: 6 }, lines: ['Somebody offered to build homes on my lot.', 'Homes! I said no.', 'In ten years it\'ll be worth twice as much,', 'and I\'ll have done exactly this.'] },
-        { when: { badges: 5 }, lines: ['Roads get built. The lake gets lights.', 'Water comes in from miles away.', 'And all the while I sit right here in this chair.', 'It\'s a wonderful system.'] }], 'city-lot-owner'), undefined, { still: true }],
+        { when: { badges: 5 }, lines: ['Roads get built. The lake gets lights.', 'Water comes in from miles away.', 'And all the while I sit right here in this chair.', 'It\'s a wonderful system.'] }], 'city-lot-owner'), undefined, { still: true, when: () => hr() >= 9 && hr() <= 14 }],
       ['scholar', 28, 18, () => altLines(cityTurn('lot-leaflets', [
         ['Ah, you again! Have you got a minute to talk about land?', 'That fellow hasn\'t lifted a finger in twenty years.', 'The city built the roads, the lake, the lights.', 'His empty lot soaked it all up.', 'Tax the land, not the buildings!', 'Then see how long it stays empty.'],
         ['You\'ve walked half of Sabalia now. Did you notice?', 'Everywhere a new road opened, the land along it got dearer.', 'Not the houses. The land.', '...You did notice. I can tell.', 'Once you see the cat, you can\'t unsee it.']]), [
         { when: { date: '9-2' }, lines: ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'] },
-        { when: { badges: 8 }, lines: ['Did you hear? He\'s building! Twelve flats and a bakery!', 'I\'m not crying. It\'s the wind off the lake.'] }], 'city-lot-leaflets'), undefined, { still: true, dir: 'left', when: () => badges.length >= 4 }],
+        { when: { badges: 8 }, lines: ['Did you hear? He\'s building! Twelve flats and a bakery!', 'I\'m not crying. It\'s the wind off the lake.'] }], 'city-lot-leaflets'), undefined, { still: true, dir: 'left', when: () => badges.length >= 4 && hr() >= 11 && hr() <= 17 && ([1, 3, 5, 6].includes(dow()) || cond({ date: '9-2' })) }],
       ['hiker', 25, 18, ['Land belongs to the rightful king, if you ask me.', 'The man with the leaflets calls back:', '"Land belongs to everyone, if you ask ME."', 'Together: "Well. It certainly doesn\'t belong to HIM."'],
-        undefined, { still: true, dir: 'right', when: () => badges.length >= 5 }],
-      // Upper Street: the EMPEROR strolls (weekends at CAPE HALCYON once you hold the ENCORE BADGE)
+        undefined, { still: true, dir: 'right', when: () => badges.length >= 5 && hr() >= 12 && hr() <= 14 && ([1, 3, 5, 6].includes(dow()) || cond({ date: '9-2' })) }],
+      // Upper Street: the EMPEROR strolls (weekends at CAPE HALCYON once you hold the ENCORE BADGE and his letter has gone)
       ['elder', 20, 11, () => cityTurn('emperor', [['I am the EMPEROR of SABALIA and PROTECTOR of the KEYS.', 'You may bow if you like. Most people wave.', 'I find I prefer the waving.'],
         ['I once tried to buy up every orange in Sabalia.', 'Then more boats came in.', 'Lost my whole fortune in a week.', 'So I became Emperor instead. Much steadier work.']]), undefined,
-        { when: () => !(badges.includes('encore') && (dow() === 0 || dow() === 6)) }],
+        { when: () => !(badges.includes('encore') && quests.letter_moon === 'done' && (dow() === 0 || dow() === 6)) && (hr() >= 15 ? hr() <= 20 : [0, 2, 4, 6].includes(dow()) && hr() >= 10) }],
       // Lake Luma
       ['hiker', 17, 8, () => altLines(['When the city built the LAKE LUMA fountain,', 'every lot that could see it went up in value.', 'Add it all up, and it came to about what the fountain cost.', 'Funny, that.'], [
-        { lines: ['I come here every afternoon.', 'The fountain and I are about the same age.', 'It has aged better.'] }], 'city-lake-elder'), undefined, { still: true, dir: 'up' }],
-      ['keeper', 14, 4, ['The fountain finishes on green.', 'Plain green. Just look at it!', 'Half this city swears it\'s blue.', 'I think they just like to argue.'], undefined, { still: true, dir: 'right', when: () => isNight() }],
-      ['birder', 23, 4, ['It finishes on blue. A child could see that.', 'The green folks know it too.', 'They\'ll just never admit it.'], undefined, { still: true, dir: 'left', when: () => isNight() }],
+        { lines: ['I come here every afternoon.', 'The fountain and I are about the same age.', 'It has aged better.'] }], 'city-lake-elder'), undefined, { still: true, dir: 'up', when: () => hr() >= 14 && hr() <= 17 }],
+      ['keeper', 14, 4, ['The fountain finishes on green.', 'Plain green. Just look at it!', 'Half this city swears it\'s blue.', 'I think they just like to argue.'], undefined, { still: true, dir: 'right', when: () => hr() >= 20 && hr() <= 23 }],
+      ['birder', 23, 4, ['It finishes on blue. A child could see that.', 'The green folks know it too.', 'They\'ll just never admit it.'], undefined, { still: true, dir: 'left', when: () => hr() >= 20 && hr() <= 23 }],
       ['picker', 20, 2, () => altLines(['Three laps of LAKE LUMA before work.', 'The fountain\'s off this early. No distractions.'], [
         { when: { months: [6, 7, 8, 9] }, lines: ['Three laps of LAKE LUMA before work.', 'Any later and the pavement starts to sizzle.'] }], 'city-jogger'),
         undefined, { when: () => hr() >= 6 && hr() <= 8 && curWeather() !== 'rain' }],
       ['keeper2', 14, 8, ['Lunch by the lake. Twenty minutes, then back.', 'The fountain doesn\'t do much at noon.', 'Still the best seat in town.'], undefined,
         { still: true, dir: 'up', when: () => weekday() && hr() >= 11 && hr() <= 13 }],
       // the STAGE: a heraldry fan by the sign, and a crowd before the show (7 PM) and after it (10 PM on)
-      ['keeper2', 7, 9, ['A gold star on a purple field.', 'Metal on colour. Perfectly correct!', 'Whoever painted the STAGE crest knows their heraldry.', 'Not every gym can say that.'], undefined,
-        { still: true, dir: 'up', when: () => hr() >= 10 && hr() <= 16 }],
+      ['keeper2', 7, 9, ['A gold star on a purple field.', 'Metal on color. Perfectly correct!', 'Whoever painted the STAGE crest knows their heraldry.', 'Not every gym can say that.'], undefined,
+        { still: true, dir: 'up', when: () => [0, 3].includes(dow()) && hr() >= 10 && hr() <= 16 }],
       ['girl', 8, 8, () => hr() === 19 ? ['Front row tonight! I saved up for weeks.', 'I\'m going to watch her hands the whole time.', 'I won\'t miss a thing.']
         : ['I watched her hands the whole time. The WHOLE time!', 'I didn\'t see a thing. Best money I ever spent.'], undefined, { still: true, dir: 'left', when: () => hr() === 19 || hr() >= 22 }],
       ['sailor', 9, 6, () => hr() === 19 ? ['My wife says SABLE pulled a GLIMMOTH out of a hat.', 'I\'ll believe it when I see it.', 'That\'s why I bought a ticket.']
         : ['She pulled TWO out of the hat tonight.', 'My wife says I owe her an apology. I owe her two.'], undefined, { still: true, dir: 'left', when: () => hr() === 19 || hr() >= 22 }],
       // BLUE HERON: the landlady out front by day
       ['keeper', 34, 9, () => altLines(['Forty flats, one front door, and one trumpet.', 'I\'ve asked him to practice in the daytime.', 'He says the stairwell sounds better at night.'], [
-        { when: { dow: 5 }, lines: ['Rent day.', 'My great-great-grandfather collected rents for a duke.', 'Then a red-haired fellow met him on the road...', '...and relieved him of the lot.'] },
-        { when: { weather: 'rain' }, lines: ['Wipe your feet if you go in. Forty flats,', 'and every one of them tracks in the rain.'] }], 'city-landlady'),
+        { when: { dow: 5 }, lines: ['Rent day.', 'My great-great-grandfather collected rents for a duke.', 'Then a red-haired fellow met him on the road,', 'and relieved him of the lot.'] },
+        { when: { weather: 'rain' }, lines: ['Wipe your feet if you go in.', 'Every flat in the building tracks in the rain.'] }], 'city-landlady'),
         undefined, { still: true, when: () => hr() >= 8 && hr() <= 18 }],
       // Center Ave: the morning rush, and the night watchman
       ['birder', 31, 12, ['Can\'t talk! The DEPT. STORE opens at nine.', 'I have the keys, so it opens when I get there.'], undefined, { when: () => weekday() && hr() >= 7 && hr() <= 8 }],
@@ -2868,31 +2887,31 @@ function buildStarlight() {
         { when: { weather: 'rain' }, lines: ['Rain does half my job for me.', 'Then it leaves the other half in the gutters.'] }], 'city-sweeper'), undefined, { when: () => hr() >= 5 && hr() <= 7 }],
       // the odds board and the man who reads it
       ['sailor', 44, 18, () => altLines(['I\'ve bet against the PRAIRIETON road every season.', 'Paid for my apartment.'], [
-        { lines: ['They chalk the board fresh every Monday.', 'Chalk is cheap. That\'s why the numbers move so much.'] }], 'city-odds-sailor'), undefined, { still: true, when: () => hr() >= 9 && hr() <= 20 }],
-      ['angler', 43, 22, ['Heading home next week. Same traffic as coming down.', 'We wave at the same people both ways.'], undefined, { still: true, dir: 'right', when: () => cond({ months: [3, 4] }) }],
+        { lines: ['They chalk the board fresh every Monday.', 'Chalk is cheap. That\'s why the numbers move so much.'] }], 'city-odds-sailor'), undefined, { still: true, when: () => [1, 4, 6].includes(dow()) && hr() >= 12 && hr() <= 17 }],
+      ['angler', 43, 22, ['Heading home next week. Same traffic as coming down.', 'We wave at the same people both ways.'], undefined, { still: true, dir: 'right', when: () => cond({ months: [3, 4], hours: [9, 17] }) }],
       ['artist', 39, 22, ['I don\'t sell land.', 'I sell a paper saying you may buy the land.', 'You sell the paper to the next fellow, for more.', 'Everybody wins. Until Tuesday.'], undefined,
-        { still: true, when: () => weekday() && hr() >= 9 && hr() <= 17 }],
+        { still: true, when: () => [1, 2].includes(dow()) && hr() >= 9 && hr() <= 12 }],
       // the CORNER CAFE and its regulars
       ['beach', 17, 28, () => { const d = clockNow(); return d.getHours() === 15 && d.getMinutes() >= 5 && d.getMinutes() <= 9
         ? ['Three-oh-five! Coffee time.', 'One tiny cup, strong and sweet.', 'Down on the south coast it\'s practically the law.']
         : altLines(['Nothing like a cafe that knows your order.'], [{ when: { weather: 'rain' }, lines: ['Rain? Then I stay for a second cup.', 'Nothing like a cafe that knows your order.'] },
           { when: { hours: [7, 9] }, lines: ['Same table, same cup, every morning.', 'They start mine when I turn the corner.'] }], 'city-cafe-regular'); }, undefined, { still: true, when: () => hr() >= 7 && hr() <= 18 }],
       ['bugkid', 20, 28, ['I asked for the red fizzy one with the cherry.', 'The outlaw one.', 'They said that one\'s for grown-ups.', 'So I got the one named for a cowboy king.', 'Same cherry. Way more fizz.'], undefined,
-        { still: true, when: () => hr() >= (weekday() ? 15 : 10) && hr() <= 18 }],
+        { still: true, when: () => ([2, 4].includes(dow()) && hr() >= 15 && hr() <= 17) || (dow() === 6 && hr() >= 11 && hr() <= 14) }],
       ['keeper', 21, 28, () => altLines(['I won the CAFE\'s book review contest!', 'I reviewed a big old book about land.', 'Now half the regulars won\'t stop talking about land.', 'It\'s been years.'], [
-        { lines: ['The prize was a year of free coffee.', 'I made it last three.'] }], 'city-cafe-reviewer'), undefined, { still: true, when: () => hr() >= 14 && hr() <= 21 }],
+        { lines: ['The prize was a year of free coffee.', 'I made it last three.'] }], 'city-cafe-reviewer'), undefined, { still: true, when: () => [0, 3, 5].includes(dow()) && hr() >= 17 && hr() <= 20 }],
       ['hiker', 18, 29, ['We meet once a month and agree on almost nothing.', 'Best night of my month.'], undefined,
         { still: true, dir: 'up', when: () => dow() === 0 && clockNow().getDate() <= 7 && hr() >= 17 && hr() <= 22 }],
       // MINT STREET FLATS: the owner out front
-      ['hiker', 12, 28, () => altLines(['Add a floor to my building and my tax goes up.', 'So I didn\'t.', 'An empty lot pays almost nothing.', 'Guess which kind the city gets more of.'], [
-        { when: { weather: 'rain' }, lines: ['Rain on wash day! Every balcony at once:', '"LAUNDRY IN! LAUNDRY IN!"'] }], 'city-mint-owner'), undefined, { still: true, when: () => (hr() >= 7 && hr() <= 10) || (hr() >= 16 && hr() <= 20) }],
+      ['hiker', 12, 28, () => altLines(['Add a floor to my building and my tax goes up.', 'So I didn\'t.', 'The empty lot next door pays almost nothing.', 'Guess which kind the city gets more of.'], [
+        { when: { weather: 'rain' }, lines: ['Rain on wash day. I hold the door,', 'and the whole building runs past me with baskets.'] }], 'city-mint-owner'), undefined, { still: true, when: () => hr() >= 7 && hr() <= 9 }],
       // the flower park: the butterfly count (third Saturday in April), the milkweed patch, and NELL's last stop (4-5 badges)
       ['girl', 40, 35, () => cityCountDay() ? ['It\'s count day! All three societies, one park.', 'So far they agree on every number. It\'s a little eerie.']
-        : ['Once a year, all three butterfly societies', 'meet in this park to count butterflies together.', 'They always agree on the count.', 'It\'s the only thing they agree on.']],
+        : ['Once a year, all three butterfly societies', 'meet in this park to count butterflies together.', 'They always agree on the count.', 'It\'s the only thing they agree on.'], undefined, { when: () => [0, 6].includes(dow()) && hr() >= 9 && hr() <= 16 }],
       ['gardener', 34, 35, () => altLines(['The MONARCH people and the QUEEN people', 'both claim this milkweed patch.', 'Their caterpillars share it happily.', 'Caterpillars have no sense of history.'], [
-        { lines: ['The count is the third Saturday in April.', 'I mow the day before. Nobody thanks me, but they notice.'] }], 'city-park-gardener'), undefined, { still: true, dir: 'right' }],
+        { lines: ['The count is the third Saturday in April.', 'I mow the day before. Nobody thanks me, but they notice.'] }], 'city-park-gardener'), undefined, { still: true, dir: 'right', when: () => [1, 4, 5].includes(dow()) && hr() >= 7 && hr() <= 11 }],
       ['clerk', 37, 35, () => Math.random() < .04 ? ['...Hsss. Sorry. Long day.'] : cityTurn('nell', [['Survey: which butterfly should reign?', 'MONARCH 48%. QUEEN 48%.', '"I am a SKINKLET": 4%. As usual.'],
-        ['Last survey:', 'Did you answer all my other surveys honestly?', 'Ninety-six percent said yes.', 'The other four just winked.']]), undefined, { still: true, when: () => nellStop() === 'starlight' }],
+        ['Last survey:', 'Did you answer all my other surveys honestly?', 'Ninety-six percent said yes.', 'The other four just winked.']]), undefined, { still: true, when: () => nellStop() === 'starlight' && hr() >= 10 && hr() <= 19 }],
       ['watcher', 36, 34, ['Thirty-eight. Thirty-nine.', 'Please don\'t step on the milkweed. You\'ll be counted.'], undefined, { still: true, dir: 'right', when: cityCountDay }],
       ['watcher', 41, 34, ['Thirty-nine. Agreed.', 'Write it down quickly, before anybody changes their mind.'], undefined, { still: true, dir: 'left', when: cityCountDay }],
       ['watcher', 39, 36, ['Count day is the one day we all get along.', 'Shh. Forty.'], undefined, { still: true, dir: 'up', when: cityCountDay }],
@@ -2921,7 +2940,7 @@ function buildGym4() {
     npcs: [['boy', 2, 12, () => altLines(['Gym guide here! SABLE uses NORMAL and DARK types.', 'Her team plays tricks: they make you miss and slip away. Weave through the seats to reach the stage!'], [
         { when: { has: 'encore', chance: 0.5 }, lines: ['Back again? SABLE still talks about your battle.', 'Backstage, quietly, so it sounds like a secret.'] },
         { when: { hours: [19, 22] }, lines: ['Show night! The seats fill up at eight.', 'Battles before curtain, please.', 'SABLE hates starting late.'] }], 'city-gym-guide')],
-      ['gardener', 2, 1, ['Shh, rehearsal!', 'I step into the box, the lights go out, and...', '...and then I\'m somewhere else.', 'I\'d tell you where if I knew.'], undefined,
+      ['actress', 2, 1, ['Shh, rehearsal!', 'I step into the box, the lights go out, and...', '...and then I\'m somewhere else.', 'I\'d tell you where if I knew.'], undefined,
         { still: true, dir: 'right', when: () => clockNow().getHours() >= 18 }]], // the actress from the flats beside the BLUE HERON, at rehearsal from 6 PM
     reads: [{ x: 1, y: 3, text: () => ['A program left on a seat.', 'TONIGHT: SABLE, THE ILLUSIONIST.', dayPick('city-program', ['With the assistant who vanishes.',
         'Seats are not assigned. Neither is the ending.', 'Fanfare by the BLUE HERON trumpet.'])] },
@@ -2947,14 +2966,14 @@ function roomsInns() { // per-INN additions (each INN is a clone of buildCenter 
       { when: { badges: 4, chance: .5 }, lines: ['Four badges. You used to need a stool to see over here.'] },
       { lines: ['Everyone who leaves PALM HAVEN stops in here first.', 'Most of them stop in again on the way home.'] },
       { lines: ['Your mom was in for coffee. She says eat something green.', "I told her the soup is green. She said that doesn't count."] },
-      { lines: ["The stools were Gran's. So is the squeak."] }]),
+      { lines: ["The stools were Gran's. So is the wobble."] }]),
     ['elder', 5, 4, () => { // the torn recipe card: hear all four pieces, then she gives you the cherry, once
       if (allFour() && !flags.rcp) { flags.rcp = 1; giveItem('mend_berry', 1); sfx.levelUp(); return ["You've heard all four pieces? Well, I'll be.", "It's a grown-up drink, so you can't have any.", 'But here: you can have the cherry.', `You received ${itemLabel('mend_berry')}!`]; }
       return innLines(['When the INNs first opened,', 'they all shared one house special, for the grown-ups.', 'Then the recipe card got torn in four.', 'Each INN kept a piece. Stubborn lot.'], [
         { when: { flag: 'rcp' }, lines: ['Four INNs, four pieces, and you heard every one.', 'Somebody should write it all down. Not me, though.'] },
-        { when: { night: true, chance: .5 }, lines: ['Past my bedtime. Do not tell HATTIE.', 'She makes me cocoa, and then I stay even later.'] },
+        { when: { night: true, chance: .5 }, lines: ['HATTIE brings cocoa round at this hour.', 'That is the only reason I am still up.'] },
         { lines: ['Mind the third stair going up. It squeaks.', 'It has always squeaked. It always will.'] },
-        { lines: ["I've sat at this table every afternoon for thirty years.", 'They tried to move it once. The table and I objected.'] }], 'inn-ph-elder'); }, undefined, sit('down')],
+        { lines: ["I've sat at this table every afternoon since it was new.", 'They tried to move it once. The table and I objected.'] }], 'inn-ph-elder'); }, undefined, sit('down')],
     ['boy', 7, 3, () => innLines(['I come here after school to look at the big map.', "Someday I'm going to walk every road on it."], [
       { when: { badges: 2 }, lines: ['You went all the way to GROVEPOINT? On foot?', 'I found it on the map. It is a really long way.'] },
       { lines: ["The board says what's out tonight on THORNWILD TRAIL.", "Mom says I'm not allowed to find out in person."] }], 'inn-ph-kid'), undefined, sit('up', () => cond({ hours: [7, 19] }))]);
@@ -2974,7 +2993,7 @@ function roomsInns() { // per-INN additions (each INN is a clone of buildCenter 
       { ok: innRain('beacon'), lines: ['Too wet to fish. Too wet to do anything but sit here.', "I'm very good at sitting here."] }], 'inn-b-fisher'), undefined, sit('down')],
     ['sailor', 8, 4, () => innLines(['Just in off the night boat. Do I smell like fish?', "Don't answer that."], [
       { when: { hours: [17, 21] }, lines: ['The night boat leaves soon. I am resting my eyes.', 'They are very well rested.'] }], 'inn-b-sailor'), undefined, sit('down')]);
-  AREAS.center2_b.npcs.push(['hiker', 5, 4, ['I came up the coast to see the red lighthouse.', "I've seen it from that window forty times now. Still good."], undefined, sit('down')]);
+  AREAS.center2_b.npcs.push(['hiker', 5, 4, ['I came up the coast to see the red lighthouse.', "I've looked at it from that window all week. Still good."], undefined, sit('down')]);
   AREAS.center_g.npcs.push(
     keep('center_g', ["Welcome to GROVEPOINT. I'm WANDA.", 'Everything here smells of oranges. You stop noticing.'], [
       piece('g', ["Welcome to GROVEPOINT. I'm WANDA. I keep the bar.", 'Our piece of the old card says:', "'One measure, red and sweet, like a grove in spring.'", 'The pickers think it means orange juice. It does not.']), INN_JAN25,
@@ -2982,7 +3001,7 @@ function roomsInns() { // per-INN additions (each INN is a clone of buildCenter 
       { ok: innRain('grove'), lines: ['Rain on the groves! The growers are dancing.', 'Quietly. But they are dancing.'] },
       { lines: ['Ours says:', "'One measure, red and sweet, like a grove in spring.'", 'The pickers think it means orange juice. It does not.'] },
       { lines: ['Pickers stay upstairs all season.', 'The ones who picked the ridge fall asleep sitting up.'] },
-      { lines: ['A BLOSSBEE sat in the fruit bowl all morning.', 'It was very polite about it.'] }]),
+      { lines: ['A BLOSSBEE sat in the fruit bowl all morning.', 'Nobody had the heart to move it.'] }]),
     ['grower', 5, 4, () => innLines(['The ridge groves are thirsty this year.', 'The lagoon groves are smug about it.'], [
       { ok: innRain('grove'), lines: ['Rain at last! Even the ridge growers are smiling.', 'Not too much, mind. They have a reputation.'] }], 'inn-g-grower'), undefined, sit('down')],
     ['picker', 9, 4, ['First day picking. I ate more than I picked.', 'The boss says everyone does. The boss is still smiling.'], undefined, sit('left')]);
@@ -3003,7 +3022,7 @@ function roomsInns() { // per-INN additions (each INN is a clone of buildCenter 
     { x: 10, y: 5, text: ['A monitor shows the pad camera, live.', 'Nothing is happening, very slowly.'] });
   AREAS.center2_c.reads.push({ x: 10, y: 5, text: () => ['A monitor shows the weather over the pads.'].concat(innForecast('launch')) });
   AREAS.center2_c.npcs.push(
-    ['elder', 5, 4, ['My friend and I both believe...', '...the throne of Sabalia should be restored.'], undefined, sit('down')],
+    ['elder', 5, 4, ['My friend and I both believe this:', 'the throne of Sabalia should be restored.'], undefined, sit('down')],
     ['hiker', 6, 4, ["We've never agreed on anything else.", 'Forty years. Not once.'], undefined, sit('down')],
     ['keeper2', 5, 6, ['Our rightful king lives a long way off, across the sea.', 'He has never once asked us to do any of this.', 'We think that shows great dignity.'], undefined, sit('up')]);
   const summer = () => cond({ badges: 4, months: [5, 6, 7, 8, 9, 10] }); // the winter visitors, here for the summer
@@ -3031,7 +3050,7 @@ function roomsInns() { // per-INN additions (each INN is a clone of buildCenter 
       { lines: ["Ours says: 'Stir it, never shake it. Then one cherry.'", 'And on the back, just a year: 1894.'] },
       { lines: ['Actors come in after the STAGE show, still in costume.', 'Last night: a ghost, a pirate and a very tired horse.'] },
       { lines: ['Guests ask where the stars are. I point at the STAGE.', "That's where we keep them, here."] }]),
-    ['keeper2', 2, 4, ["I'm in town for the STAGE auditions.", "I've been practising my bow.", '...That was it. Did you miss it?'], undefined, sit('down')],
+    ['keeper2', 2, 4, ["I'm in town for the STAGE auditions.", "I've been practicing my bow.", '...That was it. Did you miss it?'], undefined, sit('down')],
     ['birder', 9, 4, () => innLines(['The front desk said the city never sleeps.', 'I would like to, though. Just a little.'], [
       { when: { hours: [23, 3] }, lines: ['It is the middle of the night and the street is still busy.', 'Where is everyone going? Where are they coming from?'] }], 'inn-sc-guest'), undefined, sit('down')]);
   AREAS.center2_sc.npcs.push(
@@ -3074,20 +3093,20 @@ const INNS = {
     book: ['"Stopped for one night. Stayed four. Will be back."', '"The Driplets sang all night. We think it was singing."', '"Came to see my grandson. He was out. Had the soup."'],
     shelf: [["A book: 'IT IS NOT A ROACH: The Palmetto Bug, Defended.'", 'The author seems very upset about something.'],
       ['A thick stack of pages: BOOK REVIEW: THE INN MENU.', 'It runs to nine thousand words.', 'The verdict, on the last page: "The soup is fine."'],
-      ['Travel guides, a cookbook, and a novel...', '...with the last page torn out.'],
+      ['Travel guides, a cookbook,', 'and a novel with the last page torn out.'],
       ['A photo album of INN guests. Everyone is squinting.'],
       ['A bird guide. Someone drew a little hat on the FLUFFINCH.']],
     board: [
       { t: 'LOST: ONE SANDAL', x: ['Left foot, blue. Last seen near the pond.', 'If a Driplet has it, let it keep it. It looked happy.'] },
-      { t: 'FOR SALE: ROWBOAT', x: ['Rowboat, one oar. Goes in circles, but it goes.', 'Second oar available. Make an offer.'] },
-      { t: 'WANTED: BURRBIT WALKER', x: ['Someone to walk my BURRBIT in the mornings.', 'It has walked itself twice. Both times to the INN.'] },
-      { t: 'GARDEN CLUB', x: ['Garden club meets Thursday on the INN porch.', 'Bring a cutting, take one. Do not bring a THORNET.'] },
-      { t: 'PORCH SALE', w: { dow: [4, 5, 6] }, x: ['Porch sale this Saturday. Mostly fishing rods.', 'Some of them are even straight.'] },
-      { t: 'LIBRARY CART', x: ['The library cart visits the INN porch on Tuesdays.', 'Late fee: one story about where you have been.'] },
-      { t: 'NEW IN TOWN?', x: ['Welcome to PALM HAVEN! THORNWILD TRAIL is north.', 'The pond is north too, but wetter.'] },
+      { t: 'FOR SALE: ROWBOAT', x: ['Rowboat, two oars, sound hull. Ten dollars.', 'Ask at the INN.'] },
+      { t: 'WANTED: BURRBIT WALKER', x: ['Someone to walk my BURRBIT in the mornings.', 'Seven to eight, weekdays. Ask at the INN.'] },
+      { t: 'GARDEN CLUB', x: ['Garden club meets Thursday on the INN porch.', 'Bring a cutting to swap. New members welcome.'] },
+      { t: 'PORCH SALE', w: { dow: [4, 5, 6] }, x: ['Porch sale this Saturday, from eight.', 'Fishing rods, a bicycle, books and jars.'] },
+      { t: 'LIBRARY CART', x: ['The library cart visits the INN porch on Tuesdays.', 'Please return books by the next visit.'] },
+      { t: 'NEW IN TOWN?', x: ['Welcome to PALM HAVEN! THORNWILD TRAIL is north.', 'Seed Pods and medicine at the ACORN MARKET.'] },
       { t: 'TO WHOEVER', x: ['To whoever keeps moving the stools at the bar:', 'They were fine where they were. -HATTIE'] },
-      { t: 'LOST: RED KITE', x: ['Red kite, long tail. Last seen heading north, fast.', 'If you are on THORNWILD TRAIL, please look up.'] },
-      { t: 'BAKE SALE', x: ['Bake sale on Sunday for the school roof.', 'Everything is lemon. We had a lot of lemons.'] }],
+      { t: 'LOST: RED KITE', x: ['Red kite, long tail. Last seen heading north.', 'If found, please leave it at the INN.'] },
+      { t: 'BAKE SALE', x: ['Bake sale on Sunday for the school roof.', 'Pies, biscuits and lemon bars, on the INN porch.'] }],
     news: [
       { t: 'HOMETOWN NEWS', w: { badges: 1 }, x: () => [`Our own young trainer now holds ${innNum(badges.length)} badge${badges.length > 1 ? 's' : ''}.`, 'Their mom asked us to post this. She will be checking.'] },
       { t: 'THANK YOU', w: { quest: 'show_glimmoth' }, x: ['Thank you for showing me the moth that glows!', 'I drew it. It is on our fridge now. -MILO'] },
@@ -3099,23 +3118,23 @@ const INNS = {
     shelf: [["'SOLD BY THE GALLON: Land Deals of the Great Boom.'", 'Someone has underlined every page,', "and written 'RENT!' in the margins."],
       ['SABALIA GUIDEBOOK. The first page reads:', '"Confidence: high about the beaches.', 'Medium about the food. Low about the ghosts."'],
       ['KNOTS FOR EVERY OCCASION.', 'Chapter two is mostly about untying chapter one.'],
-      ['A harbor logbook: every boat that ever tied up here.', 'THE SALTY BISCUIT appears forty times. Always leaving.'],
+      ['A harbor logbook: every boat that ever tied up here.', 'THE SALTY BISCUIT is on every page. Always leaving.'],
       ["Last year's tide tables. Still mostly right."]],
     board: [
-      { t: 'TIDES', x: ['High tide early, low by lunch, high again by supper.', 'Fish accordingly.'] },
+      { t: 'TIDES', x: ['High tide early, low by lunch, high again by supper.', 'Exact times on the tide sign by the harbor.'] },
       { t: 'BOAT FOR SALE', x: ['THE SALTY BISCUIT, eighteen feet.', 'Freshly painted on one side.', 'Viewings by appointment. Good side first.'] },
-      { t: 'BAIT SHOP HOURS', x: ['Open from dawn until the bait runs out.', 'Some days that is dawn.'] },
-      { t: 'LOST: TACKLE BOX', x: ['Green, with a LAMPKRILL sticker on the lid.', 'Inside: hooks, a sandwich, and my lucky sock. Reward.'] },
-      { t: 'NET MENDING', x: ['Net mending circle, Wednesdays on the south wall.', 'Bring a net. Leave with smaller holes.'] },
-      { t: 'TO THE INN', x: ['Your coffee tastes like the inlet. -A REGULAR', 'Under it: "The inlet tastes like our coffee. -THE INN"'] },
+      { t: 'BAIT SHOP HOURS', x: ['The bait shop on the south wall opens at dawn.', 'Live shrimp, cut bait and ice.'] },
+      { t: 'LOST: TACKLE BOX', x: ['Green, with a LAMPKRILL sticker on the lid.', 'Reward if returned to the INN.'] },
+      { t: 'NET MENDING', x: ['Net mending circle, Wednesdays on the south wall.', 'Bring a net and a needle. Twine provided.'] },
+      { t: 'CHOWDER NIGHT', x: ['Chowder night at the INN, Thursdays from six.', 'Bring your own bowl if you want seconds.'] },
       { t: 'PLEASE DO NOT FEED', x: ['Please do not feed the GULLIT on the porch.', 'They have friends. The friends have friends.'] },
       { t: 'FISH FRY', w: { dow: [5] }, x: ['Fish fry tonight down by the harbor.', 'Bring a plate. Bring a fish, if you have one spare.'] },
       { t: 'DECKHAND WANTED', x: ['Deckhand wanted for the early boats.', 'Must be good with knots and quiet before sunrise.'] },
       { t: 'UPWELLING SEASON', w: { months: [11, 12, 1, 2] }, x: ['The inlet runs cold. The LAMPKRILL glow brighter.', 'Bring a coat to the night docks.'] }],
     news: [
-      { t: 'GYM NEWS', w: { has: 'coquina' }, x: ['BEA lost a match to a young challenger.', 'She wants a rematch and a sandwich, in that order.'] },
+      { t: 'GYM NEWS', w: { has: 'coquina' }, x: ['BEA lost a match to a young challenger.', 'She says to come back with more badges.'] },
       { t: 'FROM ROOK', w: { quest: 'parcel_beacon' }, x: ['Got the parcel from Mom. Thanks to whoever carried it.', 'I would write more, but the fish are biting. -ROOK'] },
-      { t: 'COLD TRICK', w: { quest: 'seed_frost' }, x: ["MARIN's LAMPKRILL can puff frost now.", 'Please stop asking it to chill your drinks.'] },
+      { t: 'COLD TRICK', w: { quest: 'seed_frost' }, x: ["MARIN's LAMPKRILL can puff frost now.", 'MARIN thanks whoever found the SKILL SEED.'] },
       { t: 'SHELL SAVINGS', w: { quest: 'show_coquarch' }, x: ['TESS is saving up for a COQUARCH of her own.', 'Donations of nice shells are welcome.'] }] },
   center_g: { up: 'center2_g', town: 'grove', routes: ['beach', 'lagoon', 'ridge'], gym: 'gym2', launch: 3, tiles: [[1, 5, 'O'], [10, 5, 'O']], tiles2: [[10, 5, 'O']],
     win: [['Through the window: rows and rows of orange trees.'], ['Through the window: dark groves. The air smells sweet.']],
@@ -3126,19 +3145,19 @@ const INNS = {
       ['A seed catalog with every single page folded down.'],
       ["A grower's almanac, held together with twine and hope."]],
     board: [
-      { t: 'PICKERS WANTED', x: ['Pickers wanted for the ridge groves. Early start.', 'Keep all you can carry. It is fewer than you think.'] },
-      { t: 'FOR SALE: LADDER', x: ['Orchard ladder, three legs.', 'Stands up straighter than most people.'] },
+      { t: 'PICKERS WANTED', x: ['Pickers wanted for the ridge groves. Early start.', 'Paid by the box. Ladders provided.'] },
+      { t: 'FOR SALE: LADDER', x: ['Orchard ladder, three legs, twelve feet.', 'Five dollars. Ask at the GROVE MARKET.'] },
       { t: 'LOST: STRAW HAT', x: ['Straw hat, wide brim, lost somewhere in the groves.', 'It is probably on a BLOSSBEE. Please ask nicely.'] },
       { t: 'ONE ORANGE MISSING', x: ['Someone takes one orange from every crate on the dock.', 'Just one. We think it is a JUICEJAW. We cannot prove it.'] },
-      { t: 'MARMALADE CLASS', x: ['Marmalade class on Saturday morning.', 'You will leave with one jar and very sticky elbows.'] },
-      { t: 'GROWERS SAY', x: ['Old growers say: rain before seven, oranges by eleven.', 'Young growers say: check the forecast. It is right here.'] },
-      { t: 'BLOSSOM WEEK', w: { months: [3, 4] }, x: ['The groves are in bloom. The whole town smells sweet.', 'Please do not sneeze on the trees.'] },
-      { t: 'HARVEST', w: { months: [11, 12, 1, 2] }, x: ['Harvest season. Crates stack up on the dock every morning.', 'If a crate looks heavy, it is. Lift with your knees.'] },
+      { t: 'MARMALADE CLASS', x: ['Marmalade class on Saturday morning at the INN.', 'Jars provided. Bring an apron.'] },
+      { t: 'FRUIT STAND', x: ['Fruit stand by the dock, open every morning.', 'Oranges by the bag or by the crate.'] },
+      { t: 'BLOSSOM WEEK', w: { months: [3, 4] }, x: ['The groves are in bloom. The whole town smells sweet.', 'Beekeepers ask: walk past the hives, do not swat.'] },
+      { t: 'HARVEST', w: { months: [11, 12, 1, 2] }, x: ['Harvest season. Crates stack up on the dock every morning.', 'Please keep to the dock path before nine.'] },
       { t: 'GYM VISITORS', x: ["Visitors to CLEM's gym: please do not pick the fruit.", 'It is for the bugs.'] }],
     news: [
-      { t: 'GYM NEWS', w: { has: 'blossom' }, x: ['CLEM lost a match to a young challenger!', 'She says her bugs were only being polite.'] },
+      { t: 'GYM NEWS', w: { has: 'blossom' }, x: ['CLEM lost a match to a young challenger!', 'She is already training for the rematch.'] },
       { t: 'TURTLE NESTS', w: { quest: 'show_shellhatch' }, x: ['COBY has made a sign: TURTLE NESTS, DO NOT STEP.', 'He has made eleven of them. Please read at least one.'] },
-      { t: 'SOLD OUT', w: { quest: 'crate_lagoon' }, x: ["CAPTAIN LOU's night tours are sold out again.", 'MAE says it is the oranges. MAE is probably right.'] },
+      { t: 'SOLD OUT', w: { quest: 'crate_lagoon' }, x: ["CAPTAIN LOU's night tours are sold out again.", 'Book early at the boardwalk.'] },
       { t: 'TASTE ONE', w: { quest: 'seed_spray' }, x: ["HAL's trees perked right up after the dry spell.", 'Free samples at his door while they last.'] }] },
   center_c: { up: 'center2_c', town: 'cape', routes: ['lagoon', 'beachline', 'river'], late: ['liftoff', 'launch'], gym: 'gym3', launch: 1, tiles: [[10, 5, 'd']], tiles2: [[10, 5, 'd']],
     win: [['Through the window: launch towers, far off.'], ['Through the window: red tower lights, blinking.']],
@@ -3147,40 +3166,40 @@ const INNS = {
     shelf: [["A book: 'TWO WEEKS FROM NOW: A History of Launch Dates.'", 'The bookmark has been moved back twice.'],
       ['A slim book: ONE RULE FOR WEIGHING EVIDENCE.', 'Page one is a single formula.', 'The other three hundred pages are commentary.'],
       ['A star chart with the launch towers drawn in pencil.'],
-      ['A paperback mystery. Someone wrote the ending on page one,', 'then rubbed it out. Mostly.']],
+      ['A paperback mystery. Someone wrote the ending on page one,', 'then rubbed it out. You can still read it.']],
     board: [
-      { t: 'CAUSEWAY CARPOOL', x: ['Launch-day carpool to the causeway. Leaves five sharp.', 'Coffee not provided. Coffee strongly advised.'] },
-      { t: 'LOST: LUNCHBOX', x: ['Silver lunchbox, covered in stickers.', 'Please return it. My lunch is in there.'] },
-      { t: 'QUIET PLEASE', x: ['Night crews sleep upstairs in the daytime.', 'Please knock softly. Or better, not at all.'] },
-      { t: 'ROCKET CLUB', w: { dow: [4, 5, 6] }, x: ['Bottle rocket club, Saturday at LAUNCH VIEW PARK.', 'Goggles required. So is a grown-up.'] },
-      { t: 'ROOM WITH A VIEW', x: ['Room for rent with a view of the launch towers.', 'The view is from the roof. Ladder included.'] },
+      { t: 'CAUSEWAY CARPOOL', x: ['Launch-day carpool to the causeway. Leaves five sharp.', 'Meet on the INN porch. Four to a car.'] },
+      { t: 'LOST: LUNCHBOX', x: ['Silver lunchbox, covered in stickers.', 'Left at LAUNCH VIEW PARK. Please leave it at the bar.'] },
+      { t: 'QUIET PLEASE', x: ['Night crews sleep upstairs in the daytime.', 'Please keep the upstairs hall quiet until noon.'] },
+      { t: 'ROCKET CLUB', w: { dow: [4, 5, 6] }, x: ['Bottle rocket club, Saturday at LAUNCH VIEW PARK.', 'Goggles required. Come with a grown-up.'] },
+      { t: 'ROOM WITH A VIEW', x: ['Room for rent on Launch Avenue, by the week.', 'Ask at the ORBIT MARKET.'] },
       { t: 'PERCHSPARK NOTICE', x: ['PERCHSPARK are back on the BEACHLINE power lines.', 'They are not nesting. They are charging.'] },
-      { t: 'WATCH PARTY', x: ['Launch watch party on the INN porch. Bring a chair.', 'Bring a spare chair. Somebody always forgets.'] },
+      { t: 'WATCH PARTY', x: ['Launch watch party on the INN porch. Bring a chair.', 'Lemonade for the first twenty.'] },
       { t: 'FOUND', x: ['On the porch: one glove, one bolt, one tiny wrench.', 'Claim at the bar. Describe the wrench.'] }],
     news: [
       { t: 'GYM NEWS', w: { has: 'liftoff' }, x: ["VEGA's gym has a new LIFTOFF BADGE holder.", 'The LAUNCH RANGE road east of town is open to them now.'] },
       { t: 'ROCKET BIRD', w: { quest: 'show_pouchbill' }, x: ['A POUCHBILL can hold a whole fish. NOVA has checked.'] },
       { t: 'JUICE IS IN', w: { quest: 'crate_cape' }, x: ["RITA's launch-day juice has arrived. Thank you, courier!", 'Get it while it is cold.'] },
       { t: 'CAKE VIEWING', w: { quest: 'seed_peel' }, x: ["PIP's launch-day cake smells just like the groves.", 'Viewing only. Tasting on launch day.'] },
-      { t: 'TICKET FOUND', w: { quest: 'ticket_cape' }, x: ['TOBY has his front-row ticket back.', 'He turned his house upside down for it.', 'It is right side up again now.'] }] },
+      { t: 'TICKET FOUND', w: { quest: 'ticket_cape' }, x: ['TOBY has his front-row ticket back.', 'He thanks the courier who brought it.'] }] },
   center_s: { up: 'center2_s', town: 'spirit', routes: ['spirit', 'river', 'river_n'], launch: 3, moon: true, tiles: [[8, 3, 'r'], [9, 3, 'r'], [8, 4, 'r'], [9, 4, 'r']], tiles2: [[1, 4, 'r'], [2, 4, 'r'], [1, 5, 'r'], [2, 5, 'r']],
     win: [['Through the window: the pond, very still.'], ['Through the window: small lights drift over the pond.', 'They are not fireflies.']],
     table: ['A deck of fortune cards, face down.', 'The top card is warm.'],
-    book: ['"Got a reading. Was told I would come back. Here I am."', '"Slept well. I am told I talk in my sleep. Hm."', '"Polite cat on the stairs. Apparently not the INN cat."'],
+    book: ['"Had a reading. It said I\'d sleep well. I did."', '"Slept well. I am told I talk in my sleep. Hm."', '"Polite cat on the stairs. Apparently not the INN cat."'],
     shelf: [['A fat binder:', 'SLEEPY TEA: MUCH MORE THAN YOU WANTED TO KNOW.', 'The answer is on page 61:', "a smaller cup, a few hours earlier than you'd think."],
       ["An old visitors' log from the camp's early days.", 'Nobody here recognizes some of the handwriting.'],
       ['A crossword book, all filled in, in two different hands.', 'One of the hands is very faint.'],
       ['HOUSEPLANTS FOR SHADY ROOMS. It has been well used.']],
     board: [
-      { t: 'READINGS', x: ['Readings daily at the cottages. Walk-ins welcome.', 'They usually knew you were coming.'] },
-      { t: 'QUIET BY THE POND', x: ['Please keep your voice low near SPIRIT POND.', 'The lights over the water are shy.'] },
-      { t: 'LOST: ONE GLOVE', x: ['Lost: one glove, left hand. Found: one glove, right hand.', 'If you have mine, we could share.'] },
+      { t: 'READINGS', x: ['Readings daily at the cottages. Walk-ins welcome.', 'HESTER sees callers from nine until five.'] },
+      { t: 'QUIET BY THE POND', x: ['Please keep your voice low near SPIRIT POND.', 'Readings are in progress most afternoons.'] },
+      { t: 'LOST: ONE GLOVE', x: ['Lost: one glove, left hand, brown wool.', 'Please leave it at the INN desk.'] },
       { t: 'FOUND ON THE PORCH', x: ['Found on the porch: a strong feeling.', 'Claim it at the desk. Please describe the feeling.'] },
-      { t: 'LANTERN WALK', w: { dow: [4, 5, 6] }, x: ['Lantern walk Saturday at nine, from the INN porch.', 'Stay with the group. Count the group twice.'] },
+      { t: 'LANTERN WALK', w: { dow: [4, 5, 6] }, x: ['Lantern walk Saturday at nine, from the INN porch.', 'Lanterns lent at the desk. Back by ten.'] },
       { t: 'SEANKIT', x: ['If a SEANKIT stares at a corner of your room,', 'do not move the furniture. It has its reasons.'] },
-      { t: 'CHOIR', x: ['Choir practice Thursday evening. All voices welcome.', 'We are always short of tenors. Always.'] },
-      { t: 'PORCHGLOW', x: ['PORCHGLOW gather under the porch lights after dark.', 'Please do not shoo them. They like the company.'] },
-      { t: 'RIVER ROAD', x: ['The ford on RIVER ROAD SOUTH is shallow this week.', 'Mind the SNAPLING. They mind you.'] }],
+      { t: 'CHOIR', x: ['Choir practice Thursday evening. All voices welcome.', 'Seven o\'clock, upstairs at the INN.'] },
+      { t: 'PORCHGLOW', x: ['PORCHGLOW gather under the porch lights after dark.', 'Please do not shoo them. They do no harm.'] },
+      { t: 'RIVER ROAD', x: ['The ford on RIVER ROAD SOUTH is shallow this week.', 'Mind the SNAPLING in the shallows.'] }],
     news: [
       { t: 'A FAMILIAR FACE', w: { quest: 'show_seancat' }, x: ['ODETTE says thank you for bringing the SEANCAT by.', "She still hears purring by the window. She doesn't mind."] },
       { t: 'LETTERS ARRIVED', w: { quest: 'letters_fort' }, x: ['The old letters from the fort have reached MADAME SOL.', 'She says they were glad to arrive.'] },
@@ -3190,22 +3209,22 @@ const INNS = {
     win: [['Through the window: busy streets, and a lot of hats.'], ['Through the window: the city lights. Not one real star.']],
     table: ['A brass lamp and the paper, open to the theater page.'],
     book: ['"Fountain view! Every color, all night long."', '"Too bright to sleep. Would not change a thing."', '"Saw the STAGE show twice. Still no idea how."'],
-    shelf: [['An old novel, so well read it falls open by itself.', 'The chapter: a city magistrate defends himself', 'with a red-hot plough blade.'],
+    shelf: [['An old novel, so well read it falls open by itself.', 'The chapter: a city magistrate defends himself,', 'with a red-hot plow blade.'],
       ['A city map folded wrong so often it only folds wrong.'],
       ['A STARLIGHT STAGE program, signed by SABLE.', 'Or by someone with very similar handwriting.'],
       ['The city phone book. Someone has circled every bakery.']],
     pin: { t: 'BOARD RULES', x: ['Post anything. Every notice must be at least two of:', 'true, kind, or needed.'] },
     board: [
       { t: 'RE: THE COFFEE', n: 3, x: ['"The INN coffee is awful."', 'Written under it: "True. Not kind. Not needed."'] },
-      { t: 'LOST: ROOM KEY', x: ['Lost: a brass room key shaped like a star.', 'If found, please do not open anything with it.'] },
+      { t: 'LOST: ROOM KEY', x: ['Lost: a brass room key shaped like a star.', 'If found, please return it to the front desk.'] },
       { t: 'STAGE TONIGHT', x: ['STARLIGHT STAGE: a show every night.', 'SABLE never repeats a trick. Book early.'] },
-      { t: 'FOUNTAIN SHOW', x: ['The LAKE LUMA fountain lights up in every color after dark.', 'Bring a blanket. Do not bring a swimsuit.'] },
+      { t: 'FOUNTAIN SHOW', x: ['The LAKE LUMA fountain lights up in every color after dark.', 'Best seen from the lawn on the south side.'] },
       { t: 'A REQUEST', x: ['To the trumpet player across the street:', 'You are getting much better.', 'Please get better earlier in the day.'] },
-      { t: 'LOST: GOSSIPET', x: ['Lost: one GOSSIPET, bright green. Answers to its name.', 'Also answers to everything else.', 'Mind your language near trees.'] },
-      { t: 'CITY TOURS', x: ['Walking tours of downtown, every morning at ten.', 'Wear comfortable shoes. The city is bigger than it looks.'] },
-      { t: 'LOBBY CHAIRS', x: ['Please return the lobby chairs to the lobby.', 'Three are in room six. Room six knows what it did.'] }],
+      { t: 'LOST: GOSSIPET', x: ['Lost: one GOSSIPET, bright green. Answers to its name.', 'Reward at the SPOTLIGHT MARKET.'] },
+      { t: 'CITY TOURS', x: ['Walking tours of downtown, every morning at ten.', 'Meet at the fountain. Wear comfortable shoes.'] },
+      { t: 'LOBBY CHAIRS', x: ['Please return the lobby chairs to the lobby.', 'Thank you. -THE FRONT DESK'] }],
     news: [
-      { t: 'GYM NEWS', w: { has: 'encore' }, x: ['SABLE lost a match to a young challenger!', 'She took a bow anyway. She always takes a bow.'] },
+      { t: 'GYM NEWS', w: { has: 'encore' }, x: ['SABLE lost a match to a young challenger!', 'She took a bow anyway.'] },
       { t: 'FRONT ROW', w: { quest: 'ticket_cape' }, x: ["INES says TOBY's lost ticket made it home to CAPE HALCYON.", 'The STAGE thanks the courier.'] },
       { t: 'CLOAK DELIVERED', w: { quest: 'costume_spirit' }, x: ["ODETTE's cloak reached MADAME VEY at SPIRIT CAMP.", 'Next she is making SABLE a cape that changes color.'] },
       { t: 'OPENING NIGHT', w: { quest: 'show_seancat_stage' }, x: ['DIRECTOR HALE: the ghost story opens to a full house.', 'Thank you to the SEANCAT who came to the audition.'] }] },
@@ -3217,7 +3236,7 @@ const innOk = w => !w || (typeof w === 'function' ? w() : cond(w));
 // altLines plus `ok: () => boolean` for conditions cond() has no key for (the weather outside: indoor `weather` is always clear)
 function innLines(base, alts, tag) { return altLines(base, alts.map(a => a.ok ? Object.assign({}, a, { when: Object.assign(a.ok() ? { seen: 0 } : { badges: 99 }, a.when) }) : a), tag); }
 const innRain = town => () => areaWeather(town) === 'rain';
-const INN_JAN25 = { when: { date: '1-25' }, lines: ["Tonight the grown-ups' special gets a spoon", 'of something herbal, for the poet.'] };
+const INN_JAN25 = { when: { date: '1-25' }, lines: ["Tonight the grown-ups' special gets something extra.", 'A spoon of something herbal, for the poet.'] };
 function innPlace(a) { return DATA.routes[AREAS[a].route].name; }
 function innLabel(a) { return RM_ROUTES[a] ? `ROUTE ${RM_ROUTES[a]}` : innPlace(a); }
 function innPack(bits) { const out = []; for (const b of bits) { const s = out.length ? out[out.length - 1] + ' ' + b : null; if (s && wrap(s, 144).length <= 2) out[out.length - 1] = s; else out.push(b); } return out; }
@@ -3289,7 +3308,7 @@ const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), cente
 // rooms inside existing buildings: one function per region, defined beside that region's builders
 roomsSouth(); roomsMid(); roomsNorth(); roomsCity(); roomsCape(); roomsInns();
 // NELL the survey-taker works one stop a day: badges decide which stops are open to her, the day picks among them
-function nellStop() { const n = badges.length; return dayPick('nell', n >= 6 ? ['bone'] : n >= 4 ? ['starlight'] : n === 3 ? ['ridge', 'beachline'] : n === 2 ? ['ridge', 'cape'] : ['grove', 'ridge']); }
+function nellStop() { const n = badges.length; return dayPick('nell', n >= 6 ? (quests.show_skinklet === 'done' ? ['bone'] : ['bone', 'starlight']) : n >= 4 ? ['starlight'] : n === 3 ? ['ridge', 'beachline'] : n === 2 ? ['ridge', 'cape'] : ['grove', 'ridge']); }
 function setArea(name) {
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -3304,11 +3323,16 @@ function setArea(name) {
     if (ok(x + 1, y) && ok(x, y + 1) && ok(x + 1, y + 1)) { treeQ[y][x] = 1; treeQ[y][x + 1] = 2; treeQ[y + 1][x] = 3; treeQ[y + 1][x + 1] = 4; }
     else treeQ[y][x] = 5;
   }
-  // optional 6th element { when, still, dir }: `when` decides presence on entry (window.MC_ALLNPCS = test override, all present); still = never wanders or turns by itself
-  npcs = AREA.npcs.filter(n => !(n[5] && n[5].when) || window.MC_ALLNPCS || n[5].when()).map(([spr, x, y, t, act, o]) => { const still = !!(o && o.still);
+  // optional 6th element { when, still, dir }: `when` decides presence on entry (npcHere; window.MC_ALLNPCS = test override, all present); still = never wanders or turns by itself
+  npcs = AREA.npcs.filter(n => npcHere(name, n)).map(([spr, x, y, t, act, o]) => { const still = !!(o && o.still);
     return Object.assign(ent(x, y, SPR[spr], (o && o.dir) || 'down'), { home: [x, y], r: act || still ? 0 : 2, text: [t], act, still, wait: act || still ? 1e9 : 1 + Math.random() * 2 }); });
-  for (const [id, q] of Object.entries(DATA.quests || {})) for (const [who, act] of [[q.npc, 'quest:'], [q.to, 'qto:']]) if (who && who.area === name)
-    npcs.push(Object.assign(ent(who.x, who.y, SPR[who.sprite], who.dir || 'down'), { home: [who.x, who.y], r: 0, text: [''], act: act + id, wait: 1e9 }));
+  // quest people (questOpen: a quest with `needs` opens once that one's goal is met). `resident`: the person already standing on that
+  // tile takes the quest on, keeping their own hours (absent now = absent for the quest) and their own lines (see questTalk)
+  for (const [id, q] of Object.entries(DATA.quests || {})) for (const [who, act] of [[q.npc, 'quest:'], [q.to, 'qto:']]) if (who && who.area === name && questOpen(id)) {
+    const r = who.resident && npcs.find(n => !n.act && n.home[0] === who.x && n.home[1] === who.y);
+    if (r) Object.assign(r, { act: act + id, own: r.text[0], r: 0, still: true, wait: 1e9 });
+    else if (!who.resident) npcs.push(Object.assign(ent(who.x, who.y, SPR[who.sprite], who.dir || 'down'), { home: [who.x, who.y], r: 0, text: [''], act: act + id, wait: 1e9 }));
+  }
   for (const [id, t] of Object.entries(DATA.trainers)) if (t.area === name) npcs.push(Object.assign(ent(t.x, t.y, SPR[t.sprite], t.dir), { home: [t.x, t.y], r: 0, trainer: id, text: [t.after], wait: 1e9 }));
   trainerEv = null;
   journalArea(name); // field journal: a place set foot in

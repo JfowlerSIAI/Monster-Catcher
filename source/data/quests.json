@@ -1,5 +1,5 @@
 {
- "_doc": "QUESTS (v0.20). id = permanent save key. type: show (have `species` in your team), give (hand over `item` from the bag), deliver (take a parcel from npc to `to`). npc/to: {area, x, y, sprite, name, dir}. Lines: ask (first talk, quest starts), remind (talk while active), thanks (completing), after (talk once done). reward: {money, item, n}.",
+ "_doc": "QUESTS (v0.20). id = permanent save key. type: show (have `species` in your team), give (hand over `item` from the bag), deliver (take a parcel from npc to `to`). npc/to: {area, x, y, sprite, name, dir}. Lines: ask (first talk, quest starts), remind (talk while active), thanks (completing), after (talk once done). reward: {money, item, n}. witness: done once `when` holds (keys flag: a flag the game sets, seen: an Index count), with `goal` for the quest log. Optional: needs (a quest id: this one opens once that one is done, or for a delivery, delivered), parcel (deliver: what is handed over, in caps; default PARCEL), npc/to resident: true (the person already standing on that tile takes the quest on: same hours, own lines first).",
  "quests": {
   "show_glimmoth": {
    "type": "show",
@@ -54,7 +54,8 @@
      "lines": [
       "The official drink is orange juice.",
       "The official pie is lime.",
-      "Grandpa says agreeing on it took eighteen years."
+      "Grandpa says it took the grown-ups",
+      "eighteen years to agree on that pie."
      ]
     },
     {
@@ -65,7 +66,7 @@
      },
      "lines": [
       "The official gem is the moonstone.",
-      "There's a sign about it at the CAPE.",
+      "There's a sign about it at the Cape.",
       "I copied the sign into my report.",
       "Teacher says that counts as research."
      ]
@@ -163,7 +164,7 @@
     {
      "lines": [
       "ROOK writes he's found a quiet fishing spot,",
-      "up the coast, past the CAPE.",
+      "up the coast, past the Cape.",
       "Nobody else ever fishes there.",
       "Isn't that lucky?"
      ]
@@ -195,7 +196,7 @@
     },
     {
      "lines": [
-      "Took the REEL TIME up past the CAPE last week.",
+      "Took the REEL TIME up past the Cape last week.",
       "Fish were biting like mad.",
       "Fellows in a fast gray boat kept waving at me.",
       "Friendly lot over there."
@@ -376,8 +377,8 @@
    "afterAlt": [
     {
      "lines": [
-      "Fruit from the lagoon side...",
-      "...is the sweetest on the coast.",
+      "Fruit from the lagoon side?",
+      "Sweetest on the coast.",
       "There's a law about who may print that on a crate.",
       "Mine qualify. Just."
      ]
@@ -471,8 +472,8 @@
       ]
      },
      "lines": [
-      "Freeze tonight. I'll be up till dawn...",
-      "...spraying the trees with water.",
+      "Freeze tonight. I'll be up till dawn,",
+      "spraying the trees with water.",
       "The ice keeps the fruit warm.",
       "Don't ask me how. Ask a physicist."
      ]
@@ -573,7 +574,7 @@
     "item": "herb_elixir",
     "n": 1
    },
-   "toAfterAlt": [{"lines": ["After a good launch the whole crew", "eats beans and cornbread.", "Nobody remembers why.", "You don't argue with a tradition that works."]}]
+   "toAfterAlt": [{"lines": ["After a good launch,", "the whole crew eats beans and cornbread.", "Nobody remembers why.", "You don't argue with a tradition that works."]}]
   },
   "seed_peel": {
    "type": "give",
@@ -637,7 +638,7 @@
     {
      "lines": [
       "I gave readings in the red house",
-      "for forty years. HESTER keeps it now.",
+      "for fifty years. HESTER keeps it now.",
       "She says my SEANCAT still naps in the window."
      ]
     }
@@ -839,6 +840,745 @@
    ],
    "reward": {
     "item": "velvet_ribbon",
+    "n": 1
+   }
+  },
+  "show_lampkrill": {
+   "type": "show",
+   "species": 15,
+   "title": "Lights on the inlet",
+   "npc": {
+    "area": "gate",
+    "x": 28,
+    "y": 32,
+    "sprite": "girl",
+    "name": "Clara",
+    "dir": "right",
+    "resident": true
+   },
+   "ask": [
+    "I've only ever watched them from the road.",
+    "Could you catch one and bring it close?"
+   ],
+   "remind": [
+    "LAMPKRILL come up the inlet after dark.",
+    "Right out there!"
+   ],
+   "remindAlt": [
+    {
+     "when": {
+      "hours": [
+       6,
+       15
+      ]
+     },
+     "lines": [
+      "I'm saving my spot for tonight.",
+      "Bring a LAMPKRILL when you catch one!"
+     ]
+    }
+   ],
+   "thanks": [
+    "Oh! It's glowing right in front of me!",
+    "Out there they look like stars.",
+    "Up close, they look like a friend.",
+    "Here, Grandpa's KELP PODS. For water monsters."
+   ],
+   "after": [
+    "I still watch them from here every night.",
+    "Now I know what they look like up close."
+   ],
+   "reward": {
+    "item": "kelp_pod",
+    "n": 3
+   }
+  },
+  "index_intern": {
+   "type": "witness",
+   "when": {
+    "seen": 20
+   },
+   "goal": "See 20 kinds of monster",
+   "title": "The intern's count",
+   "npc": {
+    "area": "town",
+    "x": 8,
+    "y": 8,
+    "sprite": "boy",
+    "name": "Kip",
+    "dir": "up"
+   },
+   "ask": [
+    "I'm the new SPROUT LAB intern.",
+    "The rest are out collecting. I'm locked out.",
+    "My job: count every kind of monster in SABALIA.",
+    "Help me? Come back when your INDEX has 20 kinds."
+   ],
+   "remind": [
+    "Twenty kinds in your INDEX!",
+    "Then I'll have a real count to report."
+   ],
+   "thanks": [
+    "Twenty! That's a real count!",
+    "I'll write it on the door for when they get back.",
+    "Here. The lab gave me these to hand out. I forgot."
+   ],
+   "after": [
+    "Still locked out. But I have a count now.",
+    "The field team ends the day on TURTLE BEACH.",
+    "Tell them I sent you!"
+   ],
+   "reward": {
+    "item": "sprout_pod",
+    "n": 3
+   }
+  },
+  "log_brothers": {
+   "type": "deliver",
+   "title": "Dawn or dusk",
+   "parcel": "FISHING LOG",
+   "npc": {
+    "area": "town_green",
+    "x": 4,
+    "y": 2,
+    "sprite": "pondFisher",
+    "name": "Wes",
+    "dir": "down",
+    "resident": true
+   },
+   "to": {
+    "area": "river_n",
+    "x": 8,
+    "y": 29,
+    "sprite": "hiker",
+    "name": "Lyman",
+    "dir": "down",
+    "resident": true
+   },
+   "ask": [
+    "Twenty years of fishing log. Dawn and dusk, daily.",
+    "Two brothers up north argue: dawn or dusk?",
+    "Take them my log, would you? Might settle it."
+   ],
+   "remind": [
+    "The brothers fish the creek on RIVER ROAD NORTH.",
+    "Way up past SPIRIT CAMP. Mind the log."
+   ],
+   "deliverLines": [
+    "A fishing log? From PALM HAVEN?",
+    "Dawn AND dusk, every day, for twenty years...",
+    "He fishes both! Now we'll have to start over.",
+    "Here, for the long walk."
+   ],
+   "thanks": [
+    "They got it? Good. Let them chew on that a while."
+   ],
+   "after": [
+    "I fish dawn and dusk. That's when the fish are up.",
+    "It isn't complicated. Don't tell the brothers."
+   ],
+   "toAfterAlt": [
+    {
+     "lines": [
+      "We're reading his log, page by page.",
+      "Mornings AND evenings. The show-off."
+     ]
+    }
+   ],
+   "reward": {
+    "money": 2000,
+    "item": "herb_elixir",
+    "n": 1
+   }
+  },
+  "lure_pond": {
+   "type": "deliver",
+   "needs": "log_brothers",
+   "title": "For Fridays",
+   "parcel": "LURE",
+   "npc": {
+    "area": "river_n",
+    "x": 7,
+    "y": 29,
+    "sprite": "elder",
+    "name": "Cyrus",
+    "dir": "down",
+    "resident": true
+   },
+   "to": {
+    "area": "town",
+    "x": 24,
+    "y": 8,
+    "sprite": "pondFisher",
+    "name": "Wes",
+    "dir": "up",
+    "resident": true
+   },
+   "ask": [
+    "We read your friend's log. Every page.",
+    "Every Friday, at DUSK, the big one gets away.",
+    "Take him this lure. It's for the big ones."
+   ],
+   "remind": [
+    "Your friend fishes the pond in PALM HAVEN.",
+    "Dawn and dusk. His log says so, every page."
+   ],
+   "deliverLines": [
+    "A lure from the brothers? A note is tied on.",
+    "It says: 'FOR FRIDAYS. AT DUSK.'",
+    "...Well. I'll be here Friday.",
+    "I found this in a fish once. You have it."
+   ],
+   "thanks": [
+    "He got it? Good. Now we wait for Friday."
+   ],
+   "after": [
+    "If he lands it at dusk, that settles it.",
+    "If it's at dawn, we start over. Again."
+   ],
+   "toAfterAlt": [
+    {
+     "when": {
+      "dow": 5,
+      "hours": [
+       16,
+       18
+      ]
+     },
+     "lines": [
+      "It's Friday, and it's dusk.",
+      "Shh. This is the brothers' lure's big moment."
+     ]
+    },
+    {
+     "lines": [
+      "The brothers' lure goes on my line every Friday.",
+      "The big one looked at it once. That counts."
+     ]
+    }
+   ],
+   "reward": {
+    "money": 1200,
+    "item": "tide_pearl",
+    "n": 1
+   }
+  },
+  "berry_lunch": {
+   "type": "give",
+   "item": "mend_berry",
+   "title": "Anything but oranges",
+   "npc": {
+    "area": "grove_green",
+    "x": 5,
+    "y": 2,
+    "sprite": "grovePicker",
+    "name": "Rosa",
+    "dir": "down",
+    "resident": true
+   },
+   "ask": [
+    "Oranges for lunch since I was twelve.",
+    "I can't look at another one.",
+    "Bring me a MEND BERRY? Anything but an orange."
+   ],
+   "remind": [
+    "The GROVE MARKET sells MEND BERRY.",
+    "Right next to the oranges."
+   ],
+   "remindAlt": [
+    {
+     "when": {
+      "hours": [
+       6,
+       11
+      ]
+     },
+     "lines": [
+      "Day off. I won't pick on an empty stomach.",
+      "Not till I get a MEND BERRY."
+     ]
+    }
+   ],
+   "thanks": [
+    "A berry! Not an orange!",
+    "Here, I'll trade you. I have so many of these."
+   ],
+   "after": [
+    "Berries for lunch now. The pickers are jealous.",
+    "I still smell like oranges, though."
+   ],
+   "reward": {
+    "item": "orange_peel",
+    "n": 2
+   }
+  },
+  "show_combglim": {
+   "type": "show",
+   "species": 30,
+   "title": "Rainbow nights",
+   "npc": {
+    "area": "grove",
+    "x": 20,
+    "y": 23,
+    "sprite": "angler",
+    "name": "Vern",
+    "dir": "up",
+    "resident": true
+   },
+   "ask": [
+    "Every winter they tell us the lagoon glows rainbow.",
+    "Every winter I'm asleep by eight.",
+    "Bring me a COMBGLIM to look at? Bev says it counts."
+   ],
+   "remind": [
+    "The rainbow ones are COMBGLIM.",
+    "Cold nights, out on GLOWWATER LAGOON."
+   ],
+   "remindAlt": [
+    {
+     "when": {
+      "night": true
+     },
+     "lines": [
+      "Up past eight! Bev would be amazed.",
+      "Still no rainbow, though."
+     ]
+    },
+    {
+     "when": {
+      "months": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     },
+     "lines": [
+      "Bev went north without me.",
+      "I'm not leaving till I've seen a COMBGLIM."
+     ]
+    }
+   ],
+   "thanks": [
+    "So that's what all the fuss is about. Rainbows!",
+    "Here. Bev packed too many of these for the drive."
+   ],
+   "after": [
+    "I told the folks up north about the glow.",
+    "They think I've had too much sun."
+   ],
+   "reward": {
+    "money": 800,
+    "item": "mend_berry",
+    "n": 3
+   }
+  },
+  "show_toothshard": {
+   "type": "show",
+   "species": 156,
+   "title": "Home before dark",
+   "npc": {
+    "area": "bone",
+    "x": 2,
+    "y": 26,
+    "sprite": "beach",
+    "name": "Lottie",
+    "dir": "up",
+    "resident": true
+   },
+   "ask": [
+    "Dad says the teeth come from TOOTHSHARD.",
+    "They float out of the spoil piles at night.",
+    "I go home at dark. Can you show me one?"
+   ],
+   "remind": [
+    "TOOTHSHARD come out of the spoil piles at night.",
+    "Dad says."
+   ],
+   "remindAlt": [
+    {
+     "when": {
+      "night": true
+     },
+     "lines": [
+      "Dad says I can stay up till I see one.",
+      "He's asleep in the truck."
+     ]
+    }
+   ],
+   "thanks": [
+    "Whoa! It's a tooth, and it's floating!",
+    "It nibbled my sandal. Best day ever!",
+    "Dad says to give you these. For the tooth."
+   ],
+   "after": [
+    "I'm going to be a fossil hunter.",
+    "REX says I can carry his bucket."
+   ],
+   "reward": {
+    "money": 600,
+    "item": "herb_tonic",
+    "n": 2
+   }
+  },
+  "see_launch": {
+   "type": "witness",
+   "when": {
+    "flag": "launch_seen"
+   },
+   "goal": "Watch a rocket launch",
+   "title": "Asleep at liftoff",
+   "npc": {
+    "area": "cape",
+    "x": 8,
+    "y": 11,
+    "sprite": "keeper",
+    "name": "Tilly",
+    "dir": "down",
+    "resident": true
+   },
+   "ask": [
+    "Forty rockets I've helped stand up on that pad.",
+    "Never seen one go. I'm always asleep by then.",
+    "Watch one for me? Then tell me how it looked."
+   ],
+   "remind": [
+    "The board at the CAPE HALCYON INN says when.",
+    "Watch from the LAUNCH RANGE, or from town."
+   ],
+   "thanks": [
+    "It went straight up? And the whole town watched?",
+    "I'll sleep through the next one too.",
+    "But now I can picture it. Here, a crew bonus."
+   ],
+   "after": [
+    "Now I dream about launches from outside.",
+    "Much better view."
+   ],
+   "reward": {
+    "money": 1500,
+    "item": "herb_elixir",
+    "n": 1
+   }
+  },
+  "card_reading": {
+   "type": "deliver",
+   "title": "Expected guest",
+   "parcel": "CALLING CARD",
+   "npc": {
+    "area": "spirit_parlor",
+    "x": 6,
+    "y": 2,
+    "sprite": "medium",
+    "name": "Hester",
+    "dir": "down",
+    "resident": true
+   },
+   "to": {
+    "area": "river_n",
+    "x": 46,
+    "y": 38,
+    "sprite": "daytripper",
+    "name": "Penny",
+    "dir": "up",
+    "resident": true
+   },
+   "ask": [
+    "A guest on RIVER ROAD NORTH came a long way.",
+    "For a reading. She won't ask anyone the way.",
+    "Take her my card, dear. I'll be expecting her."
+   ],
+   "remind": [
+    "She's by the sign on RIVER ROAD NORTH, by day.",
+    "She'll pretend she isn't looking for me."
+   ],
+   "deliverLines": [
+    "A card? From a reader at SPIRIT CAMP?",
+    "It says: 'Expecting you. Not the window seat.'",
+    "She knew I was coming! Don't say how far.",
+    "Take this, for coming all this way."
+   ],
+   "thanks": [
+    "She has it? Good. I've put the kettle on."
+   ],
+   "after": [
+    "My guest from RIVER ROAD NORTH is in no hurry.",
+    "The good ones never are."
+   ],
+   "toAfterAlt": [
+    {
+     "lines": [
+      "I'll find the camp tomorrow.",
+      "Today I'm enjoying not knowing."
+     ]
+    }
+   ],
+   "reward": {
+    "money": 1000,
+    "item": "last_leaf",
+    "n": 1
+   }
+  },
+  "show_garrisoul": {
+   "type": "show",
+   "species": 166,
+   "needs": "letters_fort",
+   "title": "The night watch",
+   "npc": {
+    "area": "fort",
+    "x": 17,
+    "y": 7,
+    "sprite": "pilot",
+    "name": "Abe",
+    "dir": "down",
+    "resident": true
+   },
+   "ask": [
+    "You're the one who took the garrison's letters?",
+    "Somebody ought to tell the garrison they got home.",
+    "A GARRISOUL would pass it on. Bring one here?"
+   ],
+   "remind": [
+    "DRILLSHADE grow into GARRISOUL, they say.",
+    "Or look by the gate, after dark."
+   ],
+   "remindAlt": [
+    {
+     "when": {
+      "hours": [
+       6,
+       19
+      ]
+     },
+     "lines": [
+      "No tours by day. I'm waiting anyway.",
+      "Bring that GARRISOUL whenever you find one."
+     ]
+    }
+   ],
+   "thanks": [
+    "Listen, old soldier. Your letters got home.",
+    "Every one of them.",
+    "...Did you see that? I think it saluted.",
+    "Here. From the tour fund."
+   ],
+   "after": [
+    "The drills on the wall sound different now.",
+    "Less like waiting."
+   ],
+   "reward": {
+    "money": 2500,
+    "item": "spotlight_pod",
+    "n": 3
+   }
+  },
+  "letter_moon": {
+   "type": "deliver",
+   "title": "By imperial decree",
+   "parcel": "IMPERIAL LETTER",
+   "npc": {
+    "area": "starlight",
+    "x": 20,
+    "y": 11,
+    "sprite": "elder",
+    "name": "Emperor",
+    "dir": "down",
+    "resident": true
+   },
+   "to": {
+    "area": "cape_annex",
+    "x": 7,
+    "y": 5,
+    "sprite": "elder",
+    "name": "Amos",
+    "dir": "left",
+    "resident": true
+   },
+   "ask": [
+    "I have decreed it: my letter goes to the MOON.",
+    "It flies on the next rocket.",
+    "Take it to the LAUNCH CONTROL ANNEX.",
+    "You will find it at CAPE HALCYON."
+   ],
+   "remind": [
+    "My letter is for the LAUNCH CONTROL ANNEX,",
+    "at CAPE HALCYON. The MOON is waiting."
+   ],
+   "deliverLines": [
+    "A letter for the MOON, under imperial seal.",
+    "...We'll find room for it on the next one.",
+    "Here, a courier's fee."
+   ],
+   "thanks": [
+    "On the next rocket? Splendid.",
+    "I shall expect a reply by return of rocket."
+   ],
+   "after": [
+    "No reply from the MOON as yet.",
+    "One must allow for the post."
+   ],
+   "toAfterAlt": [
+    {
+     "lines": [
+      "The EMPEROR's letter flew on the next launch.",
+      "We gave it a window seat."
+     ]
+    }
+   ],
+   "reward": {
+    "money": 2000,
+    "item": "grand_remedy",
+    "n": 1
+   }
+  },
+  "show_skinklet": {
+   "type": "show",
+   "species": 56,
+   "title": "One more survey",
+   "npc": {
+    "area": "starlight",
+    "x": 37,
+    "y": 35,
+    "sprite": "clerk",
+    "name": "Nell",
+    "dir": "down",
+    "resident": true
+   },
+   "ask": [
+    "Just once, I'd like to ask a SKINKLET myself.",
+    "In person. They live out on CITRUS RIDGE.",
+    "Bring one by? I'll have the clipboard ready."
+   ],
+   "remind": [
+    "SKINKLET swim under the sand on CITRUS RIDGE.",
+    "BONE VALLEY has them too."
+   ],
+   "remindAlt": [
+    {
+     "when": {
+      "hours": [
+       20,
+       9
+      ]
+     },
+     "lines": [
+      "I'm not going home till I've asked a SKINKLET.",
+      "I brought a flask of tea."
+     ]
+    }
+   ],
+   "thanks": [
+    "Hello! Do you have a minute for a short survey?",
+    "...It looked at the clipboard for a long time.",
+    "Then it hissed.",
+    "I'm putting that down as 'undecided.'",
+    "Here, for your time."
+   ],
+   "after": [
+    "One SKINKLET, one answer.",
+    "Best survey I ever ran."
+   ],
+   "reward": {
+    "money": 2000,
+    "item": "herb_elixir",
+    "n": 2
+   }
+  },
+  "show_junksat": {
+   "type": "show",
+   "species": 152,
+   "title": "A fallen star",
+   "npc": {
+    "area": "city_tower",
+    "x": 3,
+    "y": 4,
+    "sprite": "keeper2",
+    "name": "Mavis",
+    "dir": "down",
+    "resident": true
+   },
+   "ask": [
+    "From up here I can see the whole city.",
+    "Not one star, though. The city lights see to that.",
+    "I hear one fell by the LAUNCH RANGE.",
+    "Would you bring it up to show me?"
+   ],
+   "remind": [
+    "Something fell from the sky by the LAUNCH RANGE.",
+    "It comes out at night, they say. Beeping."
+   ],
+   "thanks": [
+    "A star! A small one. And it beeps.",
+    "Thirty years I've waited for one this close.",
+    "Take this, with my thanks."
+   ],
+   "after": [
+    "I still watch the fountain every night.",
+    "Now I look a little higher, too."
+   ],
+   "reward": {
+    "money": 2500,
+    "item": "full_bloom",
+    "n": 1
+   }
+  },
+  "index_guide": {
+   "type": "witness",
+   "when": {
+    "seen": 70
+   },
+   "goal": "See 70 kinds of monster",
+   "needs": "index_intern",
+   "title": "The field guide",
+   "npc": {
+    "area": "beach",
+    "x": 24,
+    "y": 20,
+    "sprite": "labTech",
+    "name": "Fenn",
+    "dir": "down",
+    "resident": true
+   },
+   "ask": [
+    "You're the one who helped our intern count?",
+    "The LAB is writing a guide to SABALIA's monsters.",
+    "Come back when your INDEX has 70 kinds."
+   ],
+   "remind": [
+    "Seventy kinds in your INDEX.",
+    "Some only come out at night, or in certain months."
+   ],
+   "remindAlt": [
+    {
+     "when": {
+      "hours": [
+       20,
+       14
+      ]
+     },
+     "lines": [
+      "I'm camped on this beach till the count's done.",
+      "Seventy kinds. Then come and find me."
+     ]
+    }
+   ],
+   "thanks": [
+    "Seventy! That's the whole book.",
+    "Your name goes on the cover.",
+    "Our intern's goes on the back. He's thrilled.",
+    "Here, from the LAB, with thanks."
+   ],
+   "after": [
+    "The field guide's at the printer.",
+    "Our intern has read the back cover forty times."
+   ],
+   "reward": {
+    "money": 3000,
+    "item": "full_bloom",
     "n": 1
    }
   }

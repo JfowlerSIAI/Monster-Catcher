@@ -1078,8 +1078,8 @@
     {
      "lines": [
       "Pick one DUNEWHISK and a ranger pops out of a dune.",
-      "Every time. Something about the law...",
-      "...and the whole beach sliding into the sea."
+      "Every time. Something about the law,",
+      "and the whole beach sliding into the sea."
      ]
     },
     {
@@ -1254,10 +1254,10 @@
    "afterAlt": [
     {
      "lines": [
-      "My boat's an old design...",
-      "...named for a Highland outlaw.",
-      "The fellow who drew it paddled it...",
-      "...down half the rivers of Europe."
+      "My boat's an old design,",
+      "named for a Highland outlaw.",
+      "The fellow who drew it?",
+      "Paddled it down half the rivers of Europe."
      ]
     }
    ]
@@ -1301,8 +1301,8 @@
       "night": true
      },
      "lines": [
-      "Now you see it. Stir the water with your hand.",
-      "Go on. It won't bite. Mostly."
+      "Now you see it. Stir it with your hand.",
+      "Go on. It only tickles."
      ]
     }
    ]
@@ -1757,8 +1757,8 @@
    "afterAlt": [
     {
      "lines": [
-      "Down the ridge there's a hill...",
-      "...where you stop your cart at the bottom...",
+      "Down the ridge there's a hill.",
+      "Stop your cart at the bottom...",
       "...let off the brake, and it rolls back UP.",
       "Spookiest hill in Sabalia."
      ]
@@ -1808,7 +1808,7 @@
       "chance": 0.5
      },
      "lines": [
-      "Blossom time! My BLOSSBEE barely come home to sleep."
+      "Blossom time! My BLOSSBEE hardly come home."
      ]
     }
    ]
@@ -2698,7 +2698,7 @@
    "afterAlt": [
     {
      "lines": [
-      "My cousin works out at the CAPE.",
+      "My cousin works out at the Cape.",
       "First job every landing day?",
       "Shooing the MARSHJAW off the long runway.",
       "Warm concrete. Can you blame them?"
@@ -2847,7 +2847,7 @@
      "lines": [
       "Grab a sifter on a long pole.",
       "Down the coast they call it a snow shovel.",
-      "Only snow shovel anybody around here will ever own."
+      "The only snow shovel anybody here will ever own."
      ]
     }
    ]
@@ -3043,8 +3043,9 @@
      "lines": [
       "Some say you won. Some say I won.",
       "And some say nobody won at all.",
-      "My ancestor watched a whole battle from a hill",
-      "once, and never picked a side. Clever man."
+      "My ancestor watched a whole battle",
+      "from a hill once, and never picked a side.",
+      "Clever man."
      ]
     }
    ]
@@ -3129,7 +3130,7 @@
       "rematch": true
      },
      "lines": [
-      "You again! I came a different way this time, honest."
+      "You again! I came a new way this time, honest."
      ]
     }
    ],
@@ -3331,8 +3332,9 @@
       ]
      },
      "lines": [
-      "Every February we ride the old cattle trail.",
-      "Clear across the region. Six days in the saddle.",
+      "Every February we ride the old cattle trail,",
+      "clear across the region.",
+      "Six days in the saddle.",
       "Great-granddad did it for money. I do it for fun."
      ]
     },
@@ -3658,7 +3660,7 @@
     "Hit hard while you still can."
    ],
    "afterAlt": [
-    { "lines": ["Old theater custom:", "The hotel bar across the street", "names a drink after every opening.", "Hundreds of shows. Only one drink ever stuck."] }
+    { "lines": ["Old theater custom:", "the hotel bar across the street", "names a drink after every opening.", "Hundreds of shows. Only one drink ever stuck."] }
    ],
    "underLevelOk": true
   },
