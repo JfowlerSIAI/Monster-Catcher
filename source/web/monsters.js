@@ -854,9 +854,9 @@ function useMoveNow(att, aSide, dSide, mvId, released, next) {
     const veil = dmg > 0 && !B.st[dSide].veilUsed && abHook(def, 'veil_entry'); if (veil) { B.st[dSide].veilUsed = true; dmg = Math.max(1, Math.floor(dmg / 2)); } // v0.45: first hit after coming in is halved
     const fg = dmg > 0 && def.hp >= maxHp(def) && abHook(def, 'full_guard'); if (fg) dmg = Math.max(1, Math.floor(dmg / 2)); // v0.47 FULL GUARD
     const dq = dmg > 0 && abHook(def, 'decoy'), decoy = dq && !(B.decoyed || (B.decoyed = new Set())).has(def); if (decoy) { B.decoyed.add(def); dmg = 0; } // v0.47 DECOY: first hit each battle
+    if (crit && dmg && screenUp(dSide, mv.category)) dmg = Math.floor(dmg * 2); // crits ignore GUARD / MIRROR WALL
     const endure = dmg >= def.hp && def.hp >= maxHp(def) && def.hp > 1 ? (abHook(def, 'endure_full') ? abName(def, 'endure_full') : heldHook(def, 'survive') ? ITEMS[def.item].name : null) : null;
     const sash = endure; if (sash) { dmg = def.hp - 1; if (!abHook(def, 'endure_full')) consumeHeld(def); }
-    if (crit && dmg && screenUp(dSide, mv.category)) dmg = Math.floor(dmg * 2); // crits ignore GUARD / MIRROR WALL
     const extra = []; if (ef && ef.kind === 'multi' && eff !== 0 && !decoy) { const h = multiHits(ef, att); for (let i = 1; i < h; i++) extra.push(Math.floor(dc.roll(85 + Math.floor(Math.random() * 16)) * (Math.random() < CRIT_RATE[Math.min(3, B.st[aSide].crit)] ? 1.5 : 1))); }
     let hitsDone = 1;
     if (veil) steps.push(msg(`${dName[0].toUpperCase() + dName.slice(1)}'s ${abName(def, 'veil_entry')} softened the blow!`));
