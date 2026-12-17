@@ -2378,6 +2378,18 @@
    ],
    "after": [
     "Ospreys love these poles. Best perch on the whole coast."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "weather": "rain"
+     },
+     "lines": [
+      "The welcome sign says 'the sunny region.'",
+      "My meter says 'the lightning region.'",
+      "They're both right. Just a few hours apart."
+     ]
+    }
    ]
   },
   "dot": {
@@ -2412,6 +2424,23 @@
    ],
    "after": [
     "PERCHSPARK chicks hatch right on top of the power poles."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "months": [
+       5,
+       9
+      ]
+     },
+     "lines": [
+      "LOVESWARM season.",
+      "My uncle says the university made them.",
+      "In a lab.",
+      "The university says it absolutely did not.",
+      "My windshield doesn't care."
+     ]
+    }
    ]
   },
   "clint": {
@@ -2437,11 +2466,65 @@
    "before": [
     "Hold it! You left the gate open, didn't you?"
    ],
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true
+     },
+     "lines": [
+      "Back again? Shut the gate this time."
+     ]
+    }
+   ],
    "lose": [
     "Well, shut my gate."
    ],
    "after": [
     "The armadillos dig up my pasture every night. PLATEPUP, they call 'em."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "flagNot": "roy_c"
+     },
+     "lines": [
+      "A red-haired drover came by.",
+      "Asked for ranch work. Arms down past his knees.",
+      "Gone before I could say yes. Took nothing.",
+      "Counted my cattle twice, though."
+     ],
+     "set": "roy_c"
+    },
+    {
+     "when": {
+      "flag": "roy",
+      "chance": 0.5
+     },
+     "lines": [
+      "A red-haired fella named ROY",
+      "offered to look after my herd.",
+      "Small fee, every month.",
+      "Haven't lost a single cow since.",
+      "Funny how that works."
+     ]
+    },
+    {
+     "lines": [
+      "PLATEPUP always come in fours.",
+      "Same face on every one.",
+      "I named the first litter.",
+      "After that I called them all EARL."
+     ]
+    },
+    {
+     "lines": [
+      "A red-haired drover came by.",
+      "Asked for ranch work. Arms down past his knees.",
+      "Gone before I could say yes. Took nothing.",
+      "Counted my cattle twice, though."
+     ],
+     "set": "roy_c"
+    }
    ]
   },
   "tess": {
@@ -2531,6 +2614,17 @@
    "before": [
     "You're scaring the bass!"
    ],
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true,
+      "chance": 0.5
+     },
+     "lines": [
+      "You again? The bass were just starting to forget you."
+     ]
+    }
+   ],
    "lose": [
     "The big one got away... again."
    ],
@@ -2600,6 +2694,16 @@
    ],
    "after": [
     "Gators float like logs. If a log blinks, back away slow."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "My cousin works out at the CAPE.",
+      "First job every landing day?",
+      "Shooing the MARSHJAW off the long runway.",
+      "Warm concrete. Can you blame them?"
+     ]
+    }
    ]
   },
   "marina": {
@@ -2825,6 +2929,29 @@
    ],
    "after": [
     "My SEANCAT sees what I only feel."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "flagNot": "roy_i"
+     },
+     "lines": [
+      "A red-haired man asked me his fortune.",
+      "I told him he'd be famous.",
+      "He said, 'Aye, in a book.",
+      "It's not the same thing.'"
+     ],
+     "set": "roy_i"
+    },
+    {
+     "lines": [
+      "A red-haired man asked me his fortune.",
+      "I told him he'd be famous.",
+      "He said, 'Aye, in a book.",
+      "It's not the same thing.'"
+     ],
+     "set": "roy_i"
+    }
    ]
   },
   "faye": {
@@ -2859,6 +2986,16 @@
    ],
    "after": [
     "WISPLET only lead you home if they like you. Be nice to them."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "That gray stuff on the camp oaks isn't moss,",
+      "and it isn't Spanish.",
+      "It's a cousin of the pineapple.",
+      "It just dresses for the camp."
+     ]
+    }
    ]
   },
   "cole": {
@@ -2893,6 +3030,23 @@
    ],
    "after": [
     "Some nights the cannon beast on the east wall fires by itself. Nobody ever finds the ball."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "My favorite battle to reenact?",
+      "The one where our side stood on a hill and watched.",
+      "Historically accurate, and very restful."
+     ]
+    },
+    {
+     "lines": [
+      "Some say you won. Some say I won.",
+      "And some say nobody won at all.",
+      "My ancestor watched a whole battle from a hill",
+      "once, and never picked a side. Clever man."
+     ]
+    }
    ]
   },
   "ana": {
@@ -2921,8 +3075,29 @@
    "lose": [
     "And that concludes the tour."
    ],
+   "loseAlt": [
+    {
+     "when": {
+      "chance": 0.5
+     },
+     "lines": [
+      "Never once taken by force, this fort.",
+      "Until just now, apparently."
+     ]
+    }
+   ],
    "after": [
     "The walls are coquina, shell stone. Cannonballs just sank into it."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "When the colonies up north broke with their king,",
+      "this fort didn't.",
+      "Loyal folks came pouring in from all over.",
+      "The town ran out of beds."
+     ]
+    }
    ]
   },
   "hollis": {
@@ -2947,6 +3122,16 @@
    ],
    "before": [
     "I walk this road every week. Never the same way twice!"
+   ],
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true
+     },
+     "lines": [
+      "You again! I came a different way this time, honest."
+     ]
+    }
    ],
    "lose": [
     "Turned around again..."
@@ -2977,6 +3162,16 @@
    ],
    "before": [
     "The camp told me I'd meet a rival today!"
+   ],
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true
+     },
+     "lines": [
+      "The camp said I'd meet my rival again today!"
+     ]
+    }
    ],
    "lose": [
     "They didn't say I'd lose."
@@ -3115,6 +3310,41 @@
    ],
    "after": [
     "The road north's closed, but PRAIRIETON's worth the wait."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "flagNot": "roy_m"
+     },
+     "lines": [
+      "Tall fellow, red hair, passed through.",
+      "Wouldn't give his last name.",
+      "Said it used to be against the law.",
+      "I didn't ask which law."
+     ],
+     "set": "roy_m"
+    },
+    {
+     "when": {
+      "months": [
+       2
+      ]
+     },
+     "lines": [
+      "Every February we ride the old cattle trail.",
+      "Clear across the region. Six days in the saddle.",
+      "Great-granddad did it for money. I do it for fun."
+     ]
+    },
+    {
+     "lines": [
+      "Tall fellow, red hair, passed through.",
+      "Wouldn't give his last name.",
+      "Said it used to be against the law.",
+      "I didn't ask which law."
+     ],
+     "set": "roy_m"
+    }
    ]
   },
   "sable": {

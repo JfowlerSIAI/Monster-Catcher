@@ -633,6 +633,15 @@
    "after": [
     "I sometimes still hear purring by the window."
    ],
+   "afterAlt": [
+    {
+     "lines": [
+      "I gave readings in the red house",
+      "for forty years. HESTER keeps it now.",
+      "She says my SEANCAT still naps in the window."
+     ]
+    }
+   ],
    "reward": {
     "money": 3000,
     "item": "herb_elixir",
@@ -669,11 +678,30 @@
     "Letters from the fort... yes. I can feel them waiting to be read.",
     "Thank you. Take this for the long walk."
    ],
+   "toAfterAlt": [
+    {
+     "lines": [
+      "The fort letters all found their families.",
+      "Even the one to \"whoever reads this.\"",
+      "That turned out to be me."
+     ]
+    }
+   ],
    "thanks": [
     "MADAME SOL has them? Good. Some letters deserve to arrive, even late."
    ],
    "after": [
     "The drills on the wall stopped for a night after that. Funny."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "My uncle always passes his teacup",
+      "over the water jug before he sips.",
+      "A toast to a king who isn't here, he says.",
+      "Hasn't been for a long while."
+     ]
+    }
    ],
    "reward": {
     "money": 2500,
@@ -756,6 +784,14 @@
    "deliverLines": [
     "My cloak! The stars on the hem are sewn just right...",
     "The spirits will approve. Take this, with my thanks."
+   ],
+   "toAfterAlt": [
+    {
+     "lines": [
+      "I wear the cloak for every reading now.",
+      "It feels haunted. In the nicest way."
+     ]
+    }
    ],
    "thanks": [
     "MADAME VEY loved it? She sent a note saying the cloak \"feels haunted.\" Perfect!"
