@@ -915,7 +915,10 @@ function buildBeach() {
     },
   };
 }
-function roomsMid() { } // rooms inside Grovepoint and the mid-coast areas
+function roomsMid() { // rooms inside Grovepoint and the mid-coast areas
+  AREAS.grove_green = buildGroveGreen();
+  AREAS.grove_red = buildGroveRed();
+}
 function buildGrove() {
   const W = 34, H = 28, m = newArea(W, H);
   fill(0, 0, W, 2, 'T'); fill(0, H - 2, W, 2, 'T'); fill(0, 0, 2, H, 'T'); fill(W - 2, 0, 2, H, 'T');
@@ -929,6 +932,7 @@ function buildGrove() {
   fill(19, 2, 2, 1, 'T'); fill(2, 24, 2, 2, 'T');
   for (const [a, b] of [[14, 4], [19, 11], [13, 16], [24, 24], [10, 25], [3, 12]]) m[b][a] = '*';
   for (const [a, b] of [[15, 9], [23, 10], [28, 20]]) m[b][a] = 'Y';
+  m[15][27] = 'N';                                                                   // dock notice post
   return {
     name: 'GROVEPOINT', MW: W, MH: H, map: m, route: null, start: [16, 25],
     signs: [
@@ -944,13 +948,85 @@ function buildGrove() {
       { x: 9, y: 3, w: 5, h: 5, art: 'gymGrove', door: [11, 7], enter: ['gym2', 5, 12] },
       { x: 19, y: 4, w: 5, h: 5, art: 'healHall', door: [21, 8], enter: ['center_g', 5, 7] },
       { x: 24, y: 3, w: 5, h: 6, art: 'stall', door: [26, 8], shop: 'grove_market' },
-      { x: 19, y: 17, w: 5, h: 5, art: 'houseRed', door: [21, 21], text: ['Nobody\'s home. A basket of oranges sits by the door.'] },
-      { x: 24, y: 17, w: 5, h: 5, art: 'houseGreen', door: [26, 21], text: ['It\'s locked. A note: "Picking in the grove. Back by noon."'] },
+      { x: 19, y: 17, w: 5, h: 5, art: 'houseRed', door: [21, 21], // a winter house: open on winter evenings, shut up for the summer
+        get enter() { return groveRedOpen() ? ['grove_red', 3, 5] : undefined; },
+        get text() { const t = ['Nobody\'s home. A basket of oranges sits by the door.'];
+          return cond({ months: [5, 6, 7, 8, 9, 10] }) ? t.concat(['A note: "Gone north till November.', 'Please water the hibiscus. V & B."'])
+            : cond({ hours: [7, 18] }) ? t.concat(['From the porch, a man calls out:', '"Door sticks. Come by after supper!"']) : t; } },
+      { x: 24, y: 17, w: 5, h: 5, art: 'houseGreen', door: [26, 21], // open except while she is out picking (6:00-11:59)
+        get enter() { return groveGreenHome() ? ['grove_green', 3, 5] : undefined; }, text: ['It\'s locked. A note: "Picking in the grove. Back by noon."'] },
     ],
     npcs: [
-      ['elder', 9, 15, ['These groves have fed the coast for a hundred years.', 'BLOSSBEE pollinate them, RINDLET roll out of them.']],
-      ['girl', 22, 12, ['Gym Leader CLEM never lets a fight slow down.', 'Her team keeps getting faster and faster!']],
-      ['boy', 12, 22, ['The oranges here are sour until winter. Then they\'re perfect.']],
+      ['elder', 9, 15, () => altLines(['These groves have fed the coast for a hundred years.', 'BLOSSBEE pollinate them, RINDLET roll out of them.'], [
+        { when: { date: '6-10' }, lines: ['A white rose? A few of us old-timers always wear one...', '...on the tenth of June.', 'It\'s somebody\'s birthday.', 'Somebody who never quite made it home.'] },
+        { when: { months: [12, 1, 2], hours: [5, 9] }, lines: ['Frost on the grass this morning.', 'The trees came through fine.', 'Oranges are tougher than they look. So are growers.'] },
+        { when: { months: [3, 4], night: false, chance: 0.5 }, lines: ['Smell that? Blossom time.', 'In spring the BLOSSBEE work so hard the whole grove hums.'] },
+        { lines: ['The big freeze, the winter of \'94...', '...killed the groves up north. Every tree.', 'A lady on the south coast mailed a sprig...', '...of orange blossom to a railroad man.', 'Proof her coast hadn\'t frozen.', 'He laid track all the way down to see.'] },
+      ], 'grove-elder')],
+      ['girl', 22, 12, () => altLines(['Gym Leader CLEM never lets a fight slow down.', 'Her team keeps getting faster and faster!'], [
+        { when: { weather: 'rain' }, lines: ['Rain again!', 'CLEM says the groves drink it up and grow while we sleep.'] },
+        { when: { has: 'blossom', chance: 0.5 }, lines: ['You beat CLEM? She went straight back out to train.', 'I\'ve never seen her smile so much after losing.'] },
+        { when: { quest: 'seed_spray', chance: 0.3 }, lines: ['HAL\'s trees look better than they have in years.', 'Somebody finally brought him that SKILL SEED.'] },
+        { when: { night: true }, lines: ['The INN lamp stays lit all night.', 'The nurse says monsters don\'t keep hours.', 'So neither does she.'] },
+      ], 'grove-girl')],
+      ['boy', 12, 22, () => altLines(['The oranges here are sour until winter. Then they\'re perfect.'], [
+        { when: { months: [12, 1, 2] }, lines: ['It\'s winter! Told you. Try one now. Perfect, right?'] },
+        { when: { months: [6, 7, 8, 9] }, lines: ['In summer the trees are full of little green oranges.', 'Hard as rocks. I checked. Don\'t check.'] },
+        { when: { badges: 3, chance: 0.3 }, lines: ['That\'s a lot of badges. Can I hold one?', 'I\'ll give it right back. Probably.'] },
+        { when: { night: true }, lines: ['Mom says come home when the streetlight comes on.', 'We don\'t have a streetlight. I just go when she yells.'] },
+      ], 'grove-boy')],
+      // the survey-taker: here until the second badge
+      ['clerk', 18, 11, ['Survey two: do the orange trees ever talk to you?', 'Four percent: yes. One percent: "only in winter."', 'I\'ve stopped asking follow-ups.'], undefined, { when: () => badges.length <= 1, still: true, dir: 'right' }],
+      // winter people at the red house: out front by day, Nov-Apr
+      ['angler', 20, 23, () => altLines(['Back for the winter!', 'Up north the snow\'s up to the windowsills.', 'Two days in the car. We stopped once, for oranges.'], [
+        { when: { weather: 'rain' }, lines: ['A little rain! Bev says it beats shoveling. Bev is right.'] },
+        { when: { months: 4, chance: 0.5 }, lines: ['Couple more weeks, then back up north.', 'The snow should be gone by then. Mostly.'] },
+      ], 'grove-vern'), undefined, { when: () => cond({ months: [11, 12, 1, 2, 3, 4], hours: [7, 18] }), still: true, dir: 'up' }],
+      // the green-house picker, out in the north grove until noon
+      ['gardener', 4, 6, () => altLines(['Can\'t stop long. Noon comes fast in the grove.', 'Pick from the bottom of the tree up.', 'Saves your knees for later.'], [
+        { when: { months: [12, 1, 2], hours: [6, 8] }, lines: ['Ice on the leaves this morning.', 'Gloves on, and keep picking.'] },
+        { when: { weather: 'rain' }, lines: ['Wet fruit bruises. I\'ll pick the low ones and hope.'] },
+      ], 'grove-picker'), undefined, { when: () => !groveGreenHome() }],
+      // the reef boat captain, on the shore by the dock
+      ['sailor', 28, 12, () => altLines(['Every key out past the bridges...', '...has declared itself a country at least once.', 'Most of them surrendered the same afternoon...', '...and asked for foreign aid.'], [
+        { when: { flagNot: 'grove_capt', has: 'blossom' }, set: 'grove_capt', lines: ['Speed, bonnie boat, like a bird on the wing...', 'Oh! Just humming.', 'The REEF boat leaves whenever you\'re ready.'] },
+        { when: { flagNot: 'grove_capt' }, set: 'grove_capt', lines: ['Speed, bonnie boat, like a bird on the wing...', 'Oh! Just humming.', 'Earn CLEM\'s BLOSSOM BADGE and I\'ll run you out to the REEF.'] },
+        { when: { night: true }, lines: ['Night crossing? The wake glows all the way out.', 'Lean over the side and you\'ll see.'] },
+        { when: { weather: 'rain' }, lines: ['Little rain never stopped a boat.', 'Wreck divers like it. Fewer tourists.'] },
+      ], 'grove-captain'), undefined, { still: true, dir: 'down' }],
+      ['keeper', 24, 16, ['I\'m from a little colony across the bay.', 'Nobody owns a lot. We lease them from the colony.', 'The founders said it had a fair hope of working.', 'It did, so the name stuck.'], undefined, { when: () => cond({ hours: [6, 20] }), still: true, dir: 'up' }],
+      ['grower', 23, 11, ['My grove\'s worth twice what I paid for it.', 'Did I grow better oranges? No.', 'They built a boat dock.'], undefined, { still: true, dir: 'right' }],
+      // a visitor who travels town to town: here while the player holds exactly two badges
+      ['scholar', 24, 11, () => altLines(['You hear that? The dock made her rich.', 'Now: who paid for the dock?'], [
+        { when: { date: '9-2' }, lines: ['Today is the birthday of a great man.', 'You\'ve likely never heard of him.', 'That\'s rather the problem, you see.'] },
+      ], 'grove-visitor'), undefined, { when: () => badges.length === 2, still: true, dir: 'left' }],
+      ['girl', 27, 12, ['Nobody ever argues with my uncle about his land ideas.', 'They just never stay long enough to hear them.']],
+      ['watcher', 14, 16, () => altLines(['Why pine for a MONARCH that flies off every winter?', 'The QUEEN stays in Sabalia all year round.', 'Some of us value loyalty.'], [
+        { when: { weather: 'rain' }, lines: ['No butterflies in the rain.', 'They hang under the leaves and wait.', 'So do I. Under the INN roof.'] },
+      ], 'grove-butterflies'), undefined, { when: () => cond({ hours: [7, 19] }) }],
+      ['keeper2', 15, 8, ['White blossoms on a cream field. Metal on metal!', 'It\'s lovely. It\'s also against every rule of heraldry.', 'Don\'t tell CLEM I said so.'], undefined, { when: () => cond({ hours: [6, 20] }), still: true, dir: 'left' }],
+      ['grower', 2, 12, () => altLines(['The RIDGE growers aren\'t bad folks.', 'They\'ve just got the water numbers wrong.', 'We ought to sit down together with a good map.', 'It\'s all a misunderstanding.'], [
+        { when: { weather: 'rain' }, lines: ['Rain! Nobody\'s arguing about water today.', 'Give it till Thursday.'] },
+      ], 'grove-water'), undefined, { still: true, dir: 'down' }],
+      ['picker', 26, 16, () => altLines(['Oranges go out on the morning boat.', 'Empty crates come back on the evening one. Every day.'], [
+        { when: { months: [12, 1, 2, 3] }, lines: ['Busiest time of year. Every crate on the coast is full.'] },
+        { when: { weather: 'rain' }, lines: ['Wet crates weigh double. My back knows.'] },
+      ], 'grove-dockhand'), undefined, { when: () => cond({ hours: [6, 17] }), still: true, dir: 'up' }],
+      ['bugkid', 8, 24, () => altLines(['A RINDLET fell off a tree and rolled away.', 'I\'ve been chasing it since breakfast. It\'s winning.'], [
+        { when: { weather: 'rain' }, lines: ['RINDLET roll faster in the rain.', 'I give up for today.'] },
+      ], 'grove-chaser'), undefined, { when: () => cond({ hours: [7, 19] }) }],
+      ['beach', 28, 24, () => altLines(['On a still night you can see the glow from right here.', 'The whole lagoon, flickering. Better than fireworks.'], [
+        { when: { months: [11, 12, 1, 2, 3, 4, 5] }, lines: ['Cold nights, the glow out there goes rainbow.', 'COMBGLIM, the captain says. I just call it pretty.'] },
+      ], 'grove-shore'), undefined, { when: () => isNight(), still: true, dir: 'right' }],
+    ],
+    reads: [
+      { x: 27, y: 15, get text() { return altLines(['DOCK BOARD', 'REEF BOAT: leaves when you\'re ready.', 'Comes back when you are.'], [
+        { when: { months: [12, 1, 2] }, lines: ['DOCK BOARD', 'FREEZE WATCH tonight. Check your sprinklers.', 'Captain, check your hat.'] },
+        { lines: ['DOCK BOARD', 'FOR SALE: orange crates, lightly used.', 'Smell included, no charge.'] },
+        { lines: ['DOCK BOARD', 'LOST: straw hat, blew off the dock.', 'If found, it is probably in the lagoon.'] },
+        { lines: ['DOCK BOARD', 'Whoever keeps leaving oranges on the captain\'s seat:', 'he knows it\'s you.'] },
+      ], 'grove-board'); } },
+      { x: 13, y: 23, text: ['A tag is nailed to the trunk: "OLD SUE. Still bearing."', 'She has more oranges than the young trees around her.'] },
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 16 && nx <= 17) return ['beach', nx - 7, 0];
@@ -961,13 +1037,64 @@ function buildGrove() {
     },
   };
 }
+// Grovepoint houses: the green house is open except 6:00-11:59 (its owner is out picking); the red house is a winter
+// house, open Nov-Apr after dark and shut May-Oct. Rooms are registered in roomsMid().
+function groveGreenHome() { return !cond({ hours: [6, 11] }); }
+function groveRedOpen() { return cond({ months: [11, 12, 1, 2, 3, 4], night: true }); }
+function buildGroveGreen() {
+  return buildRoom({ name: 'GREEN HOUSE', out: ['grove', 26, 22],
+    rows: ['WWwWWNWW',
+           'Wzb...pW',
+           'W......W',
+           'W..th..W',
+           'W....rrW',
+           'W..mm..W'],
+    npcs: [['gardener', 5, 2, () => altLines(['Back by noon, like the note says.', 'Every day since I was twelve.', 'Fruit picks best while it\'s cool.', 'By noon the grove is an oven.'], [
+      { when: { hours: [22, 5] }, lines: ['It\'s the middle of the night.', 'Pickers are up at five, you know.', 'Shut the door gently on your way out.'] },
+      { when: { hours: [18, 21] }, lines: ['Feet up, supper done. Best part of a picking day.'] },
+      { when: { months: 10, chance: 0.5 }, lines: ['The winter people next door come back next month.', 'I always leave a basket of oranges on their step.'] },
+      { when: { months: 11, chance: 0.5 }, lines: ['VERN and BEV are back next door. I left them a basket.', 'VERN says he could smell it from the road.'] },
+      { lines: ['Picking is mostly ladders. Up, down, move it, up, down.', 'The oranges are the easy part.'] },
+    ], 'grove-green-home'), undefined, { when: groveGreenHome, still: true, dir: 'down' }]],
+    reads: [
+      { x: 5, y: 0, text: ['PICKING TICKETS', 'Boxes picked, by the day. The best day is circled twice.', 'It was a Tuesday.'] },
+      { x: 2, y: 1, text: ['Seed catalogs and a ladder repair manual.', 'Also one very thick book about oranges.'] },
+      { x: 3, y: 3, text: ['A canvas picking bag, folded on the table.', 'It still smells of oranges.'] },
+      { x: 1, y: 1, text: ['The bed is made up tight. Pickers are up before the sun.'] },
+    ] });
+}
+function buildGroveRed() {
+  return buildRoom({ name: 'RED HOUSE', out: ['grove', 21, 22],
+    rows: ['WWwWWwWW',
+           'Wzz.b.pW',
+           'W......W',
+           'W.tt...W',
+           'W....rrW',
+           'W..mm..W'],
+    npcs: [['angler', 5, 3, () => altLines(['Evening! Bev turned in early. Sun all day wears her out.', 'Come by in daylight. I\'m out front, counting POUCHBILL.'], [
+      { when: { months: 4, chance: 0.5 }, lines: ['Packing already.', 'Bev says we go home with more than we brought.', 'Mostly oranges.'] },
+      { lines: ['Up north they ask what we do all winter.', 'I tell them: about the same as up north, minus the shovel.'] },
+    ], 'grove-vern-home'), undefined, { when: groveRedOpen, still: true, dir: 'down' }]],
+    reads: [
+      { x: 3, y: 0, text: ['A calendar. NOV 1 is circled: "ARRIVE."', 'APR 30 is circled: "HOME."', 'The days in between are crossed off, one by one.'] },
+      { x: 4, y: 1, text: ['Paperbacks with sand in the pages.', 'A road atlas, folded open at the long way down.'] },
+      { x: 2, y: 3, text: ['A basket of oranges.', 'The tag says: "Welcome back! From next door."'] },
+      { x: 1, y: 1, text: ['Two beds pushed together. Two sun hats hang on the posts.'] },
+    ] });
+}
 // Gym 2 (Grovepoint, Bug/Grass): an indoor orange orchard. Rows of trees with gaps; gym team stands at the row ends.
 function buildGym2() {
   const m = ['WWWWWWWWWWWW', 'W....OO....W', 'W..........W', 'WOOOO..OOOOW', 'W..........W', 'WOOOOOOO...W', 'W..........W', 'W...OOOOOOOW', 'W..........W', 'WOOOOOOO...W', 'W..........W', 'Wp........pW', 'W..........W', 'W....mm....W'].map(r => r.split(''));
   return {
     name: 'GROVEPOINT GYM', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
     signs: [], buildings: [],
-    npcs: [['boy', 2, 12, ['Gym guide here! CLEM uses BUG and GRASS types, and her team is FAST.', 'Talk to her pickers for tips. Then weave through the rows to reach her!']]],
+    npcs: [['boy', 2, 12, () => altLines(['Gym guide here! CLEM uses BUG and GRASS types, and her team is FAST.', 'Talk to her pickers for tips. Then weave through the rows to reach her!'], [
+      { when: { has: 'blossom', chance: 0.5 }, lines: ['You beat CLEM! The pickers can\'t stop talking about it.', 'Come back with more badges. Her swarm grows with you.'] },
+    ], 'gym2-guide')]],
+    reads: [
+      { x: 9, y: 0, text: ['GYM RULES', '1. No picking the fruit. 2. No climbing the trees.', '3. A RINDLET falling on your head is not a battle.'] },
+      { x: 1, y: 11, text: ['A potted orange seedling.', 'The label on the pot says "NEXT YEAR\'S GYM."'] },
+    ],
     exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['grove', 11, 8]; },
   };
 }
@@ -1035,17 +1162,53 @@ function buildLagoon() {
     'TTTTTTTTTT::TTTTTTTTTTTTTTTTTTTT',
   ];
   const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length; fillMap = m;
+  m[8][16] = 'B';                                                                    // one-plank viewing step off the first loop
+  m[3][14] = 'N'; m[20][15] = 'N';                                                   // notice posts: shore road, tour landing
   return {
     name: 'GLOWWATER LAGOON', MW: W, MH: H, map: m, route: 'lagoon', start: [10, 46], glow: true,
     signs: [
       { x: 12, y: 43, text: ['GLOWWATER LAGOON', 'NORTH: Cape Halcyon   SOUTH: Grovepoint'] },
       { x: 12, y: 2, text: ['NORTH: CAPE HALCYON', 'Cross the bridge to the Space Coast.'] },
       { x: 13, y: 9, text: ['LAGOON BOARDWALK', 'Mangroves, seagrass and over 2,000 kinds of animals.'] },
+      { x: 24, y: 45, text: ['FUTURE SITE OF LAGOON HEIGHTS', 'Waterfront homesites, selling fast!', 'Every lot dry at low tide.'] },
     ],
     buildings: [],
-    npcs: [
-      ['elder', 13, 8, ['On summer nights tiny GLOWMOTE make every ripple flash blue.', 'In the cool months COMBGLIM drift in and shimmer like rainbows.']],
-      ['boy', 16, 25, ['MANAWEE graze the seagrass right under this boardwalk.', 'Slow down when you see one!']],
+    npcs: [ // lines change after dark and with the season (what glows: Jun-Sep, October, Nov-May)
+      ['elder', 13, 8, () => altLines(['On summer nights tiny GLOWMOTE make every ripple flash blue.', 'In the cool months COMBGLIM drift in and shimmer like rainbows.'], [
+        { when: { hours: [18, 20] }, lines: ['When a rocket goes up at dusk...', '...the smoke catches the last of the sunlight.', 'It blooms over the lagoon like a giant COMBGLIM.', 'The real ones get jealous.'] },
+        { when: { night: true, months: [6, 7, 8, 9] }, lines: ['There. See it? Every ripple, blue.', 'That\'s GLOWMOTE. Millions of them, thinking one thought.'] },
+        { when: { night: true, months: 10 }, lines: ['October: blue sparks AND rainbows.', 'GLOWMOTE and COMBGLIM, both at once. Only this month.'] },
+        { when: { night: true }, lines: ['Cold water tonight. That shimmer is COMBGLIM.', 'Scoop one up and it turns to clear glass. Put it back.'] },
+      ], 'lagoon-elder')],
+      ['boy', 16, 25, () => altLines(['MANAWEE graze the seagrass right under this boardwalk.', 'Slow down when you see one!'], [
+        { when: { night: true }, lines: ['Shh. A MANAWEE is sleeping right under us.', 'Hear it humming? Mom says that\'s how they snore.'] },
+        { when: { months: [11, 12, 1, 2, 3] }, lines: ['In winter the MANAWEE crowd round the warm outflow...', '...by the power plant.', 'Best hot tub on the coast, and they never pay the bill.'] },
+      ], 'lagoon-boy')],
+      ['sailor', 7, 13, () => altLines(['Everyone says buy land, they aren\'t making any more of it.', 'Then what do they think my dredge does all day?'], [
+        { when: { night: true }, lines: ['Dredge is off for the night.', 'Too many little lights in the water.', 'Feels rude to churn them up.'] },
+      ], 'lagoon-dredge'), undefined, { still: true, dir: 'down' }],
+      ['hiker', 14, 21, ['Glowing water? I\'ll want a proper study.', 'Controls. A second lagoon to compare.', 'CAPTAIN LOU says his tour is the best on the coast.', 'Well, obviously. Everyone knows that.'], undefined, { still: true, dir: 'right' }],
+      ['tourist', 14, 23, () => altLines(['First night tour!', 'CAPTAIN LOU says keep your hands in the boat.', 'Then he says stir the water with your hand. I\'m confused.'], [
+        { when: { weather: 'rain' }, lines: ['Rain on a glow tour. Every drop lights up when it lands!'] },
+        { when: { quest: 'crate_lagoon', chance: 0.5 }, lines: ['CAPTAIN LOU handed out oranges on the boat.', 'Real GROVEPOINT oranges! I ate three.'] },
+      ], 'lagoon-tourist'), undefined, { when: () => isNight(), still: true, dir: 'up' }],
+      ['watcher', 16, 8, () => altLines(['For a hundred years they called the VICEROY a copycat.', 'A harmless pretender.', 'Then someone finally checked with the birds.', 'Every bit as bitter as the real thing!'], [
+        { when: { night: true }, lines: ['Butterflies roost at night. So should I, really.', 'But the VICEROY SOCIETY never misses a glow.'] },
+      ], 'lagoon-butterflies'), undefined, { still: true, dir: 'right' }],
+      ['artist', 6, 6, () => altLines(['I paint the lagoon every day. It never sits still.', 'The water, I mean. The ROOTWADE never move.'], [
+        { when: { night: true }, lines: ['You can\'t paint the glow. I\'ve tried.', 'It just looks like blue paint.'] },
+        { when: { weather: 'rain' }, lines: ['Rain makes the colors run. Today I\'m painting the rain.'] },
+      ], 'lagoon-artist')],
+      ['beach', 8, 39, () => altLines(['I\'m counting MANAWEE. Four so far.', 'One of them might be a log.'], [
+        { when: { night: true }, lines: ['Mom says I can stay till the glow comes up. Then bed.'] },
+      ], 'lagoon-counter')],
+      ['bugkid', 13, 18, () => altLines(['ROOTWADE walk on their roots! I tried it.', 'I fell in.'], [
+        { when: { weather: 'sun' }, lines: ['Too hot! Even the POUCHBILL are just floating.'] },
+      ], 'lagoon-bugkid')],
+    ],
+    reads: [
+      { x: 14, y: 3, text: ['LAGOON FISH FARMERS: MINUTES', 'Motion: everyone buys a water filter. Agreed by all.', 'Order of who buys first: no agreement.', 'Lagoon a little greener than last year: noted.', 'Others should go first: agreed by all.', 'Coffee: fine.', 'Hold the same meeting next year: carried.'] },
+      { x: 15, y: 20, text: ['CAPTAIN LOU\'S GLOW TOURS', 'Nightly from dusk, off the boardwalk.', 'JUN-SEP: GLOWMOTE. NOV-MAY: COMBGLIM.', 'OCTOBER: both!'] },
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 10 && nx <= 11) return ['grove', nx + 6, 0];
@@ -1097,11 +1260,46 @@ function buildRidge() {
       { x: 3, y: 15, text: ['WEST: BIGWATER', 'The road washed out in the last storm. (Coming soon!)'] },
       { x: 29, y: 4, text: ['RIDGE GROVE', 'Pickers only between the rows. Mind the bees!'] },
       { x: 5, y: 27, text: ['SOUTH: BONE VALLEY PITS', 'Old phosphate diggings and fossil beds.'] },
+      { x: 33, y: 3, text: ['RIDGE SUMMIT. Elevation: about three hundred feet.', 'Climbers are asked to sign the register.'] },
     ],
     buildings: [],
     npcs: [
-      ['elder', 36, 10, ['This ridge was an island once, when the sea was higher.', 'The sand underfoot is old beach. That is why the oranges love it.']],
-      ['bugkid', 8, 26, ['RINDLET roll off the trees when they are ripe.', 'If one bumps you, it means it likes you!']],
+      ['elder', 36, 10, () => { const base = ['This ridge was an island once, when the sea was higher.', 'The sand underfoot is old beach. That is why the oranges love it.'];
+        return altLines(base, [
+          { when: { months: [12, 1, 2], hours: [5, 9] }, lines: ['Frost on the low groves this morning. Not a speck up here.', 'Cold air runs downhill, like water. The ridge stays warm.'] },
+          { lines: base.concat(['There\'s a grove town south of here called FROSTPROOF.', 'They named it that to sell land. Nobody asked the frost.']) },
+        ], 'ridge-elder'); }],
+      ['bugkid', 8, 26, () => altLines(['RINDLET roll off the trees when they are ripe.', 'If one bumps you, it means it likes you!'], [
+        { when: { night: true }, lines: ['At night GLIMMOTH come out. Their wings blink like stars!'] },
+        { when: { weather: 'rain' }, lines: ['RINDLET love puddles. They roll right through them.', 'Then they roll into me. Muddy!'] },
+      ], 'ridge-bugkid')],
+      // the survey-taker: on the ridge until the fourth badge
+      ['clerk', 36, 25, () => altLines(['I\'m surveying hikers on CITRUS RIDGE.', '96% say the view is lovely.', 'The other 4% say they\'re a SKINKLET.', 'I didn\'t even print that box.', 'Every survey I run, same 4%.', 'I\'m starting to think it\'s the same SKINKLET.'], [
+        { when: { weather: 'rain' }, lines: ['Rain kept most people home today.', 'The 4% still turned up.', 'The other 4% say they\'re a SKINKLET.', 'I didn\'t even print that box.', 'Every survey I run, same 4%.', 'I\'m starting to think it\'s the same SKINKLET.'] },
+      ], 'ridge-nell'), undefined, { when: () => badges.length <= 3, still: true, dir: 'down' }],
+      ['grower', 43, 11, () => altLines(['Grovepoint says it\'s all a "misunderstanding."', 'Course they do. That\'s exactly what you\'d say...', '...if you were the ones taking the water.'], [
+        { when: { weather: 'rain' }, lines: ['Rain! Every grower on the ridge is smiling today.', 'Even me.'] },
+      ], 'ridge-water'), undefined, { still: true, dir: 'down' }],
+      ['elder', 30, 17, () => altLines(['My grandfather planted these rows dead straight.', 'They looked grand on the county map.', 'First crop was a marvel. The second never did as well.', 'Trees don\'t read maps.'], [
+        { when: { months: [12, 1, 2, 3], chance: 0.5 }, lines: ['Harvest time. The whole ridge smells like a juice stand.'] },
+      ], 'ridge-rows')],
+      ['watcher', 26, 3, ['Look at the hind wing.', 'A VICEROY has a black line across it. A MONARCH, none.', 'So the pretender is the only one with the line.', 'Make of that what you will.']],
+      ['grower', 32, 4, () => altLines(['Listen at a hive in spring: a new queen toots...', '...and queens still in their cells quack back.', 'Rival claimants, every one.', 'Only one of them gets the throne.'], [
+        { when: { months: [3, 4], chance: 0.5 }, lines: ['Hear that? Spring. The hives are fit to burst.'] },
+      ], 'ridge-hives'), undefined, { still: true, dir: 'left' }],
+      ['hiker', 17, 3, ['A runaway prince once hid in this oak from the soldiers...', '...or so they say.', 'My cousin in GROVEPOINT swears it was her oak.', 'That prince got around.'], undefined, { still: true, dir: 'right' }],
+      ['picker', 18, 15, () => altLines(['Break time.', 'Sit in the shade between the rows. The ridge goes quiet.'], [
+        { when: { weather: 'sun' }, lines: ['Hot one. Even the SKINKLET are diving under the sand.'] },
+        { when: { quest: 'crate_cape', chance: 0.4 }, lines: ['JUNE\'s juice made it all the way to the CAPE?', 'She\'ll be telling us about it for a month.'] },
+        { when: { months: [12, 1, 2] }, lines: ['Peak season. IDA picks twice as fast as me.', 'Don\'t tell her I said that.'] },
+        { when: { months: [6, 7, 8, 9] }, lines: ['Summer is slow on the ridge. Hot, and nothing to pick.', 'We mend ladders and nap.'] },
+      ], 'ridge-picker')],
+      ['engineer', 5, 15, () => altLines(['The BIGWATER road washed out clean.', 'We\'re waiting on gravel. And trucks. And weather.'], [
+        { when: { weather: 'rain' }, lines: ['Rain again. This is how it washed out the first time.'] },
+      ], 'ridge-crew'), undefined, { still: true, dir: 'left' }],
+    ],
+    reads: [
+      { x: 26, y: 11, text: ['A ribbon is tied round this tree. A tag: "MINE. - IDA"'] },
     ],
     exit(nx, ny) {
       if (nx >= W && ny >= 13 && ny <= 14) return ['grove', 0, ny];
@@ -1439,8 +1637,29 @@ function buildReef() {
     ],
     buildings: [],
     npcs: [
-      ['sailor', 7, 15, ['Boat back to GROVEPOINT leaves whenever you like.', 'Just walk back down the dock.']],
-      ['elder', 9, 22, ['On foggy nights you can hear singing from the wreck.', 'BILGEWISP rise out of the old timbers and hum along.']],
+      ['sailor', 7, 15, () => { const base = ['Boat back to GROVEPOINT leaves whenever you like.', 'Just walk back down the dock.'];
+        return altLines(base, [
+          { when: { chance: 0.125 }, lines: base.concat(['Out in the KEYS, a tourist once said one sentence...', '...at dinner that everybody already knew.', 'A hundred days later, a hundred islanders...', '...all wanted my ferry the same morning.']) },
+          { lines: ['Biggest thing I ever reeled in?', 'Half of a rocket\'s nose cone.', 'A crew came out in a fast boat and asked for it back.', 'Very polite.'] },
+        ], 'reef-sailor'); }],
+      ['elder', 9, 22, () => altLines(['On foggy nights you can hear singing from the wreck.', 'BILGEWISP rise out of the old timbers and hum along.'], [
+        { when: { weather: 'rain' }, lines: ['Weather like this sank the fleet.', 'Three hundred years on, the sea still hasn\'t settled.'] },
+        { when: { night: true }, lines: ['Hear that? No? Wait for the fog. Then you\'ll hear it.'] },
+      ], 'reef-elder')],
+      ['sailor', 11, 15, () => altLines(['LAND HO!'], [{ when: { night: true }, lines: ['LAND HO! ...Sorry. Habit. We landed hours ago.'] }], 'reef-deckhand'), undefined, { still: true, dir: 'right' }],
+      ['hiker', 12, 15, ['Improved or unimproved?'], undefined, { still: true, dir: 'left' }],
+      ['pilot', 20, 1, ['Out in the KEYS, every island makes its own rules.', 'Don\'t like yours? Walk one bridge over.', 'That\'s about all the government there is.'], undefined, { still: true, dir: 'down' }],
+      ['birder', 31, 6, () => altLines(['GULLIT follow every boat out here.', 'They can tell which ones have sandwiches.'], [
+        { when: { weather: 'rain' }, lines: ['Rain. The GULLIT have all gone quiet.', 'Even they take a day off.'] },
+      ], 'reef-gulls')],
+      ['beach', 26, 24, () => altLines(['Wreck diving is mostly waiting.', 'For the tide, for the light, for the COINCLAW to move.'], [
+        { when: { night: true }, lines: ['No diving at night. The BILGEWISP get curious.'] },
+      ], 'reef-diver'), undefined, { still: true, dir: 'left' }],
+    ],
+    reads: [
+      { x: 13, y: 2, text: ['A cannon, crusted over with coral.', 'A BEAKFIN is nibbling at the muzzle.'] },
+      { x: 23, y: 12, text: ['Ballast stones from the old fleet.', 'The tide piles them up a little higher every year.'] },
+      { x: 16, y: 24, text: ['An anchor fluke sticks up out of the sand.', 'The rest of it goes down a long way.'] },
     ],
     exit(nx, ny) { if (nx < 0 && ny >= 13 && ny <= 14) return ['grove', AREAS.grove.MW - 1, ny]; },
   };
@@ -1481,6 +1700,7 @@ function buildBone() {
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
   ];
   const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  m[7][8] = 'N';                                                                     // old shift board by the diggings
   return {
     name: 'BONE VALLEY PITS', MW: W, MH: H, map: m, route: 'bone_valley', start: [6, 1],
     signs: [
@@ -1489,8 +1709,30 @@ function buildBone() {
     ],
     buildings: [],
     npcs: [
-      ['elder', 9, 12, ['The pits dug up teeth the size of your hand.', 'TOOTHSHARD float right out of the spoil piles at night.']],
-      ['ranger', 31, 12, ['That white stack drips something nasty.', 'GYPSOOZE ooze out of it. Grass never grows back where they crawl.']],
+      ['elder', 9, 12, () => altLines(['The pits dug up teeth the size of your hand.', 'TOOTHSHARD float right out of the spoil piles at night.'], [
+        { when: { night: true }, lines: ['There. See them? Little black teeth, floating.', 'Don\'t wave. They take it personally.'] },
+      ], 'bone-elder')],
+      ['ranger', 31, 12, () => altLines(['That white stack drips something nasty.', 'GYPSOOZE ooze out of it. Grass never grows back where they crawl.'], [
+        { when: { weather: 'sand' }, lines: ['Sand in the wind today. Cover your face near the stack.'] },
+        { when: { night: true }, lines: ['The stack glows a little at night.', 'I don\'t like to think about why.'] },
+      ], 'bone-ranger')],
+      ['elder', 22, 15, () => altLines(['They dug a fortune out of this valley.', 'Funny thing is, the valley was worth that fortune...', '...before anyone lifted a shovel.'], [
+        { when: { weather: 'sand' }, lines: ['Dust like this, every day, for forty years.', 'I don\'t miss the dust. I miss the noise, a little.'] },
+      ], 'bone-oldhand')],
+      ['hiker', 34, 9, ['My family has always tipped our hats to moles.', 'Even BUCKETLING.', 'Something about a molehill and a king\'s horse, long ago.', 'We were on the mole\'s side.'], undefined, { still: true, dir: 'down' }],
+      // the survey-taker, at the end of her rounds (six badges or more)
+      ['clerk', 10, 25, ['I finally surveyed the SKINKLET themselves.', '96% hissed. 4% said they were people.', 'I\'ve decided to retire.'], undefined, { when: () => badges.length >= 6, still: true, dir: 'down' }],
+      ['beach', 2, 26, () => altLines(['I found a shark tooth! And another. And another.', 'This whole valley used to be ocean, Dad says.'], [
+        { when: { weather: 'sand' }, lines: ['Sandstorm! Good for fossils. The wind digs for you.'] },
+      ], 'bone-kid'), undefined, { when: () => !isNight(), still: true, dir: 'up' }],
+      ['engineer', 31, 25, () => altLines(['We\'re planting the old pits back. Grass first, then pines.', 'Then maybe a lake you can swim in. Someday.'], [
+        { when: { chance: 0.4 }, lines: ['GYPSOOZE keep crawling over the new grass.', 'So we keep planting. They\'re slower than we are.'] },
+        { when: { weather: 'sand' }, lines: ['No planting in this wind. The seed ends up in GROVEPOINT.'] },
+      ], 'bone-planter'), undefined, { when: () => cond({ hours: [7, 17] }), still: true, dir: 'left' }],
+    ],
+    reads: [
+      { x: 8, y: 7, text: ['SHIFT BOARD', 'Last entry: "Pit 9 flooded overnight.', 'Everyone home early."', 'Nobody wrote anything after that.'] },
+      { x: 36, y: 10, text: ['A heap of spoil rock, dug up and left behind.', 'Every chunk is full of tiny fossil shells.'] },
     ],
     exit(nx, ny) { if (ny < 0 && nx >= 6 && nx <= 7) return ['ridge', nx, AREAS.ridge.MH - 1]; },
   };

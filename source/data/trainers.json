@@ -1208,6 +1208,18 @@
    ],
    "after": [
     "POUCHBILL fold their wings and drop like stones. It never gets old."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "night": true
+     },
+     "lines": [
+      "Night birding is mostly listening.",
+      "Something just splashed.",
+      "I'm writing it down as a maybe."
+     ]
+    }
    ]
   },
   "reed": {
@@ -1238,6 +1250,16 @@
    ],
    "after": [
     "PODLING follow my kayak. They're clicking at me, I swear."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "My boat's an old design...",
+      "...named for a Highland outlaw.",
+      "The fellow who drew it paddled it...",
+      "...down half the rivers of Europe."
+     ]
+    }
    ]
   },
   "marisol": {
@@ -1272,6 +1294,17 @@
    ],
    "after": [
     "Come back after dark. The water itself glows when you stir it."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "night": true
+     },
+     "lines": [
+      "Now you see it. Stir the water with your hand.",
+      "Go on. It won't bite. Mostly."
+     ]
+    }
    ]
   },
   "clem": {
@@ -1720,6 +1753,16 @@
    ],
    "after": [
     "RINDLET hide among the ripe fruit. You can only tell them apart when they blink."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "Down the ridge there's a hill...",
+      "...where you stop your cart at the bottom...",
+      "...let off the brake, and it rolls back UP.",
+      "Spookiest hill in Sabalia."
+     ]
+    }
    ]
   },
   "bo": {
@@ -1754,6 +1797,20 @@
    ],
    "after": [
     "BLOSSBEE pass their speed to friends. Watch out when they swap out!"
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "months": [
+       3,
+       4
+      ],
+      "chance": 0.5
+     },
+     "lines": [
+      "Blossom time! My BLOSSBEE barely come home to sleep."
+     ]
+    }
    ]
   },
   "gus": {
@@ -1782,6 +1839,18 @@
    ],
    "before": [
     "The scrub is the best part of the ridge. Let me show you!"
+   ],
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true
+     },
+     "lines": [
+      "Back on the ridge!",
+      "My foot is on my native heath, and my name is GUS!",
+      "...Battle!"
+     ]
+    }
    ],
    "lose": [
     "Whew. I need a water break."
@@ -2579,6 +2648,19 @@
    "before": [
     "Every doubloon on this bar is MINE!"
    ],
+   "beforeAlt": [
+    {
+     "when": {
+      "rematch": true
+     },
+     "lines": [
+      "The good old rule, the simple plan:",
+      "they should take who have the power...",
+      "...and they should keep who can!",
+      "Every doubloon on this bar is MINE!"
+     ]
+    }
+   ],
    "lose": [
     "Fine. Keep your doubloons."
    ],
@@ -2644,6 +2726,15 @@
    ],
    "after": [
     "TOOTHSHARD are fossil teeth that never stopped biting."
+   ],
+   "afterAlt": [
+    {
+     "lines": [
+      "Grab a sifter on a long pole.",
+      "Down the coast they call it a snow shovel.",
+      "Only snow shovel anybody around here will ever own."
+     ]
+    }
    ]
   },
   "gil": {
@@ -2674,6 +2765,25 @@
    ],
    "after": [
     "BUCKETLING dig holes all day and fill them back in. Just like my old job."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "weather": "sand"
+     },
+     "lines": [
+      "Sand in my teeth.",
+      "Takes me back to when the pits ran."
+     ]
+    },
+    {
+     "lines": [
+      "The big draglines used to walk, you know.",
+      "On feet the size of barges.",
+      "Top speed? We raced a tortoise once.",
+      "The tortoise won."
+     ]
+    }
    ]
   },
   "iris": {

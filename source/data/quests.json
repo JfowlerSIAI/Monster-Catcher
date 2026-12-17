@@ -323,6 +323,15 @@
    "after": [
     "When I grow up I'm going to guard the turtle nests."
    ],
+   "afterAlt": [
+    {
+     "lines": [
+      "I drew a SHELLHATCH for school.",
+      "Teacher said it looks like a rock with legs.",
+      "That's what they LOOK like!"
+     ]
+    }
+   ],
    "reward": {
     "item": "zest_pod",
     "n": 3
@@ -364,6 +373,59 @@
    "after": [
     "Lou says the tours are sold out. Must be the oranges!"
    ],
+   "afterAlt": [
+    {
+     "lines": [
+      "Fruit from the lagoon side...",
+      "...is the sweetest on the coast.",
+      "There's a law about who may print that on a crate.",
+      "Mine qualify. Just."
+     ]
+    }
+   ],
+   "toAfterAlt": [
+    {
+     "when": {
+      "night": true,
+      "months": [
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "lines": [
+      "Summer glow tonight.",
+      "Every paddle stroke lights up blue."
+     ]
+    },
+    {
+     "when": {
+      "night": true,
+      "months": [
+       10
+      ]
+     },
+     "lines": [
+      "October tours are my favorite.",
+      "Blue sparks and rainbows, both."
+     ]
+    },
+    {
+     "when": {
+      "night": true
+     },
+     "lines": [
+      "Cool-water tours are for COMBGLIM.",
+      "Rainbows in the wake, all the way out."
+     ]
+    },
+    {
+     "lines": [
+      "Come back after dark. The tour's on me."
+     ]
+    }
+   ],
    "reward": {
     "money": 1200,
     "item": "orange_peel",
@@ -394,6 +456,27 @@
    ],
    "after": [
     "The trees perked right up. Taste one!"
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "months": [
+       12,
+       1,
+       2
+      ],
+      "hours": [
+       19,
+       6
+      ]
+     },
+     "lines": [
+      "Freeze tonight. I'll be up till dawn...",
+      "...spraying the trees with water.",
+      "The ice keeps the fruit warm.",
+      "Don't ask me how. Ask a physicist."
+     ]
+    }
    ],
    "reward": {
     "money": 600,
@@ -468,6 +551,21 @@
    ],
    "after": [
     "The best oranges grow on the old sand. Don't ask me why. They just do."
+   ],
+   "afterAlt": [
+    {
+     "when": {
+      "months": [
+       12,
+       1,
+       2
+      ],
+      "chance": 0.5
+     },
+     "lines": [
+      "Juice season! Launch crews buy it by the barrel."
+     ]
+    }
    ],
    "reward": {
     "money": 2000,
