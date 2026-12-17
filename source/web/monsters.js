@@ -1247,7 +1247,7 @@ function runEvos(evo) {
     const steps = [];
     for (const m of evo) steps.push(n => {
       const to = SPECIES[m.id].evolve.to, from = nameOf(m); sfx.happy();
-      say([`What? ${from} is evolving!`, '. . . . . .', '(Press B to stop it.)'], () => { const oldMax = maxHp(m); const was = m.id, oldAb = abilsOf(m).slice(); m.id = to; fixAbility(m); m.hp += maxHp(m) - oldMax; buddy.spr = buddyArt(); const learned = [], newAb = abilsOf(m).filter(x => !oldAb.includes(x)); if (newAb.length) learned.push(`${nameOf(m)} gained the abilit${newAb.length > 1 ? 'ies' : 'y'} ${newAb.map(x => ABIL[x].name).join(' and ')}!`); const offers = []; for (const [l, mv] of SPECIES[to].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) offers.push(nn => offerMove(m, mv, nn));
+      say([`What? ${from} is evolving!`, '. . . . . .', '(Press B to stop it.)'], () => { const oldMax = maxHp(m); const was = m.id, oldAb = abilsOf(m).slice(); m.id = to; fixAbility(m); m.hp = Math.max(m.hp > 0 ? 1 : 0, m.hp + maxHp(m) - oldMax); buddy.spr = buddyArt(); const learned = [], newAb = abilsOf(m).filter(x => !oldAb.includes(x)); if (newAb.length) learned.push(`${nameOf(m)} gained the abilit${newAb.length > 1 ? 'ies' : 'y'} ${newAb.map(x => ABIL[x].name).join(' and ')}!`); const offers = []; for (const [l, mv] of SPECIES[to].moves) if (l === m.lv && !m.moves.some(x => x.id === mv)) offers.push(nn => offerMove(m, mv, nn));
         say([`${from} evolved into ${nameOf(m)}!`].concat(discover(to), learned), () => seq(offers, n)); }, () => say([`Huh? ${from} stopped evolving!`], n));
     });
     seq(steps);
