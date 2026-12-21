@@ -66,7 +66,7 @@ function newMon(id, lv, gender) {
   m.known = m.moves.map(x => x.id); // every move this monster has ever known (for the relearner)
   m.hp = maxHp(m); return m;
 }
-let badges = [], team = [], storage = [], seen = [], caught = [], bag = {}, money = 0, picked = [], scope = null, scopeChain = { id: null, n: 0 }, beaten = [], beatenAt = {}, movesSeen = [], quests = {};
+let badges = [], team = [], storage = [], seen = [], caught = [], bag = {}, money = 0, picked = [], scope = null, scopeChain = { id: null, n: 0 }, beaten = [], beatenAt = {}, movesSeen = [], quests = {}, story = [], champion = false, legendDone = false;
 const TRAINER_RESET = 24 * 3600e3; // v0.18: beaten trainers battle again 24 real hours after their defeat
 const GYM_RESET = 3600e3; // v0.26.5 (Rob): gym trainers and leaders heal and battle again 1 real hour after defeat (badge/gift still once)
 const defeated = id => beatenAt[id] != null && Date.now() - beatenAt[id] < (DATA.trainers[id] && DATA.trainers[id].gym ? GYM_RESET : TRAINER_RESET);
@@ -74,7 +74,7 @@ const ITEMS = DATA.items;
 function loadMonsters(save) {
   if (save && save.team) {
     ({ team, storage = [] } = save); seen = save.seen || [...new Set(team.concat(storage).map(m => m.id))]; caught = save.caught || seen.slice(); // never missing in a real save
-    picked = (save.picked || []).map(k => DATA.legacyPickups[k] || k); scope = save.scope || null; scopeChain = save.scopeChain || { id: null, n: 0 }; beaten = save.beaten || []; beatenAt = save.beatenAt || {}; quests = save.quests || {}; for (const id of beaten) if (beatenAt[id] == null) beatenAt[id] = save.ts || Date.now(); movesSeen = save.movesSeen || []; badges = save.badges || [];
+    picked = (save.picked || []).map(k => DATA.legacyPickups[k] || k); scope = save.scope || null; scopeChain = save.scopeChain || { id: null, n: 0 }; beaten = save.beaten || []; beatenAt = save.beatenAt || {}; quests = save.quests || {}; for (const id of beaten) if (beatenAt[id] == null) beatenAt[id] = save.ts || Date.now(); movesSeen = save.movesSeen || []; badges = save.badges || []; story = save.story || []; champion = !!save.champion; legendDone = !!save.legendDone;
     if (scope) { scope = scope.f ? { f: Object.assign({ nature: null, gd: null }, scope.f) } : null; if (scope && scope.f.ab && !SPECIES[scope.f.id].abilities.includes(scope.f.ab)) scope.f.ab = null; } // v0.23: steps/rustle model -> registered target
     bag = save.bag || { seed_pod: save.pods != null ? save.pods : 10 }; money = save.money != null ? save.money : 300; // pre-v0.5 saves
     for (const old in DATA.legacyItems) if (bag[old]) { giveItem(DATA.legacyItems[old], bag[old]); delete bag[old]; } // retired items (v0.7)
@@ -97,7 +97,7 @@ function loadMonsters(save) {
     for (const m of storage) healMon(m); // after the migrations: healing needs IVs (pre-v0.4 boxes crashed here)
     if (!team.length && storage.length) { const m = storage.shift(); delete m.box; team.push(m); } // a party emptied by hand: the first boxed monster joins
   }
-  else { const m = newMon(1, 5); m.comp = true; team = [m]; storage = []; seen = [1]; caught = [1]; bag = { seed_pod: 10, herb_salve: 2 }; money = 300; picked = []; scope = null; scopeChain = { id: null, n: 0 }; beaten = []; beatenAt = {}; quests = {}; movesSeen = []; badges = []; }
+  else { const m = newMon(1, 5); m.comp = true; team = [m]; storage = []; seen = [1]; caught = [1]; bag = { seed_pod: 10, herb_salve: 2 }; money = 300; picked = []; scope = null; scopeChain = { id: null, n: 0 }; beaten = []; beatenAt = {}; quests = {}; movesSeen = []; badges = []; story = []; champion = false; legendDone = false; }
   lastHealAt = Date.now();
   if (save && save.ts) applyRegen(Math.max(0, Math.min(3600000, Date.now() - save.ts)) || 0); // healing while the app was closed (none if ts isn't a time)
   buddy.spr = buddyArt();
@@ -113,7 +113,7 @@ function fixAbility(m) {
   const f = SPECIES[m.id].female;
   if (f == null) m.gender = null; else if (m.gender !== 'M' && m.gender !== 'F') m.gender = rollGender(m.id);
 }
-function monsterSave() { return { team, storage, seen, caught, bag, money, picked, scope, scopeChain, beaten, beatenAt, quests, movesSeen, badges, ts: Date.now() }; }
+function monsterSave() { return { team, storage, seen, caught, bag, money, picked, scope, scopeChain, beaten, beatenAt, quests, movesSeen, badges, story, champion, legendDone, ts: Date.now() }; }
 const companion = () => team.find(m => m.comp); // v0.26.11 (Rob): follower picked from party (FOLLOW / UNFOLLOW), or none
 const companionName = () => { const c = companion(); return c ? nameOf(c) : 'MOSSLING'; };
 const FOLLOW_SPR = {}, NO_FOLLOW = { none: true };
@@ -453,6 +453,8 @@ function trainerMon(id, [sid, lv], i, n) {
   if (set) { const s = SPECIES[sid], legal = new Set(s.moves.filter(([l]) => l <= lv).map(x => x[1]).concat(s.tutor || [], s.seed || []));
     const ids = set.filter(x => legal.has(x)); for (const x of learnset(sid, lv).reverse()) if (ids.length < MAX_MOVES && !ids.includes(x)) ids.push(x);
     m.moves = ids.slice(0, MAX_MOVES).map(x => ({ id: x, pp: MOVES[x].pp })); m.known = m.moves.map(x => x.id); }
+  const fixed = t.abil && t.abil[sid]; // chosen abilities first, padded from the pool to the normal count
+  if (fixed) { m.abils = rollAbils(sid, fixed); m.abils = fixed.concat(m.abils.filter(a => !fixed.includes(a))).slice(0, Math.max(fixed.length, abilN(sid))); m.hp = maxHp(m); }
   if (t.aceItem && i === n - 1) m.item = t.aceItem;
   else if (t.teamItem && badges.length >= t.teamItem[0]) m.item = t.teamItem[1];
   return m;
@@ -461,7 +463,9 @@ function trainerTeam(id) {
   const t = DATA.trainers[id], b = badges.length; let list = t.team;
   if (t.gym) { const ace = (t.leader ? 14 : 11) + 10 * b, n = t.leader ? Math.min(6, 3 + Math.floor((b + 1) / 2)) : Math.min(4, 2 + Math.floor(b / 3)), pool = t.poolTiers ? t.poolTiers[Math.max(...Object.keys(t.poolTiers).map(Number).filter(k => k <= b))] : t.pool || t.team.map(x => x[0]);
     list = Array.from({ length: n }, (_, i) => [pool[i % pool.length], ace - (n - 1 - i)]); }
-  const band = !t.gym && trainerBand(t), top = Math.max(...list.map(x => x[1])), sh = band ? bandTarget(band) - top : 0;
+  if (t.scale) { const ace = t.scale[0] + t.scale[1] * b, n = Math.min(6, 2 + Math.floor(b / 2)), pool = t.poolTiers[Math.max(...Object.keys(t.poolTiers).map(Number).filter(k => k <= b))].slice(-n);
+    list = pool.map((sid, i) => [sid, ace - (pool.length - 1 - i)]); } // rival: levels follow badges, not the area
+  const band = !t.gym && !t.scale && trainerBand(t), top = Math.max(...list.map(x => x[1])), sh = band ? bandTarget(band) - top : 0;
   return list.map(([sid, lv]) => { const L = clampLv(band ? inBand(lv + sh, band) : lv); return [t.underLevelOk ? sid : evolveFit(sid, L), L]; });
 }
 function wildHeld(m) { let x = Math.random() * 100; for (const [id, pct] of DATA.wildHeld || []) if ((x -= pct) < 0) { m.item = id; return; } }
@@ -973,7 +977,13 @@ function strategyMove(st) {
   if (st.debuff && hpf >= .5) for (const [stat, goal] of Object.entries(st.debuff)) if (B.st.me[stat] > goal) { const u = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === 'lower_foe' && ef(id).stat === stat); if (u) return u; } // v0.46 trickster
   if (st.setup && hpf >= .5 && !heldHook(f, 'choice')) for (const [stat, goal] of Object.entries(st.setup)) if (S[stat] < goal) { const u = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === 'raise_self' && ef(id).stat === stat) || ms.find(id => ef(id).kind === 'raise_self' && ef(id).stat === stat && (ef(id).chance || 100) >= 100 && calcDamage(f, me, 'foe', id)); if (u) return u; }
   if (st.relay && st.setup && !f.relayed && Object.entries(st.setup).every(([k, v]) => S[k] >= v) && bench('foe').length) { const h = ms.find(id => ef(id).kind === 'baton'); if (h) { f.relayed = true; return h; } }
-  if (st.status && !me.status) { const p = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === st.status); if (p) return p; }
+  if (st.status && !me.status) for (const kind of [].concat(st.status)) { const p = ms.find(id => MOVES[id].category === 'status' && ef(id).kind === kind); if (p) return p; }
+  const mine = scOf('me'), own = scOf('foe');
+  if (st.hazard && hpf >= .5) { const h = ms.find(id => ef(id).kind === 'hazard' && (mine[ef(id).hazard] || 0) < (ef(id).hazard === 'spikes' ? 2 : 1)); if (h) return h; }
+  if (st.phaze && bench('me').length && B.phazedAt !== B.turn - 1) { const up = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'].reduce((a, k) => a + B.st.me[k], 0);
+    if (up >= 2 || (Object.keys(HAZ).filter(k => mine[k]).length >= 2 && Math.random() < .4)) { const p = ms.find(id => ef(id).kind === 'phaze'); if (p) { B.phazedAt = B.turn; return p; } } }
+  if (st.weather && wxNow() !== st.weather) { const w = ms.find(id => ef(id).kind === 'weather' && ef(id).weather === st.weather); if (w) return w; }
+  if (st.screen) { const s = ms.find(id => ef(id).kind === 'screen' && !own[ef(id).screen]); if (s) return s; }
   return null;
 }
 // Turn order (v0.13): voluntary switches, items and run attempts resolve first, before any move,
@@ -1051,7 +1061,7 @@ function matchup(m) { const me = lead(); return bestHit(m, me, 'foe') / Math.max
 function aiPick() { const ids = bench('foe'); if (Math.random() < .25) return ids[0]; return ids.reduce((a, b) => matchup(B.trainer.team[b]) > matchup(B.trainer.team[a]) ? b : a); }
 // voluntary trainer switch: only smart picks, not two turns running, and only for a much better matchup
 function foeSwitchChoice() {
-  if (!B.trainer || Math.random() < .25 || isTrapped('foe') || B.st.foe.charge || B.st.foe.recharge) return -1;
+  if (!B.trainer || (B.trainer.def.strategy || {}).noSwitch || Math.random() < .25 || isTrapped('foe') || B.st.foe.charge || B.st.foe.recharge) return -1;
   const ids = bench('foe'); if (!ids.length || (B.st.foe.since != null && (B.turn || 0) - B.st.foe.since < 2)) return -1;
   const cur = matchup(B.foe), best = aiPick();
   return matchup(B.trainer.team[best]) > cur + .5 && cur < 0 ? best : -1;
@@ -1106,7 +1116,8 @@ function checkFaint() {
     if (tr) {
       const t = tr.def, pay = t.pay * Math.max(...tr.team.map(m => m.lv));
       steps.push(n => { money += pay; if (!beaten.includes(tr.id)) beaten.push(tr.id); beatenAt[tr.id] = Date.now(); sfx.save(); say([`You defeated ${trName(t)}!`, ...t.lose.map(l => `${t.name}: "${l}"`), `You got $${pay} for winning!`], n); });
-      if (t.badge && !badges.includes(t.badge)) steps.push(n => { badges.push(t.badge); sfx.levelUp(); const b = BADGES[t.badge];
+      for (const [bid, bt] of Object.entries(DATA.story)) if (bt.battle === tr.id && !story.includes(bid)) steps.push(n => { const got = finishBeat(bid); if (got.length) say(got, n); else n(); });
+      if (t.badge && !badges.includes(t.badge)) steps.push(n => { badges.push(t.badge); placePeople(true); sfx.levelUp(); const b = BADGES[t.badge];
         if (t.gift) giveItem(t.gift, 1);
         say([`You received the ${b.name} BADGE!`].concat(t.gift ? [`${t.name} also gave you a ${itemLabel(t.gift)}.`] : []), n); });
     }
@@ -1178,7 +1189,7 @@ function battleSwitch(i) {
 const podIds = () => Object.keys(bag).filter(id => bag[id] > 0 && ITEMS[id] && ITEMS[id].effect.kind === 'catch');
 const podCount = () => podIds().reduce((a, id) => a + bag[id], 0);
 function podBonus(id, f) { const e = ITEMS[id].effect, c = e.cond; if (!c) return e.mult || 1;
-  const ok = (!c.types || SPECIES[f.id].types.some(t => c.types.includes(t))) && (!c.maxLv || f.lv <= c.maxLv); return (e.mult || 1) * (ok ? e.bonus : 1); }
+  const ok = (!c.types || SPECIES[f.id].types.some(t => c.types.includes(t))) && (!c.maxLv || f.lv <= c.maxLv) && (!c.minLv || f.lv >= c.minLv) && (!c.night || isNight()); return (e.mult || 1) * (ok ? e.bonus : 1); }
 function drawPod(px, py, col) { // seed-pod husk: pointed top with a stem and leaf, colored cap over a pale base, zigzag split seam
   const rows = ['....kk......', '...kgk......', '...kgkkk....', '....kkGGk...', '....kAAk.k..', '...kAaAAk...', '..kAaAAAAk..', '..kAAAAAAk..', '.kAAAAAAAAk.', '.kAkAAkAAkk.', '.kBkBBkBBkBk', '.kBBkkBkkBk.', '..kBBBBBBk..', '..kBbBBBBk..', '...kBBBBk...', '....kkkk....'];
   const P = { k: '#1b1b2a', g: '#5a8a2a', G: '#8ac850', A: col[0], a: '#ffffff', B: col[1], b: '#ffffff' };
@@ -1582,6 +1593,7 @@ function healerMenu() {
 }
 function centerAct(act) {
   if (act === 'heal') return healerTalk();
+  if (act.startsWith('beat:')) return beatTalk(act.slice(5));
   if (act.startsWith('quest:')) return questTalk(act.slice(6));
   if (act.startsWith('qto:')) return questDeliver(act.slice(4));
   if (act === 'relearn') return say(['Relearner: "Remember a move? Free."'], () => pickMon('Which monster?', relearnFor, teachDone));
@@ -2135,8 +2147,10 @@ function drawDetailBody(d, x, y, w) { // fits in ~58px of height
 }
 
 // ---------- trainer card + badges (v0.16) ----------
-const BADGES = { coquina: { name: 'COQUINA', town: 'Beacon Inlet', leader: 'Bea', col: '#f2b48a', col2: '#c8705a' }, blossom: { name: 'BLOSSOM', town: 'Grovepoint', leader: 'Clem', col: '#f8f4e8', col2: '#f09030' }, liftoff: { name: 'LIFTOFF', town: 'Cape Halcyon', leader: 'Vega', col: '#f4f4f8', col2: '#e04028' }, encore: { name: 'ENCORE', town: 'Starlight City', leader: 'Sable', col: '#f0c040', col2: '#6a3aa0' } };
-const BADGE_ORDER = ['coquina', 'blossom', 'liftoff', 'encore', null, null, null, null];
+const BADGES = { coquina: { name: 'COQUINA', town: 'Beacon Inlet', leader: 'Bea', col: '#f2b48a', col2: '#c8705a' }, blossom: { name: 'BLOSSOM', town: 'Grovepoint', leader: 'Clem', col: '#f8f4e8', col2: '#f09030' }, liftoff: { name: 'LIFTOFF', town: 'Cape Halcyon', leader: 'Vega', col: '#f4f4f8', col2: '#e04028' }, encore: { name: 'ENCORE', town: 'Starlight City', leader: 'Sable', col: '#f0c040', col2: '#6a3aa0' },
+  lunker: { name: 'LUNKER', town: 'Bigwater', leader: 'Lou', col: '#7ab0d8', col2: '#2a5a88' }, sinkhole: { name: 'SINKHOLE', town: 'Prairieton', leader: 'Dr. Hale', col: '#d8b888', col2: '#7a5230' },
+  fang: { name: 'FANG', town: 'Sawgrass Landing', leader: 'Gus', col: '#b890d8', col2: '#4a7a3a' }, sunset: { name: 'SUNSET', town: 'Farthest Key', leader: 'Nell', col: '#f8a060', col2: '#c04868' } };
+const BADGE_ORDER = ['coquina', 'blossom', 'liftoff', 'encore', 'lunker', 'sinkhole', 'fang', 'sunset'];
 let tcView = null;
 // ---------- quests (v0.20): data/quests.json; state per save in `quests` {id: 'active' | 'delivered' | 'done'} ----------
 function questReward(q) {
@@ -2199,7 +2213,7 @@ const RM_SPURS = { // dead end: [name, at (town key or [a,b,frac]), offset in ma
 const RM_BUILT_ROADS = [['ph', 'bi', 1], ['bi', 'gp', 1], ['gp', 'ch', 1], ['gp', 'bw', .5], ['ch', 'sc', 1], ['ch', 'pr', .95]];
 const RM_STOPS = { spirit: ['SPIRIT CAMP', 'Rest stop with an INN'] }, RM_STOP_OF = { spirit: 'spirit', center_s: 'spirit', center2_s: 'spirit' }; // v0.44: hamlet on a road
 const RM_ROUTES = { trail: 1, gate: 2, beach: 5, ridge: 6, lagoon: 7, beachline: 8, river: 12, river_n: 13 };
-const RM_GYM = { bi: 'coquina', gp: 'blossom', ch: 'liftoff', sc: 'encore' };
+const RM_GYM = { bi: 'coquina', gp: 'blossom', ch: 'liftoff', sc: 'encore', bw: 'lunker', pr: 'sinkhole', sl: 'fang', fk: 'sunset' };
 const rmLerp = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f), rmAt = s => typeof s === 'string' ? RMAP.towns[s] : rmLerp(RMAP.towns[s[0]], RMAP.towns[s[1]], s[2]);
 function rmPlaces() { // every selectable place: {key, kind, p (map units), name, line}
   const out = [];
@@ -2254,6 +2268,8 @@ function drawRegionMap() {
 }
 function drawBadge(id, x, y) { // coquina: fan shell; blossom: five-petal orange blossom; encore: gold star on a violet curtain
   const b = BADGES[id];
+  if (['lunker', 'sinkhole', 'fang', 'sunset'].includes(id)) { g.fillStyle = '#283048'; g.fillRect(x + 4, y + 1, 6, 12); g.fillRect(x + 1, y + 4, 12, 6); g.fillRect(x + 2, y + 2, 10, 10);
+    g.fillStyle = b.col; g.fillRect(x + 4, y + 3, 6, 8); g.fillRect(x + 3, y + 4, 8, 6); g.fillStyle = b.col2; g.fillRect(x + 5, y + 5, 4, 4); g.fillStyle = '#fff'; g.fillRect(x + 4, y + 3, 2, 1); return; }
   if (id === 'encore') { g.fillStyle = '#283048'; g.fillRect(x + 1, y + 1, 12, 12); g.fillStyle = b.col2; g.fillRect(x + 2, y + 2, 10, 10);
     g.fillStyle = b.col; g.fillRect(x + 6, y + 3, 2, 2); g.fillRect(x + 3, y + 5, 8, 2); g.fillRect(x + 4, y + 7, 6, 2); g.fillRect(x + 4, y + 9, 2, 2); g.fillRect(x + 8, y + 9, 2, 2);
     g.fillStyle = '#fff8d0'; g.fillRect(x + 6, y + 5, 1, 1); return; }
@@ -2277,6 +2293,34 @@ function drawTC() {
     if (id && badges.includes(id)) drawBadge(id, x + 1, y + 1); else { g.fillStyle = '#c0c4d0'; g.fillRect(x + 5, y + 5, 6, 5); }
   });
   const last = badges[badges.length - 1]; if (last) text(`${BADGES[last].name} BADGE - ${BADGES[last].leader}, ${BADGES[last].town}`, 80, 133, '#5a6070', 4.2, { center: true });
+}
+// ---------- story beats (data/story.json): a person who appears once `need` is met; ids of finished beats in `story` ----------
+const beatMet = n => !n || (badges.length >= (n.badges || 0) && (n.beats || []).every(i => story.includes(i)) && (!n.champion || champion) && (!n.legendDone || legendDone));
+const beatShown = id => { const b = DATA.story[id]; return story.includes(id) ? !b.hide : beatMet(b.need); };
+// move: after a load or a gain, step the player back to the area start if someone would appear on them or their follower
+function placePeople(move) {
+  npcs = npcs.filter(n => !n.beat);
+  for (const [id, b] of Object.entries(DATA.story)) if (b.area === areaName && beatShown(id))
+    npcs.push(Object.assign(ent(b.x, b.y, SPR[b.sprite], b.dir || 'down'), { home: [b.x, b.y], r: 0, text: [''], act: 'beat:' + id, beat: id, wait: 1e9 }));
+  const under = e => npcs.some(n => n.beat && n.x === e.x && n.y === e.y);
+  if (move && player && (under(player) || (!buddy.spr.none && under(buddy)))) {
+    const [x, y] = AREA.start; player = ent(x, y, SPR.player, player.dir);
+    buddy = ent(x, blocked(x, y + 1, player) ? y : y + 1, buddy.spr, player.dir);
+  }
+}
+// marks a beat done; returns the lines to say
+function finishBeat(id) {
+  const b = DATA.story[id], out = []; story.push(id);
+  if (b.give) { giveItem(b.give.item, b.give.n || 1); out.push(`You received ${(b.give.n || 1) > 1 ? b.give.n + 'x ' : ''}${itemLabel(b.give.item)}!`); }
+  placePeople(true); return out;
+}
+function beatTalk(id) {
+  const b = DATA.story[id], L = ls => ls.map(l => `${b.name}: "${l}"`);
+  if (story.includes(id)) return say(L(b.after));
+  say(L(b.lines), () => {
+    if (!b.battle) { const got = finishBeat(id); if (got.length) say(got); return; }
+    const tt = trainerTeam(b.battle); encFoe = null; sfx.encounter(); flashThen(() => startBattle(trainerMon(b.battle, tt[0], 0, tt.length), b.battle));
+  });
 }
 // ---------- trainers (data/trainers.json) ----------
 // A trainer who hasn't been beaten spots you when you stop in their line of sight (facing direction,

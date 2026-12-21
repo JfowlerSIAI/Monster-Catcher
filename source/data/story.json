@@ -1,0 +1,28 @@
+{
+ "_doc": "Story beats. {id:{area,x,y,sprite,name,dir,need:{badges,beats,champion,legendDone},lines,battle,after,hide,give:{item,n}}}. Never rename an id (saves store them).",
+ "beats": {
+  "b1_lab": {
+   "area": "town",
+   "x": 3,
+   "y": 15,
+   "sprite": "boy",
+   "name": "Tully",
+   "dir": "right",
+   "need": {
+    "badges": 1
+   },
+   "lines": [
+    "Hey! I knocked on the lab door again. Nothing.",
+    "Nobody has seen Dr. Amaya in weeks.",
+    "Let's battle. The winner goes to look for her!"
+   ],
+   "battle": "tully1",
+   "after": [
+    "Her last note on the door says BIGWATER. Something about the lake level.",
+    "There is no road to it yet. Head north and keep your eyes open."
+   ],
+   "hide": false,
+   "give": null
+  }
+ }
+}

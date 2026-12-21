@@ -31,7 +31,7 @@ function world() {
   window.spawnWanderer = () => { }; window.tryEncounter = () => false; window.scopeStep = () => false; // nothing interrupts
   window.__fresh = () => { if (!window.__spy) { const S1 = simStep1; simStep1 = function () { const r = S1.apply(this, arguments); window.__sim = !!menu; return r; }; window.__spy = 1; } // the terminal's practice menu opened
     resetWorld(null); scene = 'world'; dialog = menu = fadeTo = card = indexView = scopeView = pcView = teamView = tcView = null; fade = 0;
-    badges = Object.keys(BADGES); beaten = Object.keys(DATA.trainers); beatenAt = Object.fromEntries(beaten.map(k => [k, Date.now()])); };
+    badges = Object.keys(BADGES); beaten = Object.keys(DATA.trainers); beatenAt = Object.fromEntries(beaten.map(k => [k, Date.now()])); story = Object.keys(DATA.story); };
   window.__enter = a => { picked = []; setArea(a); wanderers = []; for (const n of npcs) n.wait = 1e9; }; // NPCs stay home
   const D4 = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   const open = (x, y) => x >= 0 && y >= 0 && x < MW && y < MH && !SOLID[map[y][x]] && !inBuilding(x, y) && !npcAt(x, y);
