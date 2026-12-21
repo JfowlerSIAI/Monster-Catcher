@@ -1,4 +1,5 @@
 # Sabalia routes (design sketch, 2026-12-13)
+Unbuilt areas: build from `design/specs/` (start at its README). This page is the overview.
 Band = level band [min-max] (v0.26.2, Rob): foes = average of your top 3 monsters, clamped to the band; each species keeps its spread. Built routes marked. Monster notes are concepts (type + idea); built species named where they fit.
 
 | # | Route | Connects | Biome (real anchor) | Band | Monster notes (~5) |
