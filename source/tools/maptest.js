@@ -42,7 +42,10 @@ function staticCheck() {
       else if (r) exits.push({ x, y, d, to: r[0], tx: r[1], ty: r[2] });
     }
     const npcList = npcs.map(n => ({ x: n.x, y: n.y, trainer: n.trainer || null }));
-    M[a] = { a, MW, MH, map: map.map(r => r.slice()), pass, why, exits, closed, npcList, signs: signs.map(s => ({ x: s.x, y: s.y })),
+    // tiles a trainer watches (same rule as trainerSees), for the no-bypass check
+    const sight = [];
+    for (const n of npcs) if (n.trainer) { const [dx, dy] = D4[n.dir]; for (let k = 1; k <= DATA.trainers[n.trainer].sight; k++) { const x = n.x + dx * k, y = n.y + dy * k; if (SOLID[tileAt(x, y)] || npcAt(x, y) || inBuilding(x, y)) break; sight.push(key(x, y)); } }
+    M[a] = { a, noBypass: AREA.noBypass, sight, MW, MH, map: map.map(r => r.slice()), pass, why, exits, closed, npcList, signs: signs.map(s => ({ x: s.x, y: s.y })),
       doors: buildings.filter(b => b.door).map(b => ({ x: b.door[0], y: b.door[1], art: b.art })),
       grid: [] };
     const g = M[a].grid; for (let y = 0; y < MH; y++) { g.push([]); for (let x = 0; x < MW; x++) g[y].push(pass(x, y)); }
@@ -107,6 +110,16 @@ function staticCheck() {
     else if (!P(e.to, fx, fy) && T(e.to, fx, fy) !== 'L') W(`[b] ${tag}: can't keep walking ${e.d} after arriving (${M[e.to].why(fx, fy)})`);
   }
   for (const a of names) for (const s of entries[a]) if (!s.d && !P(a, s.x, s.y)) E(`[b] ${a}: ${s.label} (${s.x},${s.y}) not walkable (${M[a].why(s.x, s.y)})`);
+  // (e) routes marked noBypass: both ways through must cross tall grass and a trainer's line of sight
+  for (const a of names) { const m = M[a]; if (!m.noBypass) continue;
+    const avoid = (from, to, cut) => { const seen = new Set([key(...from)]), q = [from];
+      while (q.length) { const [x, y] = q.shift(); for (const [nx, ny] of nbrs(a, x, y)) { const k = key(nx, ny); if (!seen.has(k) && !cut(nx, ny)) { seen.add(k); q.push([nx, ny]); } } } return seen.has(key(...to)); };
+    const [p, q] = m.noBypass, S = new Set(m.sight);
+    for (const [from, to] of [[p, q], [q, p]]) {
+      if (avoid(from, to, (x, y) => m.map[y][x] === ',')) E(`[e] ${a}: (${from}) -> (${to}) can be walked without touching tall grass`);
+      if (avoid(from, to, (x, y) => S.has(key(x, y)))) E(`[e] ${a}: (${from}) -> (${to}) can be walked without passing a trainer`);
+    }
+  }
   out.spawns = names.flatMap(a => entries[a].filter(s => !s.d).map(s => ({ area: a, x: s.x, y: s.y, label: s.label })));
 
   for (const a of names) {

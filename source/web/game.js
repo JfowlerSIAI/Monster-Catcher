@@ -315,6 +315,7 @@ function buildTown() {
   fill(13, 2, 6, 1, ',');
   fill(15, 2, 2, 23, ':');            // main N-S path
   fill(12, 10, 8, 6, ':');            // plaza
+  fill(0, 15, 5, 2, ':'); fill(5, 15, 7, 1, ':'); // v0.49: west road to Canefield Road (Route 3)
   fill(14, 12, 4, 2, '*');            // plaza flower bed
   fill(7, 8, 1, 2, ':'); fill(7, 9, 8, 1, ':');     // lab walkway
   fill(7, 21, 1, 2, ':'); fill(7, 22, 8, 1, ':');   // home walkway
@@ -346,7 +347,10 @@ function buildTown() {
       ['girl', 13, 15, ['Oh! A MOSSLING!', 'It follows you everywhere. So cute!']],
       ['boy', 18, 4, ['The tall grass up north is full of wild monsters.', 'Some only come out at night!']],
     ],
-    exit(nx, ny) { if (ny < 0 && nx >= 15 && nx <= 16) return ['trail', nx + 4, AREAS.trail.MH - 1]; },
+    exit(nx, ny) {
+      if (ny < 0 && nx >= 15 && nx <= 16) return ['trail', nx + 4, AREAS.trail.MH - 1];
+      if (nx < 0 && ny >= 15 && ny <= 16) return ['cane', AREAS.cane.MW - 1, ny];
+    },
   };
 }
 // Thornwild Trail (v0.10): saw-palmetto scrub maze, 40x60. Legend: T tree/bush, Y saw palmetto, . grass,
@@ -435,6 +439,63 @@ function buildTrail() {
     exit(nx, ny) {
       if (ny >= H && nx >= 19 && nx <= 20) return ['town', nx - 4, 0];
       if (ny < 0 && nx >= 19 && nx <= 20) return ['gate', nx - 10, AREAS.gate.MH - 1];
+    },
+  };
+}
+// v0.49 CANEFIELD ROAD (Route 3): Palm Haven west toward Bigwater. Draft: design/maps/cane.py.
+function buildCane() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTT....T....,,,~~,,,,T,......~~...........TT',
+    'TT;;;;;;;;;;;::....T....,,,~~,,,,T,......BB...........TT',
+    'TT;;;;;;;;;;;::....T.......~~............BB...........TT',
+    'TT;;;;;;;;R;;TT,,,,,,,,,T..~~TTTTTTTT....~~TTTTT......TT',
+    'TT;;;;;;;;;;;TT,,,,,TT,,T..~~........T...~~,,,T,,,,,,,TT',
+    'TT;;;;;;;;;;;TT,,,,,TT,,T..~~..T,,,,,T...~~,,,T,,,,,,,TT',
+    'TT;;;;;;;;;;;TTTTTTTTTT,T..~~..T,TTTTT...~~,,,,,,,T,,,TT',
+    'TT;;;;;;;;;;;TT............~~T.T,TTTTT,,,~~,,,,,,,T,,,TT',
+    'TT;;;;;;;;;;;TTTT.....TTTTT~~T.T,TTTTT,,,~~~BB~~~BB~,,TT',
+    'TT;;;;;;;;;;;TT............~~TTT,,,,,,...~~~BB~~~BB~,,TT',
+    'TT;~~~BB~~~;;TTTTTT...T,,,,~~.TT......TTT~~...........TT',
+    'TT;~~~BB~~~;;TT....,,,T,,,,~~............~~TLLLLLLTT,,TT',
+    'TT;;;;;;;;;;;TT....,,,T,,,,~~,,,,,T,,,,,,~~...........TT',
+    'TT;;;;::;;R;;TT.......T....~~,,,,,T,,,,,,~~...::::::::::',
+    'TT;;;;::;;;;;TT~BB~~~~~BB~~~~,,T,,,,,T,,,~~...::::::::::',
+    '::::::::;;;;;TT~BB~~~~~BB~~~~,,T,,,,,T,,,~~TTTTTTTT..TTT',
+    '::::::::;;;;;TT...,,,,,,,,,~~.....T......~~TTTTTTTT..TTT',
+    'TT;R;;;;;;;;;TT...,,,,,,,,,~~.....T......~~...........TT',
+    'TT;;;;;;;;;;;TT............~~..TTTTTTTT..~~,,,,,,,,,,,TT',
+    'TT;;;;;;;;;;;TT,,,,,,,,,,,,~~....,,..,,,,~~,,,,,,,,,,,TT',
+    'TTFFFF;;F;;;;TT,,,,,,,,,,,,~~....,,..,,,,~~,,,TTTTTTTTTT',
+    'TT;;;;;;F;;;;TT,,,,TTTT,,,,~~TT.....TTTTT~~,,,,,,,,,,,TT',
+    'TT......F;;R;TT,,,,,,,,,,,,~~....T.......~~,,,,,,,,,,,TT',
+    'TT......F;;;;TT,,,,,,,,,,,,~~,,,,T,,,....~~,,,,,,,,,,,TT',
+    'TT......F;;;;TT............~~,,,,T,,,....~~TTTTTTT,,,,TT',
+    'TT......F;;;;TTTTTTTTTTT...~~,,,,T,,,TTTT~~,,,,,,,,,,,TT',
+    'TT......;;;;;TT............BB........T...~~,,,,,,,,,,,TT',
+    'TT......;R;;;TT..,,,,,,,...BB,,,,,,..T...~~...,,TTTTTTTT',
+    'TT;;;;;;;;;;;TT..,,TTTTTTT.~~,,TTTT......~~...,,,,,,,,TT',
+    'TT;;;;;;;;;;;TT..,,,,,,,...~~,,,,,,......~~...,,,,,,,,TT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'CANEFIELD ROAD', MW: W, MH: H, map: m, route: 'cane', start: [52, 15], noBypass: [[55, 15], [0, 17]], // no path that skips the grass or the trainers (maptest)
+    signs: [
+      { x: 49, y: 14, text: ['ROUTE 3', 'WEST: Bigwater   EAST: Palm Haven'] },
+      { x: 10, y: 9, text: ['PUMP STATION 3', 'Painted marks show the water level, year by year.'] },
+      { x: 10, y: 19, text: ['BURN SEASON', 'Fields are burned from October to March.'] },
+    ],
+    buildings: [{ x: 3, y: 5, w: 5, h: 5, art: 'houseGreen', door: [5, 9], text: ['The pump house is locked.', 'Through the window, a gauge needle sits far below its red line.'] }],
+    npcs: [
+      ['grower', 45, 14, ['Burning clears the dry leaves off.', 'The cane does not mind.']],
+      ['boy', 39, 6, ['A stalk just blinked at me!', 'I am not making it up!']],
+    ],
+    exit(nx, ny) {
+      if (nx >= W && ny >= 15 && ny <= 16) return ['town', 0, ny];
+      if (nx < 0 && ny >= 17 && ny <= 18) return 'The road to BIGWATER is closed. (Coming soon!)';
     },
   };
 }
@@ -1498,7 +1559,7 @@ function buildCenter2(down = 'center') {
     exit() { },
   };
 }
-const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
+const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),

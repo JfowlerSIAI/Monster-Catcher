@@ -3332,6 +3332,187 @@
    ],
    "underLevelOk": true
   },
-  "tully1": {"beat": true, "class": "NEIGHBOR", "name": "Tully", "sprite": "boy", "pay": 40, "team": [[5, 10], [3, 11]], "scale": [11, 10], "poolTiers": {"0": [5, 3], "2": [5, 15, 3], "4": [5, 15, 36, 3], "6": [5, 15, 36, 10, 3], "8": [5, 15, 36, 10, 46, 3]}, "before": ["Let's see who goes looking!"], "lose": ["Okay, you win. You go!"], "after": ["Her last note says BIGWATER, the big lake."]}
+  "tully1": {
+   "beat": true,
+   "class": "NEIGHBOR",
+   "name": "Tully",
+   "sprite": "boy",
+   "pay": 40,
+   "team": [
+    [
+     5,
+     10
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "scale": [
+    11,
+    10
+   ],
+   "poolTiers": {
+    "0": [
+     5,
+     3
+    ],
+    "2": [
+     5,
+     15,
+     3
+    ],
+    "4": [
+     5,
+     15,
+     36,
+     3
+    ],
+    "6": [
+     5,
+     15,
+     36,
+     10,
+     3
+    ],
+    "8": [
+     5,
+     15,
+     36,
+     10,
+     46,
+     3
+    ]
+   },
+   "before": [
+    "Let's see who goes looking!"
+   ],
+   "lose": [
+    "Okay, you win. You go!"
+   ],
+   "after": [
+    "Her last note says BIGWATER, the big lake."
+   ]
+  },
+  "ozzie": {
+   "class": "CANE CUTTER",
+   "name": "Ozzie",
+   "area": "cane",
+   "x": 45,
+   "y": 2,
+   "dir": "down",
+   "sight": 4,
+   "sprite": "picker",
+   "pay": 20,
+   "team": [
+    [
+     56,
+     11
+    ],
+    [
+     33,
+     12
+    ]
+   ],
+   "before": [
+    "Watch your step! The cane is sharp and so am I."
+   ],
+   "lose": [
+    "Cut down to size!"
+   ],
+   "after": [
+    "In winter we burn the fields before harvest.",
+    "That brings the fire moths out in broad daylight."
+   ]
+  },
+  "birdie": {
+   "class": "BIRDER",
+   "name": "Birdie",
+   "area": "cane",
+   "x": 31,
+   "y": 23,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "birder",
+   "pay": 20,
+   "team": [
+    [
+     29,
+     12
+    ],
+    [
+     24,
+     13
+    ]
+   ],
+   "before": [
+    "Shh! You'll scare them off... too late!"
+   ],
+   "lose": [
+    "Well, there they go."
+   ],
+   "after": [
+    "The birds out here hunt snails.",
+    "Watch along the canals and you'll see them."
+   ]
+  },
+  "clyde": {
+   "class": "PUMP WORKER",
+   "name": "Clyde",
+   "area": "cane",
+   "x": 17,
+   "y": 10,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "hiker",
+   "pay": 22,
+   "team": [
+    [
+     158,
+     13
+    ]
+   ],
+   "before": [
+    "Canal's my job. Battling is my break!"
+   ],
+   "lose": [
+    "Break's over, I guess."
+   ],
+   "after": [
+    "Walk the south bank and look for the ledge.",
+    "Hop down and you're right back on the road."
+   ]
+  },
+  "posy": {
+   "class": "SNAIL HUNTER",
+   "name": "Posy",
+   "area": "cane",
+   "x": 50,
+   "y": 24,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "girl",
+   "pay": 18,
+   "team": [
+    [
+     12,
+     11
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   "before": [
+    "I'm counting snails. You made me lose count!"
+   ],
+   "lose": [
+    "...one, two... oh, I lost."
+   ],
+   "after": [
+    "Those pink eggs on the stalks are poisonous.",
+    "Carry a cure, just in case."
+   ]
+  }
  }
 }
