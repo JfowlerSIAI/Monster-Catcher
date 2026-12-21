@@ -6,7 +6,7 @@ Original monster-catching RPG (personal project). HTML5 canvas game wrapped in a
 |---|---|
 | `source/` | Main game: `web/` (game code), `data/` (master data: monsters, moves, abilities, items, trainers), `tools/` (data build, map/shop/UI tests, art pipeline), `art/`, `res/`, `src/` (Java WebView shell) |
 | `battle-sim/` | Separate battle-only APK; pulls web code + data from `../source` at build time |
-| `design/` | Design notes, region maps, sync notes |
+| `design/` | Design notes, region maps, sync notes. `design/specs/` = build specs for every unbuilt area (contains spoilers) |
 
 ## Build (Android APK)
 
