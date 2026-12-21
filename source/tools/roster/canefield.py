@@ -14,22 +14,22 @@ def t(k, cls, name, x, y, d, sight, spr, pay, team, before, lose, after):
     assert k not in TR['trainers'], k
     TR['trainers'][k] = {'class': cls, 'name': name, 'area': 'cane', 'x': x, 'y': y, 'dir': d, 'sight': sight, 'sprite': spr,
         'pay': pay, 'team': team, 'before': before, 'lose': lose, 'after': after}
-t('ozzie', 'CANE CUTTER', 'Ozzie', 45, 2, 'down', 4, 'picker', 20, [[56, 11], [33, 12]],
+t('ozzie', 'CANE CUTTER', 'Ozzie', 35, 2, 'down', 4, 'picker', 20, [[56, 11], [33, 12]],
   ['Watch your step! The cane is sharp and so am I.'], ['Cut down to size!'],
   ['In winter we burn the fields before harvest.', 'That brings the fire moths out in broad daylight.'])
-t('birdie', 'BIRDER', 'Birdie', 31, 23, 'right', 4, 'birder', 20, [[29, 12], [24, 13]],
+t('birdie', 'BIRDER', 'Birdie', 22, 9, 'right', 3, 'birder', 20, [[29, 12], [24, 13]],
   ['Shh! You\'ll scare them off... too late!'], ['Well, there they go.'],
   ['The birds out here hunt snails.', 'Watch along the canals and you\'ll see them.'])
-t('clyde', 'PUMP WORKER', 'Clyde', 17, 10, 'right', 4, 'hiker', 22, [[158, 13]],
+t('clyde', 'PUMP WORKER', 'Clyde', 12, 25, 'down', 3, 'hiker', 22, [[158, 13]],
   ['Canal\'s my job. Battling is my break!'], ['Break\'s over, I guess.'],
   ['Walk the south bank and look for the ledge.', 'Hop down and you\'re right back on the road.'])
-t('posy', 'SNAIL HUNTER', 'Posy', 50, 24, 'left', 4, 'girl', 18, [[12, 11], [10, 11]],
+t('posy', 'SNAIL HUNTER', 'Posy', 43, 23, 'left', 5, 'girl', 18, [[12, 11], [10, 11]],
   ['I\'m counting snails. You made me lose count!'], ['...one, two... oh, I lost.'],
   ['Those pink eggs on the stalks are poisonous.', 'Carry a cure, just in case.'])
-IT['pickups']['cane:30,10'] = 'herb_tonic'
-IT['pickups']['cane:44,30'] = 'sprout_pod'
-IT['pickups']['cane:39,29'] = 'skill_headlong'
-IT['hiddenPickups']['cane:3,28'] = 'herb_elixir'
+IT['pickups']['cane:28,14'] = 'herb_tonic'
+IT['pickups']['cane:36,30'] = 'sprout_pod'
+IT['pickups']['cane:53,3'] = 'skill_headlong'
+IT['hiddenPickups']['cane:3,30'] = 'herb_elixir'
 ST['beats']['b1_lab']['after'][1] = 'The farm road west of town heads that way. The far end is still closed.'
 for f, d in (('monsters.json', D), ('items.json', IT), ('trainers.json', TR), ('story.json', ST)):
     json.dump(d, open(P(f), 'w'), indent=1, ensure_ascii=False)
