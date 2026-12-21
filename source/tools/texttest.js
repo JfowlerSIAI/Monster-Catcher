@@ -128,6 +128,7 @@ function scenes() {
     for (const n of A.npcs || []) lines.push([`${a} NPC`, typeof n[3] === 'function' ? n[3]() : n[3]]); }
   for (const [id, q] of Object.entries(DATA.quests)) { const L = (who, ls) => ls.map(l => `${who.name}: "${l}"`);
     lines.push([`quest ${id}`, L(q.npc, q.ask).concat([`New quest: ${q.title}!`], L(q.npc, q.remind), L(q.npc, q.thanks), L(q.npc, q.after), q.to ? L(q.to, q.deliverLines) : [])]); }
+  for (const [id, b] of Object.entries(DATA.story)) lines.push([`beat ${id}`, b.lines.concat(b.after).map(l => `${b.name}: "${l}"`)]);
   for (const [id, t] of Object.entries(DATA.trainers)) lines.push([`trainer ${id}`, [`${trName(t)}:`].concat(t.before.map(l => `"${l}"`), t.lose.map(l => `${t.name}: "${l}"`), t.after.map(l => `${t.name}: "${l}"`), [`${trName(t)} wants to battle!`])]);
   for (const k of IT) lines.push([`item ${k}`, [ITEMS[k].desc, `You found a ${ITEMS[k].name}!`, `You bought 10 x ${itemLabel(k)}. You have 999.`]]);
   for (const k of Object.keys(SHOP_NAME)) lines.push([`shop ${k}`, [`Clerk: "Welcome to the ${SHOP_NAME[k]}! What can I get you?"`]]);

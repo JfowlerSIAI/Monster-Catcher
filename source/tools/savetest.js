@@ -226,8 +226,9 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
   };
 
   // (a) current format: load -> save is exact; SOUND survives a restart
-  const s = await cycle('current save', FIX);
-  if (s && !same(FIX, s)) { const d = Object.keys(FIX).filter(k => canon(strip(FIX)[k]) !== canon(strip(s)[k])); F('current save', `load -> save changed: ${d.join(', ')}`); }
+  const CUR = Object.assign(clone(FIX), { story: ['b1_lab'], champion: true, legendDone: true }); // v0.48 fields must survive; FIX stays v0.47
+  const s = await cycle('current save', CUR);
+  if (s && !same(CUR, s)) { const d = Object.keys(CUR).filter(k => canon(strip(CUR)[k]) !== canon(strip(s)[k])); F('current save', `load -> save changed: ${d.join(', ')}`); }
   { const { p } = await open(JSON.stringify(FIX), null);
     const snd = await p.evaluate(() => { __press('a'); __frames(30); __press('start'); __pick(/^SOUND:(ON|OFF)$/); __press('a'); return localStorage.getItem('mc_sound'); }); await shut(p);
     const { p: p2 } = await open(JSON.stringify(FIX), snd);
@@ -322,8 +323,19 @@ const same = (a, b) => canon(strip(a)) === canon(strip(b));
     if (s && want === 6 && s.team[0].hp !== 6) F(`odd save (${k})`, `injured team #1 came back with HP ${JSON.stringify(s.team[0].hp)}, not 6 (5 + the 1 HP the accumulator holds)`);
     if (s && want === 5 && !(s.team[0].hp === 5 || s.team[0].hp === 6)) F(`odd save (${k})`, `injured team #1 came back with HP ${JSON.stringify(s.team[0].hp)}, not 5 (plus a few seconds of healing)`);
     if (s && !sv.team.length && !(s.team.length === 1 && s.team[0].id === sv.storage[0].id && s.storage.length === sv.storage.length - 1)) F(`odd save (${k})`, `the first boxed monster did not join the empty party (${s.team.length} in party, ${s.storage.length} boxed)`); }
+  // (g) Rob's real stage: v0.47 saves with 2 and 3 badges (no story / champion / legendDone) standing in every area
+  const areaList = await (async () => { const { p } = await open(null); const r = await p.evaluate(() => Object.keys(AREAS).map(a => { setArea(a); return [a, ...AREAS[a].start]; })); await shut(p); return r; })();
+  let extra = 0;
+  for (const badges of [['coquina', 'blossom'], ['coquina', 'blossom', 'liftoff']]) for (const [a, x, y] of areaList) {
+    const sv = Object.assign(clone(FIX), { badges, area: a, x, y, bx: x, by: y + 1 }), tag = `${badges.length}-badge v0.47 save in ${a}`; extra++;
+    const r = await boot(tag, JSON.stringify(sv), null, false); if (!r.saved) { F(tag, 'did not save'); continue; }
+    const s = JSON.parse(r.saved); kept(tag, sv, s); complete(tag, s);
+    if (r.pos[0] !== a || !Array.isArray(s.story) || s.story.length || s.champion !== false || s.legendDone !== false) F(tag, `area or new fields wrong: ${r.pos[0]} ${JSON.stringify([s.story, s.champion, s.legendDone])}`);
+  }
+  for (const n of [2, 3]) { const { p } = await open(JSON.stringify(Object.assign(clone(FIX), { badges: ['coquina', 'blossom', 'liftoff'].slice(0, n), area: 'town', x: 7, y: 22, bx: 7, by: 21 })));
+    const there = await p.evaluate(() => { __pick('CONTINUE'); __press('a'); __frames(30); return npcs.some(q => q.beat === 'b1_lab'); }); await shut(p); if (!there) F(`${n}-badge save`, 'Tully is not in Palm Haven'); }
   await b.close();
-  const n = 3 + TOP.length + Object.keys(MON).length + Object.keys(edge).length + 4 + Object.keys(BAD).length + Object.keys(ODD).length;
+  const n = extra + 3 + TOP.length + Object.keys(MON).length + Object.keys(edge).length + 4 + Object.keys(BAD).length + Object.keys(ODD).length;
   const u = [...new Set(fails)];
   console.log(u.length ? `SAVETEST FAILED (${u.length})\n` + u.slice(0, 40).join('\n') + (u.length > 40 ? `\n... and ${u.length - 40} more` : '') : `SAVETEST PASSED (${n} saves, ${((Date.now() - t0) / 1000).toFixed(0)}s)`);
   process.exit(fails.length ? 1 : 0);

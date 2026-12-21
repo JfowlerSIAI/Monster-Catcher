@@ -132,6 +132,26 @@ const oddsJs = process.argv[3] ? path.resolve(process.argv[3]) : null;
     T('keystone + reshuffle', () => { const s = DATA.species.find(x => x.abilities.length > abilN(x.id) + 1 && !x.sig); const m = newMon(s.id, 30); team = [m]; B = null; const before = m.abils.slice();
       bag.keystone = 1; abilItem('keystone', m, () => {}); const pick = menu.items[0]; pick.fn(); const want = menu.items[0].ab; menu.items[0].fn(); ok('keystone picks', m.abils[0] === want && !before.includes(want) && !bag.keystone, [before, m.abils]);
       bag.reshuffle_seed = 1; const b2 = m.abils.slice(); abilItem('reshuffle_seed', m, () => {}); menu.items[1].fn(); ok('reshuffle rerolls one', m.abils[1] !== b2[1] && s.abilities.includes(m.abils[1]) && m.abils[0] === b2[0], [b2, m.abils]); menu = null; });
+    T('strategy keys', () => { const run = (st, moves, setup) => { fight(['bump'], moves, { meBench: [1] }); if (setup) setup(); B.turn = 5; return strategyMove(st); };
+      ok('status list', run({ status: ['sleep', 'paralyze'] }, ['jolt_wave']) === 'jolt_wave');
+      ok('hazard', run({ hazard: true }, ['tack_strip']) === 'tack_strip');
+      ok('spikes stop at 2', run({ hazard: true }, ['tack_strip'], () => { scOf('me').spikes = 2; }) === null);
+      ok('phaze on boosts', run({ phaze: true }, ['bellow'], () => { B.st.me.atk = 2; }) === 'bellow');
+      ok('phaze not twice', run({ phaze: true }, ['bellow'], () => { B.st.me.atk = 2; B.phazedAt = 4; }) === null);
+      ok('weather', run({ weather: 'rain' }, ['call_rain']) === 'call_rain');
+      ok('screen', run({ screen: true }, ['guard_wall']) === 'guard_wall' && run({ screen: true }, ['guard_wall'], () => { scOf('foe').phys = 3; }) === null);
+      fight(['bump'], ['bump'], { foeBench: [NORMAL] }); B.trainer.def.strategy = { noSwitch: true }; ok('noSwitch', [...Array(40)].every(() => foeSwitchChoice() === -1)); });
+    T('trainer abil + rival scale', () => { const s = DATA.species.find(x => x.id === 5), a = s.abilities[s.abilities.length - 1];
+      DATA.trainers._t = { team: [[5, 10]], abil: { 5: [a] } }; const m = trainerMon('_t', [5, 10], 0, 1); ok('abil set + padded', m.abils[0] === a && m.abils.length === abilN(5), m.abils); delete DATA.trainers._t;
+      for (let b = 0; b <= 8; b++) { badges = Object.keys(BADGES).slice(0, b); const t = trainerTeam('tully1'); ok('rival at ' + b, t.length === Math.min(6, 2 + Math.floor(b / 2)) && t[t.length - 1][1] === 11 + 10 * b, JSON.stringify(t)); } badges = []; });
+    T('pod conditions', () => { ITEMS._p = { effect: { kind: 'catch', cond: { night: true, minLv: 20 }, bonus: 3 } }; const f = mk(NORMAL, 30, ['bump']);
+      window.MC_HOUR = 23; const n = podBonus('_p', f); window.MC_HOUR = 12; const d = podBonus('_p', f); window.MC_HOUR = 23; f.lv = 10; ok('night + minLv', n === 3 && d === 1 && podBonus('_p', f) === 1, [n, d]); delete ITEMS._p; delete window.MC_HOUR; });
+    T('story beat', () => { resetWorld(null); const tully = () => npcs.find(n => n.beat === 'b1_lab');
+      ok('hidden at 0 badges', !tully()); badges = ['coquina']; placePeople(true); ok('there at 1 badge', !!tully());
+      player = ent(3, 15, SPR.player); placePeople(true); ok('player moved off', player.x === AREAS.town.start[0] && player.y === AREAS.town.start[1], [player.x, player.y]);
+      const old = [say, flashThen]; let foe = null; flashThen = f => f(); const sb = startBattle; startBattle = (m, id) => { foe = id; };
+      beatTalk('b1_lab'); ok('battle starts, not done yet', foe === 'tully1' && !story.length, foe); startBattle = sb; flashThen = old[1];
+      finishBeat('b1_lab'); ok('done + stays', story.includes('b1_lab') && !!tully() && monsterSave().story.length === 1); resetWorld(null); });
     // rollouts through the sim's sandbox, every new mechanic in play
     if (typeof ODDS !== 'undefined') T('odds rollouts', () => {
       const ids = Object.keys(MOVES).filter(k => ['burn','paralyze','sleep','confuse','multi','protect','screen','mist','haze','hazard','defog','spin','phaze','trap','bind','charge','recharge','weather'].includes((MOVES[k].effect || {}).kind));

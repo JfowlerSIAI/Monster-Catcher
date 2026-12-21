@@ -147,7 +147,8 @@ function staticCheck() {
     for (const s of m.signs) if (!adjR(s.x, s.y)) W(`[d] ${a}: sign at (${s.x},${s.y}) unreachable`);
     for (const d of m.doors) if (!R.has(key(d.x, d.y + 1))) E(`[d] ${a}: door of ${d.art} at (${d.x},${d.y}) - tile below it (${d.x},${d.y + 1}) unreachable (${m.why(d.x, d.y + 1)})`);
   }
-  for (const k in DATA.trainers) { const t = DATA.trainers[k]; if (!AREAS[t.area]) E(`[d] trainer ${k}: unknown area '${t.area}'`); }
+  for (const k in DATA.trainers) { const t = DATA.trainers[k]; if (!t.beat && !AREAS[t.area]) E(`[d] trainer ${k}: unknown area '${t.area}'`); }
+  for (const [k, s] of Object.entries(DATA.story)) if (!AREAS[s.area]) E(`[d] beat ${k}: unknown area '${s.area}'`);
   return out;
 }
 

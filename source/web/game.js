@@ -1504,7 +1504,7 @@ const AREAS = { town: buildTown(), trail: buildTrail(), gate: buildGate(), cente
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
   center_s: buildCenter('center2_s', ['spirit', 27, 7]), center2_s: buildCenter2('center_s'),
   starlight: buildStarlight(), gym4: buildGym4(), center_sc: buildCenter('center2_sc', ['starlight', 35, 18]), center2_sc: buildCenter2('center_sc') };
-function setArea(name) {
+function setArea(name, loading) { // loading: story people wait until the save is in (resetWorld)
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
   for (const s of signs) map[s.y][s.x] = 'S';
@@ -1522,6 +1522,7 @@ function setArea(name) {
   for (const [id, q] of Object.entries(DATA.quests || {})) for (const [who, act] of [[q.npc, 'quest:'], [q.to, 'qto:']]) if (who && who.area === name)
     npcs.push(Object.assign(ent(who.x, who.y, SPR[who.sprite], who.dir || 'down'), { home: [who.x, who.y], r: 0, text: [''], act: act + id, wait: 1e9 }));
   for (const [id, t] of Object.entries(DATA.trainers)) if (t.area === name) npcs.push(Object.assign(ent(t.x, t.y, SPR[t.sprite], t.dir), { home: [t.x, t.y], r: 0, trainer: id, text: [t.after], wait: 1e9 }));
+  if (!loading) placePeople();
   trainerEv = null;
 }
 const SOLID = { K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
@@ -1533,7 +1534,7 @@ let player, buddy, npcs = [];
 function resetWorld(save) {
   picked = ((save && save.picked) || []).map(k => DATA.legacyPickups[k] || k);
   scopePatch = null; // a TRAILSCOPE patch from the session you left (START / CONTINUE from TITLE) is not this save's
-  setArea(save && save.area && AREAS[save.area] ? save.area : 'town');
+  setArea(save && save.area && AREAS[save.area] ? save.area : 'town', true);
   let px = save ? save.x : 7, py = save ? save.y : 22, bx = save ? save.bx : 7, by = save ? save.by : 21;
   // map changed under an old save (v0.10 trail rebuild): move off any tile that is now solid
   const bad = (x, y) => !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= MW || y >= MH || SOLID[map[y][x]] || inBuilding(x, y) || npcs.some(n => n.x === x && n.y === y); // missing / text coordinates too
@@ -1542,6 +1543,7 @@ function resetWorld(save) {
   player = ent(px, py, SPR.player, save && DIRS[save.dir] ? save.dir : 'down');
   buddy = ent(bx, by, SPR.moss, player.dir); // art set by loadMonsters -> buddyArt()
   loadMonsters(save);
+  placePeople(true);
 }
 function warp(name, x, y, dirOverride) {
   const d = dirOverride || player.dir;
@@ -1766,7 +1768,7 @@ function interact() {
     say([BUDDY_LINES[Math.floor(Math.random() * BUDDY_LINES.length)].replace('MOSSLING', companionName())]); return;
   }
   const n = npcAt(fx, fy);
-  if (n && !n.moving) { n.dir = OPP[player.dir]; if (n.trainer) { trainerTalk(n); return; } if (n.act) { centerAct(n.act); return; } n.wait = 3; say(n.text[0]); return; }
+  if (n && !n.moving) { n.dir = OPP[player.dir]; if (n.trainer) { trainerTalk(n); return; } if (n.act) { centerAct(n.act); return; } n.wait = 3; say(typeof n.text[0] === 'function' ? n.text[0]() : n.text[0]); return; } // text may depend on progress
   const s = signs.find(s => s.x === fx && s.y === fy); if (s) { say(s.text); return; }
   const b = buildings.find(b => b.door[0] === fx && b.door[1] === fy); if (b) { if (b.enter) { sfx.ok(); warp(...b.enter, 'up'); } else if (b.home) homeRest(); else if (b.healer) healerTalk(); else if (b.shop) shopTalk(b.shop); else say(b.text); return; }
   const t = tileAt(fx, fy);
