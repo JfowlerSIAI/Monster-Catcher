@@ -130,6 +130,20 @@ wild_now |= {i for s in specs.values() for r in s.get('routes', {}).values() for
 season = {i for r in J('monsters.json')['routes'].values() for x in r.get('daySeason', []) + r.get('nightSeason', []) for i, _ in x['table']}
 reach = {j for i in wild_now | season | {1} for j in ([i] if i in new_sp else forms(i))} | {s['legend']['species'] for s in specs.values() if 'legend' in s}
 miss = [f"{i} {MON[i]['name']}" for i in MON if i not in reach]
+shipped_rooms = BUILT | {'gym1', 'gym2', 'gym3', 'gym4'}
+for f, s in specs.items():  # old saves: no shipped id reused, no gate on an area that is open today, beats reachable from any badge count
+    for i in [s.get('id'), s.get('gym', {}).get('area'), s.get('cave', {}).get('id')] + [t['room'] for t in s.get('league', {}).values()]:
+        if i in shipped_rooms: bad(f, 'area id already shipped', i)
+    if s.get('id') in BUILT and s.get('gate'): bad(f, 'gates a shipped area')
+    for b, v in s.get('beats', {}).items():
+        if set(v['need']) - {'badges', 'beats', 'champion', 'legendDone'}: bad(f, b, 'needs something other than a count or a flag')
+need = {b: v['need'] for s in specs.values() for b, v in s.get('beats', {}).items()}
+for n in range(1, 9):  # a save that already has n badges must be able to finish every beat open at n
+    done = set()
+    for _ in need: done |= {b for b, r in need.items() if r.get('badges', 0) <= n and not r.get('champion') and not r.get('legendDone') and set(r.get('beats', [])) <= done}
+    if n in (2, 3): print(f'save with {n} badges can play beats:', len(done))
+    if 'b1_lab' not in done: bad('beats', 'first beat unreachable at', n)
+if n == 8 and [b for b, r in need.items() if b not in done and not (r.get('champion') or r.get('legendDone'))]: bad('beats', 'some never open')
 made = set(ITEMS); LATER = {('10', 'sparring_tape'), ('16', 'neon_pod')}  # the area file says to create these early
 for f, s in specs.items():  # build order: an item must exist by the time an area uses it
     made |= set(s.get('shop', {}).get('items', {})); g = s.get('gym', {})

@@ -36,13 +36,22 @@ Checked by `python3 -I design/specs/check_specs.py` (ids, evolution levels, enco
 Ship in order. An exit to an unbuilt area keeps a "closed" message; the later thread opens it on both sides.
 
 ## Per-area checklist
-1. Fresh clone of `origin/main` (it is ahead of `/mnt/project-files/monster-catcher/source`). Branch, never commit to main.
+1. Fresh clone of `origin/main` (it is ahead of `/mnt/project-files/monster-catcher/source`), plus the signing key (see Old saves). Branch, never commit to main.
 2. Draft the map as ROWS (`design/maps/lib.py` has a reachability check), render a preview (`design/maps/prev4.js`), **post the PNG to Rob and wait for his OK before shipping**. Do data and text while waiting.
 3. Paste the JSON block from the area file into `source/data/*.json` via one idempotent script `source/tools/roster/<area>.py` (pattern: `starlight.py`).
 4. Fill text with `TEXT-TEMPLATE.md` (Haiku can do this step).
 5. Code: `build<Area>()` in game.js, `AREAS`, exits both sides, `RMAP.built`/`areas`, `RM_ROUTES` or `RM_SPURS`, `RM_BUILT_ROADS`, `SHOP_NAME`, `BADGES`/`BADGE_ORDER`/`RM_GYM` for gyms. Remove "(Coming soon!)" / closed lines that mention the area (grep its name).
 6. Update species `home`: drop "not yet wild" for species now in a table.
 7. Bump version (main + sim), run `source/build.sh` with all tests, open the PR.
+
+## Old saves must keep working (Rob is mid-game with 2-3 badges)
+1. **Same signing key.** Before any APK build, copy `/mnt/project-files/monster-catcher/source/debug.keystore` into `source/` (never commit it). Without it build.sh makes a new key, the APK won't install over Rob's, and uninstalling **erases the save**. Check that the new APK's certificate matches the last shipped one. Keep the package name and the page URL unchanged; versionCode only goes up.
+2. **Only add.** Never rename, reuse or remove an id: area, species, move, ability, item, trainer, quest, badge, beat. Renaming a place changes its displayed text only.
+3. **New save fields** are written in `monsterSave()`, given a default in `loadMonsters()` when missing, and reset for a new game. No existing field changes meaning.
+4. **Old maps:** opening an exit may only turn blocked tiles into walkable ones. Don't move shipped pickups (saves store `area:x,y`); if one must move, add it to `legacyPickups`.
+5. **Progress is by count.** Gates and beats use "at least n badges", never a specific badge, and only block the way in, never the way out. No gate on an area that is already open today.
+6. **Nothing is missable.** Beats, quests and gifts for a lower badge count still work with more badges.
+7. **Test every build:** `savetest.js` must pass, plus CONTINUE from a literal v0.47 save with 2 badges and one with 3, standing in each old area you edited. Team, boxes, bag, money, badges, quests, Index and position must be unchanged.
 
 ## Reading the JSON
 - `exits`: `[side, first tile, other area, other side, its first tile]`; every exit is 2 tiles wide, tiles pair in order. N/S use x, E/W use y.
