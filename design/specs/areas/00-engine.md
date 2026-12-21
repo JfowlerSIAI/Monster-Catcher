@@ -6,7 +6,8 @@ Small, additive, all covered by `mechtest.js` / `savetest.js` / `talktest.js` ca
 `{id: {area, x, y, sprite, name, dir, need:{badges:n, beats:[ids], champion:true, legendDone:true}, lines, battle:trainerId|null, after, hide:false, give:{item,n}|null}}`
 - Save key `story: []` (list of done ids; missing in old saves = none done). The person stands there once `need` is met, talks on A, battles if `battle`, then the id is added on a win (or at once without a battle). Losing leaves it open. After that they say `after`, or vanish if `hide`.
 - `champion` and `legendDone` = save flags set by areas 20 and 21. `person` in the area files is `name` here; `gist` is what the `lines` must say.
-- The person must never stand on the only path. Old saves with 4 badges must get the first beat right away.
+- **Load order:** `resetWorld()` calls `setArea()` before `loadMonsters()`, so badges and story are not loaded yet when people are placed. Place beat people (and function-text NPCs) after `loadMonsters()`, and again right after a badge or beat is gained. If one would land on the player or the follower, move the player to `AREA.start`.
+- The person must never stand on the only path. An old save with any badge count of 1 or more gets the first beat right away, then the rest in order as its count allows.
 
 **2. NPC lines by progress.** An `npcs` entry's text may be a function returning the lines. Used for "springs run steady" and gate rangers.
 
@@ -28,7 +29,9 @@ Small, additive, all covered by `mechtest.js` / `savetest.js` / `talktest.js` ca
 
 **7. Badges**: add `lunker` (Bigwater, Lou, #7ab0d8/#2a5a88), `sinkhole` (Prairieton, Dr. Hale, #d8b888/#7a5230), `fang` (Sawgrass Landing, Gus, #b890d8/#4a7a3a), `sunset` (Farthest Key, Nell, #f8a060/#c04868) to `BADGES`, in that order after `encore` in `BADGE_ORDER`. `RM_GYM`: bw, pr, sl, fk.
 
-**8. Rival trainer and first beat** (Palm Haven, by the road west, off the path):
+**8. Save fixtures** in `savetest.js`: two literal v0.47 saves (2 badges: coquina, blossom; 3 badges: plus liftoff) with no `story`, `champion` or `legendDone`. Each loads in every shipped town and route, keeps everything, sees Tully in Palm Haven, and saves again. Later threads reuse them.
+
+**9. Rival trainer and first beat** (Palm Haven, by the road west, off the path):
 ```json
 {"trainers": {"tully1": ["NEIGHBOR", "Tully", "boy", 40, [[5, 10], [3, 11]], "says Dr. Amaya's last note mentions the big lake"]},
  "tully": {"scale": [11, 10], "poolTiers": {"0": [5, 3], "2": [5, 15, 3], "4": [5, 15, 36, 3], "6": [5, 15, 36, 10, 3], "8": [5, 15, 36, 10, 46, 3]}},
