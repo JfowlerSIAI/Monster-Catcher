@@ -102,6 +102,82 @@
    ],
    "hide": false,
    "give": null
+  },
+  "b5_lab": {
+   "area": "lab_p",
+   "x": 8,
+   "y": 4,
+   "sprite": "keeper",
+   "name": "Researcher Sam",
+   "dir": "down",
+   "need": {
+    "badges": 3,
+    "beats": [
+     "b4_tully"
+    ]
+   },
+   "lines": [
+    "I mapped every report. Lake, spring, river: all the same beat.",
+    "Under the limestone it is one body of water. It has a pulse.",
+    "Strongest at the GREAT SINK. DR. AMAYA sealed it and went south."
+   ],
+   "battle": null,
+   "after": [
+    "One water, one pulse. I cannot stop looking at it."
+   ],
+   "hide": false,
+   "give": null
+  },
+  "b6_south": {
+   "area": "prairieton",
+   "x": 16,
+   "y": 17,
+   "sprite": "ranger",
+   "name": "Ranger Cho",
+   "dir": "down",
+   "need": {
+    "badges": 6
+   },
+   "lines": [
+    "Six badges. That is what the storm crews ask for.",
+    "The GOLD COAST bridge is open to you now.",
+    "And airboats run south of BIGWATER."
+   ],
+   "battle": null,
+   "after": [
+    "Bridge open, boats running. South is yours."
+   ],
+   "hide": false,
+   "give": null
+  },
+  "b_sugar": {
+   "area": "sugarsand",
+   "x": 15,
+   "y": 25,
+   "sprite": "sailor",
+   "name": "Old Salt Wynn",
+   "dir": "down",
+   "need": {
+    "badges": 3,
+    "beats": [
+     "b3_boat"
+    ]
+   },
+   "lines": [
+    "The tide here missed a turn. Twice.",
+    "A scientist paid for her ice cream with a sample of sea water.",
+    "She said the sea was \"catching its breath.\"",
+    "Here. I have no use for this."
+   ],
+   "battle": null,
+   "after": [
+    "Still listening to that tide."
+   ],
+   "hide": false,
+   "give": {
+    "item": "grand_remedy",
+    "n": 1
+   }
   }
  }
 }

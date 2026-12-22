@@ -3143,7 +3143,8 @@
     "tide_flow": "0.41",
     "sand_cloak": "0.41",
     "tack_strip": "0.43"
-   }
+   },
+   "home": ""
   },
   {
    "id": 22,
@@ -6750,7 +6751,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "Cypress River banks (Route 4) - not yet wild",
+   "home": "Cypress River banks (Route 4)",
    "moves": [
     [
      1,
@@ -7041,7 +7042,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "Cypress River logs (Route 4) - not yet wild",
+   "home": "Cypress River logs (Route 4)",
    "moves": [
     [
      1,
@@ -15107,7 +15108,7 @@
     "level": 27,
     "orig": 30
    },
-   "home": "Suwannee Trail pitcher-plant bogs (Route 13) - not yet wild",
+   "home": "Longleaf Trail pitcher-plant bogs (Route 14)",
    "moves": [
     [
      1,
@@ -15241,7 +15242,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "Suwannee Trail pitcher-plant bogs (Route 13) - not yet wild",
+   "home": "Longleaf Trail pitcher-plant bogs (Route 14) - not yet wild",
    "moves": [
     [
      1,
@@ -15387,7 +15388,7 @@
     "level": 26,
     "orig": 28
    },
-   "home": "Suwannee Trail longleaf pines (Route 13) - not yet wild",
+   "home": "Longleaf Trail longleaf pines (Route 14)",
    "moves": [
     [
      1,
@@ -15523,7 +15524,7 @@
    },
    "catchRate": 45,
    "xp": 165,
-   "home": "Suwannee Trail longleaf pines (Route 13) - not yet wild",
+   "home": "Longleaf Trail longleaf pines (Route 14) - not yet wild",
    "moves": [
     [
      1,
@@ -15672,7 +15673,7 @@
     "level": 27,
     "orig": 30
    },
-   "home": "Suwannee Trail blackwater rivers (Route 13) - not yet wild",
+   "home": "Longleaf Trail blackwater rivers (Route 14)",
    "moves": [
     [
      1,
@@ -15817,7 +15818,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "Suwannee Trail blackwater rivers (Route 13) - not yet wild",
+   "home": "Longleaf Trail blackwater rivers (Route 14) - not yet wild",
    "moves": [
     [
      1,
@@ -15973,7 +15974,7 @@
     "to": 112,
     "level": 19
    },
-   "home": "Suwannee Trail longleaf flatwoods (Route 13)",
+   "home": "Longleaf Trail longleaf flatwoods (Route 14)",
    "moves": [
     [
      1,
@@ -16115,7 +16116,7 @@
    },
    "catchRate": 45,
    "xp": 173,
-   "home": "Suwannee Trail longleaf flatwoods (Route 13) - not yet wild",
+   "home": "Longleaf Trail longleaf flatwoods (Route 14)",
    "moves": [
     [
      1,
@@ -16271,7 +16272,7 @@
    },
    "catchRate": 45,
    "xp": 159,
-   "home": "Suwannee Trail limestone shoals (Route 13) - not yet wild",
+   "home": "Longleaf Trail limestone shoals (Route 14)",
    "moves": [
     [
      1,
@@ -23963,7 +23964,7 @@
    },
    "catchRate": 90,
    "xp": 148,
-   "home": "Falling Waters (dead end off Suwannee Trail) - not yet wild",
+   "home": "Falling Waters (dead end off Longleaf Trail)",
    "moves": [
     [
      1,
@@ -24102,7 +24103,7 @@
    },
    "catchRate": 90,
    "xp": 152,
-   "home": "Falling Waters sink rim (rare) - not yet wild",
+   "home": "Falling Waters sink rim (rare)",
    "moves": [
     [
      1,
@@ -26703,6 +26704,265 @@
    ],
    "female": 0.5,
    "look": "tall scholar beetle creature with a cape of long quill-feather wings, glowing script running along its violet shell, ink-drop horn"
+  },
+  {
+   "id": 186,
+   "name": "KNELLET",
+   "line": "knellet",
+   "stage": 0,
+   "types": [
+    "Psychic",
+    "Flying"
+   ],
+   "base": {
+    "hp": 42,
+    "atk": 34,
+    "def": 36,
+    "spa": 50,
+    "spd": 43,
+    "spe": 50
+   },
+   "catchRate": 150,
+   "xp": 64,
+   "evolve": {
+    "to": 187,
+    "level": 27
+   },
+   "home": "Longleaf Trail (Route 14), at night",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "gust"
+    ],
+    [
+     3,
+     "mind_ping"
+    ],
+    [
+     8,
+     "shrill_cry"
+    ],
+    [
+     13,
+     "swoop"
+    ],
+    [
+     18,
+     "echo_pulse"
+    ],
+    [
+     23,
+     "muddle_eye"
+    ],
+    [
+     29,
+     "fly_by"
+    ],
+    [
+     34,
+     "gale_burst"
+    ],
+    [
+     39,
+     "dizzy_pulse"
+    ]
+   ],
+   "desc": "It hangs in old towers and hums the hour.",
+   "mirror": false,
+   "palette": {
+    "k": "#24242e",
+    "A": "#4a4668",
+    "a": "#7a72a8",
+    "B": "#a87848",
+    "b": "#c89458",
+    "w": "#f4ecd8",
+    "y": "#f8e488"
+   },
+   "sprite": [
+    "...y.......y....",
+    "....y..k..y.....",
+    "..kk..kAk..kk...",
+    ".kBBkkAAAkkBBk..",
+    ".kBbBkAAAkBbBk..",
+    "..kBkAAAAAkBk...",
+    "kk.kAwkAwkAk.kk.",
+    "kaakAkkAkkAkaak.",
+    "kaaakAAAAAkaaak.",
+    "kakaakAkAkaakak.",
+    "k.k.kkAAAkk.k.k.",
+    ".....kaaak......",
+    "......kkk.......",
+    "......k.k.......",
+    "................",
+    "................"
+   ],
+   "abilities": [
+    "dusk_bell",
+    "echo_sense",
+    "quick_feet",
+    "scout"
+   ],
+   "evYield": {
+    "spe": 1
+   },
+   "tutor": [],
+   "seed": [
+    "clear_wind",
+    "perch_rest"
+   ],
+   "niche": "Fast night disruptor and pivot.",
+   "moveTheme": {
+    "can": [
+     "Psychic",
+     "Flying",
+     "Normal"
+    ],
+    "why": "It thinks in echoes, flies, and shrieks."
+   },
+   "eggGroups": [
+    "Avian",
+    "Mammalian"
+   ],
+   "female": 0.5,
+   "look": "round bat creature with bell-shaped ears and a faint ring of light"
+  },
+  {
+   "id": 187,
+   "name": "CAMPANOCT",
+   "line": "knellet",
+   "stage": 1,
+   "types": [
+    "Psychic",
+    "Flying"
+   ],
+   "base": {
+    "hp": 66,
+    "atk": 52,
+    "def": 58,
+    "spa": 94,
+    "spd": 65,
+    "spe": 100
+   },
+   "catchRate": 45,
+   "xp": 180,
+   "home": "Longleaf Trail (Route 14) (evolve; not in the wild)",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "gust"
+    ],
+    [
+     3,
+     "mind_ping"
+    ],
+    [
+     8,
+     "shrill_cry"
+    ],
+    [
+     13,
+     "swoop"
+    ],
+    [
+     18,
+     "echo_pulse"
+    ],
+    [
+     23,
+     "muddle_eye"
+    ],
+    [
+     29,
+     "fly_by"
+    ],
+    [
+     34,
+     "gale_burst"
+    ],
+    [
+     39,
+     "dizzy_pulse"
+    ],
+    [
+     27,
+     "blow_away"
+    ],
+    [
+     46,
+     "astral_ray"
+    ]
+   ],
+   "desc": "When it calls, a halo spreads across the sky and every insect goes silent.",
+   "mirror": false,
+   "palette": {
+    "k": "#24242e",
+    "A": "#4a4668",
+    "a": "#7a72a8",
+    "B": "#a87848",
+    "b": "#c89458",
+    "w": "#f4ecd8",
+    "y": "#f8e488"
+   },
+   "sprite": [
+    ".yyy..k....k.yyy",
+    "y.....kk..kk...y",
+    "y....kBk..kBk..y",
+    "k....kBkkkkBk..k",
+    "kk...kAAAAAAk.kk",
+    "kak.kAwkAAwkAkak",
+    "kaakkAkkAAkkAaak",
+    "kaaakkAAAAAkaaak",
+    "kaaaakbbbbbkaaak",
+    "kaakakbbbbbkakak",
+    "kak.kakbbbkak.ak",
+    "kk...kAbbbAk..kk",
+    "k.....kAAAk....k",
+    "y.....kk.kk....y",
+    ".y.............y",
+    "..yy.........yy."
+   ],
+   "abilities": [
+    "dusk_bell",
+    "echo_sense",
+    "quick_feet",
+    "scout",
+    "levitate",
+    "momentum",
+    "breezy",
+    "keen_eye"
+   ],
+   "evYield": {
+    "spe": 2,
+    "spa": 1
+   },
+   "tutor": [],
+   "seed": [
+    "clear_wind",
+    "perch_rest"
+   ],
+   "niche": "Fast night disruptor and pivot.",
+   "moveTheme": {
+    "can": [
+     "Psychic",
+     "Flying",
+     "Normal"
+    ],
+    "why": "It thinks in echoes, flies, and shrieks."
+   },
+   "eggGroups": [
+    "Avian",
+    "Mammalian"
+   ],
+   "female": 0.5,
+   "look": "long-winged bat creature with bronze-furred chest and three rings of glowing sound-light around it"
   }
  ],
  "routes": {
@@ -27992,6 +28252,136 @@
       ]
      ]
     }
+   ]
+  },
+  "suwannee": {
+   "name": "LONGLEAF TRAIL",
+   "levels": [
+    27,
+    33
+   ],
+   "band": [
+    22,
+    65
+   ],
+   "day": [
+    [
+     107,
+     25
+    ],
+    [
+     105,
+     20
+    ],
+    [
+     111,
+     20
+    ],
+    [
+     109,
+     15
+    ],
+    [
+     21,
+     10
+    ],
+    [
+     113,
+     5
+    ],
+    [
+     112,
+     5
+    ]
+   ],
+   "night": [
+    [
+     186,
+     30
+    ],
+    [
+     109,
+     25
+    ],
+    [
+     105,
+     15
+    ],
+    [
+     111,
+     10
+    ],
+    [
+     21,
+     10
+    ],
+    [
+     9,
+     10
+    ]
+   ]
+  },
+  "falls": {
+   "name": "FALLING WATERS",
+   "levels": [
+    29,
+    35
+   ],
+   "band": [
+    23,
+    68
+   ],
+   "day": [
+    [
+     167,
+     25
+    ],
+    [
+     49,
+     20
+    ],
+    [
+     52,
+     20
+    ],
+    [
+     47,
+     15
+    ],
+    [
+     50,
+     15
+    ],
+    [
+     168,
+     5
+    ]
+   ],
+   "night": [
+    [
+     167,
+     25
+    ],
+    [
+     186,
+     20
+    ],
+    [
+     49,
+     20
+    ],
+    [
+     54,
+     15
+    ],
+    [
+     168,
+     10
+    ],
+    [
+     9,
+     10
+    ]
    ]
   }
  }

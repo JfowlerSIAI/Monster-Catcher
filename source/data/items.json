@@ -895,6 +895,161 @@
     "move": "mist_coat"
    },
    "desc": "Teaches MIST COAT (Water) to a compatible monster. Used up after one use."
+  },
+  "scholar_pod": {
+   "name": "BOOK POD",
+   "price": 300,
+   "use": "battle",
+   "effect": {
+    "kind": "catch",
+    "mult": 1,
+    "cond": {
+     "types": [
+      "Psychic",
+      "Fighting"
+     ]
+    },
+    "bonus": 3,
+    "col": [
+     "#e8d8b0",
+     "#8a3a3a"
+    ]
+   },
+   "desc": "A campus pod bound like a book. Works 3x better on Psychic and Fighting."
+  },
+  "thinking_cap": {
+   "name": "THINKING CAP",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Psychic",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Psychic moves deal 20% more damage."
+  },
+  "skill_guard_wall": {
+   "name": "SKILL SEED",
+   "price": 1500,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "guard_wall"
+   },
+   "desc": "Teaches GUARD WALL (Psychic) to a compatible monster. Used up after one use."
+  },
+  "skill_mirror_wall": {
+   "name": "SKILL SEED",
+   "price": 1500,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "mirror_wall"
+   },
+   "desc": "Teaches MIRROR WALL (Psychic) to a compatible monster. Used up after one use."
+  },
+  "skill_dune_stomp": {
+   "name": "SKILL SEED",
+   "price": 1000,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "dune_stomp"
+   },
+   "desc": "Teaches SAND STOMP (Ground) to a compatible monster. Used up after one use."
+  },
+  "skill_deep_dig": {
+   "name": "SKILL SEED",
+   "price": 1800,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "deep_dig"
+   },
+   "desc": "Teaches DEEP DIG (Ground) to a compatible monster. Used up after one use."
+  },
+  "sparring_tape": {
+   "name": "SPARRING TAPE",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Fighting",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Fighting moves deal 20% more damage."
+  },
+  "quartz_pod": {
+   "name": "GEM POD",
+   "price": 300,
+   "use": "battle",
+   "effect": {
+    "kind": "catch",
+    "mult": 1,
+    "cond": {
+     "types": [
+      "Rock",
+      "Steel",
+      "Ice"
+     ]
+    },
+    "bonus": 3,
+    "col": [
+     "#f8f4ff",
+     "#8ab0d0"
+    ]
+   },
+   "desc": "A pod cut from white quartz. Works 3x better on Rock, Steel and Ice."
+  },
+  "frost_shell": {
+   "name": "FROST SHELL",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Ice",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Ice moves deal 20% more damage."
+  },
+  "skill_rime_spray": {
+   "name": "SKILL SEED",
+   "price": 1300,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "rime_spray"
+   },
+   "desc": "Teaches RIME SPRAY (Ice) to a compatible monster. Used up after one use."
+  },
+  "skill_geode_beam": {
+   "name": "SKILL SEED",
+   "price": 1500,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "geode_beam"
+   },
+   "desc": "Teaches GEODE BEAM (Rock) to a compatible monster. Used up after one use."
+  },
+  "skill_sand_blast": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "sand_blast"
+   },
+   "desc": "Teaches SAND BLAST (Ground) to a compatible monster. Used up after one use."
   }
  },
  "shops": {
@@ -1096,6 +1251,59 @@
    "skill_moon_glint",
    "skill_mist_coat",
    "skill_ward_off"
+  ],
+  "prairieton_market": [
+   "seed_pod",
+   "herb_salve",
+   "herb_tonic",
+   "spark_bloom",
+   "cleanse_leaf",
+   "scholar_pod",
+   "herb_elixir",
+   "full_bloom",
+   "grand_remedy",
+   "panacea_moss",
+   "last_leaf",
+   "thinking_cap"
+  ],
+  "prairieton_market_seeds": [
+   "skill_dizzy_pulse",
+   "skill_guard_wall",
+   "skill_mirror_wall",
+   "skill_dune_stomp"
+  ],
+  "prairieton_cafe": [
+   "mend_berry",
+   "clear_berry",
+   "orange_peel",
+   "herb_salve",
+   "herb_tonic"
+  ],
+  "sugarsand_market": [
+   "seed_pod",
+   "herb_salve",
+   "herb_tonic",
+   "spark_bloom",
+   "cleanse_leaf",
+   "quartz_pod",
+   "herb_elixir",
+   "full_bloom",
+   "ember_charm",
+   "clear_berry",
+   "salt_stone",
+   "frost_shell"
+  ],
+  "sugarsand_market_seeds": [
+   "skill_rime_spray",
+   "skill_geode_beam",
+   "skill_sand_blast",
+   "skill_glitter_shot"
+  ],
+  "sugarsand_treats": [
+   "mend_berry",
+   "orange_peel",
+   "clear_berry",
+   "herb_tonic"
   ]
  },
  "pickups": {
@@ -1151,7 +1359,16 @@
   "springrun:4,23": "herb_elixir",
   "springrun:40,20": "crystal_pod",
   "springrun:37,44": "mend_berry",
-  "springrun:4,36": "skill_moon_glint"
+  "springrun:4,36": "skill_moon_glint",
+  "prairieton:3,30": "herb_elixir",
+  "prairieton:44,4": "skill_ward_off",
+  "suwannee:60,25": "herb_elixir",
+  "suwannee:34,13": "scholar_pod",
+  "suwannee:8,7": "full_bloom",
+  "suwannee:39,28": "skill_dune_stomp",
+  "falls:4,9": "grand_remedy",
+  "falls:13,21": "crystal_pod",
+  "sugarsand:2,5": "quartz_pod"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -1185,7 +1402,12 @@
   "scrub:36,13": "last_leaf",
   "scrub:4,23": "orbit_pod",
   "silverrun:30,11": "grand_remedy",
-  "springrun:3,12": "tide_pearl"
+  "springrun:3,12": "tide_pearl",
+  "prairieton:2,16": "keystone",
+  "suwannee:59,10": "fern_sprig",
+  "suwannee:23,3": "panacea_moss",
+  "falls:15,8": "sparring_tape",
+  "sugarsand:31,19": "down_plume"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",

@@ -6,7 +6,7 @@ J = lambda f: json.load(open(os.path.join(DATA, f)))
 MON = {s['id']: s for s in J('monsters.json')['species']}; MV = J('moves.json')['moves']; IT = J('items.json'); ITEMS = set(IT['items'])
 TR = J('trainers.json')['trainers']; QS = J('quests.json')['quests']; TYPES = set(J('types.json')['types']); AB = J('abilities.json')['abilities']
 SPRITES = {t['sprite'] for t in TR.values()}
-BUILT = {'town', 'trail', 'gate', 'beacon', 'beach', 'grove', 'lagoon', 'ridge', 'cape', 'beachline', 'launch', 'river', 'river_n', 'reef', 'bone', 'spirit', 'fort', 'starlight', 'cane', 'lox', 'bigwater', 'prairie', 'scrub', 'silverrun', 'springrun'}
+BUILT = {'sugarsand', 'town', 'trail', 'gate', 'beacon', 'beach', 'grove', 'lagoon', 'ridge', 'cape', 'beachline', 'launch', 'river', 'river_n', 'reef', 'bone', 'spirit', 'fort', 'starlight', 'cane', 'lox', 'bigwater', 'prairie', 'scrub', 'silverrun', 'springrun', 'suwannee', 'falls', 'prairieton'}
 errs = []; warn = []
 def bad(f, *a): errs.append(f + ': ' + ' '.join(map(str, a)))
 specs = {}

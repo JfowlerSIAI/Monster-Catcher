@@ -741,6 +741,218 @@
     "n": 2
    },
    "item": "skill_ward_off"
+  },
+  "show_foliarch": {
+   "type": "show",
+   "title": "Rare book eater",
+   "npc": {
+    "area": "prairieton",
+    "x": 34,
+    "y": 9,
+    "sprite": "elder",
+    "name": "Dean Porter",
+    "dir": "down"
+   },
+   "ask": [
+    "Someone is eating the rare books. Page by page.",
+    "The culprit is a FOLIARCH, I am sure. Show me one?"
+   ],
+   "remind": [
+    "No FOLIARCH yet? Something on the road north of the spring eats pages."
+   ],
+   "thanks": [
+    "So this is what reads them. It looks rather proud.",
+    "Take this. I have stopped thinking about it."
+   ],
+   "after": [
+    "The books are under glass now."
+   ],
+   "reward": {
+    "item": "thinking_cap",
+    "n": 1
+   },
+   "species": 185
+  },
+  "samples_prairieton": {
+   "type": "deliver",
+   "title": "Lake samples",
+   "npc": {
+    "area": "prairieton",
+    "x": 21,
+    "y": 7,
+    "sprite": "keeper2",
+    "name": "Priya",
+    "dir": "down"
+   },
+   "ask": [
+    "We need the lake gauge to check our numbers.",
+    "Take these sample bottles to GAUGE KEEPER RO at BIGWATER?"
+   ],
+   "remind": [
+    "Ro is at the lake gauge in BIGWATER."
+   ],
+   "thanks": [
+    "Ro got them? Good. The numbers match, sadly."
+   ],
+   "after": [
+    "I am still reading the chart."
+   ],
+   "reward": {
+    "money": 3000,
+    "item": "full_bloom",
+    "n": 1
+   },
+   "to": {
+    "area": "bigwater",
+    "x": 13,
+    "y": 6,
+    "sprite": "elder",
+    "name": "Gauge Keeper Ro",
+    "dir": "down",
+    "beat": "b2_gauge"
+   },
+   "deliverLines": [
+    "Sample bottles from the campus? About time.",
+    "The lake is measured. Tell Priya to check the line."
+   ]
+  },
+  "seed_dizzy": {
+   "type": "give",
+   "title": "Field study",
+   "npc": {
+    "area": "prairieton",
+    "x": 36,
+    "y": 15,
+    "sprite": "boy",
+    "name": "Emil",
+    "dir": "down"
+   },
+   "ask": [
+    "My thesis is on confusion and I have no data.",
+    "Bring me a DIZZY PULSE SKILL SEED for a demo?"
+   ],
+   "remind": [
+    "A DIZZY PULSE SKILL SEED. The CAMPUS STORE sells them."
+   ],
+   "thanks": [
+    "Splendid. I am already confused.",
+    "Here, grant money."
+   ],
+   "after": [
+    "Chapter one is done. It is about confusion."
+   ],
+   "reward": {
+    "money": 1500,
+    "item": "scholar_pod",
+    "n": 3
+   },
+   "item": "skill_dizzy_pulse"
+  },
+  "show_coqualith": {
+   "type": "show",
+   "title": "A real castle",
+   "npc": {
+    "area": "sugarsand",
+    "x": 11,
+    "y": 22,
+    "sprite": "elder",
+    "name": "Shelby",
+    "dir": "down"
+   },
+   "ask": [
+    "I judge the sandcastle contest.",
+    "Ten years of towers. I want a real castle.",
+    "Show me a COQUALITH?"
+   ],
+   "remind": [
+    "No COQUALITH yet? I will wait. The tide will not."
+   ],
+   "thanks": [
+    "Walls! Turrets! It even blinks.",
+    "First prize goes to you."
+   ],
+   "after": [
+    "Nothing else will ever win."
+   ],
+   "reward": {
+    "item": "frost_shell",
+    "n": 1
+   },
+   "species": 178
+  },
+  "cone_sugarsand": {
+   "type": "deliver",
+   "title": "Cold delivery",
+   "npc": {
+    "area": "sugarsand",
+    "x": 23,
+    "y": 14,
+    "sprite": "grower",
+    "name": "Pops",
+    "dir": "down"
+   },
+   "ask": [
+    "A regular of mine studies at PRAIRIETON.",
+    "Take this ice cream to PRIYA by the lab? It is packed in frost."
+   ],
+   "remind": [
+    "PRIYA is by the lab in PRAIRIETON."
+   ],
+   "thanks": [
+    "Not one drip? You are hired."
+   ],
+   "after": [
+    "She has already ordered more."
+   ],
+   "reward": {
+    "money": 3000,
+    "item": "quartz_pod",
+    "n": 3
+   },
+   "to": {
+    "area": "prairieton",
+    "x": 21,
+    "y": 7,
+    "sprite": "keeper2",
+    "name": "Priya",
+    "dir": "down"
+   },
+   "deliverLines": [
+    "Ice cream? Packed in frost?",
+    "Still solid. The whole lab thanks you."
+   ]
+  },
+  "seed_glitter": {
+   "type": "give",
+   "title": "Sunset show",
+   "npc": {
+    "area": "sugarsand",
+    "x": 13,
+    "y": 19,
+    "sprite": "girl",
+    "name": "Bix",
+    "dir": "down"
+   },
+   "ask": [
+    "My beach show is at sunset and it needs sparkle.",
+    "Bring me a GLITTER SHOT SKILL SEED?"
+   ],
+   "remind": [
+    "A GLITTER SHOT SKILL SEED. DUNE MARKET has them."
+   ],
+   "thanks": [
+    "Oh, it shines!",
+    "Front row is yours. Take this too."
+   ],
+   "after": [
+    "Same time tomorrow. Bring shades."
+   ],
+   "reward": {
+    "money": 1500,
+    "item": "full_bloom",
+    "n": 1
+   },
+   "item": "skill_glitter_shot"
   }
  }
 }

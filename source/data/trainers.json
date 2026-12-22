@@ -4493,6 +4493,744 @@
     "One fish here likes water colder",
     "than anyone else can stand."
    ]
+  },
+  "drhale": {
+   "area": "gym6",
+   "sight": 0,
+   "gym": true,
+   "strategy": {
+    "name": "stampede",
+    "noSwitch": true,
+    "priority": true
+   },
+   "sets": {
+    "57": [
+     "sand_dash",
+     "burrow_strike",
+     "silt_surge",
+     "pulp_crunch",
+     "flit_strike",
+     "sand_blast"
+    ],
+    "76": [
+     "sand_dash",
+     "silt_surge",
+     "scoop_dive",
+     "burrow_strike",
+     "sand_blast",
+     "swoop"
+    ],
+    "126": [
+     "sand_dash",
+     "deep_dig",
+     "burrow_strike",
+     "silt_surge",
+     "sand_blast",
+     "tide_turn"
+    ],
+    "155": [
+     "cave_in",
+     "anvil_drop",
+     "girder_swing",
+     "rivet_jab",
+     "burrow_strike",
+     "gear_grind"
+    ],
+    "17": [
+     "cave_in",
+     "shell_crush",
+     "rock_slam",
+     "quake_stomp",
+     "deep_dig",
+     "war_cry"
+    ],
+    "72": [
+     "headlong",
+     "cave_in",
+     "trample",
+     "dune_stomp",
+     "body_check",
+     "burrow_strike"
+    ]
+   },
+   "class": "LEADER",
+   "name": "Dr. Hale",
+   "x": 5,
+   "y": 2,
+   "dir": "down",
+   "sprite": "hiker",
+   "pay": 60,
+   "leader": true,
+   "badge": "sinkhole",
+   "gift": "skill_deep_dig",
+   "team": [
+    [
+     56,
+     13
+    ],
+    [
+     22,
+     13
+    ],
+    [
+     71,
+     14
+    ]
+   ],
+   "pool": [
+    56,
+    22,
+    71
+   ],
+   "poolTiers": {
+    "0": [
+     56,
+     22,
+     71
+    ],
+    "1": [
+     56,
+     22,
+     154,
+     71
+    ],
+    "3": [
+     56,
+     75,
+     22,
+     154,
+     71
+    ],
+    "5": [
+     56,
+     75,
+     22,
+     154,
+     16,
+     71
+    ]
+   },
+   "aceItem": "last_leaf",
+   "teamItem": [
+    2,
+    "last_leaf"
+   ],
+   "_doc_strategy": "STAMPEDE: all-out offense. Never switches, trades recoil and stat drops for damage, and every monster survives one KO hit.",
+   "before": [
+    "Morning! Counted the herd at dawn. All there. Now, you.",
+    "No, not the Director. Different Hale. Everyone asks.",
+    "Out here nothing backs down. Ready?"
+   ],
+   "lose": [
+    "Well, look at that. Flattened.",
+    "Soil never lies. You earned the SINKHOLE BADGE."
+   ],
+   "after": [
+    "That SKILL SEED teaches DEEP DIG. Keep your head down.",
+    "The floor sinks an inch a year. Come back before it is gone."
+   ]
+  },
+  "rowdy": {
+   "area": "gym6",
+   "sight": 0,
+   "gym": true,
+   "strategy": {
+    "name": "stampede",
+    "noSwitch": true,
+    "priority": true
+   },
+   "sets": {
+    "57": [
+     "sand_dash",
+     "burrow_strike",
+     "silt_surge",
+     "pulp_crunch",
+     "flit_strike",
+     "sand_blast"
+    ],
+    "76": [
+     "sand_dash",
+     "silt_surge",
+     "scoop_dive",
+     "burrow_strike",
+     "sand_blast",
+     "swoop"
+    ],
+    "126": [
+     "sand_dash",
+     "deep_dig",
+     "burrow_strike",
+     "silt_surge",
+     "sand_blast",
+     "tide_turn"
+    ],
+    "155": [
+     "cave_in",
+     "anvil_drop",
+     "girder_swing",
+     "rivet_jab",
+     "burrow_strike",
+     "gear_grind"
+    ],
+    "17": [
+     "cave_in",
+     "shell_crush",
+     "rock_slam",
+     "quake_stomp",
+     "deep_dig",
+     "war_cry"
+    ],
+    "72": [
+     "headlong",
+     "cave_in",
+     "trample",
+     "dune_stomp",
+     "body_check",
+     "burrow_strike"
+    ]
+   },
+   "class": "RODEO HAND",
+   "name": "Rowdy",
+   "x": 10,
+   "y": 4,
+   "dir": "left",
+   "sprite": "hiker",
+   "pay": 30,
+   "team": [
+    [
+     71,
+     10
+    ],
+    [
+     56,
+     11
+    ]
+   ],
+   "pool": [
+    71,
+    56
+   ],
+   "before": [
+    "Yee-haw! Into the bowl with you!"
+   ],
+   "lose": [
+    "Bucked off."
+   ],
+   "after": [
+    "We never back out here.",
+    "So make us pay for it."
+   ]
+  },
+  "bramwell": {
+   "area": "gym6",
+   "sight": 0,
+   "gym": true,
+   "strategy": {
+    "name": "stampede",
+    "noSwitch": true,
+    "priority": true
+   },
+   "sets": {
+    "57": [
+     "sand_dash",
+     "burrow_strike",
+     "silt_surge",
+     "pulp_crunch",
+     "flit_strike",
+     "sand_blast"
+    ],
+    "76": [
+     "sand_dash",
+     "silt_surge",
+     "scoop_dive",
+     "burrow_strike",
+     "sand_blast",
+     "swoop"
+    ],
+    "126": [
+     "sand_dash",
+     "deep_dig",
+     "burrow_strike",
+     "silt_surge",
+     "sand_blast",
+     "tide_turn"
+    ],
+    "155": [
+     "cave_in",
+     "anvil_drop",
+     "girder_swing",
+     "rivet_jab",
+     "burrow_strike",
+     "gear_grind"
+    ],
+    "17": [
+     "cave_in",
+     "shell_crush",
+     "rock_slam",
+     "quake_stomp",
+     "deep_dig",
+     "war_cry"
+    ],
+    "72": [
+     "headlong",
+     "cave_in",
+     "trample",
+     "dune_stomp",
+     "body_check",
+     "burrow_strike"
+    ]
+   },
+   "class": "FIELD STUDENT",
+   "name": "Bramwell",
+   "x": 1,
+   "y": 6,
+   "dir": "right",
+   "sprite": "boy",
+   "pay": 30,
+   "team": [
+    [
+     154,
+     10
+    ],
+    [
+     22,
+     11
+    ]
+   ],
+   "pool": [
+    154,
+    22
+   ],
+   "before": [
+    "I have been taking notes on the herd. Now on you!"
+   ],
+   "lose": [
+    "Noted."
+   ],
+   "after": [
+    "One hit is never enough in this gym.",
+    "Plan for two."
+   ]
+  },
+  "adele": {
+   "area": "gym6",
+   "sight": 0,
+   "gym": true,
+   "strategy": {
+    "name": "stampede",
+    "noSwitch": true,
+    "priority": true
+   },
+   "sets": {
+    "57": [
+     "sand_dash",
+     "burrow_strike",
+     "silt_surge",
+     "pulp_crunch",
+     "flit_strike",
+     "sand_blast"
+    ],
+    "76": [
+     "sand_dash",
+     "silt_surge",
+     "scoop_dive",
+     "burrow_strike",
+     "sand_blast",
+     "swoop"
+    ],
+    "126": [
+     "sand_dash",
+     "deep_dig",
+     "burrow_strike",
+     "silt_surge",
+     "sand_blast",
+     "tide_turn"
+    ],
+    "155": [
+     "cave_in",
+     "anvil_drop",
+     "girder_swing",
+     "rivet_jab",
+     "burrow_strike",
+     "gear_grind"
+    ],
+    "17": [
+     "cave_in",
+     "shell_crush",
+     "rock_slam",
+     "quake_stomp",
+     "deep_dig",
+     "war_cry"
+    ],
+    "72": [
+     "headlong",
+     "cave_in",
+     "trample",
+     "dune_stomp",
+     "body_check",
+     "burrow_strike"
+    ]
+   },
+   "class": "SOIL RESEARCHER",
+   "name": "Adele",
+   "x": 10,
+   "y": 8,
+   "dir": "left",
+   "sprite": "keeper2",
+   "pay": 30,
+   "team": [
+    [
+     56,
+     10
+    ],
+    [
+     16,
+     11
+    ]
+   ],
+   "pool": [
+    56,
+    16
+   ],
+   "before": [
+    "Careful, that is a live soil sample."
+   ],
+   "lose": [
+    "Contaminated."
+   ],
+   "after": [
+    "Their biggest swings leave them",
+    "open, or hurting. Watch for it."
+   ]
+  },
+  "prof_ito": {
+   "class": "PROFESSOR",
+   "name": "Ito",
+   "area": "prairieton",
+   "x": 30,
+   "y": 9,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "elder",
+   "pay": 40,
+   "team": [
+    [
+     159,
+     33
+    ],
+    [
+     161,
+     34
+    ]
+   ],
+   "before": [
+    "Office hours are over. Pop quiz!"
+   ],
+   "lose": [
+    "Full marks."
+   ],
+   "after": [
+    "Minds get tired out here.",
+    "Bugs and ghosts bother them."
+   ]
+  },
+  "libby": {
+   "class": "LIBRARIAN",
+   "name": "Libby",
+   "area": "prairieton",
+   "x": 15,
+   "y": 9,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "keeper",
+   "pay": 38,
+   "team": [
+    [
+     163,
+     33
+    ],
+    [
+     102,
+     34
+    ]
+   ],
+   "before": [
+    "Shhh! ...Battle quietly, please."
+   ],
+   "lose": [
+    "Overdue fine paid."
+   ],
+   "after": [
+    "Please return your books,",
+    "or something eats them."
+   ]
+  },
+  "theo": {
+   "class": "STUDENT",
+   "name": "Theo",
+   "area": "prairieton",
+   "x": 26,
+   "y": 16,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "boy",
+   "pay": 32,
+   "team": [
+    [
+     150,
+     32
+    ],
+    [
+     19,
+     33
+    ]
+   ],
+   "before": [
+    "I have not slept since Tuesday. Fight me!"
+   ],
+   "lose": [
+    "Zzz..."
+   ],
+   "after": [
+    "Exam season. Everyone battles",
+    "just to stay awake."
+   ]
+  },
+  "jeb": {
+   "class": "TURPENTINER",
+   "name": "Jeb",
+   "area": "suwannee",
+   "x": 46,
+   "y": 5,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 32,
+   "team": [
+    [
+     154,
+     32
+    ],
+    [
+     158,
+     33
+    ]
+   ],
+   "before": [
+    "Burn season is done. Tapping season starts.",
+    "You first!"
+   ],
+   "lose": [
+    "Sticky end."
+   ],
+   "after": [
+    "Folks think fire kills a forest.",
+    "These pines need fire to open their cones."
+   ]
+  },
+  "opaline": {
+   "class": "PLANT LOVER",
+   "name": "Opaline",
+   "area": "suwannee",
+   "x": 13,
+   "y": 13,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "girl",
+   "pay": 30,
+   "team": [
+    [
+     39,
+     33
+    ],
+    [
+     169,
+     34
+    ]
+   ],
+   "before": [
+    "Careful where you sniff.",
+    "Better yet, battle me instead."
+   ],
+   "lose": [
+    "Wilted."
+   ],
+   "after": [
+    "Bog flowers smell sweet",
+    "right before they bite. So do I."
+   ]
+  },
+  "tuck": {
+   "class": "CATFISHER",
+   "name": "Tuck",
+   "area": "suwannee",
+   "x": 31,
+   "y": 26,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "sailor",
+   "pay": 32,
+   "team": [
+    [
+     55,
+     33
+    ],
+    [
+     41,
+     34
+    ]
+   ],
+   "before": [
+    "Been fishing this river since sunup.",
+    "You are the best bite all day!"
+   ],
+   "lose": [
+    "Snapped my line."
+   ],
+   "after": [
+    "The shoals are a shortcut",
+    "if you mind the ledges."
+   ]
+  },
+  "willa": {
+   "class": "BIRDER",
+   "name": "Willa",
+   "area": "suwannee",
+   "x": 52,
+   "y": 18,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "birder",
+   "pay": 32,
+   "team": [
+    [
+     119,
+     32
+    ],
+    [
+     103,
+     33
+    ],
+    [
+     74,
+     34
+    ]
+   ],
+   "before": [
+    "Hush! You will scare the...",
+    "Oh, too late. Battle!"
+   ],
+   "lose": [
+    "Flew off."
+   ],
+   "after": [
+    "Look for the halo of sound",
+    "at dusk, by the old bridge."
+   ]
+  },
+  "dov": {
+   "class": "CAVE DIVER",
+   "name": "Dov",
+   "area": "suwannee",
+   "x": 31,
+   "y": 8,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "ranger",
+   "pay": 34,
+   "team": [
+    [
+     149,
+     33
+    ],
+    [
+     148,
+     34
+    ],
+    [
+     173,
+     35
+    ]
+   ],
+   "before": [
+    "Surface air feels strange.",
+    "So does losing. Let us see."
+   ],
+   "lose": [
+    "Out of breath."
+   ],
+   "after": [
+    "A waterfall hides north",
+    "of the river bluff."
+   ]
+  },
+  "dell": {
+   "class": "ROCK CLIMBER",
+   "name": "Dell",
+   "area": "falls",
+   "x": 27,
+   "y": 22,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "hiker",
+   "pay": 34,
+   "team": [
+    [
+     63,
+     34
+    ],
+    [
+     17,
+     35
+    ]
+   ],
+   "before": [
+    "I free climb this sink before breakfast.",
+    "Spot me? No, battle me!"
+   ],
+   "lose": [
+    "Lost my grip."
+   ],
+   "after": [
+    "The old stone one only shows itself",
+    "up here on the rim."
+   ]
+  },
+  "nadia": {
+   "class": "WATERFALL MONK",
+   "name": "Nadia",
+   "area": "falls",
+   "x": 26,
+   "y": 11,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "keeper2",
+   "pay": 36,
+   "team": [
+    [
+     74,
+     34
+    ],
+    [
+     139,
+     34
+    ],
+    [
+     91,
+     35
+    ]
+   ],
+   "before": [
+    "I meditate under the falls.",
+    "You splashed my calm. Prepare!"
+   ],
+   "lose": [
+    "Calm returns."
+   ],
+   "after": [
+    "There is a dry spot",
+    "behind the falling water."
+   ]
   }
  }
 }
