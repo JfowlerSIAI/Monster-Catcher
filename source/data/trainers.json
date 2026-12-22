@@ -4362,6 +4362,137 @@
    "after": [
     "I am off to ask the campus people in PRAIRIETON."
    ]
+  },
+  "gail": {
+   "class": "TUBER",
+   "name": "Gail",
+   "area": "springrun",
+   "x": 20,
+   "y": 40,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "beach",
+   "pay": 28,
+   "team": [
+    [
+     149,
+     29
+    ],
+    [
+     24,
+     30
+    ]
+   ],
+   "before": [
+    "The water is perfect! Battle first,",
+    "float later."
+   ],
+   "lose": [
+    "Splashed!"
+   ],
+   "after": [
+    "Hop on a TUBE DOCK and drift downstream.",
+    "Quickest way back there is."
+   ]
+  },
+  "perry": {
+   "class": "SNORKELER",
+   "name": "Perry",
+   "area": "springrun",
+   "x": 26,
+   "y": 17,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "boy",
+   "pay": 28,
+   "team": [
+    [
+     30,
+     29
+    ],
+    [
+     143,
+     30
+    ]
+   ],
+   "before": [
+    "I came up to look underwater.",
+    "You will do instead!"
+   ],
+   "lose": [
+    "Glub."
+   ],
+   "after": [
+    "In winter the big gentle ones swim up",
+    "the run to keep warm."
+   ]
+  },
+  "quinn": {
+   "class": "STUDENT",
+   "name": "Quinn",
+   "area": "springrun",
+   "x": 12,
+   "y": 15,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "girl",
+   "pay": 28,
+   "team": [
+    [
+     159,
+     30
+    ],
+    [
+     161,
+     31
+    ]
+   ],
+   "before": [
+    "Have you seen a page blow past?",
+    "No? Then battle me."
+   ],
+   "lose": [
+    "Overdue."
+   ],
+   "after": [
+    "The campus library keeps losing pages.",
+    "Something is eating them."
+   ]
+  },
+  "ferdie": {
+   "class": "FERN COLLECTOR",
+   "name": "Ferdie",
+   "area": "springrun",
+   "x": 39,
+   "y": 26,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "elder",
+   "pay": 30,
+   "team": [
+    [
+     111,
+     29
+    ],
+    [
+     105,
+     30
+    ],
+    [
+     86,
+     31
+    ]
+   ],
+   "before": [
+    "Mind the ferns! Some are older than me."
+   ],
+   "lose": [
+    "Trampled."
+   ],
+   "after": [
+    "One fish here likes water colder",
+    "than anyone else can stand."
+   ]
   }
  }
 }

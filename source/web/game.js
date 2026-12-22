@@ -335,6 +335,15 @@ function makeGroveArt() {
   IMG.tailLine = art(32, 32, x => { x.fillStyle = '#6a4a2c'; x.fillRect(2, 6, 2, 25); x.fillRect(28, 6, 2, 25); x.fillStyle = '#283048'; x.fillRect(2, 8, 28, 1);
     x.fillStyle = '#283048'; x.fillRect(11, 8, 10, 15); x.fillRect(8, 21, 16, 7); x.fillStyle = '#38b09a'; x.fillRect(12, 9, 8, 13); x.fillRect(9, 22, 6, 5); x.fillRect(17, 22, 6, 5);
     x.fillStyle = '#c0f0d8'; for (const [a, b] of [[13, 11], [16, 13], [14, 16], [17, 18], [13, 20]]) x.fillRect(a, b, 2, 1); });
+  // v0.55 Spring Run: ferns (tall grass), rope swing on a leaning cypress
+  const fern = (bg, n) => canvasTile(x => { if (bg) { x.fillStyle = bg; x.fillRect(0, 0, 16, 16); }
+    for (const [a, b] of n) { x.strokeStyle = '#2c6a34'; x.lineWidth = 1; x.beginPath(); x.moveTo(a, b + 7); x.lineTo(a, b); x.stroke();
+      for (let k = 0; k < 3; k++) { const w = 2 + k; x.fillStyle = k ? '#3f8a40' : '#8ccc58'; x.fillRect(a - w, b + k * 2 + 1, w, 1); x.fillRect(a + 1, b + k * 2 + 1, w, 1); x.fillRect(a - w - 1, b + k * 2 + 2, 1, 1); x.fillRect(a + w + 1, b + k * 2 + 2, 1, 1); } } });
+  T.fern = fern('#6cac48', [[4, 1], [12, 3], [8, 8]]); T.fernTop = fern(null, [[4, 9], [12, 9]]);
+  IMG.ropeSwing = art(32, 48, x => { x.fillStyle = 'rgba(0,0,0,.2)'; x.fillRect(2, 44, 14, 3);
+    x.fillStyle = '#3a2418'; x.fillRect(4, 8, 7, 38); x.fillStyle = '#7a5030'; x.fillRect(5, 9, 5, 36); x.fillStyle = '#3a2418'; x.fillRect(9, 10, 20, 4); x.fillStyle = '#7a5030'; x.fillRect(9, 11, 19, 2);
+    x.fillStyle = '#e8d8a8'; x.fillRect(25, 14, 1, 20); x.fillStyle = '#c8302c'; x.fillRect(22, 34, 7, 3);
+    for (const [a, b, r] of [[7, 7, 7], [16, 5, 5]]) { x.fillStyle = '#20422a'; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); x.fillStyle = '#4e7a46'; x.beginPath(); x.arc(a - 1, b - 1, r - 3, 0, 7); x.fill(); } });
 }
 // night at the lagoon: the water sparkles blue-green (strongest near you, as if your steps stir it)
 let lastCam = [0, 0, 0, 0];
@@ -1929,7 +1938,93 @@ function buildSilverrun() {
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 16 && nx <= 17) return ['scrub', nx + 8, 0];
-      if (ny < 0 && nx >= 14 && nx <= 15) return 'ROUTE 11 is closed for now. (Coming soon!)';
+      if (ny < 0 && nx >= 14 && nx <= 15) return ['springrun', nx + 6, AREAS.springrun.MH - 1];   // v0.55: Route 11 open
+    },
+  };
+}
+// v0.55 SPRING RUN (Route 11): the clear run snakes north-south; a bluff closes the west bank and a cypress thicket the
+// east, so the way north crosses both footbridges through the fern woods. Tube docks (warps) float you downstream.
+// ~ run, B boardwalk, , ferns, R limestone. Draft: design/maps/springrun.py.
+function buildSpringrun() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTTTTTTTT::TTTTT~~~~TTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTT::TTTTT~~~~~TTTTTTTTTT',
+    'TTTT.TTTTTTTTTTTTTTTT.::.TTTT~~~~TTTTTTTTTTT',
+    'T....TTTTTTTTTTTTTT...::.TT..~~~~TTTTTTTTTTT',
+    'T....TTTTTTTTTTTTTTT..::....~~~~~TTTTTTTTTTT',
+    'T..........TTTTTTT....::....~~~~~TTTTTTTTTTT',
+    'T..,,,,,,,,,,,,,,,,,,,::,,,,~~~~~TTTTTTTTTTT',
+    'T..,,,,,,,,,,,,,,,,,,,,,,,,,~~~~TTTTTTTTTTTT',
+    'T..,,,,,,T,,,,,,,,,,,,,,,,,~~~~TTTTTTTTTTTTT',
+    'T......TTTT......:....;~~~~~~~TTTTTTTTTTTTTT',
+    'T......TTTTT.....:..;;BBB~~~TTTTTTTTTTTTTTTT',
+    'TT.....TTTT.....::;;;;~~~~TTTTTTTTTTTTTTTTTT',
+    'TT............:;;;;~~~~~~TTTTTTTTTTTTTTTTTTT',
+    'TTT..........;;;;~~~~~~~TTTTTTTTTTTTTTTTTTTT',
+    'TTTT..........:;;;~~~~~~TTTTTTTTTTTTTTTTTTTT',
+    'TTT...........;;;~~~~~~~TTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTT.:.TTT~~~~~~TTTTTTTT...TTTT..TT',
+    'TTTTTTTT...TT.::TTT..~~~~~..,TT,,,,,,T.,,TTT',
+    'TT..TTTTT......:::::::.BBB,:,,,.,,,,,,,,,,TT',
+    'TT..TTTTTTTTT...TT.....BBB,,,,,,,,,,.,,.,TTT',
+    'T...TTTTTTTTT...TTT....~~~~~,,,,,.,,,,,,,,TT',
+    'T....TTTTTTT...TTTTT......~~~,,..,,,,,,,.,TT',
+    'TT.,,,,,,,,,.,..TTT.......~~~~,.,,,,,,,,,,,T',
+    'TTT.,,,,.,,,.,,..TT.......~~~TTTT,,,,,,,,,TT',
+    'TT...,,,.,..,,.....;;;...~~~~TTTTTTT.,,TTTTT',
+    'TT.,,,,.TT,,,,,....;;;~~~~~~TT,,.TTT,,,TTTTT',
+    'TT......TTT.........~~~~~~~~~,,,,,,,.,,..,TT',
+    'TT.....TTTTT.......BBB~~.,~~,,,,,,,,,.,,.,TT',
+    'TTT.....TTT.......~~~~~,,,,,.,,,,,...,,,,.TT',
+    'TT......TTTTT....~~~~~,,.TT,,,TTT,,,TTT.,TTT',
+    'TT.......TTTTT...~~~~~,,.TTTTTTTTTTTTTTTTTTT',
+    'TT....RRRTTTT..RR~~~~~,,,,,TTT,,,TTT,,,TTTTT',
+    'T...TRRRTRTTTRRRT~~~~~~,,,,,,,,,,,,,,,,.,,,T',
+    'RRRTRRRT.RRTRRRTR~~~~~~~.,,,,,,,,,,,.,,,,,TT',
+    'TRTRRR,..TTRR....~~~~~~,,,,,,,,,,,,,,,,,,TTT',
+    'TT.,,.,TTTTT,,..~~~~~,,,TTT,,,TTT.,,TT,,.TTT',
+    'TT.,,,.,.,,,,,..~~~~TTTTTTTTTTTTTTTTTT,.,TTT',
+    'TTT,,.,,,,,.....~~~~~TTT,,.TTT,..TTT,,,,,TTT',
+    'TTTTTTTT........~~~~,.,.,,,,..,,..,,,.,,,TTT',
+    'TTTTTTTTT........~~.,,,,,,,,,,.,,,,.,,,,,TTT',
+    'TTTT.TTTTT........~~.~~~~,,.,,,,,,,,.,,,.TTT',
+    'TTTT.TTTTT.........:.BBBB::::::::::::::..TTT',
+    'TTTT.TTTT..........:.BBBB................TTT',
+    'TTTT...............:.~~~~~~~......,,,,.,TTTT',
+    'TTT........TT......:....~~~~......,,,.,.,TTT',
+    'TT.,,,,,,,,,,,,,,,,,,,;;;~~~~..T..,.,,,,,TTT',
+    'TT.,,,,,,,,,,,,,,,,,,,;;;~~~.....TTT,,,,TTTT',
+    'TT.,,,,,,,,,,,,,,,,,,,,,,~~~~..TTTTTT...TTTT',
+    'TT..TTTT.......TTT.:....~~~~TTTTTTTTTTTTTTTT',
+    'T..TTTTT....TTTTTT.:::.~~~~~TTTTTTTTTTTTTTTT',
+    'T.TTTTTTT..TTTTTTT..::.~~~~~TTTTTTTTTTTTTTTT',
+    'T.TTTTTT...TTTTT....::~~~~~~~TTTTTTTTTTTTTTT',
+    'T..TTTT.....TTT.....::.~~~~~~TTTTTTTTTTTTTTT',
+    'TTTTTTTTT.T.TTT.T..T::TTTT~~~~TTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTT::TTTT~~~~TTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTT::TTTT~~~~TTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'SPRING RUN', MW: W, MH: H, map: m, route: 'springrun', start: [20, 54], noBypass: [[20, 55], [22, 0]],
+    spring: true, ferns: true, pages: [2, 12], // loose book pages blow about near the north end
+    warps: [{ x: 24, y: 10, to: 'springrun', tx: 20, ty: 25, dir: 'down' }, { x: 21, y: 27, to: 'springrun', tx: 23, ty: 46, dir: 'down' }],
+    decor: [{ art: 'ropeSwing', x: 22, y: 6 }],
+    signs: [
+      { x: 18, y: 51, text: ['ROUTE 11', 'SPRING RUN. SOUTH: Silverrun.'] },
+      { x: 24, y: 4, text: ['ROUTE 11', 'NORTH: Prairieton.'] },
+      { x: 20, y: 9, text: ['TUBE DOCK', 'Downstream only!'] },
+      { x: 17, y: 28, text: ['TUBE DOCK', 'Downstream only!'] },
+      { x: 15, y: 13, text: ['ROPE SWING', 'No monsters over 200 lb.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['boy', 16, 11, ['Seventy-two degrees,', 'every day, forever.']],
+      ['girl', 18, 5, ['A bug borrowed my homework.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 20 && nx <= 21) return ['silverrun', nx - 6, 0];
+      if (ny < 0 && nx >= 22 && nx <= 23) return 'PRAIRIETON is closed for now. (Coming soon!)';
     },
   };
 }
@@ -2060,7 +2155,7 @@ function buildCenter2(down = 'center') {
     exit() { },
   };
 }
-const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), scrub: buildScrub(), silverrun: buildSilverrun(), center_sr: buildCenter('center2_sr', ['silverrun', 5, 18]), center2_sr: buildCenter2('center_sr'), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
+const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), scrub: buildScrub(), silverrun: buildSilverrun(), springrun: buildSpringrun(), center_sr: buildCenter('center2_sr', ['silverrun', 5, 18]), center2_sr: buildCenter2('center_sr'), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
@@ -2465,7 +2560,7 @@ function drawWorld() {
     else if (t === 'T') {
       const q = treeQ[y] && treeQ[y][x];
       if (q >= 1 && q <= 4) g.drawImage(IMG.tree, (q - 1) % 2 * 16, (q > 2) * 16, 16, 16, dx, dy, 16, 16); else g.drawImage(T.bush, dx, dy);
-    } else if (t === ',') g.drawImage(T.tall, dx, dy);
+    } else if (t === ',') g.drawImage(AREA.ferns ? T.fern : T.tall, dx, dy);
     else if (t === ';') g.drawImage(T.sand, dx, dy);
     else if (t === 'Y') g.drawImage(T.palm, dx, dy);
     else if (t === 'L') g.drawImage(AREA.dry ? T.dryLedge : T.ledge, dx, dy);
@@ -2500,6 +2595,9 @@ function drawWorld() {
   drawWanderers(ox, oy);
   for (const b of buildings) g.drawImage(b.img, b.x * TS - ox, b.y * TS - oy);
   for (const d of AREA.decor || []) g.drawImage(IMG[d.art], d.x * TS - ox, d.y * TS - oy);
+  if (AREA.pages) { const [p0, p1] = AREA.pages; for (let i = 0; i < 14; i++) { // v0.55: loose book pages on the breeze
+    const wx = (i * 97 + time * (14 + i % 5 * 3)) % (MW * TS), wy = p0 * TS + (i * 53) % ((p1 - p0) * TS) + Math.sin(time * 2 + i) * 6, w = 2 + Math.abs(Math.sin(time * 5 + i * 2)) * 4;
+    g.fillStyle = '#283048'; g.fillRect(Math.round(wx - ox), Math.round(wy - oy) + 1, Math.round(w) + 1, 5); g.fillStyle = '#f8f4e4'; g.fillRect(Math.round(wx - ox), Math.round(wy - oy), Math.round(w), 5); g.fillStyle = '#8a90a8'; g.fillRect(Math.round(wx - ox), Math.round(wy - oy) + 2, Math.round(w) - 1, 1); } }
   const ents = [...(buddy.spr.none ? [] : [buddy]), ...npcs, player].sort((a, b) => a.py - b.py);
   for (const e of ents) {
     const f = frameOf(e);
@@ -2507,7 +2605,7 @@ function drawWorld() {
     if (e === buddy) bob = (e.moving ? (e.t / e.dur < .5 ? -1 : 0) : (Math.floor(time * 2.5) % 2 ? 0 : 1)) + (emote ? -Math.abs(Math.round(Math.sin(time * 14) * 2)) : 0);
     if (e.spr.tall) g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 12 - hopY(e)); // CC0 sheet includes its own shadow
     else { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(e.px - ox + 3, e.py - oy + 14, 10, 2); g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 2 + bob - hopY(e)); }
-    if (tileAt(e.x, e.y) === ',' && (!e.moving || e.t / e.dur > .5)) g.drawImage(AREA.sandy ? T.wiregrassTop : AREA.dry ? (inBurn(e.x, e.y) ? T.stubbleTop : T.wireTop) : T.tallTop, e.x * TS - ox, e.y * TS - oy);
+    if (tileAt(e.x, e.y) === ',' && (!e.moving || e.t / e.dur > .5)) g.drawImage(AREA.ferns ? T.fernTop : AREA.sandy ? T.wiregrassTop : AREA.dry ? (inBurn(e.x, e.y) ? T.stubbleTop : T.wireTop) : T.tallTop, e.x * TS - ox, e.y * TS - oy);
   }
   if (trainerEv && trainerEv.phase === 'alert') { // "!" over a trainer who spotted you
     const n = trainerEv.n, hx = n.px - ox + 4, hy = n.py - oy - 24 + (trainerEv.t < .12 ? 3 : 0);
@@ -2539,7 +2637,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.54', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.55', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

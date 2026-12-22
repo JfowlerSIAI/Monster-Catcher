@@ -1147,7 +1147,11 @@
   "scrub:16,18": "herb_elixir",
   "scrub:35,33": "full_bloom",
   "scrub:2,52": "skill_burrow_strike",
-  "silverrun:12,5": "crystal_pod"
+  "silverrun:12,5": "crystal_pod",
+  "springrun:4,23": "herb_elixir",
+  "springrun:40,20": "crystal_pod",
+  "springrun:37,44": "mend_berry",
+  "springrun:4,36": "skill_moon_glint"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -1180,7 +1184,8 @@
   "prairie:21,3": "static_coil",
   "scrub:36,13": "last_leaf",
   "scrub:4,23": "orbit_pod",
-  "silverrun:30,11": "grand_remedy"
+  "silverrun:30,11": "grand_remedy",
+  "springrun:3,12": "tide_pearl"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",
