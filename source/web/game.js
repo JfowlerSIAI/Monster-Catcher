@@ -539,7 +539,7 @@ function buildLox() {
     'ZZZZ,ZkkkZ.:kk...Z~~~Zk,,,ZkkkkZ,kkkk,,ZZ.......ZZZZ',
     'ZZZ.:kkk...:kk...Z~~~k,,kkkkkkkZ,ZZkk,ZZZkLLLLLLkkZZ',
     'ZZ..:ZkkZ..:kk...Z~~~ZZ,Z,ZZkkkZ,ZZ,,,,Z~~;;;;;kkkZZ',
-    'ZZ,,,,ZZk..:kk...Z~~~ZZ,,,,Zk.kkkkk,ZkZ;;;;;;;;;kkZZ',
+    'ZZ,,,,ZZk..:kk...Z~~~ZZ,,,,Zk.kkkk,,,,,;;;;;;;;;kkZZ',
     'ZZ,,,,kZ,,,,ZkZk,Z~~~ZZZk,,,,,,,,ZZ,ZZkkk;;;;;;kkkZZ',
     'ZZkk,,,,,,,,,Z,,,k~~~Zkkk,,,,,,,,,,,kkkZ~~~~~~~~kkZZ',
     'ZZkk,,,,,,ZkZZ,,ZZ~~~kZ,,,kZ,,,ZZkZ,kZ,Z~~~~~~~~kkZZ',

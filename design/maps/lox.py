@@ -109,10 +109,14 @@ for x in range(W):
         if m.g[y][x] == '~' and not (30 <= x <= 32 or 18 <= x <= 20): m.g[y][x] = 'k' if y in (14 + a - 1, 18 - b + 1) else 'Z'
 for x, y in [(40,26),(41,26),(47,26),(48,27),(39,28),(47,28),(40,28),(38,28)]:   # ragged sandbar
     if m.g[y][x] in ';.,': m.g[y][x] = 'k'
+# the sandbar must have a walk back into the swamp grass (hopping the mud slide is one-way)
+for x in range(34, 40): m.g[27][x] = ',' if x < 39 else ';'
 rows = m.rows()
 if __name__ == '__main__':
     for i, r in enumerate(rows): print('%2d %s' % (i, r))
     m.check(ENTRY + EXIT, BLOCKS)
+    stuck = [c for c in m.reach(ENTRY[0], BLOCKS) if EXIT[0] not in m.reach(c, BLOCKS)]
+    print('soft-lock tiles', len(stuck))
     grass = {(x, y) for y in range(H) for x in range(W) if rows[y][x] == ','}
     print('avoid grass', bool(m.reach(ENTRY[0], BLOCKS | grass) & set(EXIT)), bool(m.reach(EXIT[0], BLOCKS | grass) & set(ENTRY)))
     for k in TRAINERS: print(k, 'mandatory', not (m.reach(ENTRY[0], BLOCKS | sight(k)) & set(EXIT)))
