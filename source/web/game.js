@@ -239,6 +239,27 @@ function makeGroveArt() {
   IMG.cafe = city(5, 5, { wall: '#f8e0d0', wall2: '#e8c0b0', roof: '#c85a48', sign: 'CAFE', awn: '#e8445a', shopWin: true, top: 14 });
   IMG.seedShop = city(5, 5, { wall: '#e0ecc8', wall2: '#c0d4a0', roof: '#4a8a3a', sign: 'SEEDS', awn: '#4ab860', shopWin: true, top: 14 });
   IMG.boutique = city(5, 5, { wall: '#f0d8f0', wall2: '#d8b8d8', roof: '#a85aa0', sign: 'GIFTS', awn: '#c860a8', shopWin: true, top: 14 });
+  // v0.56 Prairieton: brick campus, bat tower, sunken round-barn gym, bison
+  IMG.library = city(6, 6, { wall: '#c87860', wall2: '#a85c48', roof: '#5a4a68', sign: 'LIBRARY', glass: '#f4e4a0', top: 12 });
+  IMG.labHall = city(6, 5, { wall: '#c87860', wall2: '#a85c48', roof: '#3a7a7a', sign: 'LAB', glass: '#9ae8d8', top: 10 });
+  IMG.lectureHall = city(7, 5, { wall: '#c87860', wall2: '#a85c48', roof: '#8a5a3a', sign: 'HALL', top: 12 });
+  const bt = document.createElement('canvas'); bt.width = 48; bt.height = 96; const bx = bt.getContext('2d');
+  bx.fillStyle = 'rgba(0,0,0,.2)'; bx.fillRect(4, 92, 42, 4); bx.fillStyle = '#283048'; bx.fillRect(8, 26, 32, 68); bx.fillStyle = '#c87860'; bx.fillRect(9, 27, 30, 66);
+  bx.fillStyle = '#a85c48'; for (let y = 32; y < 92; y += 6) bx.fillRect(9, y, 30, 1);
+  bx.fillStyle = '#283048'; bx.fillRect(6, 12, 36, 16); bx.fillStyle = '#e8dcc0'; bx.fillRect(7, 13, 34, 14); bx.fillStyle = '#201a28'; for (let a = 11; a < 38; a += 10) bx.fillRect(a, 16, 6, 11);
+  bx.fillStyle = '#283048'; bx.beginPath(); bx.moveTo(3, 14); bx.lineTo(24, 0); bx.lineTo(45, 14); bx.fill(); bx.fillStyle = '#5a4a68'; bx.beginPath(); bx.moveTo(8, 12); bx.lineTo(24, 2); bx.lineTo(40, 12); bx.fill();
+  bx.fillStyle = '#201a28'; bx.fillRect(18, 76, 12, 18);
+  IMG.batTower = bt;
+  const gk = document.createElement('canvas'); gk.width = 80; gk.height = 64; const k = gk.getContext('2d');
+  k.fillStyle = 'rgba(0,0,0,.25)'; k.beginPath(); k.ellipse(40, 58, 40, 7, 0, 0, 7); k.fill();
+  k.fillStyle = '#283048'; k.fillRect(5, 24, 70, 36); k.fillStyle = '#b0503c'; k.fillRect(6, 25, 68, 34); k.fillStyle = '#8a3828'; for (let a = 12; a < 74; a += 8) k.fillRect(a, 25, 1, 34);
+  k.fillStyle = '#283048'; k.beginPath(); k.ellipse(40, 26, 40, 24, 0, Math.PI, 0); k.fill(); k.fillStyle = '#7a5230'; k.beginPath(); k.ellipse(40, 25, 38, 22, 0, Math.PI, 0); k.fill(); k.fillStyle = '#d8b888'; k.fillRect(3, 24, 74, 3);
+  k.fillStyle = '#283048'; k.fillRect(36, 0, 8, 7); k.fillStyle = '#d8b888'; k.fillRect(38, 2, 4, 3);
+  k.fillStyle = '#283048'; k.fillRect(31, 38, 18, 22); k.fillStyle = '#e8d8b0'; k.fillRect(32, 39, 16, 20); k.fillStyle = '#7a5230'; k.fillRect(39, 39, 2, 20);
+  k.fillStyle = '#283048'; k.fillRect(31, 29, 18, 7); k.fillStyle = '#d8b888'; k.fillRect(32, 30, 16, 5); k.fillStyle = '#7a5230'; k.fillRect(38, 31, 4, 3);
+  IMG.gymSink = gk;
+  T.bison = [0, 1].map(v => canvasTile(x => { const fx = (a, w) => v ? 16 - a - w : a; const r = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(fx(a, w), b, w, h); };
+    r(3, 13, 11, 2, 'rgba(0,0,0,.2)'); r(3, 6, 8, 7, '#3a2418'); r(8, 4, 6, 8, '#2a1a12'); r(12, 7, 4, 6, '#3a2418'); r(13, 6, 1, 2, '#e8dcc0'); r(4, 7, 5, 2, '#6a4428'); r(4, 12, 2, 3, '#2a1a12'); r(10, 12, 2, 3, '#2a1a12'); r(14, 9, 1, 1, '#000'); }));
   // v0.51 Bigwater: dike slopes, sugar cane, reeds, tackle barn, gauge hut
   T.dike = [0, 1, 2].map(v => canvasTile(x => {
     const col = v === 0 ? ['#2f6424', '#3f7a2c', '#54903a', '#6cab48'] : v === 1 ? ['#8fc85c', '#74b04a', '#589a3a', '#3c7229'] : ['#5a9a3a', '#5a9a3a', '#4f8c34', '#4f8c34'];
@@ -1321,17 +1342,17 @@ function buildRiverN() {
     name: 'RIVER ROAD NORTH', MW: W, MH: H, map: m, route: 'river_north', start: [47, 36],
     signs: [
       { x: 47, y: 38, text: ['ROUTE 13: RIVER ROAD NORTH', 'NORTH: Prairieton   EAST: Spirit Camp'] },
-      { x: 8, y: 2, text: ['NORTH: PRAIRIETON', 'The road is closed for repairs. (Coming soon!)'] },
+      { x: 8, y: 2, text: ['NORTH: PRAIRIETON', 'College town at the edge of the prairie.'] },
       { x: 24, y: 12, text: ['SINK MARSH BOARDWALK', 'Stay on the boards. The marsh floor is deeper than it looks.'] },
     ],
     buildings: [],
     npcs: [
       ['elder', 27, 28, ['This boardwalk was built for birders.', 'Now the KEENLING use it more than people do.']],
-      ['ranger', 34, 10, ['PRAIRIETON is just up the road, but it is closed for repairs.', 'Come back once the crews are done!']],
+      ['ranger', 34, 10, ['PRAIRIETON is just up the road.', 'Mind the students. They battle anyone awake.']],
     ],
     exit(nx, ny) {
       if (nx >= W && ny >= 36 && ny <= 37) return ['spirit', 0, ny - 17];
-      if (ny < 0) return 'The road to PRAIRIETON is closed for repairs. (Coming soon!)';
+      if (ny < 0 && nx >= 6 && nx <= 7) return ['prairieton', nx + 32, AREAS.prairieton.MH - 1];   // v0.56: Prairieton open
     },
   };
 }
@@ -2024,8 +2045,121 @@ function buildSpringrun() {
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 20 && nx <= 21) return ['silverrun', nx - 6, 0];
-      if (ny < 0 && nx >= 22 && nx <= 23) return 'PRAIRIETON is closed for now. (Coming soon!)';
+      if (ny < 0 && nx >= 22 && nx <= 23) return ['prairieton', nx - 10, AREAS.prairieton.MH - 1];   // v0.56
     },
+  };
+}
+// v0.56 PRAIRIETON (college town at the edge of a prairie; gym 6th slot). d bison. The gym sits in a sinkhole:
+// hop in over the rim, walk out by the ramp. Draft: design/maps/prairieton.py.
+function buildPrairieton() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
+    'TTT..T..T..TT.TTTTT.T..T......TTTTT.......T...TT',
+    'TT............TTTTT..........TTTTT............TT',
+    'TT.............TTT............TTT.............TT',
+    'TTT...........................................TT',
+    'TT...........................................TTT',
+    'TT....................::......................TT',
+    'TT....................::......................TT',
+    'TT....................::..............::......TT',
+    'TT.......::::::::::::::::::::::::::::::::.....TT',
+    'TTT...T..::::::::::::::::::::::::::::::::TTT..TT',
+    'TTTTTTTT..::.......::*******::........::TTTTT.TT',
+    'TTTTTTTT..::..***..::*******::..****..::TTTTTTTT',
+    'TTTTTTTT..::..***..:::::::::::..****..::TTTTTTTT',
+    'TT...T....::.......:::::::::::........::.TTT.TTT',
+    'TT........::...........::.............::.....TTT',
+    'TT........::...........::.............::......TT',
+    ':::::::::::::::::::::::::::::::::::::::::::::.TT',
+    ':::::::::::::::::::::::::::::::::::::::::::::TTT',
+    'TT............::.............::.............::TT',
+    'TT............::.............::.............::TT',
+    'TT............::.............::.............::TT',
+    'TT............::.............::.............::TT',
+    'TT............::.............::.............::TT',
+    'TT............::.............::.............::TT',
+    'TT............::.............::.............::TT',
+    'TT:::::::::::::::::::::::::::::::::::::::::::TTT',
+    'TT:::::::::::::::::::::::::::::::::::::::::::.TT',
+    'TTTLLLLLLLLR::........................::...,,TTT',
+    'TTR........R::.....,,.................::.,,,,,TT',
+    'TTR........R::..,,,,,,,.....,,,,.,....::.,,,,,TT',
+    'TTR.........::,,,,,,,,,,,.,,,,,,,,,...::,,,,,,TT',
+    'TTR.........::,,,,,,,,,,,.,,,,,,,,....::.,,,,,TT',
+    '::::::::::::::,,,,,,,,,,,.,,,,,,,,,...::.,,,,,TT',
+    '::::::::::::::..,,,,,,,,,,,,,,,,......::..,,,.TT',
+    'TT..........::.....,,,,,,,,,,,,,,,,,..::......TT',
+    'TTFFFFFFFFFF::FFFFFFFFFFFFFFFFFFFFFFFF::FFFFFFTT',
+    'TTTTTTTTTTTT::.....d....dd...........d::TTTTTTTT',
+    'TTTTTTTTTTTT::TTTTTTTTTTTTTTTTTTTTTTTT::TTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  const B = (art, x, y, w, h, o) => Object.assign({ x, y, w, h, art, door: [x + (w >> 1), y + h - 1] }, o);
+  const home = (...t) => ({ text: t });
+  return {
+    name: 'PRAIRIETON', MW: W, MH: H, map: m, route: null, start: [23, 18], golden: true, bowl: [3, 30, 10, 33],
+    signs: [
+      { x: 15, y: 30, text: ['PRAIRIETON', 'Class is always in session.'] },
+      { x: 9, y: 33, text: ['THE BOWL (GYM)', 'Leader: DR. HALE. Type: GROUND'] },
+      { x: 21, y: 26, text: ['INN', 'Free healing for every monster.'] },
+      { x: 28, y: 26, text: ['CAMPUS STORE', 'Books, medicine and Skill Seeds.'] },
+      { x: 31, y: 26, text: ['CAMPUS CAFE', 'Berries and very strong coffee.'] },
+      { x: 13, y: 9, text: ['LIBRARY', 'Quiet, please. Something is listening.'] },
+      { x: 19, y: 6, text: ['RESEARCH LAB', 'Water study in progress.'] },
+      { x: 34, y: 8, text: ['LECTURE HALL', 'Today: MUD. All day.'] },
+      { x: 26, y: 13, text: ['BAT TOWER', 'They leave at dusk. Stand clear.'] },
+      { x: 3, y: 17, text: ['WEST: LONGLEAF TRAIL', 'Route 14.'] },
+      { x: 4, y: 36, text: ['WEST: GREAT SINK', 'Closed. Unstable ground.'] },
+      { x: 14, y: 36, text: ['SOUTH: ROUTE 11', 'Spring Run, to Silverrun.'] },
+      { x: 37, y: 36, text: ['SOUTH: ROUTE 13', 'River Road North.'] },
+    ],
+    buildings: [
+      B('library', 7, 4, 6, 6, home('Story hour is at noon. The doors are locked until then.')),
+      B('labHall', 20, 2, 6, 5, { enter: ['lab_p', 5, 8] }),
+      B('lectureHall', 35, 4, 7, 5, home('A sign: "A LECTURE ON MUD. SOLD OUT."')),
+      B('batTower', 23, 8, 3, 6, home('Squeaks from high up. Best not knock.')),
+      B('gymSink', 4, 30, 5, 4, { enter: ['gym6', 5, 12] }),
+      B('houseRed', 3, 21, 5, 5, home('Locked. A stack of overdue papers blocks the window.')),
+      B('houseGreen', 8, 21, 5, 5, home('A note: "Gone to the herd count. Back by lunch."')),
+      B('healHall', 16, 22, 5, 5, { enter: ['center_pr', 5, 7] }),
+      B('stall', 23, 21, 5, 6, { shop: 'prairieton_market' }),
+      B('cafe', 32, 22, 5, 5, { shop: 'prairieton_cafe' }),
+      B('houseRed', 38, 22, 5, 5, home('Someone inside is practicing a cello. Badly.')),
+    ],
+    npcs: [
+      ['elder', 17, 17, ['The prairie was a lake once.', 'It drained in a week.']],
+      ['hiker', 20, 36, ['Wild herds cross the south fence', 'whenever they like.']],
+      ['boy', 17, 15, ['I have not slept since Tuesday.', 'This is fine.']],
+      ['girl', 27, 16, ['The bats eat their weight', 'in bugs.']],
+      ['keeper', 16, 8, ['Night walkers get odd dreams', 'near the library.']],
+      ['sailor', 14, 33, ['DR. HALE\'s gym floor sinks', 'an inch a year.']],
+      ['ranger', 2, 36, ['The GREAT SINK stays closed', 'until the champion says otherwise.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 12 && nx <= 13) return ['springrun', nx + 10, 0];
+      if (ny >= H && nx >= 38 && nx <= 39) return ['river_n', nx - 32, 0];
+      if (nx < 0 && ny >= 18 && ny <= 19) return 'LONGLEAF TRAIL is closed for now. (Coming soon!)';
+      if (nx < 0 && ny >= 34 && ny <= 35) return 'The GREAT SINK is closed. Unstable ground.';
+    },
+  };
+}
+function buildLabP() {
+  const m = ['WWWWWWWWWWWW', 'Wp..~~..R.pW', 'W..........W', 'W.tt....tt.W', 'W..........W', 'W.CC....CC.W', 'W..........W', 'W.t......t.W', 'W..........W', 'W....mm....W'].map(r => r.split(''));
+  return {
+    name: 'RESEARCH LAB', indoor: true, quiet: true, MW: 12, MH: 10, map: m, route: null, start: [5, 8],
+    signs: [], buildings: [],
+    npcs: [['bugkid', 3, 6, ['Do not touch the core samples.', 'The blue ones are older than the town.']]],
+    exit(nx, ny) { if (ny >= 10 && nx >= 5 && nx <= 6) return ['prairieton', 23, 7]; },
+  };
+}
+function buildGym6() {
+  const m = ['WWWWWWWWWWWW', 'W....RR....W', 'W..........W', 'WRRRRR..RRRW', 'W..........W', 'W..RRRRRRR.W', 'W..........W', 'WRRRRRRR..RW', 'W..........W', 'W.RR..RRRRRW', 'W..........W', 'Wp........pW', 'W..........W', 'W....mm....W'].map(r => r.split(''));
+  return {
+    name: 'THE BOWL', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
+    signs: [], buildings: [],
+    npcs: [['boy', 2, 12, ['Gym guide here! DR. HALE uses GROUND types.', 'His team never backs out. Climb down the rock shelves to reach him!']]],
+    exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['prairieton', 6, 34]; },
   };
 }
 function buildBigwater() {
@@ -2155,7 +2289,7 @@ function buildCenter2(down = 'center') {
     exit() { },
   };
 }
-const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), scrub: buildScrub(), silverrun: buildSilverrun(), springrun: buildSpringrun(), center_sr: buildCenter('center2_sr', ['silverrun', 5, 18]), center2_sr: buildCenter2('center_sr'), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
+const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), scrub: buildScrub(), silverrun: buildSilverrun(), springrun: buildSpringrun(), center_sr: buildCenter('center2_sr', ['silverrun', 5, 18]), center2_sr: buildCenter2('center_sr'), prairieton: buildPrairieton(), lab_p: buildLabP(), gym6: buildGym6(), center_pr: buildCenter('center2_pr', ['prairieton', 18, 27]), center2_pr: buildCenter2('center_pr'), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
@@ -2176,13 +2310,13 @@ function setArea(name, loading) { // loading: story people wait until the save i
     else treeQ[y][x] = 5;
   }
   npcs = AREA.npcs.map(([spr, x, y, t, act]) => Object.assign(ent(x, y, SPR[spr]), { home: [x, y], r: act ? 0 : 2, text: [t], act, wait: act ? 1e9 : 1 + Math.random() * 2 }));
-  for (const [id, q] of Object.entries(DATA.quests || {})) for (const [who, act] of [[q.npc, 'quest:'], [q.to, 'qto:']]) if (who && who.area === name)
+  for (const [id, q] of Object.entries(DATA.quests || {})) for (const [who, act] of [[q.npc, 'quest:'], [q.to, 'qto:']]) if (who && who.area === name && !(who.beat && beatShown(who.beat)))
     npcs.push(Object.assign(ent(who.x, who.y, SPR[who.sprite], who.dir || 'down'), { home: [who.x, who.y], r: 0, text: [''], act: act + id, wait: 1e9 }));
   for (const [id, t] of Object.entries(DATA.trainers)) if (t.area === name) npcs.push(Object.assign(ent(t.x, t.y, SPR[t.sprite], t.dir), { home: [t.x, t.y], r: 0, trainer: id, text: [t.after], wait: 1e9 }));
   if (!loading) placePeople();
   trainerEv = null;
 }
-const SOLID = { a: 1, h: 1, H: 1, D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1, q: 1, n: 1, '<': 1, '>': 1 };
+const SOLID = { a: 1, d: 1, h: 1, H: 1, D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1, q: 1, n: 1, '<': 1, '>': 1 };
 
 // ---------- entities ----------
 const SPR = { moss: makeMoss() }; // humans are added by initArt()
@@ -2560,13 +2694,15 @@ function drawWorld() {
     else if (t === 'T') {
       const q = treeQ[y] && treeQ[y][x];
       if (q >= 1 && q <= 4) g.drawImage(IMG.tree, (q - 1) % 2 * 16, (q > 2) * 16, 16, 16, dx, dy, 16, 16); else g.drawImage(T.bush, dx, dy);
-    } else if (t === ',') g.drawImage(AREA.ferns ? T.fern : T.tall, dx, dy);
+    } else if (t === ',') g.drawImage(AREA.golden ? T.wire : AREA.ferns ? T.fern : T.tall, dx, dy);
+    else if (AREA.bowl && t === '.' && x >= AREA.bowl[0] && x <= AREA.bowl[2] && y >= AREA.bowl[1] && y <= AREA.bowl[3]) { g.drawImage(T.dirt, dx, dy); g.fillStyle = 'rgba(60,35,15,.35)'; if (y === AREA.bowl[1]) g.fillRect(dx, dy, 16, 5); if (x === AREA.bowl[0]) g.fillRect(dx, dy, 4, 16); }
     else if (t === ';') g.drawImage(T.sand, dx, dy);
     else if (t === 'Y') g.drawImage(T.palm, dx, dy);
     else if (t === 'L') g.drawImage(AREA.dry ? T.dryLedge : T.ledge, dx, dy);
     else if (t === 'R') g.drawImage(T.rock, dx, dy);
     else if (t === 'B') g.drawImage(T.board, dx, dy);
     else if (t === 'M') { g.drawImage(T.water[(af + x + y) & 1], dx, dy); g.drawImage(T.mangrove, dx, dy); }
+    else if (t === 'd') { g.drawImage(T.grass, dx, dy); g.drawImage(T.bison[(x * 3 + y) % 2], dx, dy); }
     else if (t === 'O') g.drawImage(T.orange, dx, dy);
     else if (t === 'K') g.drawImage(T.wall, dx, dy);
     else if (t === 'D') g.drawImage(T.dike[dikeFace(x, y)], dx, dy);
@@ -2605,7 +2741,7 @@ function drawWorld() {
     if (e === buddy) bob = (e.moving ? (e.t / e.dur < .5 ? -1 : 0) : (Math.floor(time * 2.5) % 2 ? 0 : 1)) + (emote ? -Math.abs(Math.round(Math.sin(time * 14) * 2)) : 0);
     if (e.spr.tall) g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 12 - hopY(e)); // CC0 sheet includes its own shadow
     else { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(e.px - ox + 3, e.py - oy + 14, 10, 2); g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 2 + bob - hopY(e)); }
-    if (tileAt(e.x, e.y) === ',' && (!e.moving || e.t / e.dur > .5)) g.drawImage(AREA.ferns ? T.fernTop : AREA.sandy ? T.wiregrassTop : AREA.dry ? (inBurn(e.x, e.y) ? T.stubbleTop : T.wireTop) : T.tallTop, e.x * TS - ox, e.y * TS - oy);
+    if (tileAt(e.x, e.y) === ',' && (!e.moving || e.t / e.dur > .5)) g.drawImage(AREA.golden ? T.wireTop : AREA.ferns ? T.fernTop : AREA.sandy ? T.wiregrassTop : AREA.dry ? (inBurn(e.x, e.y) ? T.stubbleTop : T.wireTop) : T.tallTop, e.x * TS - ox, e.y * TS - oy);
   }
   if (trainerEv && trainerEv.phase === 'alert') { // "!" over a trainer who spotted you
     const n = trainerEv.n, hx = n.px - ox + 4, hy = n.py - oy - 24 + (trainerEv.t < .12 ? 3 : 0);
@@ -2637,7 +2773,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.55', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.56', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

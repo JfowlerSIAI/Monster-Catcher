@@ -741,6 +741,112 @@
     "n": 2
    },
    "item": "skill_ward_off"
+  },
+  "show_foliarch": {
+   "type": "show",
+   "title": "Rare book eater",
+   "npc": {
+    "area": "prairieton",
+    "x": 34,
+    "y": 9,
+    "sprite": "elder",
+    "name": "Dean Porter",
+    "dir": "down"
+   },
+   "ask": [
+    "Someone is eating the rare books. Page by page.",
+    "The culprit is a FOLIARCH, I am sure. Show me one?"
+   ],
+   "remind": [
+    "No FOLIARCH yet? Something on the road north of the spring eats pages."
+   ],
+   "thanks": [
+    "So this is what reads them. It looks rather proud.",
+    "Take this. I have stopped thinking about it."
+   ],
+   "after": [
+    "The books are under glass now."
+   ],
+   "reward": {
+    "item": "thinking_cap",
+    "n": 1
+   },
+   "species": 185
+  },
+  "samples_prairieton": {
+   "type": "deliver",
+   "title": "Lake samples",
+   "npc": {
+    "area": "prairieton",
+    "x": 21,
+    "y": 7,
+    "sprite": "keeper2",
+    "name": "Priya",
+    "dir": "down"
+   },
+   "ask": [
+    "We need the lake gauge to check our numbers.",
+    "Take these sample bottles to GAUGE KEEPER RO at BIGWATER?"
+   ],
+   "remind": [
+    "Ro is at the lake gauge in BIGWATER."
+   ],
+   "thanks": [
+    "Ro got them? Good. The numbers match, sadly."
+   ],
+   "after": [
+    "I am still reading the chart."
+   ],
+   "reward": {
+    "money": 3000,
+    "item": "full_bloom",
+    "n": 1
+   },
+   "to": {
+    "area": "bigwater",
+    "x": 13,
+    "y": 6,
+    "sprite": "elder",
+    "name": "Gauge Keeper Ro",
+    "dir": "down",
+    "beat": "b2_gauge"
+   },
+   "deliverLines": [
+    "Sample bottles from the campus? About time.",
+    "The lake is measured. Tell Priya to check the line."
+   ]
+  },
+  "seed_dizzy": {
+   "type": "give",
+   "title": "Field study",
+   "npc": {
+    "area": "prairieton",
+    "x": 36,
+    "y": 15,
+    "sprite": "boy",
+    "name": "Emil",
+    "dir": "down"
+   },
+   "ask": [
+    "My thesis is on confusion and I have no data.",
+    "Bring me a DIZZY PULSE SKILL SEED for a demo?"
+   ],
+   "remind": [
+    "A DIZZY PULSE SKILL SEED. The CAMPUS STORE sells them."
+   ],
+   "thanks": [
+    "Splendid. I am already confused.",
+    "Here, grant money."
+   ],
+   "after": [
+    "Chapter one is done. It is about confusion."
+   ],
+   "reward": {
+    "money": 1500,
+    "item": "scholar_pod",
+    "n": 3
+   },
+   "item": "skill_dizzy_pulse"
   }
  }
 }
