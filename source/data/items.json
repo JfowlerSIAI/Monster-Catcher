@@ -1068,7 +1068,10 @@
   "prairie:34,29": "herb_elixir",
   "prairie:3,25": "muck_pod",
   "prairie:22,37": "spark_bloom",
-  "prairie:30,14": "skill_tangle_root"
+  "prairie:30,14": "skill_tangle_root",
+  "scrub:16,18": "herb_elixir",
+  "scrub:35,33": "full_bloom",
+  "scrub:2,52": "skill_burrow_strike"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -1098,7 +1101,9 @@
   "cane:3,30": "herb_elixir",
   "lox:48,4": "panacea_moss",
   "bigwater:9,33": "full_bloom",
-  "prairie:21,3": "static_coil"
+  "prairie:21,3": "static_coil",
+  "scrub:36,13": "last_leaf",
+  "scrub:4,23": "orbit_pod"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",

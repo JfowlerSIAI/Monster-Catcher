@@ -9209,7 +9209,7 @@
     "to": 65,
     "level": 18
    },
-   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) - wild since v0.30",
+   "home": "Beachline and Sandpine Scrub sandy ridges (Routes 8 and 10) - wild since v0.30",
    "moves": [
     [
      1,
@@ -9345,7 +9345,7 @@
     "to": 66,
     "level": 35
    },
-   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
+   "home": "Beachline and Sandpine Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -9480,7 +9480,7 @@
    },
    "catchRate": 45,
    "xp": 185,
-   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
+   "home": "Beachline and Sandpine Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -11487,7 +11487,7 @@
     "level": 27,
     "orig": 30
    },
-   "home": "Ocala Scrub sand pits (Route 10) - not yet wild",
+   "home": "Sandpine Scrub sand pits (Route 10)",
    "moves": [
     [
      1,
@@ -11626,7 +11626,7 @@
    },
    "catchRate": 45,
    "xp": 165,
-   "home": "Ocala Scrub sand pits (Route 10) - not yet wild",
+   "home": "Sandpine Scrub sand pits (Route 10) - not yet wild",
    "moves": [
     [
      1,
@@ -11775,7 +11775,7 @@
     "level": 27,
     "orig": 32
    },
-   "home": "Ocala Scrub forest (Route 10) - not yet wild",
+   "home": "Sandpine Scrub forest (Route 10)",
    "moves": [
     [
      1,
@@ -11909,7 +11909,7 @@
    },
    "catchRate": 45,
    "xp": 181,
-   "home": "Ocala Scrub forest (Route 10) - not yet wild",
+   "home": "Sandpine Scrub forest (Route 10) - not yet wild",
    "moves": [
     [
      1,
@@ -12056,7 +12056,7 @@
     "level": 26,
     "orig": 28
    },
-   "home": "Ocala Scrub burrows (Route 10) - not yet wild",
+   "home": "Sandpine Scrub burrows (Route 10)",
    "moves": [
     [
      1,
@@ -12177,7 +12177,7 @@
    },
    "catchRate": 45,
    "xp": 163,
-   "home": "Ocala Scrub burrows (Route 10) - not yet wild",
+   "home": "Sandpine Scrub burrows (Route 10) - not yet wild",
    "moves": [
     [
      1,
@@ -12310,7 +12310,7 @@
     "level": 25,
     "orig": 22
    },
-   "home": "Ocala Scrub at night (Route 10) - not yet wild",
+   "home": "Sandpine Scrub at night (Route 10)",
    "moves": [
     [
      1,
@@ -12447,7 +12447,7 @@
    },
    "catchRate": 45,
    "xp": 158,
-   "home": "Ocala Scrub at night (Route 10) - not yet wild",
+   "home": "Sandpine Scrub at night (Route 10) - not yet wild",
    "moves": [
     [
      1,
@@ -27572,6 +27572,65 @@
     [
      111,
      5
+    ]
+   ]
+  },
+  "scrub": {
+   "name": "SANDPINE SCRUB",
+   "levels": [
+    22,
+    28
+   ],
+   "band": [
+    19,
+    55
+   ],
+   "day": [
+    [
+     80,
+     20
+    ],
+    [
+     82,
+     20
+    ],
+    [
+     64,
+     20
+    ],
+    [
+     84,
+     15
+    ],
+    [
+     58,
+     15
+    ],
+    [
+     56,
+     10
+    ]
+   ],
+   "night": [
+    [
+     86,
+     30
+    ],
+    [
+     84,
+     20
+    ],
+    [
+     80,
+     20
+    ],
+    [
+     82,
+     15
+    ],
+    [
+     9,
+     15
     ]
    ]
   }

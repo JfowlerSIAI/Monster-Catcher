@@ -4171,6 +4171,135 @@
     "Little owls live in holes out here.",
     "They only come up at night."
    ]
+  },
+  "burt": {
+   "class": "FIRE LOOKOUT",
+   "name": "Burt",
+   "area": "scrub",
+   "x": 14,
+   "y": 30,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "ranger",
+   "pay": 30,
+   "team": [
+    [
+     77,
+     27
+    ],
+    [
+     5,
+     27
+    ]
+   ],
+   "before": [
+    "I watch the whole scrub from up there.",
+    "I saw you coming!"
+   ],
+   "lose": [
+    "Smoked out."
+   ],
+   "after": [
+    "From the tower you can see",
+    "gaps in the ridges."
+   ]
+  },
+  "ivy": {
+   "class": "BUG HUNTER",
+   "name": "Ivy",
+   "area": "scrub",
+   "x": 25,
+   "y": 17,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "bugkid",
+   "pay": 26,
+   "team": [
+    [
+     32,
+     26
+    ],
+    [
+     50,
+     27
+    ],
+    [
+     67,
+     27
+    ]
+   ],
+   "before": [
+    "Careful where you step! Battle me instead."
+   ],
+   "lose": [
+    "Down the funnel I go."
+   ],
+   "after": [
+    "Round pits in the sand are traps.",
+    "Walk the rim."
+   ]
+  },
+  "moss": {
+   "class": "CAMPER",
+   "name": "Moss",
+   "area": "scrub",
+   "x": 21,
+   "y": 38,
+   "dir": "down",
+   "sight": 4,
+   "sprite": "girl",
+   "pay": 28,
+   "team": [
+    [
+     107,
+     27
+    ],
+    [
+     90,
+     28
+    ]
+   ],
+   "before": [
+    "Shh... you scared it. Now battle!"
+   ],
+   "lose": [
+    "My tent fell down."
+   ],
+   "after": [
+    "The singing at night comes from",
+    "one very shy bug."
+   ]
+  },
+  "dunn": {
+   "class": "HIKER",
+   "name": "Dunn",
+   "area": "scrub",
+   "x": 8,
+   "y": 46,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 30,
+   "team": [
+    [
+     154,
+     27
+    ],
+    [
+     62,
+     28
+    ]
+   ],
+   "before": [
+    "Sand in my boots, fire in my heart!"
+   ],
+   "lose": [
+    "Buried."
+   ],
+   "after": [
+    "These dunes were beaches",
+    "when the sea was higher."
+   ]
   }
  }
 }
