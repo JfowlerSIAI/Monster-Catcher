@@ -6751,7 +6751,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "Cypress River banks (Route 4) - not yet wild",
+   "home": "Cypress River banks (Route 4)",
    "moves": [
     [
      1,
@@ -7042,7 +7042,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "Cypress River logs (Route 4) - not yet wild",
+   "home": "Cypress River logs (Route 4)",
    "moves": [
     [
      1,
@@ -23964,7 +23964,7 @@
    },
    "catchRate": 90,
    "xp": 148,
-   "home": "Falling Waters (dead end off Longleaf Trail) - not yet wild",
+   "home": "Falling Waters (dead end off Longleaf Trail)",
    "moves": [
     [
      1,
@@ -24103,7 +24103,7 @@
    },
    "catchRate": 90,
    "xp": 152,
-   "home": "Falling Waters sink rim (rare) - not yet wild",
+   "home": "Falling Waters sink rim (rare)",
    "moves": [
     [
      1,
@@ -28313,6 +28313,69 @@
     ],
     [
      21,
+     10
+    ],
+    [
+     9,
+     10
+    ]
+   ]
+  },
+  "falls": {
+   "name": "FALLING WATERS",
+   "levels": [
+    29,
+    35
+   ],
+   "band": [
+    23,
+    68
+   ],
+   "day": [
+    [
+     167,
+     25
+    ],
+    [
+     49,
+     20
+    ],
+    [
+     52,
+     20
+    ],
+    [
+     47,
+     15
+    ],
+    [
+     50,
+     15
+    ],
+    [
+     168,
+     5
+    ]
+   ],
+   "night": [
+    [
+     167,
+     25
+    ],
+    [
+     186,
+     20
+    ],
+    [
+     49,
+     20
+    ],
+    [
+     54,
+     15
+    ],
+    [
+     168,
      10
     ],
     [

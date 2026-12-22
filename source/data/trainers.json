@@ -5163,6 +5163,74 @@
     "A waterfall hides north",
     "of the river bluff."
    ]
+  },
+  "dell": {
+   "class": "ROCK CLIMBER",
+   "name": "Dell",
+   "area": "falls",
+   "x": 27,
+   "y": 22,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "hiker",
+   "pay": 34,
+   "team": [
+    [
+     63,
+     34
+    ],
+    [
+     17,
+     35
+    ]
+   ],
+   "before": [
+    "I free climb this sink before breakfast.",
+    "Spot me? No, battle me!"
+   ],
+   "lose": [
+    "Lost my grip."
+   ],
+   "after": [
+    "The old stone one only shows itself",
+    "up here on the rim."
+   ]
+  },
+  "nadia": {
+   "class": "WATERFALL MONK",
+   "name": "Nadia",
+   "area": "falls",
+   "x": 26,
+   "y": 11,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "keeper2",
+   "pay": 36,
+   "team": [
+    [
+     74,
+     34
+    ],
+    [
+     139,
+     34
+    ],
+    [
+     91,
+     35
+    ]
+   ],
+   "before": [
+    "I meditate under the falls.",
+    "You splashed my calm. Prepare!"
+   ],
+   "lose": [
+    "Calm returns."
+   ],
+   "after": [
+    "There is a dry spot",
+    "behind the falling water."
+   ]
   }
  }
 }

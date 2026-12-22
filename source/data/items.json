@@ -970,6 +970,20 @@
     "move": "deep_dig"
    },
    "desc": "Teaches DEEP DIG (Ground) to a compatible monster. Used up after one use."
+  },
+  "sparring_tape": {
+   "name": "SPARRING TAPE",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Fighting",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Fighting moves deal 20% more damage."
   }
  },
  "shops": {
@@ -1259,7 +1273,9 @@
   "suwannee:60,25": "herb_elixir",
   "suwannee:34,13": "scholar_pod",
   "suwannee:8,7": "full_bloom",
-  "suwannee:39,28": "skill_dune_stomp"
+  "suwannee:39,28": "skill_dune_stomp",
+  "falls:4,9": "grand_remedy",
+  "falls:13,21": "crystal_pod"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -1296,7 +1312,8 @@
   "springrun:3,12": "tide_pearl",
   "prairieton:2,16": "keystone",
   "suwannee:59,10": "fern_sprig",
-  "suwannee:23,3": "panacea_moss"
+  "suwannee:23,3": "panacea_moss",
+  "falls:15,8": "sparring_tape"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",

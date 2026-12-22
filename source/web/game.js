@@ -356,6 +356,11 @@ function makeGroveArt() {
   IMG.tailLine = art(32, 32, x => { x.fillStyle = '#6a4a2c'; x.fillRect(2, 6, 2, 25); x.fillRect(28, 6, 2, 25); x.fillStyle = '#283048'; x.fillRect(2, 8, 28, 1);
     x.fillStyle = '#283048'; x.fillRect(11, 8, 10, 15); x.fillRect(8, 21, 16, 7); x.fillStyle = '#38b09a'; x.fillRect(12, 9, 8, 13); x.fillRect(9, 22, 6, 5); x.fillRect(17, 22, 6, 5);
     x.fillStyle = '#c0f0d8'; for (const [a, b] of [[13, 11], [16, 13], [14, 16], [17, 18], [13, 20]]) x.fillRect(a, b, 2, 1); });
+  // v0.58 Falling Waters: limestone cliff, stone steps, green sink water
+  T.cliff = [0, 1].map(v => canvasTile(x => { x.fillStyle = '#a89878'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#c4b494'; for (const y of [1, 6, 11]) x.fillRect(0, y, 16, 2); x.fillStyle = '#6c5c48'; for (const y of [4, 9, 15]) x.fillRect(0, y, 16, 1); for (const [a, b] of v ? [[3, 1], [11, 6], [6, 11]] : [[9, 1], [4, 6], [13, 11]]) x.fillRect(a, b, 1, 4); x.fillStyle = '#5a7a3c'; x.fillRect(v ? 2 : 10, 5, 3, 1); }));
+  T.steps = canvasTile(x => { x.fillStyle = '#b8ac90'; x.fillRect(0, 0, 16, 16); for (let i = 0; i < 16; i += 4) { x.fillStyle = '#e0d6bc'; x.fillRect(i, 0, 2, 16); x.fillStyle = '#6c604c'; x.fillRect(i + 3, 0, 1, 16); } });
+  T.grock = canvasTile(x => drawBoulder(x, () => {}));
+  T.gwater = [0, 1].map(v => canvasTile(x => { x.fillStyle = '#2f7a5c'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#4a9a70'; x.fillRect(2 + v * 3, 4, 5, 1); x.fillRect(9 - v * 3, 11, 4, 1); x.fillStyle = '#226048'; x.fillRect(8 + v * 2, 7, 4, 1); }));
   // v0.57 Longleaf Trail: tall straight pines (some tapped for turpentine), pitcher plants
   T.longleaf = [0, 1, 2].map(v => art(16, 28, x => { x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(4, 25, 11, 3);
     x.fillStyle = '#2a1810'; x.fillRect(5, 7, 6, 20); x.fillStyle = '#8a5030'; x.fillRect(6, 8, 4, 18); x.fillStyle = '#b06c40'; x.fillRect(6, 8, 1, 18); x.fillStyle = '#5a3020'; for (let y = 11; y < 26; y += 4) x.fillRect(6, y + (v & 1), 4, 1);
@@ -2230,8 +2235,53 @@ function buildSuwannee() {
     exit(nx, ny) {
       if (nx >= W && ny >= 14 && ny <= 15) return ['prairieton', 0, ny + 4];
       if (nx < 0 && ny >= 20 && ny <= 21) return 'SUGARSAND is closed for now. (Coming soon!)';
-      if (ny < 0 && nx >= 30 && nx <= 31) return 'The path to FALLING WATERS is closed for now. (Coming soon!)';
+      if (ny < 0 && nx >= 30 && nx <= 31) return ['falls', nx - 12, AREAS.falls.MH - 1];   // v0.58
     },
+  };
+}
+// v0.58 FALLING WATERS (dead end off Longleaf Trail): a creek drops into a round green sink and vanishes. Rim loop,
+// cliff ring, stair path (ledges down west, steps up east), a wet shelf behind the fall. Draft: design/maps/falls.py.
+function buildFalls() {
+  const ROWS = [
+    'TTTTTTTTTTTTTTTT~~~~TTTTTTTTTTTTTTTT',
+    'TTTTTTTT....TTTTT~~~~..TTTTTTTTT..TT',
+    'TTTT.........T.BBBBBB......TTTT...TT',
+    'TT........,,,..BBBBBB...,,,.......TT',
+    'TT.......,,,,,..ffff...,,,,,,.,...TT',
+    'T....R,,R,,,,,..ffffxx..,,R,,,,....T',
+    'T....,,,,,....xxffffxxxx...,,,,,...T',
+    'T....,,,,,xxxxxxffff..xxxx.,,,,,...T',
+    'TT...,,,,xx...x.wwww...,,xxx,,,,...T',
+    'TTT..,,,xx,,,.xxffff...,,,xxx,,,..TT',
+    'TTT...R.xx,,,.xxffff~.,,,,.xx.,R.TTT',
+    'TT.,,,.xx,,,,~~~~~~~~~~,,,.xx....TTT',
+    'TTT,,,xxx,,,~~~~~~~~~~~~,,.xx....TTT',
+    'TTT,,,xx,,,.~~~~~~~~~~~~...==....TTT',
+    'TT.,,,xx,,,~~~~~~~~~~~~~...==.,,.TTT',
+    'T...,xx.,,,~~~~~~~~~~~~~...xx.,,,TTT',
+    'T...,..>,,,~~~~~~~~~~~~~...xx.,,,TTT',
+    'T......>,,..~~~~~~~~~~~~,,.xx.,,,.TT',
+    'TT..R..xx....~~~~~~~~~~,,,,xx.,,...T',
+    'TT......xx,,,,~~~~~~~~,,,,,x....R..T',
+    'TT..,,,..xx,,,,.~~~~~.,,,,xx.,,,,..T',
+    'TTT,,,,,..xx,.,........,,xx.,,,,,..T',
+    'TTT,,,,,..xx............xx..,,,,,.TT',
+    'TTT,,,,..Rxxxx.........xx...,,,,,.TT',
+    'TT...,....R.xxxxxx....xx.....,,,,.TT',
+    'T...............xxxxxxx....R......TT',
+    'T............R....::xx..R........TTT',
+    'TT.......TTTTTTT..::.......TTTT..TTT',
+    'TTT.....TTTTTTTTTT::..TTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'FALLING WATERS', MW: W, MH: H, map: m, route: 'falls', start: [18, 28], noBypass: [[18, 29], [15, 8]],
+    sink: true,
+    signs: [{ x: 20, y: 27, text: ['FALLING WATERS', 'Nobody knows where the water goes.'] }],
+    buildings: [],
+    npcs: [['ranger', 16, 27, ['We put dye in the water once.', 'It never came out anywhere.']]],
+    exit(nx, ny) { if (ny >= H && nx >= 18 && nx <= 19) return ['suwannee', nx + 12, 0]; },
   };
 }
 function buildBigwater() {
@@ -2361,7 +2411,7 @@ function buildCenter2(down = 'center') {
     exit() { },
   };
 }
-const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), scrub: buildScrub(), silverrun: buildSilverrun(), springrun: buildSpringrun(), suwannee: buildSuwannee(), center_sr: buildCenter('center2_sr', ['silverrun', 5, 18]), center2_sr: buildCenter2('center_sr'), prairieton: buildPrairieton(), lab_p: buildLabP(), gym6: buildGym6(), center_pr: buildCenter('center2_pr', ['prairieton', 18, 27]), center2_pr: buildCenter2('center_pr'), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
+const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), scrub: buildScrub(), silverrun: buildSilverrun(), springrun: buildSpringrun(), suwannee: buildSuwannee(), falls: buildFalls(), center_sr: buildCenter('center2_sr', ['silverrun', 5, 18]), center2_sr: buildCenter2('center_sr'), prairieton: buildPrairieton(), lab_p: buildLabP(), gym6: buildGym6(), center_pr: buildCenter('center2_pr', ['prairieton', 18, 27]), center2_pr: buildCenter2('center_pr'), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
@@ -2388,7 +2438,7 @@ function setArea(name, loading) { // loading: story people wait until the save i
   if (!loading) placePeople();
   trainerEv = null;
 }
-const SOLID = { N: 1, u: 1, a: 1, d: 1, h: 1, H: 1, D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1, q: 1, n: 1, '<': 1, '>': 1 };
+const SOLID = { x: 1, f: 1, N: 1, u: 1, a: 1, d: 1, h: 1, H: 1, D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1, q: 1, n: 1, '<': 1, '>': 1 };
 
 // ---------- entities ----------
 const SPR = { moss: makeMoss() }; // humans are added by initArt()
@@ -2723,6 +2773,14 @@ function roundBank(x, y, dx, dy, other, col) {
   for (const [ax, ay] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) if (other(tileAt(x + ax, y)) && other(tileAt(x, y + ay)))
     for (let i = 0; i < 7; i++) { const w = 7 - Math.floor(Math.sqrt(49 - (7 - i) ** 2)); if (w) g.fillRect(dx + (ax < 0 ? 0 : 16 - w), dy + (ay < 0 ? i : 15 - i), w, 1); }
 }
+function drawFall(x, y, dx, dy) { // v0.58: water column with streaks running down
+  g.fillStyle = '#8cc8dc'; g.fillRect(dx, dy, 16, 16);
+  for (let i = 0; i < 5; i++) { const sx = (i * 7 + x * 5) % 15, sy = Math.floor(time * (44 + (i + x) % 3 * 9) + i * 13 + y * 16) % 16;
+    g.fillStyle = i % 2 ? '#ffffff' : '#c8ecf4'; g.fillRect(dx + sx, dy + sy, 2, Math.min(6, 16 - sy)); if (sy > 10) g.fillRect(dx + sx, dy, 2, sy - 10); }
+  if (tileAt(x - 1, y) !== 'f' && tileAt(x - 1, y) !== 'w') { g.fillStyle = '#5a96b0'; g.fillRect(dx, dy, 2, 16); }
+  if (tileAt(x + 1, y) !== 'f' && tileAt(x + 1, y) !== 'w') { g.fillStyle = '#5a96b0'; g.fillRect(dx + 14, dy, 2, 16); }
+}
+function foam(dx, dy, x) { g.fillStyle = '#ffffff'; for (let i = 0; i < 4; i++) { const r = 2 + Math.floor((Math.sin(time * 6 + i * 2 + x) + 1) * 1.5); g.fillRect(dx + i * 4, dy, 4, r); } }
 function dikeFace(x, y) { const top = (a) => tileAt(a, y) === ';' || tileAt(a, y) === 'S'; if (top(x + 1)) return 0; if (top(x - 1)) return 1; return 2; }
 function duneShade(x, y, dx, dy) { // v0.53: tan slope on the sides of a dune that face open sand
   const open = (a, b) => '.,:'.includes(tileAt(a, b));
@@ -2741,7 +2799,16 @@ function drawWorld() {
     const t = tileAt(x, y), dx = x * TS - ox, dy = y * TS - oy;
     if (AREA.indoor) { if (x < 0 || y < 0 || x >= MW || y >= MH) { g.fillStyle = '#000'; g.fillRect(dx, dy, TS, TS); } else g.drawImage(T.in[t] || T.in['.'], dx, dy); continue; } // v0.26.3: nothing drawn past an indoor map's edge
     if (AREA.paved && (t === '.' || t === ':')) { g.drawImage(t === ':' ? T.road : T.pave, dx, dy); continue; } // v0.46 city ground
-    if ((AREA.dark || AREA.black) && (t === '~' || t === 'Z' || t === 'k')) { // v0.50: tea-brown swamp water, cypress and knees
+    if (AREA.sink && 'xfw~=>R'.includes(t)) { // v0.58: cliff, waterfall, wet shelf, green sink, steps
+      if (t === '~') { g.drawImage(T.gwater[(af + x + y) & 1], dx, dy); roundBank(x, y, dx, dy, t => !'~fwB'.includes(t), '#a89878'); if (tileAt(x, y - 1) === 'f') foam(dx, dy, x); }
+      else if (t === 'f') drawFall(x, y, dx, dy);
+      else if (t === '=') g.drawImage(T.steps, dx, dy);
+      else if (t === 'R') { g.drawImage(T.grass, dx, dy); g.drawImage(T.grock, dx, dy); }
+      else if (t === '>') { g.drawImage(T.cliff[(x + y) & 1], dx, dy); g.fillStyle = '#4a7a38'; g.fillRect(dx, dy, 5, 16); g.fillStyle = '#e0d6bc'; g.fillRect(dx + 5, dy, 2, 16); g.fillStyle = '#283048'; for (let i = 0; i < 4; i++) g.fillRect(dx + 9 + i, dy + 5 + i, 1, 7 - i * 2); }
+      else { g.drawImage(T.cliff[(x + y) & 1], dx, dy); if (t === 'w') { g.fillStyle = 'rgba(20,40,50,.4)'; g.fillRect(dx, dy, 16, 16); }
+        else if (!'xfw'.includes(tileAt(x, y - 1))) { g.fillStyle = '#4a7a38'; g.fillRect(dx, dy, 16, 3); g.fillStyle = '#e0d6bc'; g.fillRect(dx, dy + 3, 16, 1); } }
+    }
+    else if ((AREA.dark || AREA.black) && (t === '~' || t === 'Z' || t === 'k')) { // v0.50: tea-brown swamp water, cypress and knees
       g.drawImage(T.dwater[(af + x + y) & 1], dx, dy);
       if (AREA.black) { const s = (af + x * 3 + y * 5) % 7; if (s < 2) { g.fillStyle = s ? '#8a6a3c' : '#6c5a40'; g.fillRect(dx + 2 + (x * 5 + y) % 8, dy + 4 + (x + y * 3) % 9, 5, 1); } roundBank(x, y, dx, dy, t => !'~B;R'.includes(t), dryAt(x, y) ? '#d8cc98' : '#c8b078'); }
       if (t === 'Z') g.drawImage(T.cypress[(x * 7 + y * 3) % 3 ? 0 : 1], dx, dy); else if (t === 'k') g.drawImage(T.knees, dx, dy);
@@ -2790,6 +2857,7 @@ function drawWorld() {
       g.drawImage(AREA.sandy ? T.wsand : AREA.paved && t !== '*' ? T.pave : dryAt(x, y) ? (inBurn(x, y) ? T.ash : T.dry) : T.grass, dx, dy);
       if (AREA.sandy) { if (t === 'P' && AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ',') g.drawImage(T.wiregrass, dx, dy); }
       else if (dryAt(x, y)) { if (t === 'P' && AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ':') g.drawImage(T.dirt, dx, dy); }
+      else if (AREA.sink) { g.fillStyle = '#c4b494'; for (const [ax, ay, rx, ry, w, h] of [[0, -1, 0, 0, 16, 3], [0, 1, 0, 13, 16, 3], [-1, 0, 0, 0, 3, 16], [1, 0, 13, 0, 3, 16]]) if (tileAt(x + ax, y + ay) === '~') g.fillRect(dx + rx, dy + ry, w, h); }
       else if (!AREA.dark && !AREA.black && !AREA.spring) lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
       else for (const [a, b, rx, ry, w, h] of [[0, -1, 0, 0, 16, 2], [0, 1, 0, 13, 16, 3], [-1, 0, 0, 0, 2, 16], [1, 0, 14, 0, 2, 16]]) if ('~Zk'.includes(tileAt(x + a, y + b))) { g.fillStyle = '#4a3a20'; g.fillRect(dx + rx, dy + ry, w, h); }
       if (!dryAt(x, y) && !AREA.sandy) lipTile(IMG.pathA, IMG.pathI, (a, b) => tileAt(a, b) === ':', x, y, dx, dy);
@@ -2824,6 +2892,8 @@ function drawWorld() {
     else { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(e.px - ox + 3, e.py - oy + 14, 10, 2); g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 2 + bob - hopY(e)); }
     if (tileAt(e.x, e.y) === ',' && (!e.moving || e.t / e.dur > .5)) g.drawImage(AREA.golden ? T.wireTop : AREA.ferns ? T.fernTop : AREA.sandy ? T.wiregrassTop : dryAt(e.x, e.y) ? (inBurn(e.x, e.y) ? T.stubbleTop : T.wireTop) : T.tallTop, e.x * TS - ox, e.y * TS - oy);
   }
+  if (AREA.sink) for (let y = y0; y <= y0 + 10; y++) for (let x = x0; x <= x0 + 11; x++) if (tileAt(x, y) === 'w') { // v0.58: the curtain of water in front of whoever walks behind it
+    g.globalAlpha = .45; drawFall(x, y, x * TS - ox, y * TS - oy); g.globalAlpha = 1; }
   if (trainerEv && trainerEv.phase === 'alert') { // "!" over a trainer who spotted you
     const n = trainerEv.n, hx = n.px - ox + 4, hy = n.py - oy - 24 + (trainerEv.t < .12 ? 3 : 0);
     g.fillStyle = C.k; g.fillRect(hx - 1, hy - 1, 10, 12); g.fillStyle = '#fff'; g.fillRect(hx, hy, 8, 10); g.fillRect(hx + 3, hy + 10, 2, 2);
@@ -2854,7 +2924,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.57', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.58', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------
