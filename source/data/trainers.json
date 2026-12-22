@@ -4043,6 +4043,134 @@
     "They dig in and heal up, over and over.",
     "So find their weak side and hit it."
    ]
+  },
+  "buck": {
+   "class": "COW HUNTER",
+   "name": "Buck",
+   "area": "prairie",
+   "x": 14,
+   "y": 48,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "hiker",
+   "pay": 28,
+   "team": [
+    [
+     56,
+     21
+    ],
+    [
+     62,
+     22
+    ]
+   ],
+   "before": [
+    "Herd won't budge, and neither will I."
+   ],
+   "lose": [
+    "Well, rope me."
+   ],
+   "after": [
+    "The herd blocks the road.",
+    "Go around, by the pond or the burnt field."
+   ]
+  },
+  "loretta": {
+   "class": "RANCHER",
+   "name": "Loretta",
+   "area": "prairie",
+   "x": 36,
+   "y": 33,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "grower",
+   "pay": 28,
+   "team": [
+    [
+     100,
+     22
+    ],
+    [
+     64,
+     22
+    ],
+    [
+     36,
+     23
+    ]
+   ],
+   "before": [
+    "My cattle are fine. Your team, I doubt."
+   ],
+   "lose": [
+    "I stand corrected."
+   ],
+   "after": [
+    "Burned ground looks sad for a week.",
+    "Then it grows back greener than ever."
+   ]
+  },
+  "sky": {
+   "class": "STORM WATCHER",
+   "name": "Sky",
+   "area": "prairie",
+   "x": 12,
+   "y": 11,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "birder",
+   "pay": 26,
+   "team": [
+    [
+     60,
+     22
+    ],
+    [
+     58,
+     23
+    ]
+   ],
+   "before": [
+    "Feel that? Storm coming. So am I!"
+   ],
+   "lose": [
+    "Blown clean over."
+   ],
+   "after": [
+    "Lightning hits that lone pine every summer.",
+    "Have a good look around it."
+   ]
+  },
+  "wiley": {
+   "class": "BURN CREW",
+   "name": "Wiley",
+   "area": "prairie",
+   "x": 2,
+   "y": 34,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "ranger",
+   "pay": 26,
+   "team": [
+    [
+     42,
+     23
+    ],
+    [
+     107,
+     22
+    ]
+   ],
+   "before": [
+    "Smoke in your eyes? Mine too. Battle!"
+   ],
+   "lose": [
+    "Put out cold."
+   ],
+   "after": [
+    "Little owls live in holes out here.",
+    "They only come up at night."
+   ]
   }
  }
 }

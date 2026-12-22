@@ -267,6 +267,29 @@ function makeGroveArt() {
   h.fillStyle = '#283048'; h.fillRect(19, 29, 11, 17); h.fillStyle = '#6a4828'; h.fillRect(20, 30, 9, 16); h.fillStyle = '#283048'; h.fillRect(8, 24, 8, 9); h.fillRect(33, 24, 8, 9); h.fillStyle = '#9fd0f0'; h.fillRect(9, 25, 6, 7); h.fillRect(34, 25, 6, 7);
   h.fillStyle = '#283048'; h.fillRect(35, 0, 2, 9); h.fillStyle = '#e04838'; h.fillRect(37, 1, 6, 4); // wind flag
   IMG.gauge = gh;
+  // v0.52 Cowpen Prairie: dry grass, burned ground, saw palmetto, cattle, lightning-split pine
+  const spots = (x, col, list, w = 1, h = 1) => { x.fillStyle = col; for (const [a, b] of list) x.fillRect(a, b, w, h); };
+  const ground = (base, lo, hi) => canvasTile(x => { x.fillStyle = base; x.fillRect(0, 0, 16, 16); spots(x, lo, [[2, 3], [10, 5], [6, 11], [13, 13]], 1, 2); spots(x, hi, [[3, 3], [11, 5], [7, 11], [14, 13]]); });
+  T.dry = ground('#b9b866', '#94974a', '#d8d28a'); T.ash = ground('#6a5e50', '#4a4038', '#8c8070');
+  const blades = (base, dark, mid, tip, from) => canvasTile(x => { if (base) { x.fillStyle = base; x.fillRect(0, 0, 16, 16); }
+    for (let i = 0; i < 8; i++) { const a = i * 2 + (i % 3 ? 0 : 1), top = from + (i * 5) % 4; x.fillStyle = dark; x.fillRect(a, top + 2, 2, 14 - top); x.fillStyle = mid; x.fillRect(a, top, 1, 13 - top); x.fillStyle = tip; x.fillRect(a, top, 1, 2); } });
+  T.wire = blades('#b9b866', '#7a7430', '#a89c44', '#ecdc94', 3); T.wireTop = blades(null, '#7a7430', '#a89c44', '#ecdc94', 10);
+  T.stubble = blades('#6a5e50', '#201a16', '#38302a', '#74a040', 4); T.stubbleTop = blades(null, '#201a16', '#38302a', '#74a040', 10);
+  T.palmetto = [0, 1].map(v => canvasTile(x => { x.fillStyle = '#8c8c48'; x.fillRect(0, 0, 16, 16);
+    for (const [cx, cy] of v ? [[5, 6], [11, 11], [12, 3]] : [[10, 7], [4, 12], [3, 3]]) for (let k = 0; k < 7; k++) { const t = Math.PI * (1 + k / 6); x.strokeStyle = k % 2 ? '#3f6e2c' : '#6c9a3e'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx, cy + 3); x.lineTo(cx + Math.cos(t) * 6, cy + 3 + Math.sin(t) * 7); x.stroke(); } }));
+  T.dirt = ground('#c9a268', '#a8824e', '#e4c48c');
+  T.dryLedge = canvasTile(x => { x.fillStyle = '#b9b866'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#8a6a38'; x.fillRect(0, 6, 16, 7); x.fillStyle = '#e4d490'; x.fillRect(0, 4, 16, 3); x.fillStyle = '#5c4220'; x.fillRect(0, 12, 16, 2); spots(x, '#5c4220', [[3, 8], [8, 9], [13, 8]], 1, 3); });
+  T.cow = [['#8a4a26', '#b86c38'], ['#e8dcc4', '#fff6e4'], ['#3a2c28', '#5c4840']].map(([c, hi], v) => canvasTile(x => {
+    x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(2, 13, 12, 2); x.fillStyle = '#283048'; x.fillRect(2, 5, 12, 8); x.fillRect(3, 12, 2, 3); x.fillRect(11, 12, 2, 3);
+    x.fillStyle = c; x.fillRect(3, 6, 10, 6); x.fillStyle = hi; x.fillRect(3, 6, 10, 2);
+    const hx = v === 1 ? 9 : 1; x.fillStyle = '#283048'; x.fillRect(hx, 3, 6, 7); x.fillStyle = c; x.fillRect(hx + 1, 4, 4, 5); x.fillStyle = '#e8a890'; x.fillRect(hx + 1, 8, 4, 1);
+    x.fillStyle = '#fff'; x.fillRect(hx - 1, 2, 2, 2); x.fillRect(hx + 5, 2, 2, 2); x.fillRect(hx - 1, 1, 1, 1); x.fillRect(hx + 6, 1, 1, 1); spots(x, '#1a1410', [[hx + 2, 5], [hx + 4, 5]]); }));
+  const lp = document.createElement('canvas'); lp.width = 32; lp.height = 48; const lq = lp.getContext('2d');
+  lq.fillStyle = 'rgba(0,0,0,.22)'; lq.fillRect(6, 44, 22, 3);
+  lq.fillStyle = '#3a2418'; lq.fillRect(11, 14, 10, 32); lq.fillStyle = '#8a5a34'; lq.fillRect(12, 15, 8, 30); lq.fillStyle = '#b07c4c'; lq.fillRect(12, 15, 2, 30);
+  lq.fillStyle = '#e8c890'; lq.fillRect(15, 8, 2, 30); lq.fillStyle = '#1a100a'; lq.fillRect(16, 6, 1, 28); // the split
+  for (const [a, b, rx, ry] of [[7, 14, 7, 5], [25, 11, 7, 5], [6, 25, 5, 4], [23, 4, 6, 4], [9, 6, 5, 3]]) { lq.fillStyle = '#20422a'; lq.beginPath(); lq.ellipse(a, b, rx, ry, 0, 0, 7); lq.fill(); lq.fillStyle = '#44703a'; lq.beginPath(); lq.ellipse(a - 1, b - 1, rx - 2, ry - 2, 0, 0, 7); lq.fill(); }
+  IMG.lonePine = lp;
 }
 // night at the lagoon: the water sparkles blue-green (strongest near you, as if your steps stir it)
 let lastCam = [0, 0, 0, 0];
@@ -1575,7 +1598,7 @@ function buildStarlight() {
       { x: 36, y: 18, text: ['INN', 'Free healing for every monster.'] },
       { x: 38, y: 18, text: ['SPOTLIGHT MARKET', 'Show-night supplies, medicine and Skill Seeds.'] },
       { x: 12, y: 2, text: ['NORTH: ROUTE 10', 'Ocala Scrub. Road closed for now.'] },
-      { x: 16, y: 37, text: ['SOUTH: ROUTE 9', 'Cowpen Prairie. Road closed for now.'] },
+      { x: 16, y: 37, text: ['SOUTH: ROUTE 9', 'Cowpen Prairie, then Bigwater.'] },
       { x: 16, y: 9, text: ['LAKE LUMA', 'At night the fountain lights up in every color.'] },
       { x: 29, y: 19, text: ['LUMA DEPT. STORE', 'Five floors of everything. Medicine, gear and Skill Seeds.'] },
       { x: 16, y: 28, text: ['CORNER CAFE', 'Berries, snacks and a cold drink for the road.'] },
@@ -1618,7 +1641,92 @@ function buildStarlight() {
     exit(nx, ny) {
       if (nx >= W && ny >= 20 && ny <= 21) return ['beachline', 0, ny - 18];
       if (ny < 0) return 'ROUTE 10 to the OCALA SCRUB is closed. (Coming soon!)';
-      if (ny >= H) return 'ROUTE 9 to COWPEN PRAIRIE is closed. (Coming soon!)';
+      if (ny >= H && nx >= 14 && nx <= 15) return ['prairie', nx, 0];   // v0.52: Route 9 open
+    },
+  };
+}
+// v0.52 COWPEN PRAIRIE (Route 9): Bigwater north to Starlight City. The herd stands penned across the old drive road,
+// so the way round is west over burned ground or east past the crane pond. a palmetto, H cattle. Draft: design/maps/prairie.py.
+function buildPrairie() {
+  const ROWS = [
+    'TTTTTaaaaaaaaa::aaTTTTTaaaaaaaaaTTTTTaaa',
+    'TTTTTTaaaaaaaa::aaaTTTaaaaaaaaaaTTTTTaaa',
+    'TTTTTTaaaaaa..::....aaaaaaaaaaaaTTTTTTTa',
+    'TTTTTTaaaaa...::::::::::::.aaaaaTTTTTTTT',
+    'TTTTTTaaa.....::.......,::.,..aaaTTTTTTT',
+    'TTTTTTaa.,,,,,,,.,....,.::,a,..aaTTTTTTT',
+    'TTTTTaaaa,,,,,,.,.....,,::.,,,..aTTTTTTT',
+    'aaaaaaaaFFFFFFFFFFFFFFF.::.....aaTTTTTTT',
+    'aaaaaaaaaa...,::,,,,,,,a::...aaaaaTTTTTa',
+    'aaaaaaaaaaa...::::::::::::aaaaaaaaaaaTaa',
+    'aaFFFFFFFFFFF.::.FFFFFFFFFFFFFFFFaaaaaaa',
+    'aaaaaaaaaaaa..::.aaaaaaaaaaaaaaaaaaaaTaa',
+    'aaaTTTTTaaaaa.::.aaaaaaaaaaaaaaaaaaTTTTT',
+    'aaTTTTTTTaaaaa::...............aaaTTTTTT',
+    'aTTTTTTTTaa...::................aaTTTTTT',
+    'aTTTTTTTTaa...::...a.............aTTTTTT',
+    'aaTTTTTTT......:::.............a.aTTTTTT',
+    'aaTTTTTTTa.,,,.:::..............aaTTTTTT',
+    'aaaTTT.....,,,..::................aTTTTT',
+    'aaaa.......,a,..::...........a......aTTa',
+    'aaa...aa..,,....::a..................aaa',
+    'aaa.............::.................a..aa',
+    'aa,.,,.,,,,,aa..::..........,,.,,,,,,,aa',
+    'aa,..,,.a.,,..a.::.........aa.,,..,,,,,a',
+    'aaa..,,,,aa,.aaa::aaaaaaaaaa.,aa.,,,,,aa',
+    'aaa.,,,,,,,,aFFFFFFFFFFFFFF,,,,.,,,,,aaa',
+    'TT.,,,,.,,,,aF.H*H..H..HHHF,,.,,,,,,.,aa',
+    'TT,.a,,.,,.,aF.H.HHH..HHH.Fa.......a..aa',
+    'TTT..........F.HHHH.H..HHHFaa.j~~.....aT',
+    'TTaa.........F*HH.H...H.HHFajj~~~j...aTT',
+    'aaa.........aF.HH.HH..H...Fjj~~~~j..aaTT',
+    'aaa....LLLLaaF*.HHHHH.*..HFjj~~~~....aTT',
+    'aa.,..,.,,.aaF.H.H...H..*HFa~~~~~....aTa',
+    'aaa,,,,aaaaaaFHHH.H.H.H...Faaj~~~,,,.aaa',
+    'aa..,,,aaaaaaF..HHHH..HH..Faaa~~j,,,aaaa',
+    'aaa,,,,,,aaaaF.H*.H...H.H.Faaaj~.....aaa',
+    'aa.,.,,,,,...FHHHH...H..HHFaa.........aa',
+    'aa.....LLLL...............Fa.,,,,.,.,,aa',
+    'aaa,,,,,,,,,aFHHHH....HH..Fa,,,,,,a,,aaa',
+    'aaaa,aa,,.,,,FHH.H.HHHH...Faa,,,,,,.aaaa',
+    'aaaa,,,.,,,.aFHHHHHH.HH..HFa,,,aa,.,.aaa',
+    'aaaaa.....a..FFFFFFFFFFFFFF.........aaaa',
+    'aaaaa...........::..................aaaa',
+    'aaaa....a...aa..::............aa..a..aaa',
+    'aaaaa...........::....a..............TTa',
+    'aTaaaaaaa.......::..............aaaTTTTa',
+    'TTTTaaaaaaaa....::...........aaaaaaTTTTT',
+    'TTTTTTaaaaaaa...::......TTTaaaaaaaTTTTTT',
+    'TTTTTTaaaaaaaa..::...aaaTTTaaaTaaaaTTTTT',
+    'TTTTTTTaaaaaaaa.::.aaaaaaaaTTTTTTaaTTTTT',
+    'TTTTTTTaaaaaaaa,,,,aaaaaaaTTTTTTTTaaaaTa',
+    'TTTTTTTTTTTaaaa,,,,aaaaaaTTTTTTTTTaaaaaa',
+    'TTTTTTTTTTTTaa..::..aaaaaTTTTTTTTTaaaaaa',
+    'TTTTTTTTTTTTaaa.::..aaaaTTTTTTTTTTaaaaaa',
+    'TTTTaTTTTTTTaaa.::.aaaaaTTTTTTTTTTaaaaaa',
+    'aaaaaTTTTTTTaaa.::.aaaaaaTTTTTTTTTaaaaaa',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'COWPEN PRAIRIE', MW: W, MH: H, map: m, route: 'prairie', start: [16, 54], noBypass: [[16, 55], [14, 0]],
+    dry: true, burnt: [0, 18, 12, 41], // dry grass; burned ground inside this box
+    signs: [
+      { x: 19, y: 53, text: ['ROUTE 9', 'COWPEN PRAIRIE. NORTH: Starlight City.'] },
+      { x: 13, y: 2, text: ['ROUTE 9', 'SOUTH: Bigwater, by the drive road.'] },
+      { x: 19, y: 42, text: ['HERD CROSSING', 'They do not move for you.'] },
+      { x: 12, y: 42, text: ['PRESCRIBED BURN', 'This fire was on purpose.'] },
+    ],
+    buildings: [
+      { x: 21, y: 13, w: 5, h: 5, art: 'houseRed', door: [23, 17], text: ['Boots sit on the porch. The coffee is still warm.'] },
+      { x: 19, y: 3, w: 2, h: 3, art: 'lonePine', door: [19, 5], text: ['A tall old pine, split down the middle by lightning.'] },
+    ],
+    npcs: [
+      ['grower', 27, 16, ['Cow hands here crack long whips.', 'That is why folks call them crackers.']],
+      ['ranger', 13, 23, ['Fire keeps the prairie a prairie.', 'Without it, the woods would march right in.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 16 && nx <= 17) return ['bigwater', nx + 6, 0];
+      if (ny < 0 && nx >= 14 && nx <= 15) return ['starlight', nx, AREAS.starlight.MH - 1];
     },
   };
 }
@@ -1675,7 +1783,7 @@ function buildBigwater() {
       { x: 30, y: 19, text: ['INN', 'Free healing for every monster.'] },
       { x: 30, y: 29, text: ['LAKE MARKET', 'Bait, medicine and Skill Seeds.'] },
       { x: 15, y: 18, text: ['LAKE DIKE', 'Built after the great storm.'] },
-      { x: 21, y: 3, text: ['NORTH: ROUTE 9', 'Cowpen Prairie. Road closed for now.'] },
+      { x: 21, y: 3, text: ['NORTH: ROUTE 9', 'Cowpen Prairie, then Starlight City.'] },
       { x: 41, y: 7, text: ['EAST: ROUTE 6', 'Citrus Ridge, to Grovepoint.'] },
       { x: 41, y: 19, text: ['EAST: ROUTE 4', 'Cypress River, to Beacon Inlet.'] },
       { x: 41, y: 29, text: ['EAST: ROUTE 3', 'Canefield Road, to Palm Haven.'] },
@@ -1702,7 +1810,7 @@ function buildBigwater() {
       if (nx >= W && ny >= 8 && ny <= 9) return ['ridge', 0, ny + 5];
       if (nx >= W && ny >= 20 && ny <= 21) return ['lox', 0, ny];
       if (nx >= W && ny >= 30 && ny <= 31) return ['cane', 0, ny - 13];
-      if (ny < 0) return 'ROUTE 9 to COWPEN PRAIRIE is closed. (Coming soon!)';
+      if (ny < 0 && nx >= 22 && nx <= 23) return ['prairie', nx - 6, AREAS.prairie.MH - 1];
       if (ny >= H) return 'ROUTE 15 runs by airboat only. (Coming soon!)';
     },
   };
@@ -1751,7 +1859,7 @@ function buildCenter2(down = 'center') {
     exit() { },
   };
 }
-const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
+const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
@@ -1778,7 +1886,7 @@ function setArea(name, loading) { // loading: story people wait until the save i
   if (!loading) placePeople();
   trainerEv = null;
 }
-const SOLID = { D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
+const SOLID = { a: 1, H: 1, D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
 
 // ---------- entities ----------
 const SPR = { moss: makeMoss() }; // humans are added by initArt()
@@ -2103,6 +2211,7 @@ function frameOf(e) {
 // ---------- world draw ----------
 // which way a dike slope falls: away from the crest (0 west, 1 east, 2 flat bank)
 function dikeFace(x, y) { const top = (a) => tileAt(a, y) === ';' || tileAt(a, y) === 'S'; if (top(x + 1)) return 0; if (top(x - 1)) return 1; return 2; }
+function inBurn(x, y) { const b = AREA.burnt; return !!b && x >= b[0] && y >= b[1] + Math.round(Math.sin(x * 1.3)) && x <= b[2] + Math.round(1.6 * Math.sin(y * .8)) && y <= b[3] + Math.round(Math.sin(x)); }
 function drawWorld() {
   for (const e of [player, buddy, ...npcs]) lerpPos(e);
   const cx = Math.max(0, Math.min(MW * TS - VW, player.px + 8 - VW / 2));
@@ -2118,6 +2227,10 @@ function drawWorld() {
       g.drawImage(T.dwater[(af + x + y) & 1], dx, dy);
       if (t === 'Z') g.drawImage(T.cypress[(x * 7 + y * 3) % 3 ? 0 : 1], dx, dy); else if (t === 'k') g.drawImage(T.knees, dx, dy);
     }
+    else if (AREA.dry && (t === '.' || t === ',')) { const b = inBurn(x, y); g.drawImage(t === ',' ? (b ? T.stubble : T.wire) : b ? T.ash : T.dry, dx, dy); }
+    else if (AREA.dry && t === ':') g.drawImage(T.dirt, dx, dy);
+    else if (t === 'a') g.drawImage(T.palmetto[(x * 5 + y * 3) % 2], dx, dy);
+    else if (t === 'H') { g.drawImage(x === 16 || x === 17 ? T.dirt : T.dry, dx, dy); g.drawImage(T.cow[(x * 7 + y * 5) % 3], dx, dy); }
     else if (t === '~') g.drawImage(T.water[(af + x + y) & 1], dx, dy);
     else if (t === ':') g.drawImage(IMG.pathA, 16, 16, 16, 16, dx, dy, 16, 16);
     else if (t === 'T') {
@@ -2126,7 +2239,7 @@ function drawWorld() {
     } else if (t === ',') g.drawImage(T.tall, dx, dy);
     else if (t === ';') g.drawImage(T.sand, dx, dy);
     else if (t === 'Y') g.drawImage(T.palm, dx, dy);
-    else if (t === 'L') g.drawImage(T.ledge, dx, dy);
+    else if (t === 'L') g.drawImage(AREA.dry ? T.dryLedge : T.ledge, dx, dy);
     else if (t === 'R') g.drawImage(T.rock, dx, dy);
     else if (t === 'B') g.drawImage(T.board, dx, dy);
     else if (t === 'M') { g.drawImage(T.water[(af + x + y) & 1], dx, dy); g.drawImage(T.mangrove, dx, dy); }
@@ -2136,10 +2249,11 @@ function drawWorld() {
     else if (t === 'c') g.drawImage(T.cane[(x + y * 3) % 2], dx, dy);
     else if (t === 'j') { g.drawImage(T.water[(af + x + y) & 1], dx, dy); g.drawImage(T.reeds[(x * 5 + y) % 2], dx, dy); }
     else { // grass-based tiles: grass, edge lips, then any overlay (flowers, sign, fence)
-      g.drawImage(AREA.paved && t !== '*' ? T.pave : T.grass, dx, dy);
-      if (!AREA.dark) lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
+      g.drawImage(AREA.paved && t !== '*' ? T.pave : AREA.dry ? (inBurn(x, y) ? T.ash : T.dry) : T.grass, dx, dy);
+      if (AREA.dry) { if (t === 'P' && AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ':') g.drawImage(T.dirt, dx, dy); }
+      else if (!AREA.dark) lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
       else for (const [a, b, rx, ry, w, h] of [[0, -1, 0, 0, 16, 2], [0, 1, 0, 13, 16, 3], [-1, 0, 0, 0, 2, 16], [1, 0, 14, 0, 2, 16]]) if ('~Zk'.includes(tileAt(x + a, y + b))) { g.fillStyle = '#4a3a20'; g.fillRect(dx + rx, dy + ry, w, h); }
-      lipTile(IMG.pathA, IMG.pathI, (a, b) => tileAt(a, b) === ':', x, y, dx, dy);
+      if (!AREA.dry) lipTile(IMG.pathA, IMG.pathI, (a, b) => tileAt(a, b) === ':', x, y, dx, dy);
       if (t === '*') g.drawImage(T.flower[af], dx, dy);
       else if (t === 'S') g.drawImage(T.sign, dx, dy);
       else if (t === 'P') { if (AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ';') g.drawImage(T.sand, dx, dy); g.drawImage(IMG.sack, dx, dy); }
@@ -2160,7 +2274,7 @@ function drawWorld() {
     if (e === buddy) bob = (e.moving ? (e.t / e.dur < .5 ? -1 : 0) : (Math.floor(time * 2.5) % 2 ? 0 : 1)) + (emote ? -Math.abs(Math.round(Math.sin(time * 14) * 2)) : 0);
     if (e.spr.tall) g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 12 - hopY(e)); // CC0 sheet includes its own shadow
     else { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(e.px - ox + 3, e.py - oy + 14, 10, 2); g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 2 + bob - hopY(e)); }
-    if (tileAt(e.x, e.y) === ',' && (!e.moving || e.t / e.dur > .5)) g.drawImage(T.tallTop, e.x * TS - ox, e.y * TS - oy);
+    if (tileAt(e.x, e.y) === ',' && (!e.moving || e.t / e.dur > .5)) g.drawImage(AREA.dry ? (inBurn(e.x, e.y) ? T.stubbleTop : T.wireTop) : T.tallTop, e.x * TS - ox, e.y * TS - oy);
   }
   if (trainerEv && trainerEv.phase === 'alert') { // "!" over a trainer who spotted you
     const n = trainerEv.n, hx = n.px - ox + 4, hy = n.py - oy - 24 + (trainerEv.t < .12 ? 3 : 0);
@@ -2192,7 +2306,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.51', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.52', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

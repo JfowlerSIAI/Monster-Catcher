@@ -1064,7 +1064,11 @@
   "lox:16,11": "herb_tonic",
   "lox:15,25": "mend_berry",
   "bigwater:32,29": "herb_elixir",
-  "bigwater:36,18": "skill_spray_burst"
+  "bigwater:36,18": "skill_spray_burst",
+  "prairie:34,29": "herb_elixir",
+  "prairie:3,25": "muck_pod",
+  "prairie:22,37": "spark_bloom",
+  "prairie:30,14": "skill_tangle_root"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -1093,7 +1097,8 @@
   "starlight:22,9": "spark_bloom",
   "cane:3,30": "herb_elixir",
   "lox:48,4": "panacea_moss",
-  "bigwater:9,33": "full_bloom"
+  "bigwater:9,33": "full_bloom",
+  "prairie:21,3": "static_coil"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",

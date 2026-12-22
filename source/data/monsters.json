@@ -399,7 +399,8 @@
     "volt_ram": "0.41",
     "root_clasp": "0.41",
     "pelt_barrage": "0.43"
-   }
+   },
+   "home": ""
   },
   {
    "id": 4,
@@ -1309,7 +1310,8 @@
    "learnAdded": {
     "ward_off": "0.43",
     "blind_spot": "0.46"
-   }
+   },
+   "home": ""
   },
   {
    "id": 10,
@@ -10191,7 +10193,7 @@
     "level": 27,
     "orig": 30
    },
-   "home": "Cowpen Prairie ranches (Route 9) - not yet wild",
+   "home": "Cowpen Prairie ranches (Route 9)",
    "moves": [
     [
      1,
@@ -10464,7 +10466,7 @@
     "level": 27,
     "orig": 32
    },
-   "home": "Cowpen Prairie wet meadows (Route 9) - not yet wild",
+   "home": "Cowpen Prairie wet meadows (Route 9)",
    "moves": [
     [
      1,
@@ -10764,7 +10766,7 @@
     "level": 25,
     "orig": 24
    },
-   "home": "Cowpen Prairie burrows (Route 9) - not yet wild",
+   "home": "Cowpen Prairie burrows (Route 9)",
    "moves": [
     [
      1,
@@ -11036,7 +11038,7 @@
     "level": 27,
     "orig": 30
    },
-   "home": "Cowpen Prairie controlled burns (Route 9) - not yet wild",
+   "home": "Cowpen Prairie controlled burns (Route 9)",
    "moves": [
     [
      1,
@@ -15970,7 +15972,7 @@
     "to": 112,
     "level": 19
    },
-   "home": "Suwannee Trail longleaf flatwoods (Route 13) - not yet wild",
+   "home": "Suwannee Trail longleaf flatwoods (Route 13)",
    "moves": [
     [
      1,
@@ -27507,6 +27509,69 @@
     [
      8,
      15
+    ]
+   ]
+  },
+  "prairie": {
+   "name": "COWPEN PRAIRIE",
+   "levels": [
+    18,
+    24
+   ],
+   "band": [
+    16,
+    47
+   ],
+   "day": [
+    [
+     71,
+     25
+    ],
+    [
+     73,
+     20
+    ],
+    [
+     77,
+     20
+    ],
+    [
+     75,
+     15
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     111,
+     5
+    ]
+   ],
+   "night": [
+    [
+     75,
+     30
+    ],
+    [
+     71,
+     20
+    ],
+    [
+     73,
+     15
+    ],
+    [
+     77,
+     15
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     111,
+     5
     ]
    ]
   }
