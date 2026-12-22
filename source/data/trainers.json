@@ -4043,6 +4043,456 @@
     "They dig in and heal up, over and over.",
     "So find their weak side and hit it."
    ]
+  },
+  "buck": {
+   "class": "COW HUNTER",
+   "name": "Buck",
+   "area": "prairie",
+   "x": 14,
+   "y": 48,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "hiker",
+   "pay": 28,
+   "team": [
+    [
+     56,
+     21
+    ],
+    [
+     62,
+     22
+    ]
+   ],
+   "before": [
+    "Herd won't budge, and neither will I."
+   ],
+   "lose": [
+    "Well, rope me."
+   ],
+   "after": [
+    "The herd blocks the road.",
+    "Go around, by the pond or the burnt field."
+   ]
+  },
+  "loretta": {
+   "class": "RANCHER",
+   "name": "Loretta",
+   "area": "prairie",
+   "x": 36,
+   "y": 33,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "grower",
+   "pay": 28,
+   "team": [
+    [
+     100,
+     22
+    ],
+    [
+     64,
+     22
+    ],
+    [
+     36,
+     23
+    ]
+   ],
+   "before": [
+    "My cattle are fine. Your team, I doubt."
+   ],
+   "lose": [
+    "I stand corrected."
+   ],
+   "after": [
+    "Burned ground looks sad for a week.",
+    "Then it grows back greener than ever."
+   ]
+  },
+  "sky": {
+   "class": "STORM WATCHER",
+   "name": "Sky",
+   "area": "prairie",
+   "x": 12,
+   "y": 11,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "birder",
+   "pay": 26,
+   "team": [
+    [
+     60,
+     22
+    ],
+    [
+     58,
+     23
+    ]
+   ],
+   "before": [
+    "Feel that? Storm coming. So am I!"
+   ],
+   "lose": [
+    "Blown clean over."
+   ],
+   "after": [
+    "Lightning hits that lone pine every summer.",
+    "Have a good look around it."
+   ]
+  },
+  "wiley": {
+   "class": "BURN CREW",
+   "name": "Wiley",
+   "area": "prairie",
+   "x": 2,
+   "y": 34,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "ranger",
+   "pay": 26,
+   "team": [
+    [
+     42,
+     23
+    ],
+    [
+     107,
+     22
+    ]
+   ],
+   "before": [
+    "Smoke in your eyes? Mine too. Battle!"
+   ],
+   "lose": [
+    "Put out cold."
+   ],
+   "after": [
+    "Little owls live in holes out here.",
+    "They only come up at night."
+   ]
+  },
+  "burt": {
+   "class": "FIRE LOOKOUT",
+   "name": "Burt",
+   "area": "scrub",
+   "x": 14,
+   "y": 30,
+   "dir": "right",
+   "sight": 3,
+   "sprite": "ranger",
+   "pay": 30,
+   "team": [
+    [
+     77,
+     27
+    ],
+    [
+     5,
+     27
+    ]
+   ],
+   "before": [
+    "I watch the whole scrub from up there.",
+    "I saw you coming!"
+   ],
+   "lose": [
+    "Smoked out."
+   ],
+   "after": [
+    "From the tower you can see",
+    "gaps in the ridges."
+   ]
+  },
+  "ivy": {
+   "class": "BUG HUNTER",
+   "name": "Ivy",
+   "area": "scrub",
+   "x": 25,
+   "y": 17,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "bugkid",
+   "pay": 26,
+   "team": [
+    [
+     32,
+     26
+    ],
+    [
+     50,
+     27
+    ],
+    [
+     67,
+     27
+    ]
+   ],
+   "before": [
+    "Careful where you step! Battle me instead."
+   ],
+   "lose": [
+    "Down the funnel I go."
+   ],
+   "after": [
+    "Round pits in the sand are traps.",
+    "Walk the rim."
+   ]
+  },
+  "moss": {
+   "class": "CAMPER",
+   "name": "Moss",
+   "area": "scrub",
+   "x": 21,
+   "y": 38,
+   "dir": "down",
+   "sight": 4,
+   "sprite": "girl",
+   "pay": 28,
+   "team": [
+    [
+     107,
+     27
+    ],
+    [
+     90,
+     28
+    ]
+   ],
+   "before": [
+    "Shh... you scared it. Now battle!"
+   ],
+   "lose": [
+    "My tent fell down."
+   ],
+   "after": [
+    "The singing at night comes from",
+    "one very shy bug."
+   ]
+  },
+  "dunn": {
+   "class": "HIKER",
+   "name": "Dunn",
+   "area": "scrub",
+   "x": 8,
+   "y": 46,
+   "dir": "left",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 30,
+   "team": [
+    [
+     154,
+     27
+    ],
+    [
+     62,
+     28
+    ]
+   ],
+   "before": [
+    "Sand in my boots, fire in my heart!"
+   ],
+   "lose": [
+    "Buried."
+   ],
+   "after": [
+    "These dunes were beaches",
+    "when the sea was higher."
+   ]
+  },
+  "tully2": {
+   "beat": true,
+   "class": "NEIGHBOR",
+   "name": "Tully",
+   "sprite": "boy",
+   "pay": 40,
+   "team": [
+    [
+     5,
+     10
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "scale": [
+    11,
+    10
+   ],
+   "poolTiers": {
+    "0": [
+     5,
+     3
+    ],
+    "2": [
+     5,
+     15,
+     3
+    ],
+    "4": [
+     5,
+     15,
+     36,
+     3
+    ],
+    "6": [
+     5,
+     15,
+     36,
+     10,
+     3
+    ],
+    "8": [
+     5,
+     15,
+     36,
+     10,
+     46,
+     3
+    ]
+   },
+   "before": [
+    "Down by the water. Go!"
+   ],
+   "lose": [
+    "You got better again!"
+   ],
+   "after": [
+    "I am off to ask the campus people in PRAIRIETON."
+   ]
+  },
+  "gail": {
+   "class": "TUBER",
+   "name": "Gail",
+   "area": "springrun",
+   "x": 20,
+   "y": 40,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "beach",
+   "pay": 28,
+   "team": [
+    [
+     149,
+     29
+    ],
+    [
+     24,
+     30
+    ]
+   ],
+   "before": [
+    "The water is perfect! Battle first,",
+    "float later."
+   ],
+   "lose": [
+    "Splashed!"
+   ],
+   "after": [
+    "Hop on a TUBE DOCK and drift downstream.",
+    "Quickest way back there is."
+   ]
+  },
+  "perry": {
+   "class": "SNORKELER",
+   "name": "Perry",
+   "area": "springrun",
+   "x": 26,
+   "y": 17,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "boy",
+   "pay": 28,
+   "team": [
+    [
+     30,
+     29
+    ],
+    [
+     143,
+     30
+    ]
+   ],
+   "before": [
+    "I came up to look underwater.",
+    "You will do instead!"
+   ],
+   "lose": [
+    "Glub."
+   ],
+   "after": [
+    "In winter the big gentle ones swim up",
+    "the run to keep warm."
+   ]
+  },
+  "quinn": {
+   "class": "STUDENT",
+   "name": "Quinn",
+   "area": "springrun",
+   "x": 12,
+   "y": 15,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "girl",
+   "pay": 28,
+   "team": [
+    [
+     159,
+     30
+    ],
+    [
+     161,
+     31
+    ]
+   ],
+   "before": [
+    "Have you seen a page blow past?",
+    "No? Then battle me."
+   ],
+   "lose": [
+    "Overdue."
+   ],
+   "after": [
+    "The campus library keeps losing pages.",
+    "Something is eating them."
+   ]
+  },
+  "ferdie": {
+   "class": "FERN COLLECTOR",
+   "name": "Ferdie",
+   "area": "springrun",
+   "x": 39,
+   "y": 26,
+   "dir": "left",
+   "sight": 4,
+   "sprite": "elder",
+   "pay": 30,
+   "team": [
+    [
+     111,
+     29
+    ],
+    [
+     105,
+     30
+    ],
+    [
+     86,
+     31
+    ]
+   ],
+   "before": [
+    "Mind the ferns! Some are older than me."
+   ],
+   "lose": [
+    "Trampled."
+   ],
+   "after": [
+    "One fish here likes water colder",
+    "than anyone else can stand."
+   ]
   }
  }
 }

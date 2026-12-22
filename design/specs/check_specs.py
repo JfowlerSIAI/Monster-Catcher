@@ -6,7 +6,7 @@ J = lambda f: json.load(open(os.path.join(DATA, f)))
 MON = {s['id']: s for s in J('monsters.json')['species']}; MV = J('moves.json')['moves']; IT = J('items.json'); ITEMS = set(IT['items'])
 TR = J('trainers.json')['trainers']; QS = J('quests.json')['quests']; TYPES = set(J('types.json')['types']); AB = J('abilities.json')['abilities']
 SPRITES = {t['sprite'] for t in TR.values()}
-BUILT = {'town', 'trail', 'gate', 'beacon', 'beach', 'grove', 'lagoon', 'ridge', 'cape', 'beachline', 'launch', 'river', 'river_n', 'reef', 'bone', 'spirit', 'fort', 'starlight', 'cane', 'lox', 'bigwater'}
+BUILT = {'town', 'trail', 'gate', 'beacon', 'beach', 'grove', 'lagoon', 'ridge', 'cape', 'beachline', 'launch', 'river', 'river_n', 'reef', 'bone', 'spirit', 'fort', 'starlight', 'cane', 'lox', 'bigwater', 'prairie', 'scrub', 'silverrun', 'springrun'}
 errs = []; warn = []
 def bad(f, *a): errs.append(f + ': ' + ' '.join(map(str, a)))
 specs = {}
@@ -18,6 +18,7 @@ for p in sorted(glob.glob(os.path.join(HERE, 'areas', '*.md'))):
 new_sp = {}
 for f, s in specs.items():
     for x in s.get('species', []):
+        if s.get('id') in BUILT and x['id'] in MON: continue  # already shipped
         assert x['id'] not in MON and x['id'] not in new_sp, x; new_sp[x['id']] = x
         if any(m['name'] == x['name'] for m in MON.values()): bad(f, 'name taken', x['name'])
 KNOWN = set(MON) | set(new_sp)

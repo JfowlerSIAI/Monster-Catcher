@@ -399,7 +399,8 @@
     "volt_ram": "0.41",
     "root_clasp": "0.41",
     "pelt_barrage": "0.43"
-   }
+   },
+   "home": ""
   },
   {
    "id": 4,
@@ -1309,7 +1310,8 @@
    "learnAdded": {
     "ward_off": "0.43",
     "blind_spot": "0.46"
-   }
+   },
+   "home": ""
   },
   {
    "id": 10,
@@ -3695,7 +3697,8 @@
     "mist_coat": "0.41",
     "steam_vent": "0.41",
     "tide_flow": "0.41"
-   }
+   },
+   "home": ""
   },
   {
    "id": 26,
@@ -9207,7 +9210,7 @@
     "to": 65,
     "level": 18
    },
-   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) - wild since v0.30",
+   "home": "Beachline and Sandpine Scrub sandy ridges (Routes 8 and 10) - wild since v0.30",
    "moves": [
     [
      1,
@@ -9343,7 +9346,7 @@
     "to": 66,
     "level": 35
    },
-   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
+   "home": "Beachline and Sandpine Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -9478,7 +9481,7 @@
    },
    "catchRate": 45,
    "xp": 185,
-   "home": "Beachline and Ocala Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
+   "home": "Beachline and Sandpine Scrub sandy ridges (Routes 8 and 10) (evolve; not in the wild yet)",
    "moves": [
     [
      1,
@@ -10191,7 +10194,7 @@
     "level": 27,
     "orig": 30
    },
-   "home": "Cowpen Prairie ranches (Route 9) - not yet wild",
+   "home": "Cowpen Prairie ranches (Route 9)",
    "moves": [
     [
      1,
@@ -10464,7 +10467,7 @@
     "level": 27,
     "orig": 32
    },
-   "home": "Cowpen Prairie wet meadows (Route 9) - not yet wild",
+   "home": "Cowpen Prairie wet meadows (Route 9)",
    "moves": [
     [
      1,
@@ -10764,7 +10767,7 @@
     "level": 25,
     "orig": 24
    },
-   "home": "Cowpen Prairie burrows (Route 9) - not yet wild",
+   "home": "Cowpen Prairie burrows (Route 9)",
    "moves": [
     [
      1,
@@ -11036,7 +11039,7 @@
     "level": 27,
     "orig": 30
    },
-   "home": "Cowpen Prairie controlled burns (Route 9) - not yet wild",
+   "home": "Cowpen Prairie controlled burns (Route 9)",
    "moves": [
     [
      1,
@@ -11485,7 +11488,7 @@
     "level": 27,
     "orig": 30
    },
-   "home": "Ocala Scrub sand pits (Route 10) - not yet wild",
+   "home": "Sandpine Scrub sand pits (Route 10)",
    "moves": [
     [
      1,
@@ -11624,7 +11627,7 @@
    },
    "catchRate": 45,
    "xp": 165,
-   "home": "Ocala Scrub sand pits (Route 10) - not yet wild",
+   "home": "Sandpine Scrub sand pits (Route 10) - not yet wild",
    "moves": [
     [
      1,
@@ -11773,7 +11776,7 @@
     "level": 27,
     "orig": 32
    },
-   "home": "Ocala Scrub forest (Route 10) - not yet wild",
+   "home": "Sandpine Scrub forest (Route 10)",
    "moves": [
     [
      1,
@@ -11907,7 +11910,7 @@
    },
    "catchRate": 45,
    "xp": 181,
-   "home": "Ocala Scrub forest (Route 10) - not yet wild",
+   "home": "Sandpine Scrub forest (Route 10) - not yet wild",
    "moves": [
     [
      1,
@@ -12054,7 +12057,7 @@
     "level": 26,
     "orig": 28
    },
-   "home": "Ocala Scrub burrows (Route 10) - not yet wild",
+   "home": "Sandpine Scrub burrows (Route 10)",
    "moves": [
     [
      1,
@@ -12175,7 +12178,7 @@
    },
    "catchRate": 45,
    "xp": 163,
-   "home": "Ocala Scrub burrows (Route 10) - not yet wild",
+   "home": "Sandpine Scrub burrows (Route 10) - not yet wild",
    "moves": [
     [
      1,
@@ -12308,7 +12311,7 @@
     "level": 25,
     "orig": 22
    },
-   "home": "Ocala Scrub at night (Route 10) - not yet wild",
+   "home": "Sandpine Scrub at night (Route 10)",
    "moves": [
     [
      1,
@@ -12445,7 +12448,7 @@
    },
    "catchRate": 45,
    "xp": 158,
-   "home": "Ocala Scrub at night (Route 10) - not yet wild",
+   "home": "Sandpine Scrub at night (Route 10) - not yet wild",
    "moves": [
     [
      1,
@@ -12597,7 +12600,7 @@
     "level": 28,
     "orig": 34
    },
-   "home": "Spring Run boils (Route 11) - not yet wild",
+   "home": "Spring Run boils (Route 11)",
    "moves": [
     [
      1,
@@ -12893,7 +12896,7 @@
     "level": 26,
     "orig": 28
    },
-   "home": "Spring Run riverbanks (Route 11) - not yet wild",
+   "home": "Spring Run riverbanks (Route 11)",
    "moves": [
     [
      1,
@@ -13172,7 +13175,7 @@
    },
    "catchRate": 90,
    "xp": 152,
-   "home": "Spring Run cold boils (Route 11, rare) - not yet wild",
+   "home": "Spring Run cold boils (Route 11, rare)",
    "moves": [
     [
      1,
@@ -13320,7 +13323,7 @@
     "level": 26,
     "orig": 26
    },
-   "home": "Spring Run eelgrass beds (Route 11) - not yet wild",
+   "home": "Spring Run eelgrass beds (Route 11)",
    "moves": [
     [
      1,
@@ -15970,7 +15973,7 @@
     "to": 112,
     "level": 19
    },
-   "home": "Suwannee Trail longleaf flatwoods (Route 13) - not yet wild",
+   "home": "Suwannee Trail longleaf flatwoods (Route 13)",
    "moves": [
     [
      1,
@@ -26445,6 +26448,261 @@
    "sig": [
     "veil_entry"
    ]
+  },
+  {
+   "id": 184,
+   "name": "INKWEEVIL",
+   "line": "inkweevil",
+   "stage": 0,
+   "types": [
+    "Psychic",
+    "Bug"
+   ],
+   "base": {
+    "hp": 48,
+    "atk": 34,
+    "def": 46,
+    "spa": 52,
+    "spd": 50,
+    "spe": 30
+   },
+   "catchRate": 150,
+   "xp": 62,
+   "evolve": {
+    "to": 185,
+    "level": 26
+   },
+   "home": "Spring Run (Route 11)",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "mind_ping"
+    ],
+    [
+     3,
+     "silk_snare"
+    ],
+    [
+     8,
+     "dust_glow"
+    ],
+    [
+     13,
+     "still_mind"
+    ],
+    [
+     18,
+     "echo_pulse"
+    ],
+    [
+     24,
+     "drone_hum"
+    ],
+    [
+     29,
+     "guard_wall"
+    ],
+    [
+     34,
+     "mind_surge"
+    ],
+    [
+     40,
+     "dusk_pulse"
+    ]
+   ],
+   "desc": "It eats one page a night and remembers every word.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "A": "#6a4a9a",
+    "a": "#a890d0",
+    "B": "#e8d060",
+    "w": "#f4ecd8"
+   },
+   "sprite": [
+    "........",
+    ".....kk.",
+    "......kB",
+    ".....kkk",
+    "...kkAAA",
+    "..kAAaaA",
+    ".kkAwkaA",
+    "kwkAkkaA",
+    "kwwkAAAk",
+    "kwkAAkAk",
+    ".kkAaaAk",
+    "..kAaaAk",
+    "..kAAAAk",
+    "...kkAAk",
+    "..kk.kkk",
+    "........"
+   ],
+   "abilities": [
+    "margin_notes",
+    "blind_eye",
+    "scout",
+    "steady_mind"
+   ],
+   "evYield": {
+    "spa": 1
+   },
+   "tutor": [],
+   "seed": [
+    "dizzy_pulse",
+    "muddle_eye"
+   ],
+   "niche": "Screen setter that punishes setup sweepers.",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Dark",
+     "Normal",
+     "Psychic"
+    ],
+    "why": "It reads minds like pages and fights with ink and quills."
+   },
+   "eggGroups": [
+    "Insectoid"
+   ],
+   "female": 0.5,
+   "look": "plump violet bookworm beetle creature with a small ink-drop horn on its head and two tiny quill feathers for wings, round curious eyes"
+  },
+  {
+   "id": 185,
+   "name": "FOLIARCH",
+   "line": "inkweevil",
+   "stage": 1,
+   "types": [
+    "Psychic",
+    "Bug"
+   ],
+   "base": {
+    "hp": 78,
+    "atk": 50,
+    "def": 82,
+    "spa": 96,
+    "spd": 88,
+    "spe": 46
+   },
+   "catchRate": 45,
+   "xp": 185,
+   "home": "Spring Run (Route 11) (evolve; not in the wild)",
+   "moves": [
+    [
+     1,
+     "bump"
+    ],
+    [
+     1,
+     "mind_ping"
+    ],
+    [
+     3,
+     "silk_snare"
+    ],
+    [
+     8,
+     "dust_glow"
+    ],
+    [
+     13,
+     "still_mind"
+    ],
+    [
+     18,
+     "echo_pulse"
+    ],
+    [
+     24,
+     "drone_hum"
+    ],
+    [
+     29,
+     "guard_wall"
+    ],
+    [
+     34,
+     "mind_surge"
+    ],
+    [
+     40,
+     "dusk_pulse"
+    ],
+    [
+     26,
+     "mirror_wall"
+    ],
+    [
+     46,
+     "astral_ray"
+    ]
+   ],
+   "desc": "Its shell is written over in a script no one can read. It can.",
+   "mirror": true,
+   "palette": {
+    "k": "#24282e",
+    "A": "#6a4a9a",
+    "a": "#a890d0",
+    "B": "#e8d060",
+    "w": "#f4ecd8"
+   },
+   "sprite": [
+    "......kB",
+    ".....kBB",
+    "kk....kk",
+    "kwk..kAA",
+    "kwwkkAaa",
+    "kwwwkAwk",
+    "kwBwkAkk",
+    "kwwBwkAA",
+    "kwBwwkAB",
+    "kwwBwkAA",
+    "kwBwwkAB",
+    ".kwwwkAA",
+    "..kwwkAA",
+    "...kkAAk",
+    "..kk.kk.",
+    ".kk..k.."
+   ],
+   "abilities": [
+    "margin_notes",
+    "blind_eye",
+    "scout",
+    "steady_mind",
+    "mirror_hide",
+    "bright_mind",
+    "echo_sense",
+    "quick_trick"
+   ],
+   "evYield": {
+    "spa": 2,
+    "spd": 1
+   },
+   "tutor": [],
+   "seed": [
+    "dizzy_pulse",
+    "muddle_eye"
+   ],
+   "niche": "Screen setter that punishes setup sweepers.",
+   "moveTheme": {
+    "can": [
+     "Bug",
+     "Dark",
+     "Normal",
+     "Psychic"
+    ],
+    "why": "It reads minds like pages and fights with ink and quills."
+   },
+   "eggGroups": [
+    "Insectoid"
+   ],
+   "female": 0.5,
+   "look": "tall scholar beetle creature with a cape of long quill-feather wings, glowing script running along its violet shell, ink-drop horn"
   }
  ],
  "routes": {
@@ -27508,6 +27766,232 @@
      8,
      15
     ]
+   ]
+  },
+  "prairie": {
+   "name": "COWPEN PRAIRIE",
+   "levels": [
+    18,
+    24
+   ],
+   "band": [
+    16,
+    47
+   ],
+   "day": [
+    [
+     71,
+     25
+    ],
+    [
+     73,
+     20
+    ],
+    [
+     77,
+     20
+    ],
+    [
+     75,
+     15
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     111,
+     5
+    ]
+   ],
+   "night": [
+    [
+     75,
+     30
+    ],
+    [
+     71,
+     20
+    ],
+    [
+     73,
+     15
+    ],
+    [
+     77,
+     15
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     111,
+     5
+    ]
+   ]
+  },
+  "scrub": {
+   "name": "SANDPINE SCRUB",
+   "levels": [
+    22,
+    28
+   ],
+   "band": [
+    19,
+    55
+   ],
+   "day": [
+    [
+     80,
+     20
+    ],
+    [
+     82,
+     20
+    ],
+    [
+     64,
+     20
+    ],
+    [
+     84,
+     15
+    ],
+    [
+     58,
+     15
+    ],
+    [
+     56,
+     10
+    ]
+   ],
+   "night": [
+    [
+     86,
+     30
+    ],
+    [
+     84,
+     20
+    ],
+    [
+     80,
+     20
+    ],
+    [
+     82,
+     15
+    ],
+    [
+     9,
+     15
+    ]
+   ]
+  },
+  "springrun": {
+   "name": "SPRING RUN",
+   "levels": [
+    24,
+    30
+   ],
+   "band": [
+    20,
+    58
+   ],
+   "day": [
+    [
+     90,
+     25
+    ],
+    [
+     88,
+     20
+    ],
+    [
+     93,
+     20
+    ],
+    [
+     184,
+     10
+    ],
+    [
+     46,
+     10
+    ],
+    [
+     104,
+     10
+    ],
+    [
+     92,
+     5
+    ]
+   ],
+   "night": [
+    [
+     88,
+     20
+    ],
+    [
+     93,
+     20
+    ],
+    [
+     184,
+     20
+    ],
+    [
+     90,
+     15
+    ],
+    [
+     54,
+     15
+    ],
+    [
+     92,
+     10
+    ]
+   ],
+   "daySeason": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "table": [
+      [
+       25,
+       20
+      ],
+      [
+       90,
+       20
+      ],
+      [
+       93,
+       20
+      ],
+      [
+       88,
+       15
+      ],
+      [
+       184,
+       15
+      ],
+      [
+       92,
+       10
+      ]
+     ]
+    }
    ]
   }
  }

@@ -1,4 +1,4 @@
-SOLID=set('KOMT~FSPYLWCQVptRG')
+SOLID=set('KOMT~FSPYLWCQVptRG')  # '<' '>' are side ledges, handled like L
 class Map:
     def __init__(s,W,H,c='T'):
         s.W,s.H=W,H; s.g=[[c]*W for _ in range(H)]
@@ -21,6 +21,9 @@ class Map:
                     if dy==1 and ny+1<s.H and s.g[ny+1][nx] not in SOLID and (nx,ny+1) not in bl:
                         n=(nx,ny+1)
                     else: continue
+                elif t in '<>':
+                    if dx==(1 if t=='>' else -1) and 0<=nx+dx<s.W and s.g[ny][nx+dx] not in SOLID|{'L','<','>'} and (nx+dx,ny) not in bl: n=(nx+dx,ny)
+                    else: continue
                 elif t in SOLID or (nx,ny) in bl: continue
                 else: n=(nx,ny)
                 if n not in seen: seen.add(n); q.append(n)
@@ -33,6 +36,6 @@ class Map:
                 if b not in r: print('UNREACH',a,'->',b); ok=False
         # walkable tiles not reachable from first entry
         r=s.reach(entries[0],blocks)
-        lost=[(x,y) for y in range(s.H) for x in range(s.W) if s.g[y][x] not in SOLID and s.g[y][x]!='L' and (x,y) not in r and (x,y) not in blocks]
+        lost=[(x,y) for y in range(s.H) for x in range(s.W) if s.g[y][x] not in SOLID and s.g[y][x] not in 'L<>' and (x,y) not in r and (x,y) not in blocks]
         if lost: print('unreachable tiles',len(lost),lost[:12])
         print('OK' if ok else 'FAIL')

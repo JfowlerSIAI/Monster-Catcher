@@ -59,6 +59,7 @@ function staticCheck() {
       const nx = x + D4[d][0], ny = y + D4[d][1];
       if (nx < 0 || ny < 0 || nx >= m.MW || ny >= m.MH) continue;
       if (T(a, nx, ny) === 'L') { if (d === 'down' && P(a, nx, ny + 1)) r.push([nx, ny + 1]); }
+      else if ('<>'.includes(T(a, nx, ny))) { if (d === (T(a, nx, ny) === '<' ? 'left' : 'right') && P(a, nx + D4[d][0], ny)) r.push([nx + D4[d][0], ny]); }
       else if (P(a, nx, ny)) r.push([nx, ny]);
     }
     return r;

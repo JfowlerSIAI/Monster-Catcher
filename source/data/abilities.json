@@ -1930,6 +1930,13 @@
     "weather": "snow"
    },
    "added_in": "0.47"
+  },
+  "margin_notes": {
+   "name": "MARGIN NOTES",
+   "desc": "Takes notes on the foe: copies its stat rises as they happen.",
+   "hook": "copy_rises",
+   "params": {},
+   "added_in": "0.55"
   }
  }
 }

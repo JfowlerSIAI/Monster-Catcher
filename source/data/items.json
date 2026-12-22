@@ -840,6 +840,61 @@
     "move": "brine_soak"
    },
    "desc": "Teaches COOL SOAK (Water) to a compatible monster. Used up after one use."
+  },
+  "crystal_pod": {
+   "name": "PURE POD",
+   "price": 300,
+   "use": "battle",
+   "effect": {
+    "kind": "catch",
+    "mult": 1,
+    "cond": {
+     "types": [
+      "Fairy",
+      "Normal"
+     ]
+    },
+    "bonus": 3,
+    "col": [
+     "#d8f4f4",
+     "#3aa8b8"
+    ]
+   },
+   "desc": "A Silverrun pod, clear as the spring. Works 3x better on Fairy and Normal monsters."
+  },
+  "spring_crystal": {
+   "name": "SPRING CRYSTAL",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Fairy",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Fairy moves deal 20% more damage."
+  },
+  "skill_tide_flow": {
+   "name": "SKILL SEED",
+   "price": 1500,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "tide_flow"
+   },
+   "desc": "Teaches TIDE FLOW (Water) to a compatible monster. Used up after one use."
+  },
+  "skill_mist_coat": {
+   "name": "SKILL SEED",
+   "price": 700,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "mist_coat"
+   },
+   "desc": "Teaches MIST COAT (Water) to a compatible monster. Used up after one use."
   }
  },
  "shops": {
@@ -1021,6 +1076,26 @@
    "skill_hot_breath",
    "skill_whirl_trap",
    "skill_headlong"
+  ],
+  "silverrun_market": [
+   "seed_pod",
+   "herb_salve",
+   "herb_tonic",
+   "spark_bloom",
+   "cleanse_leaf",
+   "crystal_pod",
+   "herb_elixir",
+   "full_bloom",
+   "rouse_mint",
+   "unknot_root",
+   "mend_berry",
+   "spring_crystal"
+  ],
+  "silverrun_market_seeds": [
+   "skill_tide_flow",
+   "skill_moon_glint",
+   "skill_mist_coat",
+   "skill_ward_off"
   ]
  },
  "pickups": {
@@ -1064,7 +1139,19 @@
   "lox:16,11": "herb_tonic",
   "lox:15,25": "mend_berry",
   "bigwater:32,29": "herb_elixir",
-  "bigwater:36,18": "skill_spray_burst"
+  "bigwater:36,18": "skill_spray_burst",
+  "prairie:34,29": "herb_elixir",
+  "prairie:3,25": "muck_pod",
+  "prairie:22,37": "spark_bloom",
+  "prairie:30,14": "skill_tangle_root",
+  "scrub:16,18": "herb_elixir",
+  "scrub:35,33": "full_bloom",
+  "scrub:2,52": "skill_burrow_strike",
+  "silverrun:12,5": "crystal_pod",
+  "springrun:4,23": "herb_elixir",
+  "springrun:40,20": "crystal_pod",
+  "springrun:37,44": "mend_berry",
+  "springrun:4,36": "skill_moon_glint"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -1093,7 +1180,12 @@
   "starlight:22,9": "spark_bloom",
   "cane:3,30": "herb_elixir",
   "lox:48,4": "panacea_moss",
-  "bigwater:9,33": "full_bloom"
+  "bigwater:9,33": "full_bloom",
+  "prairie:21,3": "static_coil",
+  "scrub:36,13": "last_leaf",
+  "scrub:4,23": "orbit_pod",
+  "silverrun:30,11": "grand_remedy",
+  "springrun:3,12": "tide_pearl"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",

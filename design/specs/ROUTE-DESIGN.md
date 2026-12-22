@@ -18,6 +18,12 @@ Land use: drained cane farm. A farm road runs west beside fields; side canals cr
 - Causes: a canal washed the road out; the next road bridge is raised by the pump station.
 - Sections: working cane field (lanes, uncut rows) -> burned field (stubble, regrowth) -> pump yard.
 
+## From comparable games' routes (lessons only, copy no layout)
+- No straight run from door to door, even when the exits line up: a cause (cross fence, herd, washout) doglegs it.
+- Branches that split should differ in look, feel and reward, then merge at a landmark.
+- One-way ledges are return shortcuts; small side pockets hold the extras.
+- Put trainers at forks and merges, where they pace the walk.
+
 ## From Rob's reference maps (design lessons only, copy no layout)
 - Fill what isn't walkable with mass (trees, cane, water, cliffs) so the walkable space reads as corridors, not open fields.
 - One visible track threads the whole route and leads the eye; grass flanks or crosses it.
