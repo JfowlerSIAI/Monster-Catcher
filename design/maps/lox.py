@@ -111,6 +111,33 @@ for x, y in [(40,26),(41,26),(47,26),(48,27),(39,28),(47,28),(40,28),(38,28)]:  
     if m.g[y][x] in ';.,': m.g[y][x] = 'k'
 # the sandbar must have a walk back into the swamp grass (hopping the mud slide is one-way)
 for x in range(34, 40): m.g[27][x] = ',' if x < 39 else ';'
+# natural water is never ruler-straight: the side creeks wander and change width. (row, west edge, width)
+CREEKS = {
+    (30, 3): [(0, 34, 3), (2, 29, 3), (4, 28, 3), (6, 31, 3), (8, 33, 3), (10, 34, 3), (11, 33, 3), (13, 29, 4), (14, 29, 4)],
+    (18, 3): [(19, 18, 4), (21, 17, 3), (23, 20, 4), (25, 22, 3), (27, 19, 3), (29, 15, 4), (31, 14, 3), (33, 19, 4), (35, 22, 3)],
+}
+fixed = set(BLOCKS) | set(ITEMS.values()) | track | set(ENTRY) | set(EXIT) | {c for k in TRAINERS for c in sight(k)}
+def crossable():  # the route checks that must survive a new shoreline
+    r = m.reach(ENTRY[0], BLOCKS)
+    if not good() or any(EXIT[0] not in m.reach(c, BLOCKS) for c in r): return False
+    grass = {(x, y) for y in range(H) for x in range(W) if m.g[y][x] == ','}
+    return EXIT[0] not in m.reach(ENTRY[0], BLOCKS | grass) and all(EXIT[0] not in m.reach(ENTRY[0], BLOCKS | sight(k)) for k in TRAINERS)
+for (old_x, old_w), pts in CREEKS.items():
+    wet = set()
+    for (y0, a, v), (y1, b, w) in zip(pts, pts[1:]):
+        for y in range(y0, y1 + 1):
+            t = (y - y0) / (y1 - y0); left = round(a + (b - a) * t)
+            wet |= {(x, y) for x in range(left, left + round(v + (w - v) * t))}
+    for y in {c[1] for c in wet}:
+        for x in range(old_x, old_x + old_w):
+            if (x, y) not in wet and m.g[y][x] == '~': m.g[y][x] = 'Z' if (x + 2 * y) % 5 else 'k'
+    for x, y in sorted(wet):
+        c = m.g[y][x]
+        if c in 'BL' or (x, y) in fixed: continue
+        m.g[y][x] = '~'
+        if c not in SOLID and not crossable(): m.g[y][x] = c
+for x, y in [(41,30),(42,30),(45,30),(46,29),(47,29),(47,30),(44,29),(40,29)]:   # ragged pond under the sandbar
+    if m.g[y][x] == '~': m.g[y][x] = 'k' if x % 2 else 'Z'
 rows = m.rows()
 if __name__ == '__main__':
     for i, r in enumerate(rows): print('%2d %s' % (i, r))
