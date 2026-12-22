@@ -1937,6 +1937,13 @@
    "hook": "copy_rises",
    "params": {},
    "added_in": "0.55"
+  },
+  "dusk_bell": {
+   "name": "DUSK BELL",
+   "desc": "Its first move after coming in strikes first.",
+   "hook": "first_priority",
+   "params": {},
+   "added_in": "0.57"
   }
  }
 }

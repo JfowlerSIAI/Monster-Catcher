@@ -356,6 +356,13 @@ function makeGroveArt() {
   IMG.tailLine = art(32, 32, x => { x.fillStyle = '#6a4a2c'; x.fillRect(2, 6, 2, 25); x.fillRect(28, 6, 2, 25); x.fillStyle = '#283048'; x.fillRect(2, 8, 28, 1);
     x.fillStyle = '#283048'; x.fillRect(11, 8, 10, 15); x.fillRect(8, 21, 16, 7); x.fillStyle = '#38b09a'; x.fillRect(12, 9, 8, 13); x.fillRect(9, 22, 6, 5); x.fillRect(17, 22, 6, 5);
     x.fillStyle = '#c0f0d8'; for (const [a, b] of [[13, 11], [16, 13], [14, 16], [17, 18], [13, 20]]) x.fillRect(a, b, 2, 1); });
+  // v0.57 Longleaf Trail: tall straight pines (some tapped for turpentine), pitcher plants
+  T.longleaf = [0, 1, 2].map(v => art(16, 28, x => { x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(4, 25, 11, 3);
+    x.fillStyle = '#2a1810'; x.fillRect(5, 7, 6, 20); x.fillStyle = '#8a5030'; x.fillRect(6, 8, 4, 18); x.fillStyle = '#b06c40'; x.fillRect(6, 8, 1, 18); x.fillStyle = '#5a3020'; for (let y = 11; y < 26; y += 4) x.fillRect(6, y + (v & 1), 4, 1);
+    if (v === 2) { x.fillStyle = '#e8d8a8'; for (let k = 0; k < 3; k++) { x.fillRect(6, 17 + k * 2, 1, 1); x.fillRect(7, 18 + k * 2, 2, 1); x.fillRect(9, 17 + k * 2, 1, 1); } }
+    for (const [a, b, r] of [[5, 7 + v, 5], [11, 6, 5], [8, 4, 4 + (v & 1)]]) { x.fillStyle = '#173c24'; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); x.fillStyle = '#2f6a34'; x.beginPath(); x.arc(a - 1, b - 1, r - 2, 0, 7); x.fill(); x.fillStyle = '#6ca04a'; x.fillRect(a - 2, b - 3, 1, 2); x.fillRect(a, b - 2, 1, 2); x.fillRect(a + 2, b - 1, 1, 2); } }));
+  T.pitcher = [0, 1].map(v => canvasTile(x => { x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(2, 13, 12, 2);
+    for (const [a, top] of v ? [[2, 5], [6, 2], [11, 6]] : [[3, 3], [8, 6], [11, 2]]) { x.fillStyle = '#283a20'; x.fillRect(a - 1, top + 2, 5, 13 - top); x.fillStyle = '#8ab848'; x.fillRect(a, top + 2, 3, 12 - top); x.fillStyle = '#a8303c'; x.fillRect(a + 1, top + 4, 1, 9 - top); x.fillRect(a - 1, top, 5, 2); x.fillStyle = '#e8d858'; x.fillRect(a, top + 2, 3, 1); } }));
   // v0.55 Spring Run: ferns (tall grass), rope swing on a leaning cypress
   const fern = (bg, n) => canvasTile(x => { if (bg) { x.fillStyle = bg; x.fillRect(0, 0, 16, 16); }
     for (const [a, b] of n) { x.strokeStyle = '#2c6a34'; x.lineWidth = 1; x.beginPath(); x.moveTo(a, b + 7); x.lineTo(a, b); x.stroke();
@@ -2139,7 +2146,7 @@ function buildPrairieton() {
     exit(nx, ny) {
       if (ny >= H && nx >= 12 && nx <= 13) return ['springrun', nx + 10, 0];
       if (ny >= H && nx >= 38 && nx <= 39) return ['river_n', nx - 32, 0];
-      if (nx < 0 && ny >= 18 && ny <= 19) return 'LONGLEAF TRAIL is closed for now. (Coming soon!)';
+      if (nx < 0 && ny >= 18 && ny <= 19) return ['suwannee', AREAS.suwannee.MW - 1, ny - 4];   // v0.57
       if (nx < 0 && ny >= 34 && ny <= 35) return 'The GREAT SINK is closed. Unstable ground.';
     },
   };
@@ -2160,6 +2167,71 @@ function buildGym6() {
     signs: [], buildings: [],
     npcs: [['boy', 2, 12, ['Gym guide here! DR. HALE uses GROUND types.', 'His team never backs out. Climb down the rock shelves to reach him!']]],
     exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['prairieton', 6, 34]; },
+  };
+}
+// v0.57 LONGLEAF TRAIL (Route 14), walked east to west: burnt longleaf flats, the black river (trestle north, rock hop
+// south), pitcher-plant bog. N longleaf pine, u pitcher plants. Draft: design/maps/longleaf.py.
+function buildSuwannee() {
+  const ROWS = [
+    'TTTTTTTTTTTTTT~~~~TTTTTTTTRRRR::RR~~~~~NNNNNNNNNNNNNNN~~NNNNNNNN',
+    'TTTTTTTTTT...~~~~TTTTTTTTTRTRR::TRR~~~TN..N...NNNNNNN~~NNNNNNNNN',
+    'TTTTT........~~~~T,.TTTTTTRRRT::R~~~~~........NN.NNNN~~NNNNNNNNN',
+    'TTTTTTTT....T~~~~.,.,,,.TTTRRR::R~~~~~..NNN...NN..NNN~~NNNNNNNNN',
+    'TTTTTTTT....T~~~~.,,,.,TTTRRTR::R~~~~...NNNN.NNN.NNN~~NNNNNNNNNN',
+    'TT.TTTTT...uT~~~~..,..,TTTRRRR::~~~~~...NNN..N....NNN~~NNNNNNNNN',
+    'T....T....uuu~~~~..,,,.,,,RTR.::~~~~~.,,,N,,,::::,,,,~~NNNNNNNNN',
+    'T......~...u~~~~..,,,~~B,,RRRT::R~~~~.,,,,,,,....,,,,.~~NNNNNNNN',
+    'T......~~~.~~~~....,~~~B.,....:.~~~~~.,,,,,,NNN..,,,,..~~NNNNNNN',
+    'T.....~~~~~~~~~.....~~~~.......:BBBB.::::..:NNNN.,,,,..~~NNNNNNN',
+    'TTTT..~~~~~.~~~~....~~~B.......:BBBB.......:NNNNN,,,,..~~,,,,.NN',
+    'TTTTT.......~~~~....~~~BTTT....:~~~~~...::.:NNNNN,,,,..~~.,,,NNN',
+    'TTTTT.......u~~~~......BTTT:::::~;;;~..:NNNNNNNNNLLL:..~~,.,,NNN',
+    'TTTTT.....,,u.~~~~,,,..BTTT.....;;;;...:NNNNNNNNN..NNN.~~....NNN',
+    'TTTTT.....,,..BBBBBBBBBB:TTT...~~~~~...:NNNNNNNNN.NNNN.~~.::::::',
+    'TTT..~~~.BBBBBBBBBBTB:..uTTTTT~~~~.....,.NN,,NNNN,,NNN.~~.::::::',
+    'TTT..~~~.Buuuu~~~~TTT:.uuTTTTTT~~~~....,,,.,,.NNN,,,,..~~.:..NNN',
+    'TT...~~~.Buuuu~~~~TTTB::uTTTTT~~~~~...NNN,,,,.NN,,,NNN.~~.:..NNN',
+    'T...,.,,,Bu...~~~~TTTB.:.TTTTT.~~~~...NNN,,,,.N.,,,N.N~~~.:..NNN',
+    'T...,.BBBBT,..~~~~.TuBu:.TTTTT.~~~~...NNN,,,,NN......:BB.::...NN',
+    '::::::B,,TTT..~~~~,,,B,::.,TT...~~~~..NNN.,,NNN.......BB.......N',
+    '::::::,.,,,,..~~~~,.,B,.,,,TTT...~~~..NN.,,NNNN...NNN~~~.N.....N',
+    'TT.,,,,,,,,,..~~~~,,,B~B,,TTTTT..~~~~~.N..NNNNNNNNNN~~..NNN....N',
+    'TT.,uuu,..,,.~~~~,..~~~~~:,TTT...~~~~~..:NNNNNNNNNNN~~...N.....N',
+    'TT.,,,,,,.,.~~~~.,.,~~~~~,,......~~~~.:::.NNNNNNNNNNN~~...,,,,NN',
+    'TT.,,,~~~,,.~~~~.,,,~~~~~,::::....~~~~:....N.NNNNNNNN~~..,NN.NNN',
+    'TTT..~~~~~.~~~~..,uu,.,,,,,..::..~~~~~:.LLLL.NNNNNNNNN~~.,NNNNNN',
+    'TTT..~~~~~.~~~~...uuu.,.,,,,...::;R;;;........NNNNNNNN~~.NNNNNNN',
+    'TTT..~~~~~..~~~~.,,u,....,,,.....;;;R;,,,.,,,.NNNNNNNN~~..NNNNNN',
+    'TT....~~~...~~~~..LLLLLL.........~~~~~,NNN.,..NNNNNNNN~~..NNNNNN',
+    'T............~~~~..~~~~..........~~~~~,NNNN...NNNNNNNN~~..NNNNNN',
+    'T............~~~~.~~~~~..........~~~~..NNN.,,NNNNNNNNN~~NNNNNNNN',
+    'T....TTTTT...~~~~..~~~~TTTT......~~~~~,,NNNNNNNNNNNNNN~~NNNNNNNN',
+    'T....TTTTTT.T~~~~TTTTTTTTTT......~~~~TTNNNNNNNNNNNNNNNN~~NNNNNNN',
+    'TTTT.TTTTTTTT~~~~TTTTTTTTTT..TTTT~~~~~TNNNNNNNNNNNNNNNN~~NNNNNNN',
+    'TTTTTTTTTTTTTT~~~~TTTTTTTTTTTTTT~~~~~TTNNNNNNNNNNNNNNNN~~NNNNNNN',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'LONGLEAF TRAIL', MW: W, MH: H, map: m, route: 'suwannee', start: [61, 14], noBypass: [[63, 14], [0, 20]],
+    black: true, dry: true, dryX: 35, burnt: [41, 5, 44, 31], // black river; dry and burned ground only east of it
+    batRoost: [55, 19], // bats circle the old bridge after dark
+    signs: [
+      { x: 60, y: 13, text: ['ROUTE 14', 'LONGLEAF TRAIL. EAST: Prairieton.'] },
+      { x: 4, y: 19, text: ['ROUTE 14', 'WEST: Sugarsand.'] },
+      { x: 28, y: 25, text: ['BLACK RIVER', 'Dark as coffee. Do not drink it.'] },
+      { x: 20, y: 13, text: ['PITCHER BOG', 'Stay on the boards.'] },
+      { x: 29, y: 6, text: ['NORTH: FALLING WATERS', 'Follow the river bluff.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['hiker', 42, 11, ['We burned it in spring.', 'Look at it now. Greener than ever.']],
+      ['boy', 9, 14, ['A flower ate my sandwich.', 'It did not even say thank you.']],
+    ],
+    exit(nx, ny) {
+      if (nx >= W && ny >= 14 && ny <= 15) return ['prairieton', 0, ny + 4];
+      if (nx < 0 && ny >= 20 && ny <= 21) return 'SUGARSAND is closed for now. (Coming soon!)';
+      if (ny < 0 && nx >= 30 && nx <= 31) return 'The path to FALLING WATERS is closed for now. (Coming soon!)';
+    },
   };
 }
 function buildBigwater() {
@@ -2289,7 +2361,7 @@ function buildCenter2(down = 'center') {
     exit() { },
   };
 }
-const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), scrub: buildScrub(), silverrun: buildSilverrun(), springrun: buildSpringrun(), center_sr: buildCenter('center2_sr', ['silverrun', 5, 18]), center2_sr: buildCenter2('center_sr'), prairieton: buildPrairieton(), lab_p: buildLabP(), gym6: buildGym6(), center_pr: buildCenter('center2_pr', ['prairieton', 18, 27]), center2_pr: buildCenter2('center_pr'), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
+const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), scrub: buildScrub(), silverrun: buildSilverrun(), springrun: buildSpringrun(), suwannee: buildSuwannee(), center_sr: buildCenter('center2_sr', ['silverrun', 5, 18]), center2_sr: buildCenter2('center_sr'), prairieton: buildPrairieton(), lab_p: buildLabP(), gym6: buildGym6(), center_pr: buildCenter('center2_pr', ['prairieton', 18, 27]), center2_pr: buildCenter2('center_pr'), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
@@ -2316,7 +2388,7 @@ function setArea(name, loading) { // loading: story people wait until the save i
   if (!loading) placePeople();
   trainerEv = null;
 }
-const SOLID = { a: 1, d: 1, h: 1, H: 1, D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1, q: 1, n: 1, '<': 1, '>': 1 };
+const SOLID = { N: 1, u: 1, a: 1, d: 1, h: 1, H: 1, D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1, q: 1, n: 1, '<': 1, '>': 1 };
 
 // ---------- entities ----------
 const SPR = { moss: makeMoss() }; // humans are added by initArt()
@@ -2656,6 +2728,7 @@ function duneShade(x, y, dx, dy) { // v0.53: tan slope on the sides of a dune th
   const open = (a, b) => '.,:'.includes(tileAt(a, b));
   for (const [a, b, far, near] of [[-1, 0, [0, 0, 3, 16], [3, 0, 3, 16]], [1, 0, [13, 0, 3, 16], [10, 0, 3, 16]], [0, 1, [0, 13, 16, 3], [0, 10, 16, 3]]]) if (open(x + a, y + b)) { g.fillStyle = '#c3a66c'; g.fillRect(dx + far[0], dy + far[1], far[2], far[3]); g.fillStyle = '#d7c290'; g.fillRect(dx + near[0], dy + near[1], near[2], near[3]); }
 }
+const dryAt = (x, y) => !!AREA.dry && (!AREA.dryX || x >= AREA.dryX + Math.round(Math.sin(y * .8) * 1.2));
 function inBurn(x, y) { const b = AREA.burnt; return !!b && x >= b[0] && y >= b[1] + Math.round(Math.sin(x * 1.3)) && x <= b[2] + Math.round(1.6 * Math.sin(y * .8)) && y <= b[3] + Math.round(Math.sin(x)); }
 function drawWorld() {
   for (const e of [player, buddy, ...npcs]) lerpPos(e);
@@ -2668,8 +2741,9 @@ function drawWorld() {
     const t = tileAt(x, y), dx = x * TS - ox, dy = y * TS - oy;
     if (AREA.indoor) { if (x < 0 || y < 0 || x >= MW || y >= MH) { g.fillStyle = '#000'; g.fillRect(dx, dy, TS, TS); } else g.drawImage(T.in[t] || T.in['.'], dx, dy); continue; } // v0.26.3: nothing drawn past an indoor map's edge
     if (AREA.paved && (t === '.' || t === ':')) { g.drawImage(t === ':' ? T.road : T.pave, dx, dy); continue; } // v0.46 city ground
-    if (AREA.dark && (t === '~' || t === 'Z' || t === 'k')) { // v0.50: tea-brown swamp water, cypress and knees
+    if ((AREA.dark || AREA.black) && (t === '~' || t === 'Z' || t === 'k')) { // v0.50: tea-brown swamp water, cypress and knees
       g.drawImage(T.dwater[(af + x + y) & 1], dx, dy);
+      if (AREA.black) { const s = (af + x * 3 + y * 5) % 7; if (s < 2) { g.fillStyle = s ? '#8a6a3c' : '#6c5a40'; g.fillRect(dx + 2 + (x * 5 + y) % 8, dy + 4 + (x + y * 3) % 9, 5, 1); } roundBank(x, y, dx, dy, t => !'~B;R'.includes(t), dryAt(x, y) ? '#d8cc98' : '#c8b078'); }
       if (t === 'Z') g.drawImage(T.cypress[(x * 7 + y * 3) % 3 ? 0 : 1], dx, dy); else if (t === 'k') g.drawImage(T.knees, dx, dy);
     }
     else if (AREA.spring && (t === '~' || t === ';' || t === 'h')) {
@@ -2680,9 +2754,13 @@ function drawWorld() {
         roundBank(x, y, dx, dy, t => !'~B'.includes(t), '#e8dfc4'); }
       if (t === ';') roundBank(x, y, dx, dy, t => t === '~', '#6fd6d0');
     }
-    else if (AREA.dry && (t === '.' || t === ',')) { const b = inBurn(x, y); g.drawImage(t === ',' ? (b ? T.stubble : T.wire) : b ? T.ash : T.dry, dx, dy); }
-    else if (AREA.dry && t === ':') g.drawImage(T.dirt, dx, dy);
+    else if (dryAt(x, y) && (t === '.' || t === ',')) { const b = inBurn(x, y); g.drawImage(t === ',' ? (b ? T.stubble : T.wire) : b ? T.ash : T.dry, dx, dy); }
+    else if (dryAt(x, y) && t === ':') g.drawImage(T.dirt, dx, dy);
     else if (AREA.sandy && '.,:'.includes(t)) g.drawImage(t === ',' ? T.wiregrass : t === ':' ? T.dirt : T.wsand, dx, dy);
+    else if (t === 'N' || t === 'u') { // v0.57: longleaf pine (tall, draws into the tile above) and pitcher plants
+      g.drawImage(dryAt(x, y) ? (inBurn(x, y) ? T.ash : T.dry) : T.grass, dx, dy);
+      if (t === 'N') { const h = (x * 73 + y * 151) % 17; g.drawImage(T.longleaf[h % 3], dx + h % 5 - 2, dy - 12 - h % 4); } else g.drawImage(T.pitcher[(x + y) % 2], dx, dy);
+    }
     else if (t === 'q') { g.drawImage(T.wsand, dx, dy); duneShade(x, y, dx, dy); g.drawImage(T.sandpine[(x * 5 + y * 7) % 3], dx, dy); }
     else if (t === 'n') { g.drawImage(T.wsand, dx, dy); const c = tileAt(x - 1, y) === 'n' || tileAt(x + 1, y) === 'n', d = tileAt(x, y - 1) === 'n' || tileAt(x, y + 1) === 'n'; g.drawImage(c && d ? T.pit : T.pitRim, dx, dy); }
     else if (t === '<' || t === '>') { g.drawImage(T.wsand, dx, dy); g.save(); if (t === '>') { g.translate(dx + 16, dy); g.scale(-1, 1); g.drawImage(T.sideLedge, 0, 0); } else g.drawImage(T.sideLedge, dx, dy); g.restore(); }
@@ -2698,7 +2776,7 @@ function drawWorld() {
     else if (AREA.bowl && t === '.' && x >= AREA.bowl[0] && x <= AREA.bowl[2] && y >= AREA.bowl[1] && y <= AREA.bowl[3]) { g.drawImage(T.dirt, dx, dy); g.fillStyle = 'rgba(60,35,15,.35)'; if (y === AREA.bowl[1]) g.fillRect(dx, dy, 16, 5); if (x === AREA.bowl[0]) g.fillRect(dx, dy, 4, 16); }
     else if (t === ';') g.drawImage(T.sand, dx, dy);
     else if (t === 'Y') g.drawImage(T.palm, dx, dy);
-    else if (t === 'L') g.drawImage(AREA.dry ? T.dryLedge : T.ledge, dx, dy);
+    else if (t === 'L') g.drawImage(dryAt(x, y) ? T.dryLedge : T.ledge, dx, dy);
     else if (t === 'R') g.drawImage(T.rock, dx, dy);
     else if (t === 'B') g.drawImage(T.board, dx, dy);
     else if (t === 'M') { g.drawImage(T.water[(af + x + y) & 1], dx, dy); g.drawImage(T.mangrove, dx, dy); }
@@ -2709,12 +2787,12 @@ function drawWorld() {
     else if (t === 'c') g.drawImage(T.cane[(x + y * 3) % 2], dx, dy);
     else if (t === 'j') { g.drawImage(T.water[(af + x + y) & 1], dx, dy); g.drawImage(T.reeds[(x * 5 + y) % 2], dx, dy); }
     else { // grass-based tiles: grass, edge lips, then any overlay (flowers, sign, fence)
-      g.drawImage(AREA.sandy ? T.wsand : AREA.paved && t !== '*' ? T.pave : AREA.dry ? (inBurn(x, y) ? T.ash : T.dry) : T.grass, dx, dy);
+      g.drawImage(AREA.sandy ? T.wsand : AREA.paved && t !== '*' ? T.pave : dryAt(x, y) ? (inBurn(x, y) ? T.ash : T.dry) : T.grass, dx, dy);
       if (AREA.sandy) { if (t === 'P' && AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ',') g.drawImage(T.wiregrass, dx, dy); }
-      else if (AREA.dry) { if (t === 'P' && AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ':') g.drawImage(T.dirt, dx, dy); }
-      else if (!AREA.dark && !AREA.spring) lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
+      else if (dryAt(x, y)) { if (t === 'P' && AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ':') g.drawImage(T.dirt, dx, dy); }
+      else if (!AREA.dark && !AREA.black && !AREA.spring) lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
       else for (const [a, b, rx, ry, w, h] of [[0, -1, 0, 0, 16, 2], [0, 1, 0, 13, 16, 3], [-1, 0, 0, 0, 2, 16], [1, 0, 14, 0, 2, 16]]) if ('~Zk'.includes(tileAt(x + a, y + b))) { g.fillStyle = '#4a3a20'; g.fillRect(dx + rx, dy + ry, w, h); }
-      if (!AREA.dry && !AREA.sandy) lipTile(IMG.pathA, IMG.pathI, (a, b) => tileAt(a, b) === ':', x, y, dx, dy);
+      if (!dryAt(x, y) && !AREA.sandy) lipTile(IMG.pathA, IMG.pathI, (a, b) => tileAt(a, b) === ':', x, y, dx, dy);
       if (AREA.spring) { g.fillStyle = '#e8dfc4'; for (const [a, b, rx, ry, w, h] of [[0, -1, 0, 0, 16, 3], [0, 1, 0, 13, 16, 3], [-1, 0, 0, 0, 3, 16], [1, 0, 13, 0, 3, 16]]) if (tileAt(x + a, y + b) === '~') g.fillRect(dx + rx, dy + ry, w, h);
         roundBank(x, y, dx, dy, t => t === '~', '#6fd6d0'); }
       if (t === '*') g.drawImage(T.flower[af], dx, dy);
@@ -2731,6 +2809,9 @@ function drawWorld() {
   drawWanderers(ox, oy);
   for (const b of buildings) g.drawImage(b.img, b.x * TS - ox, b.y * TS - oy);
   for (const d of AREA.decor || []) g.drawImage(IMG[d.art], d.x * TS - ox, d.y * TS - oy);
+  if (AREA.batRoost && isNight()) { const [bx0, by0] = AREA.batRoost; for (let i = 0; i < 9; i++) { // v0.57: bats over the old bridge
+    const a = time * (.9 + i % 3 * .35) + i * 2.1, wx = Math.round(bx0 * TS + Math.cos(a) * (14 + i * 5) - ox), wy = Math.round(by0 * TS + Math.sin(a * 1.7) * (10 + i * 2) - oy), f = Math.floor(time * 9 + i) & 1;
+    g.fillStyle = '#1c1428'; g.fillRect(wx, wy, 2, 3); g.fillRect(wx - 3, wy + (f ? -1 : 1), 3, 2); g.fillRect(wx + 2, wy + (f ? -1 : 1), 3, 2); g.fillStyle = '#e8d070'; g.fillRect(wx, wy, 1, 1); } }
   if (AREA.pages) { const [p0, p1] = AREA.pages; for (let i = 0; i < 14; i++) { // v0.55: loose book pages on the breeze
     const wx = (i * 97 + time * (14 + i % 5 * 3)) % (MW * TS), wy = p0 * TS + (i * 53) % ((p1 - p0) * TS) + Math.sin(time * 2 + i) * 6, w = 2 + Math.abs(Math.sin(time * 5 + i * 2)) * 4;
     g.fillStyle = '#283048'; g.fillRect(Math.round(wx - ox), Math.round(wy - oy) + 1, Math.round(w) + 1, 5); g.fillStyle = '#f8f4e4'; g.fillRect(Math.round(wx - ox), Math.round(wy - oy), Math.round(w), 5); g.fillStyle = '#8a90a8'; g.fillRect(Math.round(wx - ox), Math.round(wy - oy) + 2, Math.round(w) - 1, 1); } }
@@ -2741,7 +2822,7 @@ function drawWorld() {
     if (e === buddy) bob = (e.moving ? (e.t / e.dur < .5 ? -1 : 0) : (Math.floor(time * 2.5) % 2 ? 0 : 1)) + (emote ? -Math.abs(Math.round(Math.sin(time * 14) * 2)) : 0);
     if (e.spr.tall) g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 12 - hopY(e)); // CC0 sheet includes its own shadow
     else { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(e.px - ox + 3, e.py - oy + 14, 10, 2); g.drawImage(e.spr[e.dir][f], e.px - ox, e.py - oy - 2 + bob - hopY(e)); }
-    if (tileAt(e.x, e.y) === ',' && (!e.moving || e.t / e.dur > .5)) g.drawImage(AREA.golden ? T.wireTop : AREA.ferns ? T.fernTop : AREA.sandy ? T.wiregrassTop : AREA.dry ? (inBurn(e.x, e.y) ? T.stubbleTop : T.wireTop) : T.tallTop, e.x * TS - ox, e.y * TS - oy);
+    if (tileAt(e.x, e.y) === ',' && (!e.moving || e.t / e.dur > .5)) g.drawImage(AREA.golden ? T.wireTop : AREA.ferns ? T.fernTop : AREA.sandy ? T.wiregrassTop : dryAt(e.x, e.y) ? (inBurn(e.x, e.y) ? T.stubbleTop : T.wireTop) : T.tallTop, e.x * TS - ox, e.y * TS - oy);
   }
   if (trainerEv && trainerEv.phase === 'alert') { // "!" over a trainer who spotted you
     const n = trainerEv.n, hx = n.px - ox + 4, hy = n.py - oy - 24 + (trainerEv.t < .12 ? 3 : 0);
@@ -2773,7 +2854,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.56', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.57', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

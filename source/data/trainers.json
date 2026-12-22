@@ -4995,6 +4995,174 @@
     "Exam season. Everyone battles",
     "just to stay awake."
    ]
+  },
+  "jeb": {
+   "class": "TURPENTINER",
+   "name": "Jeb",
+   "area": "suwannee",
+   "x": 46,
+   "y": 5,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "hiker",
+   "pay": 32,
+   "team": [
+    [
+     154,
+     32
+    ],
+    [
+     158,
+     33
+    ]
+   ],
+   "before": [
+    "Burn season is done. Tapping season starts.",
+    "You first!"
+   ],
+   "lose": [
+    "Sticky end."
+   ],
+   "after": [
+    "Folks think fire kills a forest.",
+    "These pines need fire to open their cones."
+   ]
+  },
+  "opaline": {
+   "class": "PLANT LOVER",
+   "name": "Opaline",
+   "area": "suwannee",
+   "x": 13,
+   "y": 13,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "girl",
+   "pay": 30,
+   "team": [
+    [
+     39,
+     33
+    ],
+    [
+     169,
+     34
+    ]
+   ],
+   "before": [
+    "Careful where you sniff.",
+    "Better yet, battle me instead."
+   ],
+   "lose": [
+    "Wilted."
+   ],
+   "after": [
+    "Bog flowers smell sweet",
+    "right before they bite. So do I."
+   ]
+  },
+  "tuck": {
+   "class": "CATFISHER",
+   "name": "Tuck",
+   "area": "suwannee",
+   "x": 31,
+   "y": 26,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "sailor",
+   "pay": 32,
+   "team": [
+    [
+     55,
+     33
+    ],
+    [
+     41,
+     34
+    ]
+   ],
+   "before": [
+    "Been fishing this river since sunup.",
+    "You are the best bite all day!"
+   ],
+   "lose": [
+    "Snapped my line."
+   ],
+   "after": [
+    "The shoals are a shortcut",
+    "if you mind the ledges."
+   ]
+  },
+  "willa": {
+   "class": "BIRDER",
+   "name": "Willa",
+   "area": "suwannee",
+   "x": 52,
+   "y": 18,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "birder",
+   "pay": 32,
+   "team": [
+    [
+     119,
+     32
+    ],
+    [
+     103,
+     33
+    ],
+    [
+     74,
+     34
+    ]
+   ],
+   "before": [
+    "Hush! You will scare the...",
+    "Oh, too late. Battle!"
+   ],
+   "lose": [
+    "Flew off."
+   ],
+   "after": [
+    "Look for the halo of sound",
+    "at dusk, by the old bridge."
+   ]
+  },
+  "dov": {
+   "class": "CAVE DIVER",
+   "name": "Dov",
+   "area": "suwannee",
+   "x": 31,
+   "y": 8,
+   "dir": "down",
+   "sight": 3,
+   "sprite": "ranger",
+   "pay": 34,
+   "team": [
+    [
+     149,
+     33
+    ],
+    [
+     148,
+     34
+    ],
+    [
+     173,
+     35
+    ]
+   ],
+   "before": [
+    "Surface air feels strange.",
+    "So does losing. Let us see."
+   ],
+   "lose": [
+    "Out of breath."
+   ],
+   "after": [
+    "A waterfall hides north",
+    "of the river bluff."
+   ]
   }
  }
 }

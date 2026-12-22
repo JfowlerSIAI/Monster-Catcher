@@ -1255,7 +1255,11 @@
   "springrun:37,44": "mend_berry",
   "springrun:4,36": "skill_moon_glint",
   "prairieton:3,30": "herb_elixir",
-  "prairieton:44,4": "skill_ward_off"
+  "prairieton:44,4": "skill_ward_off",
+  "suwannee:60,25": "herb_elixir",
+  "suwannee:34,13": "scholar_pod",
+  "suwannee:8,7": "full_bloom",
+  "suwannee:39,28": "skill_dune_stomp"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -1290,7 +1294,9 @@
   "scrub:4,23": "orbit_pod",
   "silverrun:30,11": "grand_remedy",
   "springrun:3,12": "tide_pearl",
-  "prairieton:2,16": "keystone"
+  "prairieton:2,16": "keystone",
+  "suwannee:59,10": "fern_sprig",
+  "suwannee:23,3": "panacea_moss"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",
