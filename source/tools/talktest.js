@@ -127,7 +127,7 @@ function world() {
       __fresh(); money = 0; bag = {}; quests = {};
       if (q.type === 'show') { team = team.filter(m => m.id !== q.species); if (!team.length) team.push(newMon(q.species === 1 ? 3 : 1, 5)); } // not the one it asks to see
       const purse = () => JSON.stringify([money, bag]), p0 = purse();
-      const talk = (who, act) => { __enter(who.area); const n = npcs.find(n => n.act === act);
+      const talk = (who, act) => { __enter(who.area); const n = npcs.find(n => n.act && n.act.split('|').includes(act));
         if (!n) { F(`nobody in ${who.area} plays '${act}'`); return false; }
         const st = __standFor(n.x, n.y); if (!st) { F(`no free tile next to ${who.name} (${n.x},${n.y})`); return false; }
         if (__answerer(...st) !== n) { F(`${who.name} at (${n.x},${n.y}) shares a tile; A gets someone else`); return false; }

@@ -149,6 +149,35 @@
    ],
    "hide": false,
    "give": null
+  },
+  "b_sugar": {
+   "area": "sugarsand",
+   "x": 15,
+   "y": 25,
+   "sprite": "sailor",
+   "name": "Old Salt Wynn",
+   "dir": "down",
+   "need": {
+    "badges": 3,
+    "beats": [
+     "b3_boat"
+    ]
+   },
+   "lines": [
+    "The tide here missed a turn. Twice.",
+    "A scientist paid for her ice cream with a sample of sea water.",
+    "She said the sea was \"catching its breath.\"",
+    "Here. I have no use for this."
+   ],
+   "battle": null,
+   "after": [
+    "Still listening to that tide."
+   ],
+   "hide": false,
+   "give": {
+    "item": "grand_remedy",
+    "n": 1
+   }
   }
  }
 }

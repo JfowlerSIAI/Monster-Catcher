@@ -847,6 +847,112 @@
     "n": 3
    },
    "item": "skill_dizzy_pulse"
+  },
+  "show_coqualith": {
+   "type": "show",
+   "title": "A real castle",
+   "npc": {
+    "area": "sugarsand",
+    "x": 11,
+    "y": 22,
+    "sprite": "elder",
+    "name": "Shelby",
+    "dir": "down"
+   },
+   "ask": [
+    "I judge the sandcastle contest.",
+    "Ten years of towers. I want a real castle.",
+    "Show me a COQUALITH?"
+   ],
+   "remind": [
+    "No COQUALITH yet? I will wait. The tide will not."
+   ],
+   "thanks": [
+    "Walls! Turrets! It even blinks.",
+    "First prize goes to you."
+   ],
+   "after": [
+    "Nothing else will ever win."
+   ],
+   "reward": {
+    "item": "frost_shell",
+    "n": 1
+   },
+   "species": 178
+  },
+  "cone_sugarsand": {
+   "type": "deliver",
+   "title": "Cold delivery",
+   "npc": {
+    "area": "sugarsand",
+    "x": 23,
+    "y": 14,
+    "sprite": "grower",
+    "name": "Pops",
+    "dir": "down"
+   },
+   "ask": [
+    "A regular of mine studies at PRAIRIETON.",
+    "Take this ice cream to PRIYA by the lab? It is packed in frost."
+   ],
+   "remind": [
+    "PRIYA is by the lab in PRAIRIETON."
+   ],
+   "thanks": [
+    "Not one drip? You are hired."
+   ],
+   "after": [
+    "She has already ordered more."
+   ],
+   "reward": {
+    "money": 3000,
+    "item": "quartz_pod",
+    "n": 3
+   },
+   "to": {
+    "area": "prairieton",
+    "x": 21,
+    "y": 7,
+    "sprite": "keeper2",
+    "name": "Priya",
+    "dir": "down"
+   },
+   "deliverLines": [
+    "Ice cream? Packed in frost?",
+    "Still solid. The whole lab thanks you."
+   ]
+  },
+  "seed_glitter": {
+   "type": "give",
+   "title": "Sunset show",
+   "npc": {
+    "area": "sugarsand",
+    "x": 13,
+    "y": 19,
+    "sprite": "girl",
+    "name": "Bix",
+    "dir": "down"
+   },
+   "ask": [
+    "My beach show is at sunset and it needs sparkle.",
+    "Bring me a GLITTER SHOT SKILL SEED?"
+   ],
+   "remind": [
+    "A GLITTER SHOT SKILL SEED. DUNE MARKET has them."
+   ],
+   "thanks": [
+    "Oh, it shines!",
+    "Front row is yours. Take this too."
+   ],
+   "after": [
+    "Same time tomorrow. Bring shades."
+   ],
+   "reward": {
+    "money": 1500,
+    "item": "full_bloom",
+    "n": 1
+   },
+   "item": "skill_glitter_shot"
   }
  }
 }
