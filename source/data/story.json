@@ -19,10 +19,38 @@
    "battle": "tully1",
    "after": [
     "Her last note on the door says BIGWATER. Something about the lake level.",
-    "The farm road west of town heads that way. The far end is still closed."
+    "Take the farm road west of town. I will catch up!"
    ],
    "hide": false,
    "give": null
+  },
+  "b2_gauge": {
+   "area": "bigwater",
+   "x": 13,
+   "y": 6,
+   "sprite": "elder",
+   "name": "Gauge Keeper Ro",
+   "dir": "down",
+   "need": {
+    "badges": 1,
+    "beats": [
+     "b1_lab"
+    ]
+   },
+   "lines": [
+    "The lake dropped a foot in one night. It was back by breakfast.",
+    "DR. AMAYA measured it, laughed, and went north to look at springs.",
+    "She left these for whoever came looking."
+   ],
+   "battle": null,
+   "after": [
+    "North, she said. Where the springs are."
+   ],
+   "hide": false,
+   "give": {
+    "item": "herb_elixir",
+    "n": 2
+   }
   }
  }
 }

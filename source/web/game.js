@@ -239,6 +239,34 @@ function makeGroveArt() {
   IMG.cafe = city(5, 5, { wall: '#f8e0d0', wall2: '#e8c0b0', roof: '#c85a48', sign: 'CAFE', awn: '#e8445a', shopWin: true, top: 14 });
   IMG.seedShop = city(5, 5, { wall: '#e0ecc8', wall2: '#c0d4a0', roof: '#4a8a3a', sign: 'SEEDS', awn: '#4ab860', shopWin: true, top: 14 });
   IMG.boutique = city(5, 5, { wall: '#f0d8f0', wall2: '#d8b8d8', roof: '#a85aa0', sign: 'GIFTS', awn: '#c860a8', shopWin: true, top: 14 });
+  // v0.51 Bigwater: dike slopes, sugar cane, reeds, tackle barn, gauge hut
+  T.dike = [0, 1, 2].map(v => canvasTile(x => {
+    const col = v === 0 ? ['#2f6424', '#3f7a2c', '#54903a', '#6cab48'] : v === 1 ? ['#8fc85c', '#74b04a', '#589a3a', '#3c7229'] : ['#5a9a3a', '#5a9a3a', '#4f8c34', '#4f8c34'];
+    for (let i = 0; i < 4; i++) { x.fillStyle = col[i]; x.fillRect(i * 4, 0, 4, 16); }
+    x.fillStyle = 'rgba(0,0,0,.16)'; for (const [a, b] of [[2, 3], [9, 6], [5, 11], [13, 13], [11, 1]]) x.fillRect(a, b, 1, 3);
+    x.fillStyle = 'rgba(255,255,200,.28)'; for (const [a, b] of [[3, 3], [10, 6], [6, 11], [14, 13]]) x.fillRect(a, b, 1, 2);
+  }));
+  T.cane = [0, 1].map(v => canvasTile(x => {
+    x.fillStyle = '#7a6a30'; x.fillRect(0, 0, 16, 16);
+    for (let i = 0; i < 5; i++) { const a = i * 3 + 1 + v, top = (i * 5 + v * 3) % 4; x.fillStyle = '#4a7a24'; x.fillRect(a, top, 2, 16 - top); x.fillStyle = '#a8c848'; x.fillRect(a, top, 1, 12 - top); x.fillStyle = '#d8d870'; x.fillRect(a, 7 + (i % 2) * 3, 2, 1); x.fillStyle = '#86b838'; x.fillRect(a - 1, top + 1, 1, 3); x.fillRect(a + 2, top + 3, 1, 3); }
+  }));
+  T.reeds = [0, 1].map(v => canvasTile(x => {
+    for (const [a, h] of v ? [[2, 9], [5, 12], [9, 8], [13, 11]] : [[3, 11], [7, 8], [11, 13], [14, 7]]) { x.fillStyle = '#4f7a2a'; x.fillRect(a, 16 - h, 1, h); x.fillStyle = '#8ab04a'; x.fillRect(a + 1, 18 - h, 1, h - 3); x.fillStyle = '#7a4a24'; x.fillRect(a, 16 - h, 1, 3); }
+  }));
+  const barn = document.createElement('canvas'); barn.width = 80; barn.height = 80; const bn = barn.getContext('2d');
+  bn.drawImage(IMG.houseGreen || IMG.lab, 0, 0);
+  const db = bn.getImageData(0, 0, 80, 80), qb = db.data;
+  for (let i = 0; i < qb.length; i += 4) { if (!qb[i + 3]) continue; const py = Math.floor(i / 4 / 80), l = (qb[i] + qb[i + 1] + qb[i + 2]) / 3; if (py < 41) { qb[i] = l * .5 + 60; qb[i + 1] = l * .8 + 50; qb[i + 2] = l * .8 + 70; } else { qb[i] = Math.min(255, l * .8 + 70); qb[i + 1] = l * .35 + 12; qb[i + 2] = l * .25 + 10; } }
+  bn.putImageData(db, 0, 0);
+  bn.fillStyle = '#283048'; bn.fillRect(24, 29, 32, 15); bn.fillStyle = '#f4ecd0'; bn.fillRect(25, 30, 30, 13); // bass sign
+  bn.fillStyle = '#2f7a5a'; bn.beginPath(); bn.ellipse(38, 37, 10, 4.5, 0, 0, 7); bn.fill(); bn.beginPath(); bn.moveTo(46, 37); bn.lineTo(52, 32); bn.lineTo(52, 42); bn.fill(); bn.fillStyle = '#e8f4c8'; bn.fillRect(31, 39, 12, 1); bn.fillStyle = '#283048'; bn.fillRect(31, 35, 2, 2);
+  IMG.gymBarn = barn;
+  const gh = document.createElement('canvas'); gh.width = 48; gh.height = 48; const h = gh.getContext('2d');
+  h.fillStyle = 'rgba(0,0,0,.2)'; h.fillRect(3, 45, 44, 3); h.fillStyle = '#283048'; h.fillRect(4, 14, 40, 32); h.fillStyle = '#d8d4c4'; h.fillRect(5, 15, 38, 30);
+  h.fillStyle = '#283048'; h.fillRect(1, 8, 46, 10); h.fillStyle = '#6a7a8a'; h.fillRect(2, 9, 44, 8); h.fillStyle = '#8a9aaa'; h.fillRect(2, 9, 44, 2);
+  h.fillStyle = '#283048'; h.fillRect(19, 29, 11, 17); h.fillStyle = '#6a4828'; h.fillRect(20, 30, 9, 16); h.fillStyle = '#283048'; h.fillRect(8, 24, 8, 9); h.fillRect(33, 24, 8, 9); h.fillStyle = '#9fd0f0'; h.fillRect(9, 25, 6, 7); h.fillRect(34, 25, 6, 7);
+  h.fillStyle = '#283048'; h.fillRect(35, 0, 2, 9); h.fillStyle = '#e04838'; h.fillRect(37, 1, 6, 4); // wind flag
+  IMG.gauge = gh;
 }
 // night at the lagoon: the water sparkles blue-green (strongest near you, as if your steps stir it)
 let lastCam = [0, 0, 0, 0];
@@ -274,6 +302,7 @@ function makeIndoorTiles() {
     t: canvasTile(x => { floor(x); x.fillStyle = '#a06a38'; x.fillRect(0, 3, 16, 9); x.fillStyle = '#c88c50'; x.fillRect(0, 3, 16, 2); x.fillStyle = '#6c4420'; x.fillRect(1, 12, 2, 3); x.fillRect(13, 12, 2, 3); }),
     m: canvasTile(x => { floor(x); x.fillStyle = '#c04848'; x.fillRect(1, 3, 14, 10); x.fillStyle = '#e07070'; x.fillRect(2, 4, 12, 1); x.fillRect(2, 11, 12, 1); }),
     R: canvasTile(x => drawBoulder(x, floor)),
+    '~': canvasTile(x => { x.fillStyle = '#5a3a20'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#2a78b0'; x.fillRect(1, 2, 14, 12); x.fillStyle = '#78b8e0'; x.fillRect(3, 5, 4, 1); x.fillRect(9, 10, 4, 1); }), // v0.51 live well
     G: canvasTile(x => { x.fillStyle = '#b8a6d8'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#9a86c0'; x.fillRect(0, 12, 16, 4); x.fillStyle = '#7c68a4'; x.fillRect(0, 15, 16, 1); // framed wall map
       x.fillStyle = '#6c4420'; x.fillRect(1, 1, 14, 12); x.fillStyle = '#6fb0d8'; x.fillRect(2, 2, 12, 10); x.fillStyle = '#9ccc7a'; x.fillRect(3, 2, 8, 3); x.fillRect(8, 4, 4, 7); x.fillStyle = '#c03028'; x.fillRect(10, 8, 1, 1); x.fillStyle = '#f0c030'; x.fillRect(10, 10, 1, 1); }),
   };
@@ -504,7 +533,7 @@ function buildCane() {
     ],
     exit(nx, ny) {
       if (nx >= W && ny >= 15 && ny <= 16) return ['town', 0, ny];
-      if (nx < 0 && ny >= 17 && ny <= 18) return 'The road to BIGWATER is closed. (Coming soon!)';
+      if (nx < 0 && ny >= 17 && ny <= 18) return ['bigwater', AREAS.bigwater.MW - 1, ny + 13];
     },
   };
 }
@@ -564,7 +593,7 @@ function buildLox() {
     ],
     exit(nx, ny) {
       if (nx >= W && ny >= 12 && ny <= 13) return ['beacon', 0, ny];
-      if (nx < 0 && ny >= 20 && ny <= 21) return 'The way to BIGWATER is closed. (Coming soon!)';
+      if (nx < 0 && ny >= 20 && ny <= 21) return ['bigwater', AREAS.bigwater.MW - 1, ny];
     },
   };
 }
@@ -934,7 +963,7 @@ function buildRidge() {
     name: 'CITRUS RIDGE', MW: W, MH: H, map: m, route: 'ridge', start: [44, 13],
     signs: [
       { x: 44, y: 12, text: ['ROUTE 6: CITRUS RIDGE', 'WEST: Bigwater   EAST: Grovepoint'] },
-      { x: 3, y: 15, text: ['WEST: BIGWATER', 'The road washed out in the last storm. (Coming soon!)'] },
+      { x: 3, y: 15, text: ['WEST: BIGWATER', 'The washed-out road is mended. Mind the trucks.'] },
       { x: 29, y: 4, text: ['RIDGE GROVE', 'Pickers only between the rows. Mind the bees!'] },
       { x: 5, y: 27, text: ['SOUTH: BONE VALLEY PITS', 'Old phosphate diggings and fossil beds.'] },
     ],
@@ -945,7 +974,7 @@ function buildRidge() {
     ],
     exit(nx, ny) {
       if (nx >= W && ny >= 13 && ny <= 14) return ['grove', 0, ny];
-      if (nx < 0) return 'The BIGWATER road washed out in the last storm. (Coming soon!)';
+      if (nx < 0 && ny >= 13 && ny <= 14) return ['bigwater', AREAS.bigwater.MW - 1, ny - 5];
       if (ny >= H && nx >= 6 && nx <= 7) return ['bone', nx, 0];
     },
   };
@@ -1593,6 +1622,100 @@ function buildStarlight() {
     },
   };
 }
+// v0.51 BIGWATER (lake town behind a dike; gym 5th slot). D dike slope, c sugar cane, j reeds, B pier.
+// Draft: design/maps/bigwater.py.
+function buildBigwater() {
+  const ROWS = [
+    '~~~~~~~~~jjjDTTDTTTTTT::TTTTTTTTTTTTTTTTTTTT',
+    '~~~~~~~jjjjjDTTDTTTTTT::TTTTTTTTTTTTTTTTTTTT',
+    '~~~~~~~~jjjjD;;D...TTT::......T..TTT....TTTT',
+    '~~~~~~~~jRjjD;;DDDD..T::Y.....YFccccccccc.TT',
+    '~~~~~~~jRjjRD;;...D...::.......Fccccccccc.TT',
+    '~~~~~~~jRjjjD;;...D...::.......Fccccccccc.TT',
+    '~~~~~~~~~jRjD;;...D.Y.::.......FcccccccccTTT',
+    '~~~~~~~~~jjjD;;.:.D*..::...:....FFFF..FFFTTT',
+    '~~~~~~~~jjjjD;;:::::::::::::::::::::::::::::',
+    '~~~~~~~~~jjjD;;DDD....::::::::::::::::::::::',
+    '~~~~~~~~~~jjD;;D.....*::.Y....Y.........*.TT',
+    '~~~~~~~~~~jR;;;D......::**.......ccc;;cccTTT',
+    '~~~~~~~~jjjD;;;.......::......TT.ccc;;cccTTT',
+    '~~~~~~~~jRRD;;D.......::.......T.ccc;;ccc.TT',
+    '~~~~~~~~~jRD;;D.......::.........ccc;;ccc.TT',
+    '~~BB~~~jjRjD;;D.......::.........ccc;;ccc.TT',
+    '~~BB~~jjjRjD;;D...:.**::.......Y.ccc;;cccTTT',
+    '~~BBBBBBBBB;;;::::::::::.........ccc;;cccTTT',
+    '~~BB~~~jjRRD;;D.......::...:...*.ccc;;ccc.TT',
+    '~~BB~~jjjjjD;;D....YT.::..*:.*......;;....TT',
+    '~~BB~~~RRjjD;;D.....T.::::::::::::::::::::::',
+    '~~~~~~~~jjjD;;D.......::::::::::::::::::::::',
+    '~~~~~~~~jjjD;;D.......::.......*........TTTT',
+    '~~~~~~~~RjjD;;D..Y....::........;cccccccc.TT',
+    '~~~~~~~~~jRD;;;.....Y.::........;cccccccc.TT',
+    '~~~~~~~~~~~j;;;.......::........;;;;;;;;;.TT',
+    '~~~~~~~~~~jjD;;D.:::::::.......Y;ccccccccTTT',
+    '~~~~~~~~~RRRD;;:::::::::........;cccccccc.TT',
+    '~~~~~~~~~jjjD;;D....*.::........;cccccccc.TT',
+    '~~~~~~~~~RRjD;;......*::*..:..*.;.*.......TT',
+    '~~~~~~~~jjjjD;;.......::::::::::::::::::::::',
+    '~~~~~~~jjjjjD;;.......::::::::::::::::::::::',
+    '~~~~~~~~j;;;D;;.....::::..................TT',
+    '~~~~~~~~j;;;;;;.....::::.ccccccc;;ccccccc*TT',
+    '~~~~~~~RR;;;;;;D.:::::...ccccccc;;ccccccc.TT',
+    '~~~~~~~~jjjjD;;D...T::T..ccccccc;;cccccccTTT',
+    '~~~~~~~~~jjjD;TTTTTT::TTTTTTTTTTTTTTTTTTTTTT',
+    '~~~~~~~~~jjjD;TTTTTT::TTTTTTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  const B = (art, x, y, w, h, o) => Object.assign({ x, y, w, h, art, door: [x + (w >> 1), y + h - 1] }, o);
+  return {
+    name: 'BIGWATER', MW: W, MH: H, map: m, route: null, start: [22, 33],
+    signs: [
+      { x: 24, y: 32, text: ['BIGWATER', 'The lake looks back.'] },
+      { x: 20, y: 16, text: ['TACKLE BARN (GYM)', 'Leader: BIG LOU. Type: WATER'] },
+      { x: 30, y: 19, text: ['INN', 'Free healing for every monster.'] },
+      { x: 30, y: 29, text: ['LAKE MARKET', 'Bait, medicine and Skill Seeds.'] },
+      { x: 15, y: 18, text: ['LAKE DIKE', 'Built after the great storm.'] },
+      { x: 21, y: 3, text: ['NORTH: ROUTE 9', 'Cowpen Prairie. Road closed for now.'] },
+      { x: 41, y: 7, text: ['EAST: ROUTE 6', 'Citrus Ridge, to Grovepoint.'] },
+      { x: 41, y: 19, text: ['EAST: ROUTE 4', 'Cypress River, to Beacon Inlet.'] },
+      { x: 41, y: 29, text: ['EAST: ROUTE 3', 'Canefield Road, to Palm Haven.'] },
+      { x: 19, y: 35, text: ['SOUTH: ROUTE 15', 'Airboats only. Six badges to board.'] },
+    ],
+    buildings: [
+      B('gauge', 15, 4, 3, 3, { text: ['Paper charts cover the walls.', 'One line dips straight down.'] }),
+      B('gymBarn', 16, 11, 5, 5, { enter: ['gym5', 5, 12] }),
+      B('healHall', 25, 13, 5, 5, { enter: ['center_bw', 5, 7] }),
+      B('stall', 25, 23, 5, 6, { shop: 'bigwater_market' }),
+      B('houseRed', 25, 2, 5, 5, { text: ['A note: "Gone fishing. Back when they bite."'] }),
+      B('houseGreen', 15, 21, 5, 5, { text: ['Locked. A stuffed bass watches from the window.'] }),
+      B('houseRed', 15, 29, 5, 5, { text: ['Someone inside yells, "Wipe your boots!"'] }),
+    ],
+    npcs: [
+      ['elder', 13, 23, ['The dike keeps the lake out.', 'Or it keeps the town in. Depends who you ask.']],
+      ['hiker', 10, 34, ['Bass here have won trophies', 'for eating anglers\' hats.']],
+      ['birder', 24, 12, ['Snail birds circle at noon.', 'Every single day.']],
+      ['grower', 31, 23, ['The sugar trucks never sleep in winter.', 'Neither do I.']],
+      ['sailor', 24, 35, ['The south road floods.', 'Only airboats run it.']],
+      ['girl', 21, 14, ['BIG LOU once waited nine hours', 'for one bite.']],
+    ],
+    exit(nx, ny) {
+      if (nx >= W && ny >= 8 && ny <= 9) return ['ridge', 0, ny + 5];
+      if (nx >= W && ny >= 20 && ny <= 21) return ['lox', 0, ny];
+      if (nx >= W && ny >= 30 && ny <= 31) return ['cane', 0, ny - 13];
+      if (ny < 0) return 'ROUTE 9 to COWPEN PRAIRIE is closed. (Coming soon!)';
+      if (ny >= H) return 'ROUTE 15 runs by airboat only. (Coming soon!)';
+    },
+  };
+}
+function buildGym5() {
+  const m = ['WWWWWWWWWWWW', 'W.t......t.W', 'W..........W', 'WCCCC.CCCCCW', 'W..........W', 'W~~~~~~~..~W', 'W..........W', 'W.~~~~~~~~~W', 'W..........W', 'W~~~~~~~..~W', 'W..........W', 'Wp........pW', 'W..........W', 'W....mm....W'].map(r => r.split(''));
+  return {
+    name: 'TACKLE BARN', indoor: true, quiet: true, MW: 12, MH: 14, map: m, route: null, start: [5, 12],
+    signs: [], buildings: [],
+    npcs: [['boy', 2, 12, ['Gym guide here! BIG LOU uses WATER types.', 'She is patient. Very patient. Zigzag between the live wells!']]],
+    exit(nx, ny) { if (ny >= 14 && nx >= 5 && nx <= 6) return ['bigwater', 18, 16]; },
+  };
+}
 function buildGym4() {
   const m = ['WWWWWWWWWWWW', 'W....RR....W', 'W..........W', 'WCCC.CCCC..W', 'W..........W', 'W..CCCC.CCCW', 'W..........W', 'WCC.CCCCC..W', 'W..........W', 'W.CCCCC.CC.W', 'W..........W', 'Wp........pW', 'W..........W', 'W....mm....W'].map(r => r.split(''));
   return {
@@ -1633,7 +1756,7 @@ const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: 
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
   center_s: buildCenter('center2_s', ['spirit', 27, 7]), center2_s: buildCenter2('center_s'),
-  starlight: buildStarlight(), gym4: buildGym4(), center_sc: buildCenter('center2_sc', ['starlight', 35, 18]), center2_sc: buildCenter2('center_sc') };
+  bigwater: buildBigwater(), gym5: buildGym5(), center_bw: buildCenter('center2_bw', ['bigwater', 27, 18]), center2_bw: buildCenter2('center_bw'), starlight: buildStarlight(), gym4: buildGym4(), center_sc: buildCenter('center2_sc', ['starlight', 35, 18]), center2_sc: buildCenter2('center_sc') };
 function setArea(name, loading) { // loading: story people wait until the save is in (resetWorld)
   areaName = name; AREA = AREAS[name];
   ({ MW, MH, map, signs, buildings } = AREA);
@@ -1655,7 +1778,7 @@ function setArea(name, loading) { // loading: story people wait until the save i
   if (!loading) placePeople();
   trainerEv = null;
 }
-const SOLID = { Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
+const SOLID = { D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
 
 // ---------- entities ----------
 const SPR = { moss: makeMoss() }; // humans are added by initArt()
@@ -1978,6 +2101,8 @@ function frameOf(e) {
 }
 
 // ---------- world draw ----------
+// which way a dike slope falls: away from the crest (0 west, 1 east, 2 flat bank)
+function dikeFace(x, y) { const top = (a) => tileAt(a, y) === ';' || tileAt(a, y) === 'S'; if (top(x + 1)) return 0; if (top(x - 1)) return 1; return 2; }
 function drawWorld() {
   for (const e of [player, buddy, ...npcs]) lerpPos(e);
   const cx = Math.max(0, Math.min(MW * TS - VW, player.px + 8 - VW / 2));
@@ -2007,6 +2132,9 @@ function drawWorld() {
     else if (t === 'M') { g.drawImage(T.water[(af + x + y) & 1], dx, dy); g.drawImage(T.mangrove, dx, dy); }
     else if (t === 'O') g.drawImage(T.orange, dx, dy);
     else if (t === 'K') g.drawImage(T.wall, dx, dy);
+    else if (t === 'D') g.drawImage(T.dike[dikeFace(x, y)], dx, dy);
+    else if (t === 'c') g.drawImage(T.cane[(x + y * 3) % 2], dx, dy);
+    else if (t === 'j') { g.drawImage(T.water[(af + x + y) & 1], dx, dy); g.drawImage(T.reeds[(x * 5 + y) % 2], dx, dy); }
     else { // grass-based tiles: grass, edge lips, then any overlay (flowers, sign, fence)
       g.drawImage(AREA.paved && t !== '*' ? T.pave : T.grass, dx, dy);
       if (!AREA.dark) lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
@@ -2064,7 +2192,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.50', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.51', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------
