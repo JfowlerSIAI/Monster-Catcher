@@ -5183,7 +5183,7 @@
     "level": 24,
     "orig": 18
    },
-   "home": "Canefield Road cane fields and canals (Route 3) - not yet wild",
+   "home": "Canefield Road cane fields and canals (Route 3)",
    "moves": [
     [
      1,
@@ -5466,7 +5466,7 @@
     "level": 27,
     "orig": 30
    },
-   "home": "Canefield Road cane fields (Route 3) - not yet wild",
+   "home": "Canefield Road cane fields (Route 3)",
    "moves": [
     [
      1,
@@ -5752,7 +5752,7 @@
     "level": 26,
     "orig": 26
    },
-   "home": "Canefield Road canals (Route 3) - not yet wild",
+   "home": "Canefield Road canals (Route 3)",
    "moves": [
     [
      1,
@@ -6033,7 +6033,7 @@
     "level": 25,
     "orig": 24
    },
-   "home": "Canefield Road during the cane harvest burns (Route 3) - not yet wild",
+   "home": "Canefield Road during the cane harvest burns (Route 3)",
    "moves": [
     [
      1,
@@ -6321,7 +6321,7 @@
     "to": 45,
     "level": 18
    },
-   "home": "Canefield Road canals and marsh (Route 3) - not yet wild",
+   "home": "Canefield Road canals and marsh (Route 3)",
    "moves": [
     [
      1,
@@ -27364,6 +27364,95 @@
      103,
      10
     ]
+   ]
+  },
+  "cane": {
+   "name": "CANEFIELD ROAD",
+   "levels": [
+    8,
+    14
+   ],
+   "band": [
+    6,
+    18
+   ],
+   "day": [
+    [
+     36,
+     25
+    ],
+    [
+     38,
+     25
+    ],
+    [
+     40,
+     20
+    ],
+    [
+     44,
+     20
+    ],
+    [
+     3,
+     10
+    ]
+   ],
+   "night": [
+    [
+     40,
+     25
+    ],
+    [
+     38,
+     25
+    ],
+    [
+     36,
+     20
+    ],
+    [
+     42,
+     20
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "daySeason": [
+    {
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "table": [
+      [
+       42,
+       25
+      ],
+      [
+       36,
+       20
+      ],
+      [
+       38,
+       20
+      ],
+      [
+       44,
+       20
+      ],
+      [
+       40,
+       15
+      ]
+     ]
+    }
    ]
   }
  }

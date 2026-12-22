@@ -52,7 +52,8 @@ beats = {b for s in specs.values() for b in s.get('beats', {})}
 def item(f, w, i):
     if i not in OK: bad(f, w, 'unknown item', i)
 def addt(f, tid, sprite):
-    if tid in TR or tid in tids: bad(f, 'trainer id taken', tid)
+    built = tid in TR and (TR[tid].get('beat') or TR[tid].get('area') == specs[f].get('id'))  # this spec already shipped
+    if (tid in TR and not built) or tid in tids: bad(f, 'trainer id taken', tid)
     tids[tid] = f
     if sprite not in SPRITES: bad(f, tid, 'sprite', sprite)
 for f, s in specs.items():

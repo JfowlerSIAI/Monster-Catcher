@@ -64,6 +64,7 @@ Ship in order. An exit to an unbuilt area keeps a "closed" message; the later th
 
 ## Standing rules (short)
 - Maps: branches, loops, one-way ledges, hidden pockets, no straight corridor. Exits match real compass directions.
+- **No bypass (Rob, v0.49):** getting through a route must force the player through the maze, water and obstacles. Every way from entrance to exit crosses tall grass and passes at least one trainer's sight, ideally three; no open road or lane around them. Shortcuts are one-way ledges that only help on the way back. Put `noBypass: [entryTile, exitTile]` on the area so maptest enforces it.
 - Every town: Inn (two floors), market with its own pod ($300), 1-3 quests, 6-10 talkers.
 - Gym: 12x14 room, 3 support trainers, talk-only (sight 0), each hints at the plan after losing. Leader pay 60, support 30.
 - Permanent held items cost $5000. Species in gym teams must not be wild next door.
