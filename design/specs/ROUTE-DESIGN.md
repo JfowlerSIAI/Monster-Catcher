@@ -17,3 +17,8 @@ Land use: drained cane farm. A farm road runs west beside fields; side canals cr
 - Goal: the road itself. It carries on west in plain view.
 - Causes: a canal washed the road out; the next road bridge is raised by the pump station.
 - Sections: working cane field (lanes, uncut rows) -> burned field (stubble, regrowth) -> pump yard.
+
+## From Rob's reference maps (design lessons only, copy no layout)
+- Fill what isn't walkable with mass (trees, cane, water, cliffs) so the walkable space reads as corridors, not open fields.
+- One visible track threads the whole route and leads the eye; grass flanks or crosses it.
+- Irregular edges for natural things; ledges across a corridor as one-way shortcuts.
