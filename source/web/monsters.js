@@ -2201,7 +2201,7 @@ const RMAP = {
   gyms: ['bi', 'bw', 'gp', 'ch', 'sc', 'pr', 'sl', 'fk'],
   built: { ph: 'PALM HAVEN', bi: 'BEACON INLET', gp: 'GROVEPOINT', ch: 'CAPE HALCYON', sc: 'STARLIGHT CITY' },
   // where each area sits: a town, or a fraction along a road
-  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], starlight: ['sc'], gym4: ['sc'], center_sc: ['sc'], center2_sc: ['sc'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], river: ['pr', 'ch', .75, 'RIVER ROAD SOUTH'], river_n: ['pr', 'ch', .25, 'RIVER ROAD NORTH'], reef: ['gp', 'ch', .08, 'SHIPWRECK REEF'], bone: ['gp', 'bw', .45, 'BONE VALLEY PITS'], spirit: ['pr', 'ch', .5, 'SPIRIT CAMP'], center_s: ['pr', 'ch', .5], center2_s: ['pr', 'ch', .5], fort: ['pr', 'ch', .92, 'OLD FORT'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], cane: ['ph', 'bw', .5, 'CANEFIELD ROAD'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
+  areas: { town: ['ph'], center: ['ph'], center2: ['ph'], beacon: ['bi'], center_b: ['bi'], center2_b: ['bi'], gym1: ['bi'], grove: ['gp'], center_g: ['gp'], center2_g: ['gp'], gym2: ['gp'], gym3: ['ch'], starlight: ['sc'], gym4: ['sc'], center_sc: ['sc'], center2_sc: ['sc'], beachline: ['ch', 'sc', .35, 'BEACHLINE'], launch: ['ch'], river: ['pr', 'ch', .75, 'RIVER ROAD SOUTH'], river_n: ['pr', 'ch', .25, 'RIVER ROAD NORTH'], reef: ['gp', 'ch', .08, 'SHIPWRECK REEF'], bone: ['gp', 'bw', .45, 'BONE VALLEY PITS'], spirit: ['pr', 'ch', .5, 'SPIRIT CAMP'], center_s: ['pr', 'ch', .5], center2_s: ['pr', 'ch', .5], fort: ['pr', 'ch', .92, 'OLD FORT'], beach: ['bi', 'gp', .5, 'TURTLE BEACH'], lagoon: ['gp', 'ch', .3, 'GLOWWATER LAGOON'], trail: ['ph', 'bi', .3, 'THORNWILD TRAIL'], gate: ['ph', 'bi', .75, 'BEACON INLET ROAD'], cane: ['ph', 'bw', .5, 'CANEFIELD ROAD'], lox: ['bi', 'bw', .4, 'CYPRESS RIVER'], ridge: ['gp', 'bw', .3, 'CITRUS RIDGE'], cape: ['ch'], center_c: ['ch'], center2_c: ['ch'] },
 };
 const rmXY = ([x, y]) => [16 + x * .085, 13 + (y - 90) * .085];
 // v0.35 (Rob 12-14): interactive region map. No labels on the map: D-pad moves a cursor that snaps between places,
@@ -2210,9 +2210,9 @@ const RM_SPURS = { // dead end: [name, at (town key or [a,b,frac]), offset in ma
   launch: ['LAUNCH RANGE', 'ch', [90, -40], 'Dead end off Cape Halcyon'], reef: ['SHIPWRECK REEF', 'gp', [120, 0], 'Dead end off Grovepoint'],
   bone: ['BONE VALLEY PITS', ['gp', 'bw', .3], [-28, 148], 'Dead end off Route 6'],
   fort: ['OLD FORT', ['pr', 'ch', .88], [-10, 80], 'Dead end off Route 12'] };
-const RM_BUILT_ROADS = [['ph', 'bi', 1], ['bi', 'gp', 1], ['gp', 'ch', 1], ['gp', 'bw', .5], ['ph', 'bw', .95], ['ch', 'sc', 1], ['ch', 'pr', .95]];
+const RM_BUILT_ROADS = [['ph', 'bi', 1], ['bi', 'gp', 1], ['gp', 'ch', 1], ['gp', 'bw', .5], ['ph', 'bw', .95], ['bi', 'bw', .7], ['ch', 'sc', 1], ['ch', 'pr', .95]];
 const RM_STOPS = { spirit: ['SPIRIT CAMP', 'Rest stop with an INN'] }, RM_STOP_OF = { spirit: 'spirit', center_s: 'spirit', center2_s: 'spirit' }; // v0.44: hamlet on a road
-const RM_ROUTES = { trail: 1, gate: 2, cane: 3, beach: 5, ridge: 6, lagoon: 7, beachline: 8, river: 12, river_n: 13 };
+const RM_ROUTES = { trail: 1, gate: 2, cane: 3, lox: 4, beach: 5, ridge: 6, lagoon: 7, beachline: 8, river: 12, river_n: 13 };
 const RM_GYM = { bi: 'coquina', gp: 'blossom', ch: 'liftoff', sc: 'encore', bw: 'lunker', pr: 'sinkhole', sl: 'fang', fk: 'sunset' };
 const rmLerp = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f), rmAt = s => typeof s === 'string' ? RMAP.towns[s] : rmLerp(RMAP.towns[s[0]], RMAP.towns[s[1]], s[2]);
 function rmPlaces() { // every selectable place: {key, kind, p (map units), name, line}

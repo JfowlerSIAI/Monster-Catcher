@@ -139,6 +139,14 @@ function drawOrangeTree(x, base) {
 function makeGroveArt() {
   T.orange = canvasTile(x => drawOrangeTree(x, y => y.drawImage(T.grass, 0, 0)));
   T.in.O = canvasTile(x => drawOrangeTree(x, y => y.drawImage(T.in['.'], 0, 0)));
+  T.dwater = [0, 1].map(f => canvasTile(x => { x.fillStyle = '#3b3a2c'; x.fillRect(0, 0, 16, 16); x.fillStyle = '#4f4a34'; for (const [a, b] of [[2, 3], [10, 8], [5, 13]]) x.fillRect((a + f * 2) % 14, b, 3, 1); x.fillStyle = '#6a8a3a'; if (f) x.fillRect(12, 2, 2, 1); else x.fillRect(13, 2, 2, 1); }));
+  T.cypress = [0, 1].map(v => canvasTile(x => {
+    x.fillStyle = '#6a4a34'; x.fillRect(6, 7, 4, 7); x.fillRect(5, 12, 6, 2); x.fillRect(3, 14, 10, 1); x.fillStyle = '#8a6a48'; x.fillRect(7, 7, 1, 7);
+    const blob = (a, b, rx, ry, c) => { x.fillStyle = c; x.beginPath(); x.ellipse(a, b, rx, ry, 0, 0, 7); x.fill(); };
+    blob(8, v ? 6 : 5, 8, v ? 4.5 : 5, '#24402c'); blob(v ? 9 : 7, v ? 4 : 3, 5.5, 3, '#3c5e38'); blob(v ? 6 : 9, v ? 3 : 2, 2.5, 1.5, '#5c7c48');
+    x.fillStyle = '#9aa88a'; for (const [a, b] of v ? [[2, 9], [13, 8]] : [[3, 8], [12, 9], [14, 7]]) x.fillRect(a, b, 1, 3); // hanging moss
+  }));
+  T.knees = canvasTile(x => { for (const [a, b, h] of [[2, 13, 6], [7, 15, 9], [11, 11, 5], [13, 15, 4]]) { x.fillStyle = '#7a5638'; x.fillRect(a - 1, b - 2, 3, 2); x.fillRect(a, b - h, 1, h); x.fillStyle = '#a8805a'; x.fillRect(a, b - h, 1, 2); x.fillStyle = '#c8c8a0'; x.fillRect(a - 1, b, 3, 1); } });
   T.mangrove = canvasTile(x => {
     x.strokeStyle = '#5a3a20'; x.lineWidth = 1.2; for (const [a, b] of [[3, 15], [6, 13], [10, 13], [13, 15], [8, 15]]) { x.beginPath(); x.moveTo(8, 8); x.quadraticCurveTo((a + 8) / 2, 9, a, b); x.stroke(); }
     x.fillStyle = '#1f4a2a'; x.beginPath(); x.ellipse(8, 6, 7.5, 5.5, 0, 0, 7); x.fill(); x.fillStyle = '#3a7a3a'; x.beginPath(); x.ellipse(7, 5, 6, 4, 0, 0, 7); x.fill();
@@ -500,6 +508,66 @@ function buildCane() {
     },
   };
 }
+// v0.50 CYPRESS RIVER (Route 4): Beacon Inlet west toward Bigwater. Side creeks cut both banks, so the park boardwalk
+// crosses the river three times. Z cypress in water, k cypress knees. Draft: design/maps/lox.py.
+function buildLox() {
+  const ROWS = [
+    'ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZkZZZ~~~ZZZZZZZZZZZZZZZ',
+    'ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ~~~ZZZZZZZZZZZZZZZZZ',
+    'ZZZZZZZZZZZZZ.ZZZZZZZZZZZZZZZ~~~ZZZZZZZZZZZZZZZZZZZZ',
+    'ZZZZZZZZZZ.Z...ZZk,ZZZZZZZZ.~~~ZZZZZ.kkZZZZZZZZ..kZZ',
+    'ZZZZZZZZZ......ZZk,.ZZ......~~~ZkZZk::,,,::.......ZZ',
+    'ZZZZZZZZ..::::::,,,:::::::::ZZ~~~ZZk:ZZZZZ:.ZZZ...ZZ',
+    'ZZZZZZZZkk:....Zk,ZZZ......:ZZZ~~~k.:ZZZZk:..Zkk.ZZZ',
+    'ZZZZZZZZ..:ZZZZZZ.ZZkLLLLLL:ZZZk~~~.:.Zkkk:..ZZZZZZZ',
+    'ZZZZZZZZ..:kZZZZk.kZk......:ZZZZZ~~~:kZkkZ:..ZZZZZZZ',
+    'ZZZZZZZZ..:kZZZkk.ZZk......:.ZkZkZ~~:ZZkkZ:ZZkZZ...Z',
+    'ZZZZZZZZk,,ZZZZ...ZZk......:.ZkZZZ~~:.ZkkZ,,ZZ.....Z',
+    'ZZZZZZZZk,,ZZZZ...ZZkk.:::::.ZZZZ...:.Zkkk,,k......Z',
+    'ZZZZZZZZZ,,,ZZZ...ZZk..:....kZZ~~~~.:.Zkkk,,,:::::::',
+    'ZZkZZZZZk.:kZZkZZZZZkk.:.kkZk~~~~Zkk:.kkkkZk,.Zk.k..',
+    'ZZZkZZZZ~BB~k~ZkZZZZkZ~BB~ZkZ~~~~Zk~BB~kkZZZk.kZkZZk',
+    '~kkZZZZZ~BB~~~~~~~~~~k~BB~ZZkk~~~~~~BB~~~kkkZZZZkkk~',
+    '~~~kkkkk~BB~~~~~~~~~~~~BB~kk~~~~~~~~BB~~~~~~kkkk~~~~',
+    '~~~~~~~~~BB~~kkkkk~~~~~BB~~~~~~~~kk~BB~~~~~~~~~~~~~~',
+    'k~~~~~~~~BB~kZZZZZ~~~~~BB~~~~~~~~ZZ~BB~kk~~~~~~~~~~k',
+    '~~~~~kZZZ:.ZZk~~~~~~~~Z:.ZZkZZ~~~k~Z:.ZZZZ~~k~~ZZZZZ',
+    ':.kkkkkkk:..ZZkkkZ~~~~k:..ZZkkkkkZ,k:.ZZZZZZZkZZZZZZ',
+    ':::::.kkZ:....Zkk~~~ZZZ:.ZZkkkkZ,,,::.ZZZZk...ZZZZZZ',
+    'ZZZ.:.kkZ:::...ZZk~~~~k:::ZZkkk,,,ZZ....ZZ.......kZZ',
+    'ZZZZ:.kk...:....ZZZk~~~~,,ZZkkkk,kkkZZ,..........ZZZ',
+    'ZZZZ,ZkkkZ.:kk...ZZZZ~~,,,ZkkkkZ,kkkk,,ZZ.......ZZZZ',
+    'ZZZ.:kkk...:kk...ZZZkk~,~kkkkkkZ,ZZkk,ZZZkLLLLLLkkZZ',
+    'ZZ..:ZkkZ..:kk...ZkZ~~~,Z,ZZkkkZ,ZZ,,,,Z~~;;;;;kkkZZ',
+    'ZZ,,,,ZZk..:kk...ZZ~~~Z,,,,Zk.kkkk,,,,,;;;;;;;;;kkZZ',
+    'ZZ,,,,kZ,,,,ZkZk,~~~~ZZZk,,,,,,,,ZZ,ZZkkk;;;;;;kkkZZ',
+    'ZZkk,,,,,,,,,Z,,,~~ZZZkkk,,,,,,,,,,,kkkZZ~~~Z~ZkkkZZ',
+    'ZZkk,,,,,,ZkZZ~,~~ZZkkZ,,,kZ,,,ZZkZ,kZ,Z~kZ~~k~kkkZZ',
+    'ZZZkZZZkZ,ZkZk~~~ZkZZZZ,ZZZZ,,,ZkZZ,,,,ZZZZZZZZZZZZZ',
+    'ZZZZZZZZZZZZZZZZ~~~~ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ',
+    'ZZZZZZZZZZZZZZZZZZZ~~~~ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ',
+    'ZZZZZZZZZZZZZZZZZZZZ~~~~ZZZZZZZZZZZZZZZZZZZZZZZZZZZZ',
+    'ZZZZZZZZZZZZZZZZZZZZkZ~~~ZZZZZZZZZZZZZZZZZZZZZZZZZZZ',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  return {
+    name: 'CYPRESS RIVER', MW: W, MH: H, map: m, route: 'lox', dark: true, start: [49, 12], noBypass: [[51, 12], [0, 20]],
+    signs: [
+      { x: 47, y: 11, text: ['CYPRESS RIVER  (Route 4)', 'Follow the boardwalk. WEST: Bigwater.'] },
+      { x: 26, y: 11, text: ['CANOE LANDING', 'Do not feed anything that looks like a log.'] },
+      { x: 5, y: 22, text: ['CYPRESS KNEES', 'Nobody knows what they are for.'] },
+    ],
+    buildings: [],
+    npcs: [
+      ['ranger', 22, 9, ['The water is brown like tea, from the leaves.', 'And it is perfectly clean.']],
+      ['elder', 25, 9, ['Some of these cypress were old', 'when the lighthouse was new.']],
+    ],
+    exit(nx, ny) {
+      if (nx >= W && ny >= 12 && ny <= 13) return ['beacon', 0, ny];
+      if (nx < 0 && ny >= 20 && ny <= 21) return 'The way to BIGWATER is closed. (Coming soon!)';
+    },
+  };
+}
 // Stub of the next area: the road toward Beacon Inlet, closed for now.
 // Beacon Inlet Road (v0.16): short coastal route, Thornwild Trail <-> Beacon Inlet. Legend as Thornwild, plus R boulder.
 function buildGate() {
@@ -565,7 +633,7 @@ function buildBeacon() {
   fill(0, 0, W, 2, 'T'); fill(0, H - 2, W, 2, 'T'); fill(0, 0, 2, H, 'T'); fill(W - 2, 0, 2, H, 'T');
   fill(15, 7, 2, 19, ':');                 // main N-S path to the south gate
   fill(3, 10, 20, 2, ':');                 // Harbor Street
-  fill(0, 12, 3, 2, ':'); fill(3, 12, 1, 1, ':'); // west road (closed for now)
+  fill(0, 12, 3, 2, ':'); fill(3, 12, 1, 1, ':'); // west road to Cypress River
   fill(7, 9, 1, 1, ':'); fill(22, 9, 1, 1, ':'); fill(16, 7, 1, 3, ':');
   fill(6, 19, 1, 1, ':'); fill(11, 19, 1, 1, ':'); fill(6, 20, 9, 1, ':');
   fill(23, 2, 7, 7, ';');                  // lighthouse mound
@@ -581,7 +649,7 @@ function buildBeacon() {
       { x: 18, y: 7, text: ['BEACON INLET GYM', 'Leader: BEA, the lighthouse keeper. Type: ROCK'] },
       { x: 9, y: 8, text: ['INN', 'Free healing for every monster.'] },
       { x: 24, y: 10, text: ['TIDE MARKET', 'Coastal goods, medicine and Skill Seeds.'] },
-      { x: 4, y: 12, text: ['WEST: LOXAHATCHEE RIVER', 'Closed: high water. (Coming soon!)'] },
+      { x: 4, y: 12, text: ['WEST: CYPRESS RIVER  (Route 4)', 'Boardwalk open. Stay on the planks.'] },
       { x: 11, y: 3, text: ['NORTH: TURTLE BEACH', 'Dunes, nesting turtles, and the road to GROVEPOINT.'] },
       { x: 21, y: 3, text: ['BEACON LIGHT', 'Built to guide boats through the inlet rocks.'] },
     ],
@@ -600,9 +668,9 @@ function buildBeacon() {
       ['beach', 13, 21, ['Rock types shrug off normal hits.', 'Grass and Water moves crack them, though.']],
     ],
     exit(nx, ny) {
+      if (nx < 0 && ny >= 12 && ny <= 13) return ['lox', AREAS.lox.MW - 1, ny];
       if (ny >= H && nx >= 15 && nx <= 16) return ['gate', nx - 6, 0];
       if (ny < 0 && nx >= 12 && nx <= 13) return ['beach', nx - 3, AREAS.beach.MH - 1];
-      if (nx < 0) return 'High water has closed the river road. (Coming soon!)';
     },
   };
 }
@@ -1560,7 +1628,7 @@ function buildCenter2(down = 'center') {
     exit() { },
   };
 }
-const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
+const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
@@ -1587,7 +1655,7 @@ function setArea(name, loading) { // loading: story people wait until the save i
   if (!loading) placePeople();
   trainerEv = null;
 }
-const SOLID = { K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
+const SOLID = { Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1 };
 
 // ---------- entities ----------
 const SPR = { moss: makeMoss() }; // humans are added by initArt()
@@ -1921,7 +1989,11 @@ function drawWorld() {
     const t = tileAt(x, y), dx = x * TS - ox, dy = y * TS - oy;
     if (AREA.indoor) { if (x < 0 || y < 0 || x >= MW || y >= MH) { g.fillStyle = '#000'; g.fillRect(dx, dy, TS, TS); } else g.drawImage(T.in[t] || T.in['.'], dx, dy); continue; } // v0.26.3: nothing drawn past an indoor map's edge
     if (AREA.paved && (t === '.' || t === ':')) { g.drawImage(t === ':' ? T.road : T.pave, dx, dy); continue; } // v0.46 city ground
-    if (t === '~') g.drawImage(T.water[(af + x + y) & 1], dx, dy);
+    if (AREA.dark && (t === '~' || t === 'Z' || t === 'k')) { // v0.50: tea-brown swamp water, cypress and knees
+      g.drawImage(T.dwater[(af + x + y) & 1], dx, dy);
+      if (t === 'Z') g.drawImage(T.cypress[(x * 7 + y * 3) % 3 ? 0 : 1], dx, dy); else if (t === 'k') g.drawImage(T.knees, dx, dy);
+    }
+    else if (t === '~') g.drawImage(T.water[(af + x + y) & 1], dx, dy);
     else if (t === ':') g.drawImage(IMG.pathA, 16, 16, 16, 16, dx, dy, 16, 16);
     else if (t === 'T') {
       const q = treeQ[y] && treeQ[y][x];
@@ -1937,11 +2009,12 @@ function drawWorld() {
     else if (t === 'K') g.drawImage(T.wall, dx, dy);
     else { // grass-based tiles: grass, edge lips, then any overlay (flowers, sign, fence)
       g.drawImage(AREA.paved && t !== '*' ? T.pave : T.grass, dx, dy);
-      lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
+      if (!AREA.dark) lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
+      else for (const [a, b, rx, ry, w, h] of [[0, -1, 0, 0, 16, 2], [0, 1, 0, 13, 16, 3], [-1, 0, 0, 0, 2, 16], [1, 0, 14, 0, 2, 16]]) if ('~Zk'.includes(tileAt(x + a, y + b))) { g.fillStyle = '#4a3a20'; g.fillRect(dx + rx, dy + ry, w, h); }
       lipTile(IMG.pathA, IMG.pathI, (a, b) => tileAt(a, b) === ':', x, y, dx, dy);
       if (t === '*') g.drawImage(T.flower[af], dx, dy);
       else if (t === 'S') g.drawImage(T.sign, dx, dy);
-      else if (t === 'P') g.drawImage(IMG.sack, dx, dy);
+      else if (t === 'P') { if (AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ';') g.drawImage(T.sand, dx, dy); g.drawImage(IMG.sack, dx, dy); }
       else if (t === 'F') {
         const l = tileAt(x - 1, y) === 'F', r = tileAt(x + 1, y) === 'F';
         g.drawImage(!l && !r ? (tileAt(x, y - 1) === 'F' ? IMG.fenceV2 : IMG.fenceV) : !l ? IMG.fenceL : !r ? IMG.fenceR : IMG.fenceM, dx, dy);
@@ -1991,7 +2064,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.47.2', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.50', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

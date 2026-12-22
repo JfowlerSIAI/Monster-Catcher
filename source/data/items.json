@@ -950,7 +950,10 @@
   "starlight:44,2": "skill_bellow",
   "cane:28,14": "herb_tonic",
   "cane:36,30": "sprout_pod",
-  "cane:53,3": "skill_headlong"
+  "cane:53,3": "skill_headlong",
+  "lox:43,27": "kelp_pod",
+  "lox:16,11": "herb_tonic",
+  "lox:15,25": "mend_berry"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -977,7 +980,8 @@
   "river:3,57": "tide_pearl",
   "river_n:4,6": "panacea_moss",
   "starlight:22,9": "spark_bloom",
-  "cane:3,30": "herb_elixir"
+  "cane:3,30": "herb_elixir",
+  "lox:48,4": "panacea_moss"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",

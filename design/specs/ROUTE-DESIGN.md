@@ -4,7 +4,7 @@ A route is a place that makes sense first and a maze second. Write these down be
 
 1. **Why does it look like this?** One sentence on what the land is used for. Every wall, canal, road and building must follow from it. No obstacle that exists only to block.
 2. **One goal you can see.** The road or landmark you want is visible early, and something in the world explains why you can't walk straight to it (washout, raised bridge, rockfall).
-3. **Detours have causes.** Each turn of the path comes from one of those causes. Straight things (canals, roads, rows) stay straight; natural things (shore, rock) don't.
+3. **Detours have causes.** Each turn of the path comes from one of those causes. Straight things (canals, roads, rows) stay straight; natural things (shore, rock) don't. Natural features are never ruler-straight; man-made ones can be. Creeks and banks wander and change width.
 4. **Sections, one idea each.** 3-4 sections, each with its own look and one idea (lanes through crops, a bank walk, open burned ground, a yard). No section repeats another.
 5. **Landmarks.** Each screen (10x9 tiles) has something that says where you are.
 6. **Rewards seen first.** At least one item is visible before you can reach it.
