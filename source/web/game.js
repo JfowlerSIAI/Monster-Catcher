@@ -313,6 +313,28 @@ function makeGroveArt() {
   f.fillStyle = '#a8442c'; f.beginPath(); f.moveTo(5, 14); f.lineTo(24, 2); f.lineTo(43, 14); f.fill();
   f.fillStyle = '#283048'; f.fillRect(19, 66, 11, 14); f.fillStyle = '#6a4828'; f.fillRect(20, 67, 9, 13);
   IMG.fireTower = ft;
+  // v0.54 Silverrun: clear spring water, paddock horses, boat kiosk, glass-bottom boat, costume tail on a line
+  T.spring = [0, 1, 2].map(v => canvasTile(x => { x.fillStyle = '#6fd6d0'; x.fillRect(0, 0, 16, 16);
+    x.fillStyle = '#9ae8d8'; for (const [a, b, w] of [[[2, 3, 5], [9, 12, 4]], [[8, 5, 6], [1, 11, 4]], [[4, 8, 4], [10, 2, 3]]][v]) x.fillRect(a, b, w, 2);
+    if (v === 1) { x.fillStyle = '#3c9c78'; for (const [a, h] of [[3, 5], [5, 7], [7, 4]]) x.fillRect(a, 16 - h, 1, h); }
+    if (v === 2) { x.fillStyle = '#2a6c84'; x.fillRect(8, 9, 5, 2); x.fillRect(13, 8, 1, 4); x.fillStyle = 'rgba(20,80,90,.25)'; x.fillRect(9, 13, 5, 1); } }));
+  T.horse = [['#8a4a26', '#3a2418'], ['#d8b878', '#f4ecd0'], ['#4a3a34', '#1a120e']].map(([c, mane], v) => canvasTile(x => {
+    x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(2, 14, 12, 2); if (v === 1) { x.translate(16, 0); x.scale(-1, 1); }
+    x.fillStyle = '#283048'; x.fillRect(4, 6, 11, 6); x.fillRect(4, 11, 3, 4); x.fillRect(11, 11, 3, 4); x.fillRect(2, 1, 5, 9); x.fillRect(1, 2, 4, 4);
+    x.fillStyle = c; x.fillRect(5, 7, 9, 4); x.fillRect(5, 11, 1, 3); x.fillRect(12, 11, 1, 3); x.fillRect(3, 2, 3, 7); x.fillRect(2, 3, 2, 2);
+    x.fillStyle = mane; x.fillRect(6, 2, 2, 6); x.fillRect(14, 7, 2, 6); x.fillStyle = '#1a1410'; x.fillRect(3, 3, 1, 1); }));
+  const art = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; };
+  IMG.kiosk = art(48, 48, x => { x.fillStyle = 'rgba(0,0,0,.2)'; x.fillRect(5, 44, 40, 4); x.fillStyle = '#283048'; x.fillRect(6, 18, 36, 28);
+    x.fillStyle = '#e8dcc0'; x.fillRect(8, 20, 32, 24); x.fillStyle = '#283048'; x.fillRect(13, 24, 22, 11); x.fillStyle = '#9fd0f0'; x.fillRect(15, 26, 18, 7); x.fillStyle = '#8a5a2e'; x.fillRect(11, 35, 26, 3);
+    for (let i = 0; i < 6; i++) { x.fillStyle = i % 2 ? '#f4f0e6' : '#2a9ab0'; x.fillRect(3 + i * 7, 8, 7, 12); x.fillRect(4 + i * 7, 20, 5, 2); } x.fillStyle = '#283048'; x.fillRect(3, 6, 42, 3); });
+  IMG.glassBoat = art(48, 32, x => { x.fillStyle = 'rgba(10,60,80,.28)'; x.beginPath(); x.ellipse(27, 27, 18, 4, 0, 0, 7); x.fill(); // shadow far below the hull
+    x.fillStyle = '#283048'; x.beginPath(); x.moveTo(1, 10); x.lineTo(47, 10); x.lineTo(40, 22); x.lineTo(8, 22); x.fill();
+    x.fillStyle = '#f4f0e6'; x.beginPath(); x.moveTo(4, 12); x.lineTo(44, 12); x.lineTo(39, 20); x.lineTo(9, 20); x.fill(); x.fillStyle = '#c8302c'; x.fillRect(5, 14, 38, 2);
+    x.fillStyle = '#283048'; x.fillRect(10, 2, 2, 9); x.fillRect(36, 2, 2, 9); x.fillStyle = '#2a9ab0'; x.fillRect(7, 0, 34, 4);
+    x.fillStyle = '#9fe8e0'; x.fillRect(18, 7, 12, 4); });
+  IMG.tailLine = art(32, 32, x => { x.fillStyle = '#6a4a2c'; x.fillRect(2, 6, 2, 25); x.fillRect(28, 6, 2, 25); x.fillStyle = '#283048'; x.fillRect(2, 8, 28, 1);
+    x.fillStyle = '#283048'; x.fillRect(11, 8, 10, 15); x.fillRect(8, 21, 16, 7); x.fillStyle = '#38b09a'; x.fillRect(12, 9, 8, 13); x.fillRect(9, 22, 6, 5); x.fillRect(17, 22, 6, 5);
+    x.fillStyle = '#c0f0d8'; for (const [a, b] of [[13, 11], [16, 13], [14, 16], [17, 18], [13, 20]]) x.fillRect(a, b, 2, 1); });
 }
 // night at the lagoon: the water sparkles blue-green (strongest near you, as if your steps stir it)
 let lastCam = [0, 0, 0, 0];
@@ -1835,7 +1857,79 @@ function buildScrub() {
     ],
     exit(nx, ny) {
       if (ny >= H && nx >= 10 && nx <= 11) return ['starlight', nx, 0];
-      if (ny < 0 && nx >= 24 && nx <= 25) return 'The road on to SILVERRUN is closed. (Coming soon!)';
+      if (ny < 0 && nx >= 24 && nx <= 25) return ['silverrun', nx - 8, AREAS.silverrun.MH - 1];   // v0.54: Silverrun open
+    },
+  };
+}
+// v0.54 SILVERRUN (spring town): the basin boils up in the east, its run heads north beside the road, oaks shade the
+// street, horses graze out west. ~ clear spring water, ; white sand, h horse. Draft: design/maps/silverrun.py.
+function buildSilverrun() {
+  const ROWS = [
+    'TTTTTTTTTTTTTT::TTT;~~;TTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTT::TTT;~~;TTTTTTTTTTTTT',
+    'TTT.TT...TT.T.::.TTT;~~;........T.TT',
+    'TT............::..*.;~~~;........TTT',
+    'TT.FFFFFFFFF..::...;~~;..........TTT',
+    'TT.F.h....,F..::..;~~;...;.;;;;..TTT',
+    'TTTF...,.h.F..::..;~~~;;.;;;;;;;.TTT',
+    'TT.Fh......F..::..*;~~~;;~~~~~;;;;TT',
+    'TT.F..h.,..F..::....;~~~~~~~~~~~~;;T',
+    'TTTF.,...h.F..::.....;~~~~~~~.*~~;;T',
+    'TT.FFFFF.FFF..::.....;~~~~~~...~~;;T',
+    'TTT...........::.....BBBBBBB...~~~;;',
+    'TT.******.....::.....;~~B~~~~~~~~~;;',
+    'TTT...........::.....;;~B~~~~~~~~;;;',
+    'TT............::.....;;~~~~~~~~~~;TT',
+    'TT............::......;;~~~~~~~~;;TT',
+    'TT......T.....::...TT..;;~~~~~~;;.TT',
+    'TT*.....T.....::...TT...;;;;;;;;;.TT',
+    'TT..::::::::::::::::::::::::::::.TTT',
+    'TTT.::::::::::::::::::::::::::::..TT',
+    'TT..............::.**........*....TT',
+    'TT............T.::..............*TTT',
+    'TTT...........T.::.........*.....TTT',
+    'TT..............::...............TTT',
+    'TT..............::................TT',
+    'TTT.............::.TT.........TT..TT',
+    'TT..............::.TT.......*.TT.TTT',
+    'TTT....TT.TTTT..::TTTT...TTT.T.T..TT',
+    'TTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT',
+    'TTTTTTTTTTTTTTTT::TTTTTTTTTTTTTTTTTT',
+  ];
+  const m = ROWS.map(r => r.split('')), W = m[0].length, H = ROWS.length;
+  const B = (art, x, y, w, h, o) => Object.assign({ x, y, w, h, art, door: [x + (w >> 1), y + h - 1] }, o);
+  const home = (...t) => ({ text: t });
+  return {
+    name: 'SILVERRUN', MW: W, MH: H, map: m, route: null, start: [16, 26], spring: true,
+    decor: [{ art: 'glassBoat', x: 25, y: 12 }], // afloat: scenery, no door
+    signs: [
+      { x: 18, y: 22, text: ['SILVERRUN', 'Look down.'] },
+      { x: 8, y: 17, text: ['INN', 'Free healing for every monster.'] },
+      { x: 13, y: 16, text: ['SPRING MARKET', 'Crystals, medicine and Skill Seeds.'] },
+      { x: 20, y: 11, text: ['GLASS-BOTTOM BOATS', 'See forty feet down, or your money back.'] },
+      { x: 18, y: 25, text: ['SOUTH: ROUTE 10', 'Sandpine Scrub, then Starlight City.'] },
+      { x: 13, y: 3, text: ['NORTH: ROUTE 11', 'Watch for boils in the road.'] },
+    ],
+    buildings: [
+      B('healHall', 3, 13, 5, 5, { enter: ['center_sr', 5, 7] }),
+      B('stall', 9, 12, 5, 6, { shop: 'silverrun_market' }),
+      B('kiosk', 18, 12, 3, 3, home('TOURS: the next one leaves when the skipper feels like it.')),
+      B('houseRed', 3, 21, 5, 5, home('Locked. A saddle hangs over the porch rail.')),
+      B('houseGreen', 9, 21, 5, 5, home('A note: "Out on the water. Back when it gets dark."')),
+      B('houseRed', 21, 21, 5, 5, home('Nobody home. Something sequined is dripping on the line.')),
+      B('tailLine', 26, 23, 2, 2, home('A costume mermaid tail, hung out to dry.')),
+    ],
+    npcs: [
+      ['elder', 12, 20, ['Same temperature all year.', 'Cold in summer, warm in winter.']],
+      ['girl', 22, 17, ['You can count coins', 'forty feet down.']],
+      ['boy', 22, 26, ['The little fighters in the trees', 'steal hats.']],
+      ['ranger', 9, 11, ['Horses from here', 'win everywhere.']],
+      ['bugkid', 29, 10, ['I held my breath', 'for a whole minute. Ask anyone!']],
+      ['keeper', 7, 20, ['Springs do not stop.', 'That is the point of a spring.']],
+    ],
+    exit(nx, ny) {
+      if (ny >= H && nx >= 16 && nx <= 17) return ['scrub', nx + 8, 0];
+      if (ny < 0 && nx >= 14 && nx <= 15) return 'ROUTE 11 is closed for now. (Coming soon!)';
     },
   };
 }
@@ -1966,7 +2060,7 @@ function buildCenter2(down = 'center') {
     exit() { },
   };
 }
-const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), scrub: buildScrub(), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
+const AREAS = { town: buildTown(), trail: buildTrail(), cane: buildCane(), lox: buildLox(), prairie: buildPrairie(), scrub: buildScrub(), silverrun: buildSilverrun(), center_sr: buildCenter('center2_sr', ['silverrun', 5, 18]), center2_sr: buildCenter2('center_sr'), gate: buildGate(), center: buildCenter(), center2: buildCenter2(),
   beacon: buildBeacon(), center_b: buildCenter('center2_b', ['beacon', 7, 9]), center2_b: buildCenter2('center_b'), gym1: buildGym1(),
   beach: buildBeach(), grove: buildGrove(), lagoon: buildLagoon(), gym2: buildGym2(), center_g: buildCenter('center2_g', ['grove', 21, 9]), center2_g: buildCenter2('center_g'),
   ridge: buildRidge(), cape: buildCape(), gym3: buildGym3(), beachline: buildBeachline(), launch: buildLaunch(), river: buildRiver(), river_n: buildRiverN(), reef: buildReef(), bone: buildBone(), spirit: buildSpirit(), fort: buildFort(), center_c: buildCenter('center2_c', ['cape', 7, 9]), center2_c: buildCenter2('center_c'),
@@ -1993,7 +2087,7 @@ function setArea(name, loading) { // loading: story people wait until the save i
   if (!loading) placePeople();
   trainerEv = null;
 }
-const SOLID = { a: 1, H: 1, D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1, q: 1, n: 1, '<': 1, '>': 1 };
+const SOLID = { a: 1, h: 1, H: 1, D: 1, c: 1, j: 1, Z: 1, k: 1, K: 1, O: 1, M: 1, T: 1, '~': 1, F: 1, S: 1, P: 1, Y: 1, L: 1, W: 1, C: 1, Q: 1, V: 1, p: 1, t: 1, R: 1, G: 1, q: 1, n: 1, '<': 1, '>': 1 };
 
 // ---------- entities ----------
 const SPR = { moss: makeMoss() }; // humans are added by initArt()
@@ -2322,6 +2416,12 @@ function frameOf(e) {
 
 // ---------- world draw ----------
 // which way a dike slope falls: away from the crest (0 west, 1 east, 2 flat bank)
+// spring banks: round off any corner whose two sides are the other material, so shores never read as tile steps
+function roundBank(x, y, dx, dy, other, col) {
+  g.fillStyle = col;
+  for (const [ax, ay] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) if (other(tileAt(x + ax, y)) && other(tileAt(x, y + ay)))
+    for (let i = 0; i < 7; i++) { const w = 7 - Math.floor(Math.sqrt(49 - (7 - i) ** 2)); if (w) g.fillRect(dx + (ax < 0 ? 0 : 16 - w), dy + (ay < 0 ? i : 15 - i), w, 1); }
+}
 function dikeFace(x, y) { const top = (a) => tileAt(a, y) === ';' || tileAt(a, y) === 'S'; if (top(x + 1)) return 0; if (top(x - 1)) return 1; return 2; }
 function duneShade(x, y, dx, dy) { // v0.53: tan slope on the sides of a dune that face open sand
   const open = (a, b) => '.,:'.includes(tileAt(a, b));
@@ -2342,6 +2442,14 @@ function drawWorld() {
     if (AREA.dark && (t === '~' || t === 'Z' || t === 'k')) { // v0.50: tea-brown swamp water, cypress and knees
       g.drawImage(T.dwater[(af + x + y) & 1], dx, dy);
       if (t === 'Z') g.drawImage(T.cypress[(x * 7 + y * 3) % 3 ? 0 : 1], dx, dy); else if (t === 'k') g.drawImage(T.knees, dx, dy);
+    }
+    else if (AREA.spring && (t === '~' || t === ';' || t === 'h')) {
+      if (t === 'h') { g.drawImage(T.grass, dx, dy); g.drawImage(T.horse[(x * 7 + y * 5) % 3], dx, dy); }
+      else if (t === ';') g.drawImage(T.wsand, dx, dy);
+      else { g.drawImage(T.spring[(x * 7 + y * 3) % 3], dx, dy); // clear water: sand, grass and fish show through
+        const s = (af + x * 3 + y) & 1; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(dx + 3 + s, dy + 4, 4, 1); g.fillRect(dx + 9 - s, dy + 11, 3, 1);
+        roundBank(x, y, dx, dy, t => !'~B'.includes(t), '#e8dfc4'); }
+      if (t === ';') roundBank(x, y, dx, dy, t => t === '~', '#6fd6d0');
     }
     else if (AREA.dry && (t === '.' || t === ',')) { const b = inBurn(x, y); g.drawImage(t === ',' ? (b ? T.stubble : T.wire) : b ? T.ash : T.dry, dx, dy); }
     else if (AREA.dry && t === ':') g.drawImage(T.dirt, dx, dy);
@@ -2373,9 +2481,11 @@ function drawWorld() {
       g.drawImage(AREA.sandy ? T.wsand : AREA.paved && t !== '*' ? T.pave : AREA.dry ? (inBurn(x, y) ? T.ash : T.dry) : T.grass, dx, dy);
       if (AREA.sandy) { if (t === 'P' && AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ',') g.drawImage(T.wiregrass, dx, dy); }
       else if (AREA.dry) { if (t === 'P' && AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ':') g.drawImage(T.dirt, dx, dy); }
-      else if (!AREA.dark) lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
+      else if (!AREA.dark && !AREA.spring) lipTile(IMG.waterA, IMG.waterI, (a, b) => tileAt(a, b) === '~', x, y, dx, dy);
       else for (const [a, b, rx, ry, w, h] of [[0, -1, 0, 0, 16, 2], [0, 1, 0, 13, 16, 3], [-1, 0, 0, 0, 2, 16], [1, 0, 14, 0, 2, 16]]) if ('~Zk'.includes(tileAt(x + a, y + b))) { g.fillStyle = '#4a3a20'; g.fillRect(dx + rx, dy + ry, w, h); }
       if (!AREA.dry && !AREA.sandy) lipTile(IMG.pathA, IMG.pathI, (a, b) => tileAt(a, b) === ':', x, y, dx, dy);
+      if (AREA.spring) { g.fillStyle = '#e8dfc4'; for (const [a, b, rx, ry, w, h] of [[0, -1, 0, 0, 16, 3], [0, 1, 0, 13, 16, 3], [-1, 0, 0, 0, 3, 16], [1, 0, 13, 0, 3, 16]]) if (tileAt(x + a, y + b) === '~') g.fillRect(dx + rx, dy + ry, w, h);
+        roundBank(x, y, dx, dy, t => t === '~', '#6fd6d0'); }
       if (t === '*') g.drawImage(T.flower[af], dx, dy);
       else if (t === 'S') g.drawImage(T.sign, dx, dy);
       else if (t === 'P') { if (AREA.under && AREA.under[areaName + ':' + x + ',' + y] === ';') g.drawImage(T.sand, dx, dy); g.drawImage(IMG.sack, dx, dy); }
@@ -2389,6 +2499,7 @@ function drawWorld() {
   drawScopeRustle(ox, oy);
   drawWanderers(ox, oy);
   for (const b of buildings) g.drawImage(b.img, b.x * TS - ox, b.y * TS - oy);
+  for (const d of AREA.decor || []) g.drawImage(IMG[d.art], d.x * TS - ox, d.y * TS - oy);
   const ents = [...(buddy.spr.none ? [] : [buddy]), ...npcs, player].sort((a, b) => a.py - b.py);
   for (const e of ents) {
     const f = frameOf(e);
@@ -2428,7 +2539,7 @@ function drawTitle() {
   const bob = Math.floor(time * 3) % 2;
   g.drawImage(SPR.player.down[0], 0, 0, 16, 32, 22, 28, 32, 64);
   g.drawImage(SPR.moss.down[0], 0, 0, 16, 16, 104, 56 + bob * 2, 32, 32);
-  text('v0.53', 156, 140, '#2f6e3a', 6, { right: true });
+  text('v0.54', 156, 140, '#2f6e3a', 6, { right: true });
 }
 
 // ---------- main loop ----------

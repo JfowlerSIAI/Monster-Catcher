@@ -636,6 +636,111 @@
     "n": 1
    },
    "item": "skill_chomp"
+  },
+  "show_springmaid": {
+   "type": "show",
+   "title": "The real thing",
+   "npc": {
+    "area": "silverrun",
+    "x": 24,
+    "y": 13,
+    "sprite": "girl",
+    "name": "Coralie",
+    "dir": "left"
+   },
+   "ask": [
+    "I swim in the underwater show with a fake tail.",
+    "Just once, show me a real SPRINGMAID!"
+   ],
+   "remind": [
+    "No SPRINGMAID yet? They like quiet springs."
+   ],
+   "thanks": [
+    "Look how it moves! I have been doing it wrong.",
+    "Here. It glints like the spring."
+   ],
+   "after": [
+    "Tonight I practice that twirl."
+   ],
+   "reward": {
+    "item": "spring_crystal",
+    "n": 1
+   },
+   "species": 89
+  },
+  "lens_silverrun": {
+   "type": "deliver",
+   "title": "Boat glass",
+   "npc": {
+    "area": "silverrun",
+    "x": 18,
+    "y": 16,
+    "sprite": "sailor",
+    "name": "Captain Ferris",
+    "dir": "down"
+   },
+   "ask": [
+    "A kid in CAPE HALCYON watches every launch.",
+    "I ground them a lens from old boat glass. Take it to NOVA?"
+   ],
+   "remind": [
+    "NOVA is at the launch view park in CAPE HALCYON."
+   ],
+   "thanks": [
+    "Saw the whole pad, did they? Good. Take this."
+   ],
+   "after": [
+    "I have plenty of old glass left."
+   ],
+   "reward": {
+    "money": 2500,
+    "item": "crystal_pod",
+    "n": 3
+   },
+   "to": {
+    "area": "cape",
+    "x": 21,
+    "y": 16,
+    "sprite": "boy",
+    "name": "Nova",
+    "dir": "down"
+   },
+   "deliverLines": [
+    "A lens made of boat glass? For me?",
+    "Tell the captain I can see the whole launch pad!"
+   ]
+  },
+  "seed_ward": {
+   "type": "give",
+   "title": "Hold your ground",
+   "npc": {
+    "area": "silverrun",
+    "x": 18,
+    "y": 9,
+    "sprite": "picker",
+    "name": "Sunny",
+    "dir": "down"
+   },
+   "ask": [
+    "My monster keeps getting pushed around in the spring.",
+    "Could you bring me a WARD OFF SKILL SEED?"
+   ],
+   "remind": [
+    "A WARD OFF SKILL SEED. Markets sell them."
+   ],
+   "thanks": [
+    "Now nothing shoves us around!",
+    "Take these for your trouble."
+   ],
+   "after": [
+    "We held our ground all morning."
+   ],
+   "reward": {
+    "money": 1200,
+    "item": "herb_elixir",
+    "n": 2
+   },
+   "item": "skill_ward_off"
   }
  }
 }
