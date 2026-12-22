@@ -751,6 +751,95 @@
     "kind": "abil_pick"
    },
    "desc": "Swaps one of a monster's abilities for one you choose from its own species. Used up."
+  },
+  "muck_pod": {
+   "name": "MUCK POD",
+   "price": 300,
+   "use": "battle",
+   "effect": {
+    "kind": "catch",
+    "mult": 1,
+    "cond": {
+     "types": [
+      "Ground",
+      "Fire"
+     ]
+    },
+    "bonus": 3,
+    "col": [
+     "#4a3420",
+     "#d8702c"
+    ]
+   },
+   "desc": "A Bigwater pod packed with black field soil. Works 3x better on Ground and Fire monsters."
+  },
+  "coal_bead": {
+   "name": "COAL BEAD",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Fire",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Fire moves deal 20% more damage."
+  },
+  "clay_charm": {
+   "name": "CLAY CHARM",
+   "price": 5000,
+   "use": "field",
+   "effect": {
+    "kind": "hold",
+    "hold": {
+     "hook": "type_boost",
+     "type": "Ground",
+     "mult": 1.2
+    }
+   },
+   "desc": "Held: Ground moves deal 20% more damage."
+  },
+  "skill_burrow_strike": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "burrow_strike"
+   },
+   "desc": "Teaches BURROW STRIKE (Ground) to a compatible monster. Used up after one use."
+  },
+  "skill_hot_breath": {
+   "name": "SKILL SEED",
+   "price": 1200,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "hot_breath"
+   },
+   "desc": "Teaches HOT BREATH (Fire) to a compatible monster. Used up after one use."
+  },
+  "skill_whirl_trap": {
+   "name": "SKILL SEED",
+   "price": 900,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "whirl_trap"
+   },
+   "desc": "Teaches WHIRL TRAP (Water) to a compatible monster. Used up after one use."
+  },
+  "skill_brine_soak": {
+   "name": "SKILL SEED",
+   "price": 1000,
+   "use": "field",
+   "effect": {
+    "kind": "teach",
+    "move": "brine_soak"
+   },
+   "desc": "Teaches COOL SOAK (Water) to a compatible monster. Used up after one use."
   }
  },
  "shops": {
@@ -912,6 +1001,26 @@
    "skill_tangle_root",
    "skill_spray_burst",
    "skill_rock_slam"
+  ],
+  "bigwater_market": [
+   "seed_pod",
+   "herb_salve",
+   "herb_tonic",
+   "spark_bloom",
+   "cleanse_leaf",
+   "muck_pod",
+   "herb_elixir",
+   "burn_balm",
+   "clear_berry",
+   "last_leaf",
+   "coal_bead",
+   "clay_charm"
+  ],
+  "bigwater_market_seeds": [
+   "skill_burrow_strike",
+   "skill_hot_breath",
+   "skill_whirl_trap",
+   "skill_headlong"
   ]
  },
  "pickups": {
@@ -953,7 +1062,9 @@
   "cane:53,3": "skill_headlong",
   "lox:43,27": "kelp_pod",
   "lox:16,11": "herb_tonic",
-  "lox:15,25": "mend_berry"
+  "lox:15,25": "mend_berry",
+  "bigwater:32,29": "herb_elixir",
+  "bigwater:36,18": "skill_spray_burst"
  },
  "legacy": {
   "berry_tonic": "herb_salve",
@@ -981,7 +1092,8 @@
   "river_n:4,6": "panacea_moss",
   "starlight:22,9": "spark_bloom",
   "cane:3,30": "herb_elixir",
-  "lox:48,4": "panacea_moss"
+  "lox:48,4": "panacea_moss",
+  "bigwater:9,33": "full_bloom"
  },
  "legacyPickups": {
   "trail:20,10": "trail:2,29",

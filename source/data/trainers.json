@@ -521,7 +521,7 @@
    "after": [
     "That SKILL SEED teaches ROCK SLAM. Hit hard, stand firm.",
     "Come back any time. This rock gets tougher the more badges you carry.",
-    "North of town, TURTLE BEACH runs up the coast to GROVEPOINT. West, the river road to BIGWATER opens soon."
+    "North of town, TURTLE BEACH runs up the coast to GROVEPOINT. West of GROVEPOINT, CITRUS RIDGE runs to BIGWATER."
    ],
    "gym": true,
    "pool": [
@@ -3609,6 +3609,439 @@
    "after": [
     "Last week the river ran backwards for a whole minute.",
     "I have fished here thirty years. Never saw that."
+   ]
+  },
+  "lou": {
+   "area": "gym5",
+   "sight": 0,
+   "gym": true,
+   "strategy": {
+    "name": "attrition",
+    "status": [
+     "poison",
+     "frostbite"
+    ],
+    "setup": {
+     "def": 1
+    },
+    "heal": 0.55
+   },
+   "sets": {
+    "110": [
+     "toxic_sting",
+     "brine_soak",
+     "harden",
+     "undertow",
+     "dusk_pulse",
+     "riptide"
+    ],
+    "133": [
+     "venom_spray",
+     "toxic_sting",
+     "coil_crush",
+     "undertow",
+     "jet_squirt",
+     "riptide"
+    ],
+    "92": [
+     "deep_chill",
+     "frost_lance",
+     "ice_toll",
+     "riptide",
+     "mist_coat",
+     "spray_burst"
+    ],
+    "141": [
+     "bubble_shell",
+     "brine_soak",
+     "geode_beam",
+     "steam_vent",
+     "shell_crush",
+     "riptide"
+    ],
+    "173": [
+     "harden",
+     "geode_beam",
+     "echo_pulse",
+     "riptide",
+     "tide_flow",
+     "mist_coat"
+    ],
+    "96": [
+     "tide_ram",
+     "gnash",
+     "flipper_beat",
+     "tide_turn",
+     "jet_squirt",
+     "war_cry"
+    ]
+   },
+   "class": "LEADER",
+   "name": "Lou",
+   "x": 5,
+   "y": 2,
+   "dir": "down",
+   "sprite": "picker",
+   "pay": 60,
+   "leader": true,
+   "badge": "lunker",
+   "gift": "skill_brine_soak",
+   "team": [
+    [
+     109,
+     13
+    ],
+    [
+     132,
+     13
+    ],
+    [
+     95,
+     14
+    ]
+   ],
+   "pool": [
+    109,
+    132,
+    95
+   ],
+   "poolTiers": {
+    "0": [
+     109,
+     132,
+     95
+    ],
+    "1": [
+     109,
+     132,
+     140,
+     95
+    ],
+    "3": [
+     109,
+     132,
+     92,
+     140,
+     95
+    ],
+    "5": [
+     109,
+     132,
+     92,
+     140,
+     173,
+     95
+    ]
+   },
+   "aceItem": "mend_berry",
+   "teamItem": [
+    4,
+    "honeycomb"
+   ],
+   "_doc_strategy": "ATTRITION: badly poison or frostbite you, then stall with healing and bulk while it ticks; the ace cleans up.",
+   "before": [
+    "Ha! A visitor! I'm BIG LOU. Pull up a bucket.",
+    "A good fight is like a good fish. You let it tire itself out.",
+    "I have all day. Do you?"
+   ],
+   "lose": [
+    "Ha ha ha! You landed me!",
+    "Now that's a catch. Take the LUNKER BADGE."
+   ],
+   "after": [
+    "That SKILL SEED teaches BRINE SOAK. Give it time to sink in.",
+    "Come back with more badges and I will use heavier line."
+   ]
+  },
+  "dale": {
+   "area": "gym5",
+   "sight": 0,
+   "gym": true,
+   "strategy": {
+    "name": "attrition",
+    "status": [
+     "poison",
+     "frostbite"
+    ],
+    "setup": {
+     "def": 1
+    },
+    "heal": 0.55
+   },
+   "sets": {
+    "110": [
+     "toxic_sting",
+     "brine_soak",
+     "harden",
+     "undertow",
+     "dusk_pulse",
+     "riptide"
+    ],
+    "133": [
+     "venom_spray",
+     "toxic_sting",
+     "coil_crush",
+     "undertow",
+     "jet_squirt",
+     "riptide"
+    ],
+    "92": [
+     "deep_chill",
+     "frost_lance",
+     "ice_toll",
+     "riptide",
+     "mist_coat",
+     "spray_burst"
+    ],
+    "141": [
+     "bubble_shell",
+     "brine_soak",
+     "geode_beam",
+     "steam_vent",
+     "shell_crush",
+     "riptide"
+    ],
+    "173": [
+     "harden",
+     "geode_beam",
+     "echo_pulse",
+     "riptide",
+     "tide_flow",
+     "mist_coat"
+    ],
+    "96": [
+     "tide_ram",
+     "gnash",
+     "flipper_beat",
+     "tide_turn",
+     "jet_squirt",
+     "war_cry"
+    ]
+   },
+   "class": "DECKHAND",
+   "name": "Dale",
+   "x": 10,
+   "y": 4,
+   "dir": "left",
+   "sprite": "sailor",
+   "pay": 30,
+   "team": [
+    [
+     109,
+     10
+    ],
+    [
+     140,
+     11
+    ]
+   ],
+   "pool": [
+    109,
+    140
+   ],
+   "before": [
+    "Boots off the live wells! You are up against the DECKHAND."
+   ],
+   "lose": [
+    "Man overboard... me."
+   ],
+   "after": [
+    "BIG LOU likes to poison you and wait.",
+    "Bring a cure, or a monster that shrugs poison off."
+   ]
+  },
+  "minnow": {
+   "area": "gym5",
+   "sight": 0,
+   "gym": true,
+   "strategy": {
+    "name": "attrition",
+    "status": [
+     "poison",
+     "frostbite"
+    ],
+    "setup": {
+     "def": 1
+    },
+    "heal": 0.55
+   },
+   "sets": {
+    "110": [
+     "toxic_sting",
+     "brine_soak",
+     "harden",
+     "undertow",
+     "dusk_pulse",
+     "riptide"
+    ],
+    "133": [
+     "venom_spray",
+     "toxic_sting",
+     "coil_crush",
+     "undertow",
+     "jet_squirt",
+     "riptide"
+    ],
+    "92": [
+     "deep_chill",
+     "frost_lance",
+     "ice_toll",
+     "riptide",
+     "mist_coat",
+     "spray_burst"
+    ],
+    "141": [
+     "bubble_shell",
+     "brine_soak",
+     "geode_beam",
+     "steam_vent",
+     "shell_crush",
+     "riptide"
+    ],
+    "173": [
+     "harden",
+     "geode_beam",
+     "echo_pulse",
+     "riptide",
+     "tide_flow",
+     "mist_coat"
+    ],
+    "96": [
+     "tide_ram",
+     "gnash",
+     "flipper_beat",
+     "tide_turn",
+     "jet_squirt",
+     "war_cry"
+    ]
+   },
+   "class": "BAIT SELLER",
+   "name": "Minnow",
+   "x": 10,
+   "y": 6,
+   "dir": "left",
+   "sprite": "girl",
+   "pay": 30,
+   "team": [
+    [
+     132,
+     10
+    ],
+    [
+     95,
+     11
+    ]
+   ],
+   "pool": [
+    132,
+    95
+   ],
+   "before": [
+    "Fresh bait! Fresh battle! Which one will you take?"
+   ],
+   "lose": [
+    "Sold out."
+   ],
+   "after": [
+    "Waiting is what they want here.",
+    "End it fast, before the clock does it for you."
+   ]
+  },
+  "skeet": {
+   "area": "gym5",
+   "sight": 0,
+   "gym": true,
+   "strategy": {
+    "name": "attrition",
+    "status": [
+     "poison",
+     "frostbite"
+    ],
+    "setup": {
+     "def": 1
+    },
+    "heal": 0.55
+   },
+   "sets": {
+    "110": [
+     "toxic_sting",
+     "brine_soak",
+     "harden",
+     "undertow",
+     "dusk_pulse",
+     "riptide"
+    ],
+    "133": [
+     "venom_spray",
+     "toxic_sting",
+     "coil_crush",
+     "undertow",
+     "jet_squirt",
+     "riptide"
+    ],
+    "92": [
+     "deep_chill",
+     "frost_lance",
+     "ice_toll",
+     "riptide",
+     "mist_coat",
+     "spray_burst"
+    ],
+    "141": [
+     "bubble_shell",
+     "brine_soak",
+     "geode_beam",
+     "steam_vent",
+     "shell_crush",
+     "riptide"
+    ],
+    "173": [
+     "harden",
+     "geode_beam",
+     "echo_pulse",
+     "riptide",
+     "tide_flow",
+     "mist_coat"
+    ],
+    "96": [
+     "tide_ram",
+     "gnash",
+     "flipper_beat",
+     "tide_turn",
+     "jet_squirt",
+     "war_cry"
+    ]
+   },
+   "class": "NIGHT FISHER",
+   "name": "Skeet",
+   "x": 10,
+   "y": 8,
+   "dir": "left",
+   "sprite": "hiker",
+   "pay": 30,
+   "team": [
+    [
+     92,
+     10
+    ],
+    [
+     109,
+     11
+    ]
+   ],
+   "pool": [
+    92,
+    109
+   ],
+   "before": [
+    "Shh. I fish at night and nap all day. You woke me."
+   ],
+   "lose": [
+    "Back to my nap, then."
+   ],
+   "after": [
+    "They dig in and heal up, over and over.",
+    "So find their weak side and hit it."
    ]
   }
  }

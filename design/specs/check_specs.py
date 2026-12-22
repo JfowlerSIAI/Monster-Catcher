@@ -6,7 +6,7 @@ J = lambda f: json.load(open(os.path.join(DATA, f)))
 MON = {s['id']: s for s in J('monsters.json')['species']}; MV = J('moves.json')['moves']; IT = J('items.json'); ITEMS = set(IT['items'])
 TR = J('trainers.json')['trainers']; QS = J('quests.json')['quests']; TYPES = set(J('types.json')['types']); AB = J('abilities.json')['abilities']
 SPRITES = {t['sprite'] for t in TR.values()}
-BUILT = {'town', 'trail', 'gate', 'beacon', 'beach', 'grove', 'lagoon', 'ridge', 'cape', 'beachline', 'launch', 'river', 'river_n', 'reef', 'bone', 'spirit', 'fort', 'starlight'}
+BUILT = {'town', 'trail', 'gate', 'beacon', 'beach', 'grove', 'lagoon', 'ridge', 'cape', 'beachline', 'launch', 'river', 'river_n', 'reef', 'bone', 'spirit', 'fort', 'starlight', 'cane', 'lox', 'bigwater'}
 errs = []; warn = []
 def bad(f, *a): errs.append(f + ': ' + ' '.join(map(str, a)))
 specs = {}
@@ -105,7 +105,7 @@ for f, s in specs.items():
     sh = s.get('shop', {})
     for i in sh.get('extra', []) + sh.get('seeds', []) + s.get('cafe', {}).get('stock', []) + s.get('gifts', {}).get('stock', []) + s.get('pickups', []) + s.get('hidden', []): item(f, 'stock', i)
     for k, v in sh.get('items', {}).items():
-        if k in ITEMS: bad(f, 'item exists already', k)
+        if k in ITEMS and s.get('id') not in BUILT: bad(f, 'item exists already', k)
         if k.startswith('skill_'):
             m = k[6:]
             if m not in MV: bad(f, 'no such move', m)

@@ -532,6 +532,110 @@
     "item": "velvet_ribbon",
     "n": 1
    }
+  },
+  "show_riverlash": {
+   "type": "show",
+   "title": "The boxing fish",
+   "npc": {
+    "area": "bigwater",
+    "x": 24,
+    "y": 16,
+    "sprite": "hiker",
+    "name": "Boyd",
+    "dir": "down"
+   },
+   "ask": [
+    "They say a river monster out there can box.",
+    "I want to see it. Show me a RIVERLASH!"
+   ],
+   "remind": [
+    "Still no RIVERLASH? Try the rivers."
+   ],
+   "thanks": [
+    "Look at that hook! I would not arm wrestle it.",
+    "Here, this is for you."
+   ],
+   "after": [
+    "I have been practicing my jab. Just in case."
+   ],
+   "reward": {
+    "money": 1500,
+    "item": "kelp_pod",
+    "n": 3
+   },
+   "species": 47
+  },
+  "ice_bigwater": {
+   "type": "deliver",
+   "title": "Fish on ice",
+   "npc": {
+    "area": "bigwater",
+    "x": 19,
+    "y": 28,
+    "sprite": "girl",
+    "name": "Etta",
+    "dir": "down"
+   },
+   "ask": [
+    "My friend ROOK fishes by the south wall in BEACON INLET.",
+    "Could you take them this lake catch? It is on ice."
+   ],
+   "remind": [
+    "ROOK is in BEACON INLET, by the south wall. Before it melts!"
+   ],
+   "thanks": [
+    "ROOK liked it? Good. They owed me a thank you."
+   ],
+   "after": [
+    "Next time I will send two. Do not tell ROOK."
+   ],
+   "reward": {
+    "money": 1500,
+    "item": "herb_elixir",
+    "n": 1
+   },
+   "to": {
+    "area": "beacon",
+    "x": 7,
+    "y": 21,
+    "sprite": "sailor",
+    "name": "Rook",
+    "dir": "up"
+   },
+   "deliverLines": [
+    "A BIGWATER catch, still cold! Etta never forgets.",
+    "Tell them the salt water misses them."
+   ]
+  },
+  "seed_chomp_lou": {
+   "type": "give",
+   "title": "Nibbler",
+   "npc": {
+    "area": "bigwater",
+    "x": 33,
+    "y": 32,
+    "sprite": "boy",
+    "name": "Junior",
+    "dir": "down"
+   },
+   "ask": [
+    "My monster only nibbles. It should BITE!",
+    "Got a SKILL SEED for CHOMP?"
+   ],
+   "remind": [
+    "A CHOMP SKILL SEED. The CHOMPing one."
+   ],
+   "thanks": [
+    "CHOMP! Ow! It works! Here, take this."
+   ],
+   "after": [
+    "It chomped my shoe. I am so proud."
+   ],
+   "reward": {
+    "item": "full_bloom",
+    "n": 1
+   },
+   "item": "skill_chomp"
   }
  }
 }
