@@ -6607,7 +6607,7 @@
     "level": 17,
     "orig": 30
    },
-   "home": "Loxahatchee River banks (Route 4) - not yet wild",
+   "home": "Cypress River banks (Route 4)",
    "moves": [
     [
      1,
@@ -6747,7 +6747,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "Loxahatchee River banks (Route 4) - not yet wild",
+   "home": "Cypress River banks (Route 4) - not yet wild",
    "moves": [
     [
      1,
@@ -6903,7 +6903,7 @@
     "to": 49,
     "level": 16
    },
-   "home": "Loxahatchee River logs (Route 4) - not yet wild",
+   "home": "Cypress River logs (Route 4)",
    "moves": [
     [
      1,
@@ -7038,7 +7038,7 @@
    },
    "catchRate": 45,
    "xp": 169,
-   "home": "Loxahatchee River logs (Route 4) - not yet wild",
+   "home": "Cypress River logs (Route 4) - not yet wild",
    "moves": [
     [
      1,
@@ -7190,7 +7190,7 @@
     "level": 25,
     "orig": 22
    },
-   "home": "Loxahatchee River cypress pools (Route 4) - not yet wild",
+   "home": "Cypress River cypress pools (Route 4)",
    "moves": [
     [
      1,
@@ -7335,7 +7335,7 @@
    },
    "catchRate": 45,
    "xp": 165,
-   "home": "Loxahatchee River cypress pools (Route 4) - not yet wild",
+   "home": "Cypress River cypress pools (Route 4) - not yet wild",
    "moves": [
     [
      1,
@@ -7486,7 +7486,7 @@
     "level": 28,
     "orig": 34
    },
-   "home": "Loxahatchee River cypress swamp (Route 4) - not yet wild",
+   "home": "Cypress River cypress swamp (Route 4)",
    "moves": [
     [
      1,
@@ -7625,7 +7625,7 @@
    },
    "catchRate": 45,
    "xp": 173,
-   "home": "Loxahatchee River cypress swamp (Route 4) - not yet wild",
+   "home": "Cypress River cypress swamp (Route 4) - not yet wild",
    "moves": [
     [
      1,
@@ -7779,7 +7779,7 @@
     "level": 27,
     "orig": 30
    },
-   "home": "Loxahatchee River at night (Route 4) - not yet wild",
+   "home": "Cypress River at night (Route 4)",
    "moves": [
     [
      1,
@@ -7918,7 +7918,7 @@
    },
    "catchRate": 45,
    "xp": 171,
-   "home": "Loxahatchee River at night (Route 4) - not yet wild",
+   "home": "Cypress River at night (Route 4) - not yet wild",
    "moves": [
     [
      1,
@@ -25859,7 +25859,7 @@
    },
    "catchRate": 45,
    "xp": 225,
-   "home": "Loxahatchee River banks (Route 4) - not yet wild",
+   "home": "Cypress River banks (Route 4) - not yet wild",
    "moves": [
     [
      1,
@@ -27453,6 +27453,61 @@
       ]
      ]
     }
+   ]
+  },
+  "lox": {
+   "name": "CYPRESS RIVER",
+   "levels": [
+    11,
+    17
+   ],
+   "band": [
+    7,
+    21
+   ],
+   "day": [
+    [
+     46,
+     25
+    ],
+    [
+     48,
+     25
+    ],
+    [
+     50,
+     25
+    ],
+    [
+     52,
+     15
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "night": [
+    [
+     54,
+     30
+    ],
+    [
+     46,
+     20
+    ],
+    [
+     52,
+     20
+    ],
+    [
+     50,
+     15
+    ],
+    [
+     8,
+     15
+    ]
    ]
   }
  }

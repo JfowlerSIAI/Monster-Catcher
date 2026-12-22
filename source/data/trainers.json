@@ -3513,6 +3513,103 @@
     "Those pink eggs on the stalks are poisonous.",
     "Carry a cure, just in case."
    ]
+  },
+  "fern": {
+   "class": "NATURALIST",
+   "name": "Fern",
+   "area": "lox",
+   "x": 33,
+   "y": 11,
+   "dir": "right",
+   "sight": 4,
+   "sprite": "girl",
+   "pay": 22,
+   "team": [
+    [
+     23,
+     13
+    ],
+    [
+     33,
+     14
+    ]
+   ],
+   "before": [
+    "Hush. I am listening to the swamp."
+   ],
+   "lose": [
+    "So much for quiet."
+   ],
+   "after": [
+    "After dark, something armored hunts here.",
+    "Come back at night, if you dare."
+   ]
+  },
+  "paddy": {
+   "class": "CANOEIST",
+   "name": "Paddy",
+   "area": "lox",
+   "x": 29,
+   "y": 27,
+   "dir": "down",
+   "sight": 4,
+   "sprite": "sailor",
+   "pay": 20,
+   "team": [
+    [
+     28,
+     13
+    ],
+    [
+     95,
+     14
+    ]
+   ],
+   "before": [
+    "I hauled my canoe all the way in here. Battle me!"
+   ],
+   "lose": [
+    "Capsized!"
+   ],
+   "after": [
+    "The boardwalk crosses the river three times.",
+    "There is a side loop with a mud slide, too. Something lies below it."
+   ]
+  },
+  "huck": {
+   "class": "ANGLER",
+   "name": "Huck",
+   "area": "lox",
+   "x": 13,
+   "y": 2,
+   "dir": "down",
+   "sight": 4,
+   "sprite": "hiker",
+   "pay": 20,
+   "team": [
+    [
+     95,
+     13
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     143,
+     14
+    ]
+   ],
+   "before": [
+    "Nothing biting today. You will do!"
+   ],
+   "lose": [
+    "You got away from me."
+   ],
+   "after": [
+    "Last week the river ran backwards for a whole minute.",
+    "I have fished here thirty years. Never saw that."
+   ]
   }
  }
 }
